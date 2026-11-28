@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="440">
+<meta name="vj-ver" content="441">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10566,13 +10566,16 @@ init();})();
 </script>
 <style>
 #pn_res .vjtdc>h4 small{display:none!important}
-#pn_res .vjtdc .vjtl::before{content:'तिथि';display:block;font-size:12.5px;color:#ffe9a8;margin-bottom:2px}
+#pn_res .vjtdc .vjtl{display:none!important}
+#pn_res .vjtdc .vjhd .l .vjtm{font-size:13.5px;line-height:1.55;margin-top:4px;color:#fff}
+#pn_res .vjtdc .vjhd .l .vjtm b{color:#ffd96a!important;display:inline!important;font-size:inherit!important}#pn_res .vjtdc .vjhd .l .vjtm{border-top:1px dashed #e2bd5288;padding-top:5px}
 #pn_res .vjtdc .vjtl>span:first-child,#pn_res .vjtdc .vjtl>span:first-child+br,#pn_res .vjtdc .vjtl .pp{display:none!important}
 </style>
 <script>
 (function(){
 function clean(){var c=document.querySelector('#pn_res .vjtdc');if(!c)return;
  var sp=c.querySelector('.vjhd .l span');if(sp&&sp.textContent.indexOf(',')>0)sp.textContent=sp.textContent.split(',')[0].trim();
+ var tl=c.querySelector('.vjtl'),L=c.querySelector('.vjhd .l');if(tl&&L){var k=tl.cloneNode(true);var f=k.querySelector('span');if(f){var br=f.nextSibling;if(br&&br.tagName==='BR')k.removeChild(br);k.removeChild(f);}var p=k.querySelector('.pp');if(p)k.removeChild(p);var h=k.innerHTML.trim(),d=L.querySelector('.vjtm');if(!d){d=document.createElement('div');d.className='vjtm';L.appendChild(d);}if(d.innerHTML!==h)d.innerHTML=h;}
  var sr=c.querySelector('.vjsr');if(sr){var n=sr.firstChild;while(n){var nx=n.nextSibling;if(n.nodeType===1&&n.tagName==='B'&&/^(राहु काल|अभिजित):/.test(n.textContent.trim())){var m=n;while(m&&!(m.nodeType===1&&m.tagName==='BR')){var mx=m.nextSibling;if(m!==n||true){nx=(nx===m)?mx:nx;}m.parentNode.removeChild(m);m=mx;}if(m){nx=m.nextSibling;m.parentNode.removeChild(m);}}n=nx;}}}
 function init(){var r=document.getElementById('pn_res');if(!r)return setTimeout(init,500);new MutationObserver(clean).observe(r,{childList:true,subtree:true});clean();}
 init();})();
