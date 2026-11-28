@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="444">
+<meta name="vj-ver" content="445">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10552,7 +10552,7 @@ new MutationObserver(function(){try{proc()}catch(e){console.error('v426',e)}}).o
 #pn_res .vjseg{display:flex;gap:8px;margin:0 0 12px}
 #pn_res .vjseg button{flex:1;padding:11px 8px;border-radius:14px;border:2px solid #d4a84b;background:#fffaf0;color:#7a1428;font:700 15px/1.2 inherit;font-family:inherit;cursor:pointer}
 #pn_res .vjseg button.on{background:linear-gradient(135deg,#a01c36,#5c0d1c);color:#ffd96a;border-color:#e2bd52}
-#pn_res[data-v="t"]>:not(.vjseg):not(.vjtdc):not(.vjcw1){display:none!important}
+#pn_res[data-v="t"]>:not(.vjseg):not(.vjtdc):not(.vjcw1):not(.vjtsm){display:none!important}
 #pn_res[data-v="p"]>.vjtdc{display:none!important}
 </style>
 <script>
@@ -10579,13 +10579,20 @@ init();})();
 (function(){
 function clean(){var c=document.querySelector('#pn_res .vjtdc');if(!c)return;
  var sp=c.querySelector('.vjhd .l span');if(sp&&sp.textContent.indexOf(',')>0)sp.textContent=sp.textContent.split(',')[0].trim();
- var tl=c.querySelector('.vjtl'),PL=c.querySelector('.vjhd .pl');if(tl&&PL){var k=tl.cloneNode(true);var f=k.querySelector('span');if(f){var br=f.nextSibling;if(br&&br.tagName==='BR')k.removeChild(br);k.removeChild(f);}var p=k.querySelector('.pp');if(p)k.removeChild(p);var h='<div class="vjtp"><div class="vjtlb">⭐ आज की तिथि</div>'+k.innerHTML.trim()+'</div>';
+ var tl=c.querySelector('.vjtl'),PL=c.querySelector('.vjhd .pl');if(tl&&PL){var k=tl.cloneNode(true);var f=k.querySelector('span');if(f){var br=f.nextSibling;if(br&&br.tagName==='BR')k.removeChild(br);k.removeChild(f);}var p=k.querySelector('.pp');if(p)k.removeChild(p);var h='',TS=k.innerHTML.trim();
   var rr=document.getElementById('pn_res'),nt=[].filter.call(rr.querySelectorAll('.vjcw2 tr'),function(t){return t.cells[0]&&t.cells[0].textContent.indexOf('दैनिक नियम')>=0;})[0],bal=nt&&nt.querySelector('.vjbal');
   if(bal){h+='<details class="vjnm"><summary>📜 आज के नियम <em>(खोलें / बंद करें)</em></summary>';[].forEach.call(bal.querySelectorAll('tr'),function(tr){if(tr.cells.length<2)return;h+='<div class="vjnr"><span>'+tr.cells[0].innerHTML+'</span><i>'+tr.cells[1].innerHTML+'</i></div>';});h+='</details>';}
-  var d=c.querySelector('.vjtt');if(!d){d=document.createElement('div');d.className='vjtt';PL.parentNode.insertBefore(d,PL.nextSibling);}if(d.innerHTML!==h)d.innerHTML=h;}
+  var sm=c.querySelector('h4 small'),dt=sm?sm.textContent.split('·').map(function(x){return x.trim();}).reverse().join(' · '):'',tk=tl.cloneNode(true),ms=tk.querySelector('span'),mt=ms?ms.textContent.trim():'';
+  var ex='';['.pp','.pv','.kl'].forEach(function(q){var e=tl.querySelector(q);if(e)ex+='<div class="vjex">'+e.innerHTML+'</div>';});
+  var tb=tl.cloneNode(true);[].forEach.call(tb.querySelectorAll('span:first-child,.pp,.pv,.kl'),function(e){if(e.parentNode)e.parentNode.removeChild(e);});var tbh=tb.innerHTML.replace(/^(\s*<br>)+/,'').trim();
+  var sh='<div class="vjd1">'+dt+'</div><div class="vjd2">'+mt+'</div><div class="vjd3">'+tbh+'</div>'+ex,bx=rr.querySelector(':scope>.vjtsm');
+  if(!bx){bx=document.createElement('div');bx.className='vjtsm';var c1=rr.querySelector(':scope>.vjcw1');if(c1)rr.insertBefore(bx,c1.nextSibling);else rr.insertBefore(bx,c.parentNode===rr?c:null);}
+  if(bx.__s!==sh){bx.__s=sh;bx.innerHTML=sh;}
+  var d=c.querySelector('.vjtt');if(!d){d=document.createElement('div');d.className='vjtt';PL.parentNode.insertBefore(d,PL.nextSibling);}if(d.__s!==h){d.__s=h;d.innerHTML=h;var dd=d.querySelector('details');if(dd&&window.__vjNmOpen)dd.open=true;}}
  var old=c.querySelector('.vjhd .l .vjtm');if(old)old.parentNode.removeChild(old);
  var dv=c.querySelector('h4 .dv');if(dv&&dv.textContent.indexOf('वरहिया')<0)dv.textContent='🪔 वरहिया जैन तिथि दर्पण 🪔';
  var sr=c.querySelector('.vjsr');if(sr){var n=sr.firstChild;while(n){var nx=n.nextSibling;if(n.nodeType===1&&n.tagName==='B'&&/^(राहु काल|अभिजित):/.test(n.textContent.trim())){var m=n;while(m&&!(m.nodeType===1&&m.tagName==='BR')){var mx=m.nextSibling;if(m!==n||true){nx=(nx===m)?mx:nx;}m.parentNode.removeChild(m);m=mx;}if(m){nx=m.nextSibling;m.parentNode.removeChild(m);}}n=nx;}}}
+document.addEventListener('toggle',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('vjnm'))window.__vjNmOpen=e.target.open;},true);
 function init(){var r=document.getElementById('pn_res');if(!r)return setTimeout(init,500);new MutationObserver(clean).observe(r,{childList:true,subtree:true});clean();}
 init();})();
 </script>
@@ -10637,6 +10644,14 @@ init();})();
 #pn_res .vjtdc details.vjnm[open]>summary::after{content:'▴'}
 #pn_res .vjtdc details.vjnm>summary em{font-style:normal;font-weight:400;font-size:11.5px;color:#a0651b!important;margin-left:auto}
 #pn_res .vjtdc details.vjnm[open]>summary{margin-bottom:6px;border-bottom:1px solid #e2c987;padding-bottom:6px}
+</style>
+<style>
+#pn_res .vjtsm{background:#fff8e4;border:1.5px solid #d4a84b;border-radius:14px;padding:12px 14px;margin:0 0 12px;line-height:1.6;color:#3b0c16;font-size:15.5px;box-shadow:0 2px 8px rgba(150,100,10,.18)}
+#pn_res .vjtsm .vjd1{font-weight:800;font-size:17px;color:#2a0a10}
+#pn_res .vjtsm .vjd2{font-weight:800;color:#6b1c28;margin:2px 0}
+#pn_res .vjtsm .vjd3 b{color:#2a0a10}
+#pn_res .vjtsm .vjex{color:#1a3f80;margin-top:2px}
+#pn_res .vjtsm .vjex b{color:#7a1428}
 </style>
 </body>
 </html>
