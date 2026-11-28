@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="424">
+<meta name="vj-ver" content="425">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10487,6 +10487,25 @@ function mk(){var p=D.getElementById('bh422');if(!p)return false;if(D.getElement
  p.parentNode.insertBefore(d,p.nextSibling);return true;}
 (function go(){if(mk()||++n>80)return;setTimeout(go,250);})();
 }catch(e){console.error('v423',e);}})();
+</script>
+<style>#pn_res .vjcw2>h4{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#pn_res .vjcw2>h4 .vjcbt{font:inherit;font-size:12.5px;font-weight:700;padding:4px 10px;border:1px solid #c9a24a;border-radius:999px;background:#fff3d6;color:#7a1a2c;cursor:pointer}
+#pn_res .vjcw2>h4 .vjcbt.m{margin-left:auto}
+#pn_res .vjcw2.vjcoll>.tw,#pn_res .vjcw2.vjcoll>.kmeta{display:none}</style>
+<script>
+(function(){try{
+var D=document;
+function setAll(w,open){[].forEach.call(w.querySelectorAll('table.vjacc2 tr'),function(r){r.classList.toggle('open',open)});}
+function add(){var r=D.getElementById('pn_res');if(!r)return;var w=r.querySelector('.vjcw2');if(!w||w.getAttribute('data-c425'))return;var h=w.querySelector('h4');if(!h)return;w.setAttribute('data-c425','1');
+ var a=D.createElement('button');a.type='button';a.className='vjcbt';a.textContent='सब खोलें';
+ var b=D.createElement('button');b.type='button';b.className='vjcbt';b.textContent='सब बंद';
+ var c=D.createElement('button');c.type='button';c.className='vjcbt m';c.textContent='▾ छोटा करें';
+ a.onclick=function(e){e.stopPropagation();w.classList.remove('vjcoll');c.textContent='▾ छोटा करें';setAll(w,true)};
+ b.onclick=function(e){e.stopPropagation();w.classList.remove('vjcoll');c.textContent='▾ छोटा करें';setAll(w,false)};
+ c.onclick=function(e){e.stopPropagation();var on=w.classList.toggle('vjcoll');c.textContent=on?'▸ बड़ा करें':'▾ छोटा करें'};
+ h.appendChild(a);h.appendChild(b);h.appendChild(c);}
+new MutationObserver(function(){try{add()}catch(e){console.error('v425',e)}}).observe(D.body,{childList:true,subtree:true});
+}catch(e){console.error('v425',e);}})();
 </script>
 </body>
 </html>
