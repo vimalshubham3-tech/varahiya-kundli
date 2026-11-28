@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="442">
+<meta name="vj-ver" content="443">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10557,9 +10557,12 @@ new MutationObserver(function(){try{proc()}catch(e){console.error('v426',e)}}).o
 </style>
 <script>
 (function(){var V='p';
-function ap(r){r.setAttribute('data-v',V);var s=r.querySelector(':scope>.vjseg');if(s)[].forEach.call(s.querySelectorAll('button'),function(b){b.className=b.getAttribute('data-v')===V?'on':'';});}
+function ap(r){r.setAttribute('data-v',V);[].forEach.call(r.querySelectorAll('.vjseg button,.vjpb2 button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===V);});}
+function go(r,e){var b=e.target.closest('button');if(!b||!b.getAttribute('data-v'))return;V=b.getAttribute('data-v');ap(r);}
 function fix(){var r=document.getElementById('pn_res');if(!r||!r.querySelector(':scope>.vjtdc'))return;
- if(!r.querySelector(':scope>.vjseg')){var d=document.createElement('div');d.className='vjseg';d.innerHTML='<button type="button" data-v="p">🌅 आज का पंचांग</button><button type="button" data-v="t">🪔 जैन तिथि दर्पण</button>';d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;V=b.getAttribute('data-v');ap(r);});r.insertBefore(d,r.firstChild);}
+ if(!r.querySelector(':scope>.vjseg')){var d=document.createElement('div');d.className='vjseg';d.innerHTML='<button type="button" data-v="t">🪔 वरहिया जैन तिथि दर्पण</button><button type="button" class="bp" data-v="p">🌅 आज का पंचांग</button>';d.addEventListener('click',function(e){go(r,e);});r.insertBefore(d,r.firstChild);}
+ var t=r.querySelector(':scope>.vjcw2');
+ if(t&&!r.querySelector(':scope>.vjpb2')){var q=document.createElement('div');q.className='vjpb2';q.innerHTML='<button type="button" data-v="p">🌅 आज का पंचांग</button>';q.addEventListener('click',function(e){go(r,e);});r.insertBefore(q,t);}
  ap(r);}
 function init(){var r=document.getElementById('pn_res');if(!r)return setTimeout(init,500);new MutationObserver(function(){fix();}).observe(r,{childList:true});fix();}
 init();})();
@@ -10575,7 +10578,12 @@ init();})();
 (function(){
 function clean(){var c=document.querySelector('#pn_res .vjtdc');if(!c)return;
  var sp=c.querySelector('.vjhd .l span');if(sp&&sp.textContent.indexOf(',')>0)sp.textContent=sp.textContent.split(',')[0].trim();
- var tl=c.querySelector('.vjtl'),L=c.querySelector('.vjhd .l');if(tl&&L){var k=tl.cloneNode(true);var f=k.querySelector('span');if(f){var br=f.nextSibling;if(br&&br.tagName==='BR')k.removeChild(br);k.removeChild(f);}var p=k.querySelector('.pp');if(p)k.removeChild(p);var h=k.innerHTML.trim(),d=L.querySelector('.vjtm');if(!d){d=document.createElement('div');d.className='vjtm';L.appendChild(d);}if(d.innerHTML!==h)d.innerHTML=h;}
+ var tl=c.querySelector('.vjtl'),PL=c.querySelector('.vjhd .pl');if(tl&&PL){var k=tl.cloneNode(true);var f=k.querySelector('span');if(f){var br=f.nextSibling;if(br&&br.tagName==='BR')k.removeChild(br);k.removeChild(f);}var p=k.querySelector('.pp');if(p)k.removeChild(p);var h='<div class="vjtp"><div class="vjtlb">⭐ आज की तिथि</div>'+k.innerHTML.trim()+'</div>';
+  var rr=document.getElementById('pn_res'),nt=[].filter.call(rr.querySelectorAll('.vjcw2 tr'),function(t){return t.cells[0]&&t.cells[0].textContent.indexOf('दैनिक नियम')>=0;})[0],bal=nt&&nt.querySelector('.vjbal');
+  if(bal){h+='<div class="vjnm"><div class="vjtlb">📜 आज के नियम</div>';[].forEach.call(bal.querySelectorAll('tr'),function(tr){if(tr.cells.length<2)return;h+='<div class="vjnr"><span>'+tr.cells[0].innerHTML+'</span><i>'+tr.cells[1].innerHTML+'</i></div>';});h+='</div>';}
+  var d=c.querySelector('.vjtt');if(!d){d=document.createElement('div');d.className='vjtt';PL.parentNode.insertBefore(d,PL.nextSibling);}if(d.innerHTML!==h)d.innerHTML=h;}
+ var old=c.querySelector('.vjhd .l .vjtm');if(old)old.parentNode.removeChild(old);
+ var dv=c.querySelector('h4 .dv');if(dv&&dv.textContent.indexOf('वरहिया')<0)dv.textContent='🪔 वरहिया जैन तिथि दर्पण 🪔';
  var sr=c.querySelector('.vjsr');if(sr){var n=sr.firstChild;while(n){var nx=n.nextSibling;if(n.nodeType===1&&n.tagName==='B'&&/^(राहु काल|अभिजित):/.test(n.textContent.trim())){var m=n;while(m&&!(m.nodeType===1&&m.tagName==='BR')){var mx=m.nextSibling;if(m!==n||true){nx=(nx===m)?mx:nx;}m.parentNode.removeChild(m);m=mx;}if(m){nx=m.nextSibling;m.parentNode.removeChild(m);}}n=nx;}}}
 function init(){var r=document.getElementById('pn_res');if(!r)return setTimeout(init,500);new MutationObserver(clean).observe(r,{childList:true,subtree:true});clean();}
 init();})();
@@ -10602,6 +10610,24 @@ init();})();
 #pn_res .vjtdc .yg div,#pn_res .vjtdc .yg div *{color:#3d1608!important}
 #pn_res .vjtdc .yg b{color:#7a1428!important}
 #pn_res .vjtdc .vjyi{background:#fff6d9!important;border:1px solid #c9962b!important;color:#7a1428!important;border-radius:10px!important}
+</style>
+<style>
+#pn_res .vjseg{display:flex;gap:8px;margin:0 0 12px}
+#pn_res .vjseg button{flex:1}
+#pn_res[data-v="p"] .vjseg .bp{display:none}
+#pn_res .vjpb2{margin:0 0 10px}
+#pn_res .vjpb2 button{width:100%;padding:11px 8px;border-radius:14px;border:2px solid #d4a84b;background:linear-gradient(135deg,#a01c36,#6b0f1f);color:#ffd96a;font:700 16px/1.2 inherit;font-family:inherit}
+#pn_res .vjtdc .vjtt{padding:8px 12px 4px}
+#pn_res .vjtdc .vjtp{background:linear-gradient(135deg,#ffe9a8,#f6c85a)!important;border:2px solid #c9962b;border-radius:14px;padding:8px 12px 10px;margin:0 0 10px;box-shadow:0 2px 8px rgba(150,100,10,.3);line-height:1.6;font-size:15px}
+#pn_res .vjtdc .vjtp *{color:#4a0d18!important}
+#pn_res .vjtdc .vjtp b{color:#7a1428!important;font-size:17px}
+#pn_res .vjtdc .vjtlb{font-size:13px;font-weight:800;color:#7a1428!important;margin-bottom:3px;letter-spacing:.3px}
+#pn_res .vjtdc .vjnm{background:#fff;border:1px solid #e2c987;border-radius:12px;padding:8px 10px;margin:0 0 6px;font-size:13.5px;line-height:1.5}
+#pn_res .vjtdc .vjnr{padding:5px 0;border-bottom:1px dashed #e2c98799}
+#pn_res .vjtdc .vjnr:last-child{border-bottom:0}
+#pn_res .vjtdc .vjnr span{display:block;color:#3d1608!important}
+#pn_res .vjtdc .vjnr i{display:block;font-style:normal;font-weight:700;color:#7a1428!important}
+#pn_res .vjtdc .vjnr small{font-weight:400!important}
 </style>
 </body>
 </html>
