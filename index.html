@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="422">
+<meta name="vj-ver" content="423">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10466,6 +10466,27 @@ function mk(){var p=D.getElementById('bh421');if(!p)return false;if(D.getElement
  p.parentNode.insertBefore(d,p.nextSibling);return true;}
 (function go(){if(mk()||++n>80)return;setTimeout(go,250);})();
 }catch(e){console.error('v422',e);}})();
+</script>
+<script>
+(function(){try{
+var D=document,n=0;
+var V=[['N','उत्तर','ग्राहक'],['NNE','उ-उ-ईशान','स्वास्थ्य / रोग-प्रतिरोध'],['NE','ईशान','प्रेरणा'],['ENE','पू-पू-ईशान','खुशी'],['E','पूर्व','मेल-जोल'],['ESE','पू-पू-आग्नेय','अति-चिंतन'],['SE','आग्नेय','धन'],['SSE','द-द-आग्नेय','आत्मविश्वास'],['S','दक्षिण','यश'],['SSW','द-द-नैऋत्य','निकास / विसर्जन'],['SW','नैऋत्य','संबंध'],['WSW','प-प-नैऋत्य','शिक्षा'],['W','पश्चिम','प्राप्तियाँ'],['WNW','प-प-वायव्य','अवसाद'],['NW','वायव्य','सहयोग'],['NNW','उ-उ-वायव्य','कामुकता']];
+var COL=['#fbe9c6','#f3dcc0','#fbe9c6','#f3dcc0','#fbe9c6','#f3dcc0','#fbe9c6','#f3dcc0','#fbe9c6','#f3dcc0','#fbe9c6','#f3dcc0','#fbe9c6','#f3dcc0','#fbe9c6','#f3dcc0'];
+function wheel(){var c=200,o='<svg viewBox="0 0 400 400" style="width:100%;max-width:400px;display:block;margin:6px auto" role="img" aria-label="16 दिशा चक्र">';
+ for(var i=0;i<16;i++){var a0=(i*22.5-11.25-90)*Math.PI/180,a1=(i*22.5+11.25-90)*Math.PI/180,am=(a0+a1)/2,r0=46,r1=150;
+  var P=function(r,a){return (c+r*Math.cos(a)).toFixed(1)+' '+(c+r*Math.sin(a)).toFixed(1)};
+  o+='<path d="M'+P(r0,a0)+'L'+P(r1,a0)+'A'+r1+' '+r1+' 0 0 1 '+P(r1,a1)+'L'+P(r0,a1)+'A'+r0+' '+r0+' 0 0 0 '+P(r0,a0)+'Z" fill="'+COL[i]+'" stroke="#fff" stroke-width="1.5"/>';
+  var t=V[i][2].split(' / ')[0];
+  o+='<text x="'+(c+98*Math.cos(am)).toFixed(1)+'" y="'+(c+98*Math.sin(am)+3).toFixed(1)+'" font-size="10" text-anchor="middle" fill="#222" font-weight="700">'+t+'</text>';
+  o+='<text x="'+(c+172*Math.cos(am)).toFixed(1)+'" y="'+(c+172*Math.sin(am)+3).toFixed(1)+'" font-size="10.5" text-anchor="middle" fill="#7a1a2c" font-weight="700">'+V[i][0]+'</text>';}
+ return o+'<circle cx="200" cy="200" r="44" fill="#fffdf7" stroke="#c58a2a" stroke-width="2"/><text x="200" y="205" font-size="14" text-anchor="middle" fill="#7a1a2c" font-weight="700">ब्रह्म</text></svg>';}
+function mk(){var p=D.getElementById('bh422');if(!p)return false;if(D.getElementById('bh423'))return true;
+ var rows=V.map(function(v){return '<tr><td>'+v[0]+'</td><td>'+v[1]+'</td><td>'+v[2]+'</td></tr>'}).join('');
+ var d=D.createElement('div');d.id='bh423';
+ d.innerHTML='<details style="border:1px solid #dcc58a;border-radius:10px;background:#fffdf7;margin:6px 0"><summary style="padding:8px 10px;font-weight:700;color:#7a1a2c">🧭 16 दिशा चक्र — हर दिशा से जुड़ा जीवन-पक्ष</summary><div style="padding:2px 12px 10px;font-size:14.5px;line-height:1.6"><p>भक्तामर-वास्तु पेज पर दिए 16-दिशा चक्र में हर दिशा के साथ जुड़े जीवन-पक्ष की यह तालिका हमने अपने रूप में बनाई है (बीच में ब्रह्म-स्थान)।</p>'+wheel()+'<div class="tw"><table><thead><tr><th>दिशा</th><th>नाम</th><th>जीवन-पक्ष</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="kmeta">यह चक्र वेबसाइट पर डॉ. खुशदीप बंसल के © के साथ दिया गया है; हमारी प्रस्तुति केवल दिशा-पक्ष की सूची का सरल रूप है, मूल रंग/तत्त्व-विभाजन शामिल नहीं। वास्तु-निर्णय से पहले जानकार से परामर्श करें।</p></div></details>';
+ p.parentNode.insertBefore(d,p.nextSibling);return true;}
+(function go(){if(mk()||++n>80)return;setTimeout(go,250);})();
+}catch(e){console.error('v423',e);}})();
 </script>
 </body>
 </html>
