@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="466">
+<meta name="vj-ver" content="467">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10836,11 +10836,15 @@ function showRow(tr){if(!tr)return;if(!tr.classList.contains('open'))tr.cells[0]
 D.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
  var h=t.closest('#pn_res .vjtdc>h4');if(h){var c=h.parentNode;c.classList.toggle('vjcc');return;}
  var lg=t.closest('#pn_res .vjcw1 .vjlg');
- if(lg){openSec();setTimeout(function(){showRow(rowBy(/^\s*लग्न/));},80);return;}
  var cb=t.closest('#pn_res .vjcw1 .vjcb');
- if(cb){var first=(cb.querySelector('div div')||{}).textContent||'';var st=(first.split('–')[0]||'').trim();openSec();setTimeout(function(){var d=rowBy(/^\s*चौघड़िया\s*—\s*दिन/),n=rowBy(/^\s*चौघड़िया\s*—\s*रात/),pick=null;
-  if(st){if(d&&d.textContent.indexOf(st)>=0)pick=d;else if(n&&n.textContent.indexOf(st)>=0)pick=n;}
-  if(!pick){var hr=new Date(Date.now()+19800000).getUTCHours();pick=(hr>=6&&hr<18)?d:n;}showRow(pick||d||n);},80);}
+ if(lg||cb){var w=(lg||cb).closest('.vjcw1');if(!w)return;var kind=lg?'lg':'ch';var old=w.querySelector(':scope>.vjxp');
+  if(old){var same=old.getAttribute('data-k')===kind;old.remove();if(same)return;}
+  var rows=kind==='lg'?[rowBy(/^\s*लग्न/)]:[rowBy(/^\s*चौघड़िया\s*—\s*दिन/),rowBy(/^\s*चौघड़िया\s*—\s*रात/)];rows=rows.filter(Boolean);if(!rows.length)return;
+  var p=D.createElement('div');p.className='vjxp';p.setAttribute('data-k',kind);
+  var tb=D.createElement('table');tb.className='vjacc2';var tbd=D.createElement('tbody');rows.forEach(function(r){var c=r.cloneNode(true);c.classList.add('open');c.removeAttribute('data-vjk');tbd.appendChild(c);});tb.appendChild(tbd);
+  var tw=D.createElement('div');tw.className='tw';tw.appendChild(tb);
+  var x=D.createElement('button');x.type='button';x.className='vjxc';x.textContent='\u2715';x.addEventListener('click',function(ev){ev.stopPropagation();p.remove();});
+  p.appendChild(x);p.appendChild(tw);w.appendChild(p);return;}
 },false);
 var PAIRS=[['pn_all','pn_res'],['nm_all','nm_res'],['td_all','td_res'],['wk_all','wk_res'],['yr_all','yr_res']];
 function st(){PAIRS.forEach(function(p){var b=D.getElementById(p[0]),r=D.getElementById(p[1]);if(!b)return;var on=!!(r&&r.innerHTML.trim());if(b.classList.contains('vjon')!==on)b.classList.toggle('vjon',on);});}
@@ -10870,5 +10874,13 @@ setInterval(mk,500);})();
 #vjhome .hb{display:flex;align-items:center;gap:8px}
 #vjhome .hb b{flex:1}
 #vjhome .hb .vjhl{flex:0 0 auto;border:1.5px solid #d4a84b;border-radius:999px;background:#fff7e0;color:#7a1428;font:inherit;font-weight:800;font-size:13px;padding:6px 12px;white-space:nowrap}
+</style><style>
+#pn_res .vjcw1{flex-wrap:wrap!important}
+#pn_res .vjcw1>.vjxp{flex:0 0 100%;position:relative;background:#fff;border:1.5px solid #e2c987;border-radius:12px;padding:6px 6px 4px;margin:0 0 6px;cursor:default}
+#pn_res .vjxp .vjxc{position:absolute;top:2px;right:4px;z-index:2;border:0;background:#f3e3b5;color:#7a1428;border-radius:999px;width:26px;height:26px;font-size:14px;line-height:1}
+#pn_res .vjxp table{width:100%;border-collapse:collapse}
+#pn_res .vjxp tr.open>td{display:block!important;border:0!important;background:none!important}
+#pn_res .vjxp tr.open>td:first-child{font-weight:800;color:#7a1428;padding:4px 34px 2px 6px}
+#pn_res .vjxp tr.open>td:first-child::after{content:none!important}
 </style></body>
 </html>
