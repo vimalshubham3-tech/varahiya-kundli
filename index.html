@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="453">
+<meta name="vj-ver" content="454">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10556,18 +10556,16 @@ new MutationObserver(function(){try{proc()}catch(e){console.error('v426',e)}}).o
 #pn_res[data-v="p"]>.vjtdc{display:none!important}
 </style>
 <script>
-(function(){var V='p',SEG=null;
-function ap(r){r.setAttribute('data-v',V);if(SEG)SEG.setAttribute('data-v',V);[].forEach.call(document.querySelectorAll('.vjseg button,#pn_res .vjpb2 button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===V);});}
-function go(r,e){var b=e.target.closest('button');if(!b||!b.getAttribute('data-v'))return;V=b.getAttribute('data-v');ap(r);}
-function fix(){var r=document.getElementById('pn_res');if(!r)return;var has=!!r.querySelector(':scope>.vjtdc');
- if(!SEG){SEG=document.createElement('div');SEG.className='vjseg';SEG.innerHTML='<button type="button" data-v="t">🪔 वरहिया जैन तिथि दर्पण</button><button type="button" class="bp" data-v="p">🌅 आज का पंचांग</button>';SEG.addEventListener('click',function(e){go(r,e);});r.parentNode.insertBefore(SEG,r);}
- if(r.previousElementSibling!==SEG)r.parentNode.insertBefore(SEG,r);
- SEG.style.display=has?'flex':'none';if(!has)return;
+(function(){var DUP=['तिथि','नक्षत्र (कब','योग (कब','करण','चंद्र राशि','सूर्य राशि','चंद्रोदय','सूर्योदय','राहुकाल','अभिजित','आनन्दादि','दिशा शूल','दैनिक नियम'];
+function fix(){var r=document.getElementById('pn_res');if(!r)return;var sg=document.querySelector('.vjseg');if(sg)sg.style.display='none';
+ r.setAttribute('data-v','a');if(!r.querySelector(':scope>.vjtdc'))return;
  var c1=r.querySelector(':scope>.vjcw:not(.vjcw2)');if(c1)c1.classList.add('vjcw1');
- var t=r.querySelector(':scope>.vjcw2');
- if(t&&!r.querySelector(':scope>.vjpb2')){var q=document.createElement('div');q.className='vjpb2';q.innerHTML='<button type="button" data-v="p">🌅 आज का पंचांग</button>';q.addEventListener('click',function(e){go(r,e);});r.insertBefore(q,t);}
- ap(r);}
-function init(){var r=document.getElementById('pn_res');if(!r)return setTimeout(init,500);new MutationObserver(function(){fix();}).observe(r,{childList:true});fix();setInterval(fix,1000);}
+ var t=r.querySelector(':scope>.vjcw2');if(!t)return;
+ [].forEach.call(t.querySelectorAll('tr'),function(tr){var x=tr.cells&&tr.cells[0];if(!x||tr.classList.contains('vjdup'))return;var l=x.textContent.replace(/[▸▾\s]+/g,' ').trim();for(var i=0;i<DUP.length;i++){if(l.indexOf(DUP[i])===0){tr.classList.add('vjdup');break;}}});
+ var q=r.querySelector(':scope>.vjpb2');
+ if(!q){q=document.createElement('div');q.className='vjpb2';q.innerHTML='<button type="button">🌅 आज का पंचांग <span class="vjar">▾</span></button>';q.addEventListener('click',function(){var tt=r.querySelector(':scope>.vjcw2');if(!tt)return;var h=tt.style.display==='none';tt.style.display=h?'':'none';q.querySelector('.vjar').textContent=h?'▾':'▸';});}
+ if(q.nextElementSibling!==t)r.insertBefore(q,t);}
+function init(){var r=document.getElementById('pn_res');if(!r)return setTimeout(init,500);new MutationObserver(fix).observe(r,{childList:true});fix();setInterval(fix,1000);}
 init();})();
 </script>
 <style>
@@ -10731,6 +10729,12 @@ label[for=pn_place]{display:none!important}
 #pn_res>h2.kh{display:none!important}
 #pn_res .vjcw2 tr.vjk-1{display:none!important}
 #pn_res .vjgc .vjmoved{display:none!important}
+</style>
+<style>
+.vjseg{display:none!important}
+#pn_res .vjcw2 tr.vjdup{display:none!important}
+#pn_res .vjpb2 button{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 16px}
+#pn_res .vjpb2 .vjar{font-size:16px}
 </style>
 </body>
 </html>
