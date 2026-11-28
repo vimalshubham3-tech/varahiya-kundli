@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="465">
+<meta name="vj-ver" content="466">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10857,5 +10857,18 @@ setInterval(st,600);
 #pn_res .vjcw1 .vjcb,#pn_res .vjcw1 .vjlg{cursor:pointer}
 /* open panchang section: tithi-darpan look */
 #pn_res .vjtdc .vjpb2.vjpo button{background:linear-gradient(165deg,#fffbee,#fbe9b7)!important;color:#7a1428!important;border:2px solid #d4a84b!important}
+</style><script id="vj466js">
+(function(){var D=document;
+function en(){return D.documentElement.lang==='en';}
+function mk(){var hb=D.querySelector('#vjhome .hb');if(!hb)return;var b=hb.querySelector('.vjhl');
+ if(!b){b=D.createElement('button');b.type='button';b.className='vjhl';b.addEventListener('click',function(e){e.stopPropagation();var l=D.getElementById('vj_lang2')||D.getElementById('lang');if(l)l.click();setTimeout(mk,300);});hb.appendChild(b);}
+ var t=en()?'\uD83C\uDF10 \u0939\u093F\u0902\u0926\u0940':'\uD83C\uDF10 English';if(b.textContent!==t)b.textContent=t;}
+setInterval(mk,500);})();
+</script>
+<style>
+#vjmrow #vj_lang2{display:none!important}
+#vjhome .hb{display:flex;align-items:center;gap:8px}
+#vjhome .hb b{flex:1}
+#vjhome .hb .vjhl{flex:0 0 auto;border:1.5px solid #d4a84b;border-radius:999px;background:#fff7e0;color:#7a1428;font:inherit;font-weight:800;font-size:13px;padding:6px 12px;white-space:nowrap}
 </style></body>
 </html>
