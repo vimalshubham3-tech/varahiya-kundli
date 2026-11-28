@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="443">
+<meta name="vj-ver" content="444">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10552,7 +10552,7 @@ new MutationObserver(function(){try{proc()}catch(e){console.error('v426',e)}}).o
 #pn_res .vjseg{display:flex;gap:8px;margin:0 0 12px}
 #pn_res .vjseg button{flex:1;padding:11px 8px;border-radius:14px;border:2px solid #d4a84b;background:#fffaf0;color:#7a1428;font:700 15px/1.2 inherit;font-family:inherit;cursor:pointer}
 #pn_res .vjseg button.on{background:linear-gradient(135deg,#a01c36,#5c0d1c);color:#ffd96a;border-color:#e2bd52}
-#pn_res[data-v="t"]>:not(.vjseg):not(.vjtdc){display:none!important}
+#pn_res[data-v="t"]>:not(.vjseg):not(.vjtdc):not(.vjcw1){display:none!important}
 #pn_res[data-v="p"]>.vjtdc{display:none!important}
 </style>
 <script>
@@ -10561,6 +10561,7 @@ function ap(r){r.setAttribute('data-v',V);[].forEach.call(r.querySelectorAll('.v
 function go(r,e){var b=e.target.closest('button');if(!b||!b.getAttribute('data-v'))return;V=b.getAttribute('data-v');ap(r);}
 function fix(){var r=document.getElementById('pn_res');if(!r||!r.querySelector(':scope>.vjtdc'))return;
  if(!r.querySelector(':scope>.vjseg')){var d=document.createElement('div');d.className='vjseg';d.innerHTML='<button type="button" data-v="t">🪔 वरहिया जैन तिथि दर्पण</button><button type="button" class="bp" data-v="p">🌅 आज का पंचांग</button>';d.addEventListener('click',function(e){go(r,e);});r.insertBefore(d,r.firstChild);}
+ var c1=r.querySelector(':scope>.vjcw:not(.vjcw2)');if(c1)c1.classList.add('vjcw1');
  var t=r.querySelector(':scope>.vjcw2');
  if(t&&!r.querySelector(':scope>.vjpb2')){var q=document.createElement('div');q.className='vjpb2';q.innerHTML='<button type="button" data-v="p">🌅 आज का पंचांग</button>';q.addEventListener('click',function(e){go(r,e);});r.insertBefore(q,t);}
  ap(r);}
@@ -10580,7 +10581,7 @@ function clean(){var c=document.querySelector('#pn_res .vjtdc');if(!c)return;
  var sp=c.querySelector('.vjhd .l span');if(sp&&sp.textContent.indexOf(',')>0)sp.textContent=sp.textContent.split(',')[0].trim();
  var tl=c.querySelector('.vjtl'),PL=c.querySelector('.vjhd .pl');if(tl&&PL){var k=tl.cloneNode(true);var f=k.querySelector('span');if(f){var br=f.nextSibling;if(br&&br.tagName==='BR')k.removeChild(br);k.removeChild(f);}var p=k.querySelector('.pp');if(p)k.removeChild(p);var h='<div class="vjtp"><div class="vjtlb">⭐ आज की तिथि</div>'+k.innerHTML.trim()+'</div>';
   var rr=document.getElementById('pn_res'),nt=[].filter.call(rr.querySelectorAll('.vjcw2 tr'),function(t){return t.cells[0]&&t.cells[0].textContent.indexOf('दैनिक नियम')>=0;})[0],bal=nt&&nt.querySelector('.vjbal');
-  if(bal){h+='<div class="vjnm"><div class="vjtlb">📜 आज के नियम</div>';[].forEach.call(bal.querySelectorAll('tr'),function(tr){if(tr.cells.length<2)return;h+='<div class="vjnr"><span>'+tr.cells[0].innerHTML+'</span><i>'+tr.cells[1].innerHTML+'</i></div>';});h+='</div>';}
+  if(bal){h+='<details class="vjnm"><summary>📜 आज के नियम <em>(खोलें / बंद करें)</em></summary>';[].forEach.call(bal.querySelectorAll('tr'),function(tr){if(tr.cells.length<2)return;h+='<div class="vjnr"><span>'+tr.cells[0].innerHTML+'</span><i>'+tr.cells[1].innerHTML+'</i></div>';});h+='</details>';}
   var d=c.querySelector('.vjtt');if(!d){d=document.createElement('div');d.className='vjtt';PL.parentNode.insertBefore(d,PL.nextSibling);}if(d.innerHTML!==h)d.innerHTML=h;}
  var old=c.querySelector('.vjhd .l .vjtm');if(old)old.parentNode.removeChild(old);
  var dv=c.querySelector('h4 .dv');if(dv&&dv.textContent.indexOf('वरहिया')<0)dv.textContent='🪔 वरहिया जैन तिथि दर्पण 🪔';
@@ -10628,6 +10629,14 @@ init();})();
 #pn_res .vjtdc .vjnr span{display:block;color:#3d1608!important}
 #pn_res .vjtdc .vjnr i{display:block;font-style:normal;font-weight:700;color:#7a1428!important}
 #pn_res .vjtdc .vjnr small{font-weight:400!important}
+</style>
+<style>
+#pn_res .vjtdc details.vjnm>summary{cursor:pointer;list-style:none;font-weight:800;color:#7a1428!important;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#pn_res .vjtdc details.vjnm>summary::-webkit-details-marker{display:none}
+#pn_res .vjtdc details.vjnm>summary::after{content:'▾';color:#7a1428;font-size:16px}
+#pn_res .vjtdc details.vjnm[open]>summary::after{content:'▴'}
+#pn_res .vjtdc details.vjnm>summary em{font-style:normal;font-weight:400;font-size:11.5px;color:#a0651b!important;margin-left:auto}
+#pn_res .vjtdc details.vjnm[open]>summary{margin-bottom:6px;border-bottom:1px solid #e2c987;padding-bottom:6px}
 </style>
 </body>
 </html>
