@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="428">
+<meta name="vj-ver" content="429">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -7835,16 +7835,17 @@ function loadLogo(cb){if(logoImg){cb();return;}var i=new Image();i.onload=functi
 /* ---------- data ---------- */
 function nz(s){return (s||'').replace(/\s+/g,' ').trim();}
 function iv(s){var m=(s||'').match(/(\d\d:\d\d)\s*[–-]\s*(\d\d:\d\d)/);return m?m[1]+'–'+m[2]:'';}
+function to24(t){return String(t).replace(/(?<![\d:])(\d{1,2}):(\d\d)\s?(AM|PM)\b/g,function(m,h,mi,ap){h=+h%12;if(ap==='PM')h+=12;return ('0'+h).slice(-2)+':'+mi;});}
 function getData(){
   var res=document.getElementById('pn_res');if(!res)return null;
   var trs=res.querySelectorAll('.tw>table>tbody>tr');if(!trs.length)return null;
-  var R=[];for(var i=0;i<trs.length;i++){if(trs[i].cells.length>1)R.push([nz(trs[i].cells[0].textContent),nz(trs[i].cells[1].textContent)]);}
+  var R=[];for(var i=0;i<trs.length;i++){if(trs[i].cells.length>1)R.push([nz(to24(trs[i].cells[0].textContent)),nz(to24(trs[i].cells[1].textContent))]);}
   function find(k,starts){for(var i=0;i<R.length;i++){if(starts?R[i][0].indexOf(k)===0:R[i][0].indexOf(k)>-1)return R[i][1];}return '';}
-  var head=nz((res.querySelector('.res-card')||res).textContent);
+  var khh=res.querySelector('h2.kh');var head=nz((khh||res.querySelector('.res-card')||res).textContent);
   var m=head.match(/^(.+?)\s+—\s+(\d\d)\/(\d\d)\/(\d{4})/);
   var d={city:m?m[1]:'',dd:m?m[2]:'',mm:m?+m[3]:1,yy:m?m[4]:''};
   if(!m){var v=(document.getElementById('pn_date')||{}).value||'';var p=v.split('-');d.yy=p[0];d.mm=+p[1];d.dd=p[2];}
-  function ang(k){var t=find(k,true).split(' | ')[0];var nm=t.split(' — ')[0].replace(/\s*\(.*?\)\s*/g,'').trim();var tm=t.match(/(\d\d:\d\d)\s*तक/);return {v:nm,s:tm?tm[1]+' तक':''};}
+  function ang(k){var t=find(k,true).split(' | ')[0];var nm=t.split(' — ')[0].replace(/\s*\(.*?\)\s*/g,'').trim();var tm=t.match(/(\d\d:\d\d)(\s*\(\+1\))?\s*तक/);return {v:nm,s:tm?tm[1]+(tm[2]?' (+1)':'')+' तक':''};}
   var ti=ang('तिथि ('),na=ang('नक्षत्र ('),yo=ang('योग (कब'),ka=ang('करण (');
   var pk='';if(/^कृष्ण|अमावस्या/.test(ti.v))pk='कृष्ण पक्ष';else if(/^शुक्ल|पूर्णिमा/.test(ti.v))pk='शुक्ल पक्ष';
   var sr=find('सूर्योदय / सूर्यास्त').split('/');
