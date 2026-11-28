@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="452">
+<meta name="vj-ver" content="453">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10556,16 +10556,18 @@ new MutationObserver(function(){try{proc()}catch(e){console.error('v426',e)}}).o
 #pn_res[data-v="p"]>.vjtdc{display:none!important}
 </style>
 <script>
-(function(){var V='p';
-function ap(r){r.setAttribute('data-v',V);[].forEach.call(r.querySelectorAll('.vjseg button,.vjpb2 button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===V);});}
+(function(){var V='p',SEG=null;
+function ap(r){r.setAttribute('data-v',V);if(SEG)SEG.setAttribute('data-v',V);[].forEach.call(document.querySelectorAll('.vjseg button,#pn_res .vjpb2 button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===V);});}
 function go(r,e){var b=e.target.closest('button');if(!b||!b.getAttribute('data-v'))return;V=b.getAttribute('data-v');ap(r);}
-function fix(){var r=document.getElementById('pn_res');if(!r||!r.querySelector(':scope>.vjtdc'))return;
- if(!r.querySelector(':scope>.vjseg')){var d=document.createElement('div');d.className='vjseg';d.innerHTML='<button type="button" data-v="t">🪔 वरहिया जैन तिथि दर्पण</button><button type="button" class="bp" data-v="p">🌅 आज का पंचांग</button>';d.addEventListener('click',function(e){go(r,e);});r.insertBefore(d,r.firstChild);}
+function fix(){var r=document.getElementById('pn_res');if(!r)return;var has=!!r.querySelector(':scope>.vjtdc');
+ if(!SEG){SEG=document.createElement('div');SEG.className='vjseg';SEG.innerHTML='<button type="button" data-v="t">🪔 वरहिया जैन तिथि दर्पण</button><button type="button" class="bp" data-v="p">🌅 आज का पंचांग</button>';SEG.addEventListener('click',function(e){go(r,e);});r.parentNode.insertBefore(SEG,r);}
+ if(r.previousElementSibling!==SEG)r.parentNode.insertBefore(SEG,r);
+ SEG.style.display=has?'flex':'none';if(!has)return;
  var c1=r.querySelector(':scope>.vjcw:not(.vjcw2)');if(c1)c1.classList.add('vjcw1');
  var t=r.querySelector(':scope>.vjcw2');
  if(t&&!r.querySelector(':scope>.vjpb2')){var q=document.createElement('div');q.className='vjpb2';q.innerHTML='<button type="button" data-v="p">🌅 आज का पंचांग</button>';q.addEventListener('click',function(e){go(r,e);});r.insertBefore(q,t);}
  ap(r);}
-function init(){var r=document.getElementById('pn_res');if(!r)return setTimeout(init,500);new MutationObserver(function(){fix();}).observe(r,{childList:true});fix();}
+function init(){var r=document.getElementById('pn_res');if(!r)return setTimeout(init,500);new MutationObserver(function(){fix();}).observe(r,{childList:true});fix();setInterval(fix,1000);}
 init();})();
 </script>
 <style>
@@ -10720,5 +10722,15 @@ label[for=pn_place]{display:none!important}
 #pane-p #pn_res{clear:both}
 </style>
 
+<style>
+.vjseg{display:flex;gap:6px;margin:0 0 10px;align-items:stretch}
+.vjseg button{flex:1;padding:8px 6px;border-radius:14px;border:2px solid #d4a84b;background:#fffaf0;color:#7a1428;font:700 13.5px/1.25 inherit;font-family:inherit;cursor:pointer}
+.vjseg button.on{background:linear-gradient(135deg,#a01c36,#6b0f1f);color:#ffd96a;border-color:#e2bd52}
+.vjseg[data-v="p"] .bp{display:none}
+#pane-p #pn_res>*{clear:both}
+#pn_res>h2.kh{display:none!important}
+#pn_res .vjcw2 tr.vjk-1{display:none!important}
+#pn_res .vjgc .vjmoved{display:none!important}
+</style>
 </body>
 </html>
