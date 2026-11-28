@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="446">
+<meta name="vj-ver" content="447">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10591,6 +10591,12 @@ function clean(){var c=document.querySelector('#pn_res .vjtdc');if(!c)return;
   if(bx.__s!==sh){bx.__s=sh;bx.innerHTML=sh;var dd=bx.querySelector('details');if(dd&&window.__vjNmOpen)dd.open=true;}
   var ot=c.querySelector('.vjtt');if(ot)ot.parentNode.removeChild(ot);}
  var old=c.querySelector('.vjhd .l .vjtm');if(old)old.parentNode.removeChild(old);
+ try{var Lh=c.querySelector('.vjhd .l'),bb=Lh&&Lh.querySelector('b'),sps=Lh?Lh.querySelectorAll('span'):[],vs=null,vsp=null;
+  for(var q=0;q<sps.length;q++){var mv=sps[q].textContent.match(/(\d{4})[^\d]*विक्रम/);if(mv&&!sps[q].classList.contains('vjvn')){vs=+mv[1];vsp=sps[q];}}
+  if(vs&&bb&&vsp){var mon=bb.textContent.split(',').pop().trim(),pk=(sps[0].textContent.indexOf('शुक्ल')>=0)?'S':'K',
+   late=/मार्गशीर्ष|मृगशिर|पौष|माघ|फाल्गुन/.test(mon)||(/कार्तिक/.test(mon)&&pk==='S')||(/चैत्र/.test(mon)&&pk==='K'),vn=vs+(late?470:469),
+   t=Lh.querySelector('.vjvn');if(!t){t=document.createElement('span');t.className='vjvn';vsp.parentNode.insertBefore(t,vsp.nextSibling);}
+   var tx2=vn+' वीर निर्वाण संवत्';if(t.textContent!==tx2)t.textContent=tx2;}}catch(e){}
  var dv=c.querySelector('h4 .dv');if(dv&&dv.textContent.indexOf('वरहिया')<0)dv.textContent='🪔 वरहिया जैन तिथि दर्पण 🪔';
  var sr=c.querySelector('.vjsr');if(sr){var n=sr.firstChild;while(n){var nx=n.nextSibling;if(n.nodeType===1&&n.tagName==='B'&&/^(राहु काल|अभिजित):/.test(n.textContent.trim())){var m=n;while(m&&!(m.nodeType===1&&m.tagName==='BR')){var mx=m.nextSibling;if(m!==n||true){nx=(nx===m)?mx:nx;}m.parentNode.removeChild(m);m=mx;}if(m){nx=m.nextSibling;m.parentNode.removeChild(m);}}n=nx;}}}
 document.addEventListener('toggle',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('vjnm'))window.__vjNmOpen=e.target.open;},true);
@@ -10665,6 +10671,9 @@ init();})();
 #pn_res .vjtdc .vjtsm details.vjnm{margin:10px 0 0;background:#fff;border:1px solid #e2c987;border-radius:12px;padding:8px 10px;font-size:13.5px}
 #pn_res .vjtdc .vjhd .l b,#pn_res .vjtdc .vjhd .l span:first-of-type,#pn_res .vjtdc .vjhd .r{display:none!important}
 #pn_res .vjtdc .vjhd .l span:nth-of-type(2){font-weight:700}
+</style>
+<style>
+#pn_res .vjtdc .vjhd .l .vjvn{display:block!important;font-weight:700;color:#6b1c28!important}
 </style>
 </body>
 </html>
