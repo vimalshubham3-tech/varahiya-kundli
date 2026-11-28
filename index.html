@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="438">
+<meta name="vj-ver" content="439">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10548,5 +10548,22 @@ new MutationObserver(function(){try{proc()}catch(e){console.error('v426',e)}}).o
 #pn_res .vjtdc .vjtl .pp{color:#a8f0ad!important}#pn_res .vjtdc .vjtl .kl{color:#b9d2ff!important}
 #pn_res .vjtdc .vjtl span,#pn_res .vjtdc .vjtl .pv b,#pn_res .vjtdc .vjsw b,#pn_res .vjtdc .vjhd .l b,#pn_res .vjtdc .vjhd .r b{color:#ffd96a!important}
 </style>
+<style>
+#pn_res .vjtdc .vjcw2{background:none!important;border:0!important;border-top:1px solid #e2bd52!important;border-radius:0!important;margin:10px 0 0!important;padding:8px 10px 10px!important;box-shadow:none!important}
+#pn_res .vjtdc .vjcw2 *{color:#fff!important;text-shadow:none!important}
+#pn_res .vjtdc .vjcw2>h4{color:#ffd96a!important;margin:2px 0 8px!important}
+#pn_res .vjtdc .vjcw2 .vjcbt,#pn_res .vjtdc .vjcw2 button{background:#ffffff1f!important;border:1px solid #e2bd52aa!important;color:#ffd96a!important;border-radius:10px!important}
+#pn_res .vjtdc .vjcw2 table,#pn_res .vjtdc .vjcw2 tr,#pn_res .vjtdc .vjcw2 td,#pn_res .vjtdc .vjcw2 th{background:transparent!important;border-color:#e2bd5266!important}
+#pn_res .vjtdc .vjcw2 td:first-child{color:#ffd96a!important;font-weight:700}
+#pn_res .vjtdc .vjcw2 tr.vjdup{display:none!important}
+</style>
+<script>
+(function(){var DUP=['तिथि','नक्षत्र (कब','योग (कब','करण','चंद्र राशि','सूर्य राशि','चंद्रोदय','सूर्योदय','राहुकाल','अभिजित','आनन्दादि','दिशा शूल'];
+function fix(){var r=document.getElementById('pn_res');if(!r)return;var c=r.querySelector(':scope>.vjtdc'),t=r.querySelector(':scope>.vjcw2');if(!c||!t)return;
+ [].forEach.call(t.querySelectorAll('tr'),function(tr){var x=tr.cells&&tr.cells[0];if(!x)return;var l=x.textContent.replace(/[▸▾\s]+/g,' ').trim();for(var i=0;i<DUP.length;i++){if(l.indexOf(DUP[i])===0){tr.classList.add('vjdup');break;}}});
+ c.appendChild(t);}
+function init(){var r=document.getElementById('pn_res');if(!r)return setTimeout(init,500);new MutationObserver(fix).observe(r,{childList:true});fix();}
+init();})();
+</script>
 </body>
 </html>
