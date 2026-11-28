@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="460">
+<meta name="vj-ver" content="461">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10788,8 +10788,8 @@ label[for=pn_place]{display:none!important}
 (function(){var D=document;
 function mv(){var p=D.getElementById('pn_place'),l=D.getElementById('lang');if(!p||!l||!l.parentNode)return;
  var w=D.getElementById('vj_plw');
- if(!w){w=D.createElement('div');w.id='vj_plw';w.className='vjplw';var lb=D.createElement('span');lb.textContent='\uD83D\uDCCD \u0938\u094D\u0925\u093E\u0928';w.appendChild(lb);}
- if(w.parentNode!==l.parentNode||w.previousElementSibling!==l)l.parentNode.insertBefore(w,l.nextSibling);
+ if(!w){w=D.createElement('div');w.id='vj_plw';w.className='vjplw';var lb=D.createElement('span');lb.textContent='\uD83D\uDCCD ';w.appendChild(lb);}
+ if(w.parentNode!==l.parentNode||w.nextElementSibling!==l)l.parentNode.insertBefore(w,l);
  if(p.parentNode!==w)w.appendChild(p);}
 function init(){mv();setInterval(mv,1000);new MutationObserver(mv).observe(D.body,{childList:true,subtree:true});}
 if(D.body)init();else addEventListener('DOMContentLoaded',init);})();
@@ -10797,5 +10797,9 @@ if(D.body)init();else addEventListener('DOMContentLoaded',init);})();
 <style>
 #vj_tools .vjplw{display:flex;align-items:center;gap:6px;padding:6px 10px;border:2px solid #d4a84b;border-radius:14px;background:#fffaf0;color:#7a1428;font-weight:700;font-size:14px}
 #vj_tools .vjplw #pn_place{float:none!important;flex:1;max-width:none!important;margin:0!important;width:auto!important;font-size:14px!important;padding:5px 8px!important;background-image:none!important}
-</style></body>
+</style><style>
+#vj_tools>.vjplw{display:flex!important;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-height:0;height:auto;margin:0!important;padding:6px 14px!important;border:1.5px solid #d4a84b!important;border-radius:999px!important;background:#fff!important;color:#7a1428;font-weight:700;font-size:15px;overflow:hidden}
+#vj_tools>.vjplw>span{white-space:nowrap}
+#vj_tools>.vjplw #pn_place{flex:1;min-width:0;width:auto!important;max-width:none!important;height:34px!important;min-height:0!important;margin:0!important;padding:0 6px!important;border:0!important;box-shadow:none!important;background:transparent!important;font-size:16px!important;font-weight:800;color:#7a1428!important;float:none!important;border-radius:0!important}
+</style><style>.vjg.vjtree>#vj_tools>.vjplw.vjplw{grid-column:auto!important;width:100%!important;padding:4px 10px!important;gap:4px}.vjg.vjtree>#vj_tools>.vjplw #pn_place{font-size:15px!important}</style></body>
 </html>
