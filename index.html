@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="430">
+<meta name="vj-ver" content="431">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -9807,7 +9807,7 @@ function frame(title,sub,draw,cb){var cv=D.createElement('canvas');cv.width=1080
 function wt(ms){return new Promise(function(r){setTimeout(r,ms);});}
 function pnRun(idx,date){var s=D.getElementById('pn_place'),dt=D.getElementById('pn_date'),g=D.getElementById('pn_go');if(!s||!dt||!g||!window.vjPoster)return Promise.reject(0);s.value=String(idx);if(date)dt.value=date;g.click();return wt(600);}
 function cvBlob(cv){return new Promise(function(r){cv.toBlob(r,'image/png');});}
-function mkDyn(t,idx){var s=D.getElementById('pn_place'),dt=D.getElementById('pn_date');if(!s||!dt)return Promise.reject(0);var pv=s.value,pd=dt.value,td=istDay(),th=LS('vj_pth');if(window.vjPoster&&window.vjPoster.themes.indexOf(th)<0)th='blue';var cn=CITIES[idx][0];
+function mkDyn(t,idx){var s=D.getElementById('pn_place'),dt=D.getElementById('pn_date');if(!s||!dt)return Promise.reject(0);var pv=s.value,pd=dt.value,td=istDay(),th=thm();var cn=CITIES[idx][0];
  function done(b){s.value=pv;dt.value=pd;D.getElementById('pn_go').click();return b;}
  if(FMAP[t[0]])return pnRun(idx,td).then(function(){var d=vjPoster.getData();return new Promise(function(r){vjPoster.render(d,FMAP[t[0]],th,r);});}).then(cvBlob).then(done,function(e){done();throw e;});
  if(t[0]==='shubh_muhurat')return pnRun(idx,td).then(function(){var d=vjPoster.getData();return new Promise(function(r){frame('आज का शुभ मुहूर्त',cn,function(c){tx(c,dh(td),540,235,38,'#fff','center',700);rr(c,44,205,992,60,18,'#7a1a2c');tx(c,dh(td),540,235,36,'#ffd978','center',700);
@@ -9817,9 +9817,10 @@ function mkDyn(t,idx){var s=D.getElementById('pn_place'),dt=D.getElementById('pn
   return p.then(function(){return new Promise(function(r){frame('अगले 7 दिन का पंचांग','तिथि व नक्षत्र · '+cn,function(c){days.forEach(function(x,i){var y=210+i*144,dd=new Date(x.dt+'T00:00:00Z');rr(c,44,y,992,128,18,i?'#fff':'#fff0c2','#e3c987');tx(c,String(dd.getUTCDate()),90,y+44,56,'#7a1a2c','center',800);tx(c,MONH[dd.getUTCMonth()]+' '+WDH[(dd.getUTCDay()+6)%7],240,y+44,28,'#a0651b','left',600);tx(c,x.tithi,160,y+94,34,'#3b0c16','left',700);tx(c,'नक्षत्र: '+x.nak+' · सूर्योदय '+x.sr,500,y+44,26,'#5a2a35','left',500);});},r);});}).then(cvBlob).then(done,function(e){done();throw e;});}
  return Promise.reject(0);}
 var Q=Promise.resolve(),CACHE={};
-function gen(t){var idx=cidx(),k=idx+'|'+istDay()+'|'+t[0];if(CACHE[k])return CACHE[k];var p=Q.then(function(){return mkDyn(t,idx);});Q=p.catch(function(){});CACHE[k]=p;p.catch(function(){delete CACHE[k];});return p;}
+function thm(){var h=LS('vj_pth');return (window.vjPoster&&window.vjPoster.themes.indexOf(h)>=0)?h:'blue';}
+function gen(t){var idx=cidx(),k=idx+'|'+istDay()+'|'+t[0]+'|'+thm()+'|'+(LS('vj_reg_v1')||'').length;if(CACHE[k])return CACHE[k];var p=Q.then(function(){return mkDyn(t,idx);});Q=p.catch(function(){});CACHE[k]=p;p.catch(function(){delete CACHE[k];});return p;}
 function dyn(t){return t[2]==='c'&&!city();}
-function refresh(o){[].forEach.call(o.querySelectorAll('.dt'),function(d){var t=TYPES[+d.getAttribute('data-i')],im=d.querySelector('img');if(!dyn(t)){im.removeAttribute('data-k');im.src=url(t);return;}var k=cidx()+'|'+istDay();if(im.getAttribute('data-k')===k+t[0])return;im.setAttribute('data-k',k+t[0]);im.removeAttribute('src');gen(t).then(function(b){if(im.getAttribute('data-k')===k+t[0])im.src=URL.createObjectURL(b);}).catch(function(){});});
+function refresh(o){[].forEach.call(o.querySelectorAll('.dt'),function(d){var t=TYPES[+d.getAttribute('data-i')],im=d.querySelector('img');if(!dyn(t)){im.removeAttribute('data-k');im.src=url(t);return;}var k=cidx()+'|'+istDay()+'|'+thm()+'|'+(LS('vj_reg_v1')||'').length;if(im.getAttribute('data-k')===k+t[0])return;im.setAttribute('data-k',k+t[0]);im.removeAttribute('src');gen(t).then(function(b){if(im.getAttribute('data-k')===k+t[0])im.src=URL.createObjectURL(b);}).catch(function(){});});
  var n=o.querySelector('#vjdp_n');if(n)n.textContent=(pref()==='auto'?'📍 ऑटो: ':'स्थान: ')+CITIES[cidx()][0]+(pref()==='auto'?' (आपके फ़ोन की लोकेशन के सबसे नज़दीकी शहर के अनुसार)':'');}
 function autoLoc(o){if(pref()!=='auto'||!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(p){try{localStorage.setItem('vj_dp_loc',JSON.stringify([p.coords.latitude,p.coords.longitude]));}catch(e){}if(D.body.contains(o))refresh(o);},function(){},{timeout:9000,maximumAge:3600000});}
 var TEN=['🗓️ Daily Panchang','📅 Next 7 days Panchang','✅ Today\'s Shubh Muhurta','📱 Panchang — Status','🟧 Panchang — small card','⏱️ Choghadiya','🌟 Today\'s Horoscope (Aries–Virgo)','🌟 Today\'s Horoscope (Libra–Pisces)','🪔 Jain Tithi & Kalyanak','💡 Today\'s Habit & Lesson','🪔 Upcoming Kalyanak & Parv','📿 Today\'s Jain Sutra'],NOEN={panchang_status:1,panchang_chhota:1};
