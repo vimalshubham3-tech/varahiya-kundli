@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="433">
+<meta name="vj-ver" content="434">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -8001,7 +8001,7 @@ setInterval(mkProf,800);
 
 /* ---------- UI ---------- */
 var st={fmt:'main',th:'saffron'};
-try{st.fmt=localStorage.getItem('vj_pfmt')||'main';st.th=localStorage.getItem('vj_pth')||'blue';}catch(e){}
+try{st.fmt=localStorage.getItem('vj_pfmt')||'main';st.th=localStorage.getItem('vj_pth')||'saffron';}catch(e){}
 if(!FM[st.fmt])st.fmt='main';if(!TH[st.th])st.th='saffron';
 function fname(d){return 'panchang_'+d.yy+'-'+('0'+d.mm).slice(-2)+'-'+d.dd+'_'+st.fmt+'.png';}
 var cur=null;
@@ -9817,7 +9817,7 @@ function mkDyn(t,idx){var s=D.getElementById('pn_place'),dt=D.getElementById('pn
   return p.then(function(){return new Promise(function(r){frame('अगले 7 दिन का पंचांग','तिथि व नक्षत्र · '+cn,function(c){days.forEach(function(x,i){var y=210+i*144,dd=new Date(x.dt+'T00:00:00Z');rr(c,44,y,992,128,18,i?'#fff':'#fff0c2','#e3c987');tx(c,String(dd.getUTCDate()),90,y+44,56,'#7a1a2c','center',800);tx(c,MONH[dd.getUTCMonth()]+' '+WDH[(dd.getUTCDay()+6)%7],240,y+44,28,'#a0651b','left',600);tx(c,x.tithi,160,y+94,34,'#3b0c16','left',700);tx(c,'नक्षत्र: '+x.nak+' · सूर्योदय '+x.sr,500,y+44,26,'#5a2a35','left',500);});},r);});}).then(cvBlob).then(done,function(e){done();throw e;});}
  return Promise.reject(0);}
 var Q=Promise.resolve(),CACHE={};
-function thm(){var h=LS('vj_pth');return (window.vjPoster&&window.vjPoster.themes.indexOf(h)>=0)?h:'blue';}
+function thm(){var h=LS('vj_pth');return (window.vjPoster&&window.vjPoster.themes.indexOf(h)>=0)?h:'saffron';}
 function gen(t){var idx=cidx(),k=idx+'|'+istDay()+'|'+t[0]+'|'+thm()+'|'+(LS('vj_reg_v1')||'').length;if(CACHE[k])return CACHE[k];var p=Q.then(function(){return mkDyn(t,idx);});Q=p.catch(function(){});CACHE[k]=p;p.catch(function(){delete CACHE[k];});return p;}
 function dyn(t){return t[2]==='c'&&!city();}
 function refresh(o){[].forEach.call(o.querySelectorAll('.dt'),function(d){var t=TYPES[+d.getAttribute('data-i')],im=d.querySelector('img');if(!dyn(t)){im.removeAttribute('data-k');im.src=url(t);return;}var k=cidx()+'|'+istDay()+'|'+thm()+'|'+(LS('vj_reg_v1')||'').length;if(im.getAttribute('data-k')===k+t[0])return;im.setAttribute('data-k',k+t[0]);im.removeAttribute('src');gen(t).then(function(b){if(im.getAttribute('data-k')===k+t[0])im.src=URL.createObjectURL(b);}).catch(function(){});});
