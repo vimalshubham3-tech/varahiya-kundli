@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="425">
+<meta name="vj-ver" content="426">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10506,6 +10506,25 @@ function add(){var r=D.getElementById('pn_res');if(!r)return;var w=r.querySelect
  h.appendChild(a);h.appendChild(b);h.appendChild(c);}
 new MutationObserver(function(){try{add()}catch(e){console.error('v425',e)}}).observe(D.body,{childList:true,subtree:true});
 }catch(e){console.error('v425',e);}})();
+</script>
+<style>#bh_res .pl.vjk>b:first-child{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:6px 2px}
+#bh_res .pl.vjk>b:first-child::after{content:"\25B8";color:#b0802a;margin-left:8px}
+#bh_res .pl.vjk.vjo>b:first-child::after{content:"\25BE"}
+#bh_res .pl.vjk>.vjkb{display:none}#bh_res .pl.vjk.vjo>.vjkb{display:block}
+#bh_res .vjkbar{display:flex;gap:6px;margin:4px 0 8px}
+#bh_res .vjkbar button{font:inherit;font-size:12.5px;font-weight:700;padding:4px 12px;border:1px solid #c9a24a;border-radius:999px;background:#fff3d6;color:#7a1a2c;cursor:pointer}</style>
+<script>
+(function(){try{
+var D=document;
+function proc(){var r=D.getElementById('bh_res');if(!r)return;var c=r.querySelector('.res-card');if(!c)return;
+ [].forEach.call(c.querySelectorAll('.pl'),function(p){if(p.classList.contains('vjk'))return;var h=p.firstElementChild;if(!h||h.tagName!=='B'||p.children.length<2)return;
+  p.classList.add('vjk');var bd=D.createElement('div');bd.className='vjkb';while(h.nextSibling)bd.appendChild(h.nextSibling);p.appendChild(bd);
+  h.setAttribute('role','button');h.tabIndex=0;h.onclick=function(){p.classList.toggle('vjo')};h.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();p.classList.toggle('vjo')}};});
+ if(!c.querySelector('.vjkbar')&&c.querySelector('.pl.vjk')){var bar=D.createElement('div');bar.className='vjkbar';bar.innerHTML='<button type="button">सब खोलें</button><button type="button">सब बंद</button>';
+  var bs=bar.querySelectorAll('button');bs[0].onclick=function(){[].forEach.call(c.querySelectorAll('.pl.vjk'),function(p){p.classList.add('vjo')})};bs[1].onclick=function(){[].forEach.call(c.querySelectorAll('.pl.vjk'),function(p){p.classList.remove('vjo')})};
+  var f=c.querySelector('.pl.vjk');f.parentNode.insertBefore(bar,f);}}
+new MutationObserver(function(){try{proc()}catch(e){console.error('v426',e)}}).observe(D.body,{childList:true,subtree:true});
+}catch(e){console.error('v426',e);}})();
 </script>
 </body>
 </html>
