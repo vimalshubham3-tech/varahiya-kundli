@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="437">
+<meta name="vj-ver" content="438">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10548,21 +10548,5 @@ new MutationObserver(function(){try{proc()}catch(e){console.error('v426',e)}}).o
 #pn_res .vjtdc .vjtl .pp{color:#a8f0ad!important}#pn_res .vjtdc .vjtl .kl{color:#b9d2ff!important}
 #pn_res .vjtdc .vjtl span,#pn_res .vjtdc .vjtl .pv b,#pn_res .vjtdc .vjsw b,#pn_res .vjtdc .vjhd .l b,#pn_res .vjtdc .vjhd .r b{color:#ffd96a!important}
 </style>
-<style>
-#pn_res .vjseg{display:flex;gap:8px;margin:0 0 12px}
-#pn_res .vjseg button{flex:1;padding:11px 8px;border-radius:14px;border:2px solid #d4a84b;background:#fffaf0;color:#7a1428;font:700 15px/1.2 inherit;font-family:inherit;cursor:pointer}
-#pn_res .vjseg button.on{background:linear-gradient(135deg,#a01c36,#5c0d1c);color:#ffd96a;border-color:#e2bd52}
-#pn_res[data-v="t"]>:not(.vjseg):not(.vjtdc){display:none!important}
-#pn_res[data-v="p"]>.vjtdc{display:none!important}
-</style>
-<script>
-(function(){var V='p';
-function ap(r){r.setAttribute('data-v',V);var s=r.querySelector(':scope>.vjseg');if(s)[].forEach.call(s.querySelectorAll('button'),function(b){b.className=b.getAttribute('data-v')===V?'on':'';});}
-function fix(){var r=document.getElementById('pn_res');if(!r||!r.querySelector(':scope>.vjtdc'))return;
- if(!r.querySelector(':scope>.vjseg')){var d=document.createElement('div');d.className='vjseg';d.innerHTML='<button type="button" data-v="p">🌅 आज का पंचांग</button><button type="button" data-v="t">🪔 जैन तिथि दर्पण</button>';d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;V=b.getAttribute('data-v');ap(r);});r.insertBefore(d,r.firstChild);}
- ap(r);}
-function init(){var r=document.getElementById('pn_res');if(!r)return setTimeout(init,500);new MutationObserver(function(){fix();}).observe(r,{childList:true});fix();}
-init();})();
-</script>
 </body>
 </html>
