@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="450">
+<meta name="vj-ver" content="451">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10189,7 +10189,7 @@ function show(k){var e=Y[k]||X[k]||AN[k];if(!e)return;var o=D.getElementById('vj
  var sn=(Y[k]||AN[k])?'ये वर्णन ज्योतिष-ग्रंथों की सामान्य परंपरा के अनुसार हैं; किसी दिन का अंतिम निर्णय अपने पंडित/गुरु की रीति से करें।':'परंपरा के अनुसार संक्षिप्त जानकारी; मुहूर्त का अंतिम निर्णय अपने पंडित/गुरु की रीति से करें।';
  o.innerHTML='<div class="c"><h3><span>'+e[0]+'</span><button type="button" data-vjy="x">✕ बंद</button></h3><p><span class="tg" style="background:'+e[2]+'">'+e[3]+'</span></p>'+e[1].split('\n').map(function(t){return '<p>'+t+'</p>';}).join('')+'<div class="sn">'+sn+'</div></div>';
  o.addEventListener('click',function(ev){if(ev.target===o)o.remove();});D.body.appendChild(o);}
-D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-vjy]');if(!b)return;e.preventDefault();e.stopPropagation();var k=b.getAttribute('data-vjy');if(k==='x'){var o=D.getElementById('vjyo');if(o)o.remove();}else show(k);},true);
+D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-vjy]');if(!b)return;e.preventDefault();e.stopPropagation();var k=b.getAttribute('data-vjy');if(k==='x'){var o=D.getElementById('vjyo');if(o)o.remove();}else show(k);},true);
 var RV=[4,6,9,10,13,20];
 function rk(jd){var P=allPlanets(jd),a=Math.floor(P[0].lon/(40/3))+1,b=Math.floor(P[1].lon/(40/3))+1;return RV.indexOf(((b-a+27)%27)+1)>-1;}
 function hm2(jd){var m=Math.round((jd-toJD(2000,1,1,0,0,5.5))*1440),t=((m%1440)+1440)%1440;return ('0'+Math.floor(t/60)).slice(-2)+':'+('0'+(t%60)).slice(-2);}
@@ -10690,5 +10690,28 @@ init();})();
 #pn_res .vjtdc .vjtsm .vjd0{margin:0 0 8px;padding:0 0 7px;border-bottom:1px dashed #c9962b;font-size:12px;line-height:1.55;font-weight:700}
 #pn_res .vjtdc .vjtsm .vjd0,#pn_res .vjtdc .vjtsm .vjd0 *{color:#6b1c28!important}
 </style>
+<style>
+#pn_res .vjcw .vjlg{margin:8px 2px 2px;padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,#fff1c8,#ffe08a);border:1.5px solid #d9b441;color:#4a0d18;font-size:15px;line-height:1.5;text-align:center}
+#pn_res .vjcw .vjlg b{color:#7a1428;font-size:17px}
+#pn_res .vjcw .vjlg small{display:block;color:#7a5a00;font-size:12.5px;margin-top:2px}
+</style>
+<script>
+(function(){
+function mins(h,m,ap,nx){h=+h%12;if(ap==='PM')h+=12;return h*60+(+m)+(nx?1440:0);}
+function lg(){var r=document.getElementById('pn_res');if(!r)return;var w=r.querySelector(':scope>.vjcw:not(.vjcw2)');if(!w)return;
+ var old=w.querySelector(':scope>.vjlg'),dv=(document.getElementById('pn_date')||{}).value,ist=new Date(Date.now()+19800000),today=ist.toISOString().slice(0,10);
+ function rm(){if(old&&old.parentNode)old.parentNode.removeChild(old);}
+ if(dv!==today){rm();return;}
+ var tr=[].filter.call(r.querySelectorAll('.vjcw2 tr'),function(t){return t.cells[0]&&t.cells[0].textContent.indexOf('लग्न')===0;})[0];if(!tr){rm();return;}
+ var now=ist.getUTCHours()*60+ist.getUTCMinutes(),cur=null,nxt=null,chips=[].slice.call(tr.querySelectorAll('.vjchip'));
+ for(var i=0;i<chips.length;i++){var tt=chips[i].textContent,re=/(\d{1,2}):(\d\d)\s*(AM|PM)(\s*\(\+1\))?/g,m1=re.exec(tt),m2=re.exec(tt);if(!m1||!m2)continue;var a=mins(m1[1],m1[2],m1[3],m1[4]),b=mins(m2[1],m2[2],m2[3],m2[4]);
+  if(now>=a&&now<b){var bn=chips[i].querySelector('b');cur={n:bn?bn.textContent.trim():'',a:m1[0].replace(/\s*\(\+1\)/,' (+1)'),b:m2[0].replace(/\s*\(\+1\)/,' (+1)')};var nb=chips[i+1]&&chips[i+1].querySelector('b');nxt=nb?{n:nb.textContent.trim(),a:m2[0]}:null;break;}}
+ if(!cur){rm();return;}
+ var h='🧭 वर्तमान लग्न: <b>'+cur.n+'</b><small>'+cur.a+' से '+cur.b+' तक'+(nxt?' · अगला: '+nxt.n+' '+nxt.a:'')+'</small>';
+ if(!old){old=document.createElement('div');old.className='vjlg';w.appendChild(old);}
+ if(old.__s!==h){old.__s=h;old.innerHTML=h;}}
+function init(){var r=document.getElementById('pn_res');if(!r)return setTimeout(init,500);new MutationObserver(lg).observe(r,{childList:true});lg();setInterval(lg,15000);}
+init();})();
+</script>
 </body>
 </html>
