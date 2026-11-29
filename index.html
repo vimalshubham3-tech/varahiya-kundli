@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="480">
+<meta name="vj-ver" content="481">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -4762,7 +4762,7 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
     if(id==='pn_place'){s.innerHTML=cityOpts();}else{try{fillPlaces(id.replace('_place',''));}catch(e){}}
     try{s.value=keep;}catch(e){}
   });
-  var d=D.createElement('div');d.className='panel';d.style.display='none';
+  var d=D.createElement('div');d.className='panel';
   var n=istNow(),p2=function(x){return String(x).padStart(2,'0');};
   d.innerHTML='<h3>मासिक पंचांग-विचार — निर्णय सागर शैली (नीमच) · ड्रिक शैली</h3><p class="kmeta">निर्णय सागर पंचांग नीमच (म.प्र.) से छपने वाला लोकप्रिय हिंदी पंचांग है, जिसमें तिथि-नक्षत्र के साथ भद्रा, पंचक, मूल-विचार आदि दिए जाते हैं। यहाँ वही विचार चुने महीने के हर दिन के लिए गणना से बनता है। भद्रा, पंचक व मूल का समय चुने स्थान के लिए खगोलीय गणना से निकाला गया है।</p>'+
    '<label for="pm_m">महीना</label><input id="pm_m" type="month" value="'+n.y+'-'+p2(n.mo)+'">'+
@@ -6621,18 +6621,18 @@ document.body.appendChild(f);
 
 /* v174: आज का पंचांग (स्थान+तारीख) मासिक पंचांग-विचार से ऊपर */
 (function(){var n=0;function mv(){try{var go=document.getElementById('pn_go');if(!go)return false;var d=go.closest('.panel');var h=[].slice.call(document.querySelectorAll('#pane-p h3')).filter(function(x){return x.textContent.indexOf('मासिक पंचांग-विचार')>-1})[0];if(!d||!h)return false;var m=h.closest('.panel');if(m&&d&&m!==d&&m.parentNode===d.parentNode&&(m.compareDocumentPosition(d)&4)){m.parentNode.insertBefore(d,m);}return true}catch(e){return false}}
-function go(){if(mv()||++n>20)return;setTimeout(go,150)}
+function go(){if(mv()||++n>200)return;setTimeout(go,150)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 /* v175: मासिक/परिणाम बटन — पहली बार दबाने पर खुले, दोबारा दबाने पर बंद */
 (function(){var L=[['jc_go','jc_res'],['hp_go','hp_res'],['hd_go','hd_res'],['ha_go','ha_res'],['hb_go','hb_res'],['hk_go','hk_res'],['nm_go','nm_res'],['nm_dk','nm_res'],['pk_go','pk_res'],['nt_go','nt_r']];
 function key(b){var p=b.closest('.panel')||document,v=[b.id];[].forEach.call(p.querySelectorAll('input,select'),function(e){v.push(e.value)});return v.join('|')}
 function hook(){var ok=0;L.forEach(function(x){var b=document.getElementById(x[0]),r=document.getElementById(x[1]);if(!b||!r)return;ok++;if(b.__vjt)return;b.__vjt=1;
 b.addEventListener('click',function(ev){var k=key(b);if(r.innerHTML.trim()&&r.getAttribute('data-vjk')===k){ev.stopImmediatePropagation();r.innerHTML='';r.removeAttribute('data-vjk');return;}r.setAttribute('data-vjk',k);},true);});return ok}
-var n=0;function go(){hook();if(++n<20)setTimeout(go,300)}
+var n=0;function go(){hook();if(++n<120)setTimeout(go,300)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 /* v176: जैन टैब का क्रम — दैनिक पंचांग, तिथि दर्पण, मासिक, वार्षिक */
 (function(){var n=0;function mv(){try{var ids=['hp_go','hd_go','jc_go','ha_go'],P=ids.map(function(i){var e=document.getElementById(i);return e&&e.closest('.panel')});if(P.some(function(x){return !x}))return false;var par=P[0].parentNode;if(P.some(function(x){return x.parentNode!==par}))return false;var first=par.children[0];if(P.indexOf(first)>-1)first=null;var ref=first?first.nextSibling:par.firstChild;P.forEach(function(x){par.insertBefore(x,ref)});return true}catch(e){return false}}
-function go(){if(mv()||++n>20)return;setTimeout(go,150)}
+function go(){if(mv()||++n>200)return;setTimeout(go,150)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 /* v177: निर्णय सागर व ड्रिक — दोनों शैलियाँ एक में, नाम हटाकर अपना विशेष रूप */
 (function(){var n=0;
@@ -6682,11 +6682,11 @@ b.addEventListener('click',function(){var tn=new Date(Date.now()+19800000),mi=do
     td.innerHTML=parts.map(function(p){var c=p.indexOf('भद्रा')===0?'bh':p==='पंचक'?'pk':'ml';return '<span class="bdg '+c+'">'+p+'</span>'}).join(' ');});}}catch(e){}
   })();});
 return true}
-function go(){if(setup()||++n>20)return;setTimeout(go,200)}
+function go(){if(setup()||++n>200)return;setTimeout(go,200)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 /* v178: क्रम — दैनिक के साथ दैनिक परिणाम, मासिक के साथ मासिक, वार्षिक के साथ वार्षिक */
 (function(){var n=0;function mv(){try{var r=document.getElementById('pn_res'),go=document.getElementById('pn_go'),hb=document.getElementById('hb_go'),jc=document.getElementById('jc_go'),ha=document.getElementById('ha_go');if(!r||!go||!hb||!jc||!ha)return false;var d=go.closest('.panel');if(d&&d.parentNode===r.parentNode&&d.nextSibling!==r)d.parentNode.insertBefore(r,d.nextSibling);var hp=hb.closest('.panel'),jp=jc.closest('.panel'),ap=ha.closest('.panel');if(hp&&jp&&ap&&hp.parentNode===jp.parentNode&&jp.nextSibling!==hp&&ap.parentNode===jp.parentNode)jp.parentNode.insertBefore(hp,jp.nextSibling);var jt=document.getElementById('jt_wa'),hk=document.getElementById('hk_go'),hpp=document.getElementById('hp_go');jt=jt&&jt.closest('.panel');hk=hk&&hk.closest('.panel');hpp=hpp&&hpp.closest('.panel');if(jt&&hpp&&jt.parentNode===hpp.parentNode&&hpp.nextSibling!==jt)hpp.parentNode.insertBefore(jt,hpp.nextSibling);if(hk&&ap&&hk.parentNode===ap.parentNode&&ap.nextSibling!==hk)ap.parentNode.insertBefore(hk,ap.nextSibling);return true}catch(e){return false}}
-function go(){if(mv()||++n>20)return;setTimeout(go,150)}
+function go(){if(mv()||++n>200)return;setTimeout(go,150)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 /* v187: वरहिया जैन दैनिक पंचांग दर्शन — बैनर ही बटन: दबाने पर आज का पंचांग खुले/बंद */
 (function(){var n=0;function mv(){try{var pl=document.getElementById('pn_place'),go=document.getElementById('pn_go'),r=document.getElementById('pn_res');if(!pl||!go||!r)return false;if(pl.__vjh)return true;pl.__vjh=1;
@@ -6694,7 +6694,7 @@ var l=document.querySelector('label[for=pn_place]');var b=document.createElement
 cb.addEventListener('click',function(){cu=!cu;fl.forEach(function(e){e.style.display=cu?'':'none'});cb.textContent=cu?'✖ तारीख़ / स्थान छिपाएँ (आज पर लौटें)':'⚙️ तारीख़ / स्थान बदलें';r.innerHTML='';r.removeAttribute('data-vjk');});b.__cu=function(){return cu};['pn_place','pn_date'].forEach(function(i){var e=document.getElementById(i);if(!e)return;var t;function ch(){clearTimeout(t);t=setTimeout(function(){if(!cu)return;r.innerHTML='';r.removeAttribute('data-vjk');b.click();},120)}e.addEventListener('change',ch);e.addEventListener('input',ch);});r.innerHTML='';r.removeAttribute('data-vjk');
 function key(){return 'd|'+pl.value+'|'+(document.getElementById('pn_date')?document.getElementById('pn_date').value:'')}
 b.addEventListener('click',function(){var dd=document.getElementById('pn_date');if(dd&&!b.__cu()){var t=new Date(Date.now()+19800000);dd.value=t.getUTCFullYear()+'-'+String(t.getUTCMonth()+1).padStart(2,'0')+'-'+String(t.getUTCDate()).padStart(2,'0');}var k=key();if(r.innerHTML.trim()&&r.getAttribute('data-vjk')===k){r.innerHTML='';r.removeAttribute('data-vjk');return;}go.click();r.setAttribute('data-vjk',k);});return true}catch(e){return false}}
-function go(){if(mv()||++n>20)return;setTimeout(go,150)}
+function go(){if(mv()||++n>200)return;setTimeout(go,150)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 /* v191: विवाह लग्न दर्शन — कौन-सा लग्न, क्या प्रभाव + दिन-वार लग्न सारणी */
 (function(){var n=0;
