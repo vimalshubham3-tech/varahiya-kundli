@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="472">
+<meta name="vj-ver" content="473">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -7882,6 +7882,10 @@ function getData(){
   if(pkt==='आज पंचक नहीं है')INFO.rows[0][1]='आज नहीं है';
   var ghs=(gh||'').split(' · ').filter(Boolean);var mp={};ghs.forEach(function(z){var i=z.indexOf(' ');if(i>0)mp[z.slice(0,i)]=z.slice(i+1);});
   ['सूर्य','चंद्र','मंगल','बुध','गुरु','शुक्र','शनि','राहु','केतु'].forEach(function(k){if(mp[k])GR.push([k,mp[k]]);});
+  try{var _sv=null;try{_sv=localStorage.getItem('vj_node');localStorage.setItem('vj_node','true');}catch(e){}
+   var _jd=Date.UTC(+d.yy,+d.mm-1,+d.dd,0,30)/86400000+2440587.5,_rl=rahuLon(_jd);
+   try{if(_sv===null)localStorage.removeItem('vj_node');else localStorage.setItem('vj_node',_sv);}catch(e){}
+   GR.forEach(function(g){if(g[0]==='राहु')g[1]=RS[Math.floor(_rl/30)%12]+(g[1].indexOf('(व)')>-1?' (व)':'');if(g[0]==='केतु')g[1]=RS[Math.floor(((_rl+180)%360)/30)%12]+(g[1].indexOf('(व)')>-1?' (व)':'');});}catch(e){}
   if(GR.length>=7){GR.push(['प्लूटो',og('p')]);GR.push(['नेपच्यून',og('n')]);GR.push(['हर्षल',og('u')]);}
  }catch(e){INFO=null;GR=[];}
  var yg=[];try{
@@ -7940,8 +7944,9 @@ function bTwo(t,d){var n=Math.max(1,Math.min(5,Math.max(d.shubh.length,d.ashubh.
   return {h:h,draw:function(c,W){var w=(W-12)/2;[['शुभ समय',d.shubh,t.good,0],['अशुभ समय',d.ashubh,t.bad,w+12]].forEach(function(S){var x=S[3],th=S[2];box(c,x,0,w,h,16,th.bg,th.bd,2);T(c,S[0],x+w/2,26,30,th.hd,'center',800);c.globalAlpha=.45;c.fillStyle=th.hd;c.fillRect(x+16,48,w-32,2);c.globalAlpha=1;
     S[1].slice(0,5).forEach(function(r,i){var y=48+22+i*44+4;c.font='600 25px '+FF;var nw=c.measureText(r[0]).width;fitT(c,r[1],x+w-16,y,25,th.tx,'right',800,w-32-nw-12);T(c,r[0],x+16,y,25,th.tx,'left',600);});});}};}
 function bCh(t,title,arr){return {h:120,draw:function(c,W){T(c,title,W/2,20,28,t.ttl,'center',700);var n=arr.length||1,g=6,w=(W-(n-1)*g)/n;arr.forEach(function(x,i){var cc=t['c'+x.t],X=i*(w+g);box(c,X,40,w,80,10,cc[0]);T(c,x.n,X+w/2,40+28,26,cc[1],'center',800);T(c,x.a,X+w/2,40+60,19,cc[1],'center',600);});}};}
-function bInfo(t,d){var I=d.info,n=I.rows.length,h=100+Math.ceil(n/2)*62;return {h:h,draw:function(c,W){box(c,0,0,W,h,14,t.card,t.cbd,2);T(c,'अन्य महत्वपूर्ण जानकारी',W/2,24,28,t.ttl,'center',800);fitT(c,I.top,W/2,62,24,t.cs,'center',700,W-30);c.globalAlpha=.4;c.fillStyle=t.cl;c.fillRect(16,82,W-32,2);c.globalAlpha=1;var w=(W-48)/2;I.rows.forEach(function(r,i){var x=16+(i%2)*(w+16),y=94+Math.floor(i/2)*62;T(c,r[0],x,y+14,22,t.cl,'left',800);fitT(c,r[1],x,y+42,24,t.cv,'left',700,w);});}};}
-function bGrah(t,d){var G=d.grah,rows=Math.ceil(G.length/3),h=60+rows*38+8;return {h:h,draw:function(c,W){box(c,0,0,W,h,14,t.card,t.cbd,2);T(c,'सूर्योदय समय ग्रह-राशि विचार',W/2,28,28,t.ttl,'center',800);c.globalAlpha=.4;c.fillStyle=t.cl;c.fillRect(16,50,W-32,2);c.globalAlpha=1;var w=(W-24)/3;G.forEach(function(g,i){var col=Math.floor(i/rows),r=i%rows,x=12+col*w,y=50+22+r*38;c.font='800 24px '+FF;var lw=c.measureText(g[0]).width;T(c,g[0],x+10,y,24,t.cl,'left',800);T(c,'-',x+10+lw+10,y,24,t.cl,'left',700);fitT(c,g[1],x+10+lw+30,y,24,t.cv,'left',700,w-lw-46);});}};}
+function tbl(c,x,y,w,h,cols,rows,col){c.save();c.strokeStyle=col;c.lineWidth=2;c.globalAlpha=.7;c.strokeRect(x,y,w,h);c.beginPath();for(var r=1;r<rows;r++){c.moveTo(x,y+h/rows*r);c.lineTo(x+w,y+h/rows*r);}cols.forEach(function(cx){c.moveTo(x+cx,y);c.lineTo(x+cx,y+h);});c.stroke();c.restore();}
+function bInfo(t,d){var I=d.info,n=I.rows.length,rh=44,h=96+n*rh+14;return {h:h,draw:function(c,W){box(c,0,0,W,h,14,t.card,t.cbd,2);T(c,'अन्य महत्वपूर्ण जानकारी',W/2,24,28,t.ttl,'center',800);fitT(c,I.top,W/2,62,24,t.cs,'center',700,W-30);var x0=14,y0=84,tw=W-28,lw=190;tbl(c,x0,y0,tw,n*rh,[lw],n,t.cl);I.rows.forEach(function(r,i){var cy=y0+i*rh+rh/2+1;T(c,r[0],x0+14,cy,24,t.cl,'left',800);fitT(c,r[1],x0+lw+14,cy,24,t.cv,'left',700,tw-lw-24);});}};}
+function bGrah(t,d){var G=d.grah,rows=Math.ceil(G.length/3),rh=40,h=62+rows*rh+14;return {h:h,draw:function(c,W){box(c,0,0,W,h,14,t.card,t.cbd,2);T(c,'सूर्योदय समय ग्रह-राशि विचार',W/2,28,28,t.ttl,'center',800);var x0=14,y0=56,tw=W-28,gw=tw/3,nw=gw*0.42;tbl(c,x0,y0,tw,rows*rh,[nw,gw,gw+nw,gw*2,gw*2+nw],rows,t.cl);G.forEach(function(g,i){var col=Math.floor(i/rows),r=i%rows,x=x0+col*gw,cy=y0+r*rh+rh/2+1;fitT(c,g[0],x+10,cy,24,t.cl,'left',800,nw-14);fitT(c,g[1],x+nw+10,cy,24,t.cv,'left',700,gw-nw-14);});}};}
 function bYg(t,d){var n=Math.min(3,d.yg.length),h=18+n*37;return {h:h,draw:function(c,W){box(c,0,0,W,h,12,t.sv[0],t.sv[1],2);d.yg.slice(0,3).forEach(function(r,i){T(c,r[0]+' · '+r[1],W/2,9+(h-18)/n*(i+.5)+9,25,t.sv[2],'center',800);});}};}
 function bSv(t,d){return {h:54,draw:function(c,W){box(c,0,0,W,54,12,t.sv[0],t.sv[1],2);T(c,'सर्वार्थ सिद्धि योग · '+d.sv,W/2,27,27,t.sv[2],'center',800);}};}
 function bGh(t,d,W){var c=document.createElement('canvas').getContext('2d');var L=wrap(c,d.gh,23,600,W-12);return {h:L.length*32+8,draw:function(c,W){L.forEach(function(s,i){T(c,s,W/2,18+i*32,23,t.gh,'center',600);});}};}
