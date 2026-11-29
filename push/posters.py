@@ -69,7 +69,7 @@ JS_DAY = """()=>{
  res.querySelectorAll('.tw>table>tbody>tr').forEach(tr=>{if(tr.cells.length>1)R.push([tr.cells[0].textContent.replace(/\\s+/g,' ').trim(),tr.cells[1].textContent.replace(/\\s+/g,' ').trim()]);});
  const find=(k,st)=>{for(const r of R){if(st?r[0].indexOf(k)===0:r[0].indexOf(k)>-1)return r[1];}return '';};
  const ang=k=>{const t=find(k,true).split(' | ')[0];return t.split(' — ')[0].replace(/\\s*\\(.*?\\)\\s*/g,'').trim();};
- const iv=s=>{const m=(s||'').match(/(\\d\\d:\\d\\d)\\s*[–-]\\s*(\\d\\d:\\d\\d)/);return m?m[1]+'–'+m[2]:'';};
+ const iv=s=>{const m=(s||'').match(/(\\d{1,2}:\\d\\d(?: ?[AP]M)?)\\s*[–-]\\s*(\\d{1,2}:\\d\\d(?: ?[AP]M)?)/);return m?m[1]+'–'+m[2]:'';};
  const lst=a=>{const o=[];a.forEach(x=>{const t=iv(find(x[1]));if(t)o.push([x[0],t]);});return o;};
  const sr=find('सूर्योदय / सूर्यास्त').split('/')[0].trim();
  return {tithi:ang('तिथि ('),nak:ang('नक्षत्र ('),wd:find('वार',true),sr:sr,
