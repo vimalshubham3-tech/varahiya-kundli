@@ -1,7 +1,20 @@
-// न्यूनतम service worker + सूचना (push)। कुछ कैश नहीं करता, इसलिए नया संस्करण तुरंत मिलता है।
+// service worker: ऐप-पृष्ठ फ़ोन में सहेजकर तुरंत खोलता है (पीछे से नया संस्करण लाता है) + सूचना (push)।
+var C='vj-shell-1';
 self.addEventListener('install',function(){self.skipWaiting();});
-self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});
-self.addEventListener('fetch',function(e){e.respondWith(fetch(e.request));});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==C;}).map(function(n){return caches.delete(n);}));}).then(function(){return self.clients.claim();}));});
+function isPage(r){var u=new URL(r.url);return r.method==='GET'&&u.origin===self.location.origin&&(r.mode==='navigate')&&/\/(index\.html)?$/.test(u.pathname);}
+self.addEventListener('fetch',function(e){
+  var r=e.request;
+  if(!isPage(r)){return;}
+  var u=new URL(r.url),key=new Request(u.origin+u.pathname),fresh=u.searchParams.has('v');
+  var net=function(){return fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put(key,cp);});}return res;});};
+  if(fresh){e.respondWith(net().catch(function(){return caches.match(key);}));return;}
+  e.respondWith(caches.open(C).then(function(c){return c.match(key).then(function(hit){
+    var p=net().catch(function(){return null;});
+    if(hit){e.waitUntil(p);return hit;}
+    return p.then(function(res){return res||Response.error();});
+  });}));
+});
 self.addEventListener('push',function(e){
   var d={};try{d=e.data?e.data.json():{};}catch(x){}
   e.waitUntil(self.registration.showNotification(d.title||'🔆 आज का राशिफल',{body:d.body||'आज की चंद्र-राशि व 12 राशियों का फल देखें',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||'vj-daily',data:{url:d.url||'./?rf=1'}}));

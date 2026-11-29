@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="481">
+<meta name="vj-ver" content="482">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -5982,8 +5982,8 @@ function check(){
   if(typeof fetch!=="function"||!navigator.onLine)return;
   var web=/^https?:$/.test(location.protocol);
   var url=(web?location.href.split("#")[0].split("?")[0]:SITE+"index.html")+"?c="+Date.now();
-  fetch(url,{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
-    var m=/name="vj-ver"\s+content="(\d+)"/.exec(t);
+  var rx=/name="vj-ver"\s+content="(\d+)"/;fetch(url,{cache:"no-store",headers:{Range:"bytes=0-40959"}}).then(function(r){return r.text().then(function(t){if(rx.test(t)||r.status===206)return t;return fetch(url,{cache:"no-store"}).then(function(q){return q.text();});});}).then(function(t){
+    var m=rx.exec(t);
     if(m&&+m[1]>VER)show(+m[1],web);
   }).catch(function(){});
 }
@@ -6796,7 +6796,7 @@ function build(y,m,c){
   (parv.length?'<div style="background:#fff7de;border:1px solid #d9c38a;border-radius:10px;padding:8px 10px;margin:6px 0"><b style="color:#6b1c28">इस माह के जैन पर्व</b><br>'+parv.map(esc).join('<br>')+'</div>':'<p class="kmeta">इस माह में कोई प्रमुख जैन पर्व नहीं।</p>')+
   (kal.length?'<div style="background:#e3eefb;border:1px solid #9bb8dd;border-radius:10px;padding:8px 10px;margin:6px 0"><b style="color:#1a4f8a">इस माह के तीर्थंकर पंच कल्याणक</b><br>'+kal.map(esc).join('<br>')+'</div>':'<p class="kmeta">इस माह में कोई तीर्थंकर कल्याणक नहीं।</p>')+extra(y,m)+'<div class="tw"><table><thead><tr><th>तारीख़</th><th>वार</th><th>तिथि (कब से कब तक)</th><th>पंच-पर्व / पर्व / कल्याणक</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
   '<p class="kmeta">🌿 हरी पंच-पर्व तिथि (द्वितीया, पंचमी, अष्टमी, एकादशी, चतुर्दशी, अमावस्या, पूर्णिमा) — परंपरा में हरी सब्ज़ी/तप का ध्यान। गुलाबी पंक्ति = जैन पर्व, नीली = तीर्थंकर कल्याणक। '+'कल्याणक-तिथियाँ दिगंबर परंपरा (पूर्णिमांत मास, उदया तिथि) के अनुसार हैं। दिन की तिथि छपे जैन कैलेंडर (तीर्थंकर वर्धमान) की रीति से — सूर्योदय के लगभग 96 मिनट (4 घड़ी) बाद की तिथि (वृद्धि तिथि पहले दिन की तरह दोनों दिन); जो तिथि दिन में बदलती या क्षय होती है उसका कल्याणक उसी दिन ("14-15" की तरह) और वृद्धि तिथि का पहले दिन; संप्रदाय अनुसार पर्व-तिथि में अंतर संभव है, अंतिम निर्णय हेतु अपने पंचांग/गुरुजन से मिलान करें।</p></div>';}
-window.vjTdBuild=build;
+var _tdc={};window.vjTdBuild=function(y,m,c){var k=y+'|'+m+'|'+c[2]+'|'+c[3]+'|'+(function(){try{return localStorage.getItem('vj_node')||''}catch(e){return ''}})();return _tdc[k]||(_tdc[k]=build(y,m,c));};
 function mv(){var a=D.getElementById('nm_all');if(!a||D.getElementById('td_all'))return !!D.getElementById('td_all');
  var anchor=a.nextSibling&&a.nextSibling.className==='vjchg'?a.nextSibling:a;
  var b=D.createElement('button');b.type='button';b.id='td_all';b.className='vjmp-btn';b.innerHTML='🪔 वरहिया जैन तिथि एवं तीर्थंकर पंच कल्याणक दर्पण<small>इस माह की तिथियाँ, पर्व व कल्याणक — देखने/बंद करने के लिए दबाएँ</small>';
@@ -10950,7 +10950,17 @@ var ua=navigator.userAgent||'',ios=/iphone|ipad|ipod/i.test(ua),dp=null,asked=fa
 function skipped(){try{return +localStorage.getItem(AK)>Date.now();}catch(e){return false;}}
 function snooze(d){try{localStorage.setItem(AK,String(Date.now()+d*864e5));}catch(e){}}
 W.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
-W.addEventListener('appinstalled',function(){dp=null;snooze(3650);var x=D.getElementById('vj_ios');if(x)x.remove();});
+W.addEventListener('appinstalled',function(){dp=null;snooze(3650);['vj_ios','vj_ib'].forEach(function(i){var x=D.getElementById(i);if(x)x.remove();});});
+function bar(){
+  if(!dp||skipped()||D.getElementById('vj_ib')||!D.body)return;
+  var b=D.createElement('div');b.id='vj_ib';
+  b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#1b6b2f;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 6px 22px rgba(0,0,0,.4);display:flex;gap:10px;align-items:center;font-size:17px';
+  b.innerHTML='<span style="flex:1;line-height:1.35"><b>📲 ऐप फ़ोन में रखें</b><br><small style="opacity:.9">एक बार दबाएँ — आइकन होम स्क्रीन पर</small></span><button type="button" id="vj_ib_go" style="border:0;background:#fff;color:#1b6b2f;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800">इंस्टॉल</button><button type="button" id="vj_ib_x" aria-label="बंद" style="border:0;background:transparent;color:#fff;font-size:20px;padding:6px">✕</button>';
+  D.body.appendChild(b);
+  b.querySelector('#vj_ib_go').onclick=function(){b.remove();if(asked||!dp)return;asked=true;try{dp.prompt();dp.userChoice.then(function(r){snooze(r&&r.outcome==='accepted'?3650:2);dp=null;});}catch(e){}};
+  b.querySelector('#vj_ib_x').onclick=function(){snooze(2);b.remove();};
+}
+W.addEventListener('beforeinstallprompt',function(){setTimeout(bar,1500);});
 function auto(){
   if(asked||!dp||skipped())return;
   asked=true;
