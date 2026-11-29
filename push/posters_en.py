@@ -28,8 +28,10 @@ JS_EN = """()=>{
  const row=k=>{for(const r of R){if(r[0].indexOf(k)===0)return r[1];}return [];};
  const one=k=>row(k).join(' ');
  const first=k=>{const a=row(k);return a.length?a[0].split(' — ')[0].replace(/\\s*\\(.*?\\)\\s*/g,'').trim():'';};
- const seg=k=>row(k).join('').split(/(?<=[\\d)])(?=[A-Z])/).map(s=>{const m=s.match(/^(.*?) — (.*)$/);if(!m)return [s,''];const t=m[2].match(/(\\d\\d:\\d\\d(?: \\(\\+1\\))?)\\s*$/);return [m[1].replace(/\\s*\\(.*?\\)\\s*/g,'').trim(),t?'till '+t[1]:m[2]];});
- const iv=s=>{const m=(s||'').match(/(\\d\\d:\\d\\d)\\s*[–-]\\s*(\\d\\d:\\d\\d)/);return m?m[1]+'–'+m[2]:'';};
+ const YG={'विष्कंभ':'Vishkambha','प्रीति':'Priti','आयुष्मान':'Ayushman','सौभाग्य':'Saubhagya','शोभन':'Shobhana','अतिगंड':'Atiganda','सुकर्मा':'Sukarma','धृति':'Dhriti','शूल':'Shula','गंड':'Ganda','वृद्धि':'Vriddhi','ध्रुव':'Dhruva','व्याघात':'Vyaghata','हर्षण':'Harshana','वज्र':'Vajra','सिद्धि':'Siddhi','व्यतीपात':'Vyatipata','वरीयान':'Variyan','परिघ':'Parigha','शिव':'Shiva','सिद्ध':'Siddha','साध्य':'Sadhya','शुभ':'Shubha','शुक्ल':'Shukla','ब्रह्म':'Brahma','इंद्र':'Indra','ऐंद्र':'Indra','वैधृति':'Vaidhriti'};
+ const TM='(\\\\d{1,2}:\\\\d\\\\d(?: ?[AP]M)?(?: \\\\(\\\\+1\\\\))?)';
+ const seg=k=>row(k).join('').replace(/ⓘ.*$/,'').split(/(?<=[AP]M|\\))(?=[A-Z\\u0900-\\u097F])/).map(s=>{const m=s.match(/^(.*?) — (.*)$/);if(!m)return [s,''];const t=m[2].match(new RegExp(TM+'\\\\s*$'));let n=m[1].replace(/\\s*\\(.*?\\)\\s*/g,'').trim();n=YG[n]||n;return [n,t?'till '+t[1]:m[2]];});
+ const iv=s=>{const m=(s||'').match(/(\\d{1,2}:\\d\\d(?: ?[AP]M)?)\\s*[–-]\\s*(\\d{1,2}:\\d\\d(?: ?[AP]M)?)/);return m?m[1]+'–'+m[2]:'';};
  const lst=a=>{const o=[];a.forEach(x=>{const t=iv(one(x[1]));if(t)o.push([x[0],t]);});return o;};
  return {tithi:first('Tithi ('),nak:first('Nakshatra ('),wd:one('Day'),sr:one('Sunrise / Sunset').split('/')[0].trim(),
   segs:{tithi:seg('Tithi ('),nak:seg('Nakshatra ('),yoga:seg('Yoga ('),karan:seg('Karan ('),moon:seg('Moon sign (')},
@@ -60,7 +62,7 @@ def panchang_poster(city, x):
 def chog_poster(city, x):
     def parse(t):
         out = []
-        for m in re.finditer(r'(\d\d:\d\d)[–-](\d\d:\d\d)\s*([A-Za-z ]+?)\s*(✓)?(?=\s*\d\d:\d\d[–-]|\s*$)', t):
+        for m in re.finditer(r'(\d{1,2}:\d\d(?: ?[AP]M)?)\s*[–-]\s*(\d{1,2}:\d\d(?: ?[AP]M)?)\s*([A-Za-z ]+?)\s*(✓)?(?=\s*\d{1,2}:\d\d(?: ?[AP]M)?\s*[–-]|\s*$)', t):
             nm = m.group(3).strip()
             if nm.lower() == 'auspicious':
                 nm = 'Shubh'
