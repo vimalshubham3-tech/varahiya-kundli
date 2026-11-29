@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="470">
+<meta name="vj-ver" content="471">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -2274,7 +2274,7 @@ const NKG={dhr:[3,11,20,25],chr:[6,14,21,22,23],lag:[0,7,12],mrd:[4,13,16,26]};
 const SOUMYA=[].concat(NKG.lag,NKG.mrd,NKG.chr,NKG.dhr);
 const TB_G=[2,3,5,7,10,11,13,0];          // 0 = पूर्णिमा; रिक्ता (4,9,14), अष्टमी, अमावस्या छोड़कर
 const WD_G=[1,3,4,5];                      // सोम, बुध, गुरु, शुक्र
-const SARV={0:[12,18,11,20,25,7,8],1:[21,3,4,7,16],2:[0,25,2,8],3:[3,16,12,2,4],4:[26,16,0,6,7],5:[26,16,0,6,21],6:[21,3,14]};
+const SARV={0:[12,18,11,20,25,7,0],1:[21,3,4,7,16],2:[0,25,2,8],3:[3,16,12,2,4],4:[26,16,0,6,7],5:[26,16,0,6,21],6:[21,3,14]};
 const AMRT=[12,4,0,16,7,26,3];
 const YAMG=[9,15,5,18,2,3,12], MRTY=[16,20,23,0,9,17,26];
 const DISHA=['पश्चिम','पूर्व','उत्तर','उत्तर','दक्षिण','पश्चिम','पूर्व'];
@@ -7858,7 +7858,17 @@ function getData(){
   var gh='';var ps=res.querySelectorAll('p');for(var j=0;j<ps.length;j++){var tx=nz(ps[j].textContent);if(/सूर्य .*· चंद्र/.test(tx)){gh=tx;break;}}
   if(gh){var parts=gh.split(' · ');var ci=-1;parts.forEach(function(x,i){if(/^चंद्र/.test(x))ci=i;});if(ci>0){var c=parts.splice(ci,1)[0];parts.unshift(c);}gh=parts.join(' · ');}
   var reg={},pf=getProf();try{reg=JSON.parse(localStorage.getItem('vj_reg_v1')||'{}')||{};}catch(e){}
-  return {city:d.city,day:d.dd.replace(/^0/,''),mon:MON[d.mm-1]+' '+d.yy,dd:d.dd,mm:d.mm,yy:d.yy,wd:find('वार',true),pk:pk,
+  function hiCity(n){try{if(!n||/[\u0900-\u097F]/.test(n))return n;var k=String(n).toLowerCase().trim();if(k==='sumaoli'||k==='sumawali')return 'सुमावली';if(typeof CITIES!=='undefined'){for(var i=0;i<CITIES.length;i++){if(CITIES[i][1]&&String(CITIES[i][1]).toLowerCase()===k)return CITIES[i][0];}}}catch(e){}return n;}
+ var yg=[];try{
+  function ft(a,b){var x=function(z){return z&&z.indexOf('(+1)')>-1?' (अगले दिन)':'';};var bb=b.replace(/\s*\(\+1\)/,'');return (a?a+' से ':'सूर्योदय से ')+bb+' तक'+x(b);}
+  var segs=[],nt=find('नक्षत्र (',true).split('तक'),prevEnd=null;
+  nt.forEach(function(z){var m=nz(z).replace(/^\|\s*/,'').match(/^(.+?) — (?:सूर्योदय से |(\d\d:\d\d)(?: \(\+1\))? से )(\d\d:\d\d)(\s*\(\+1\))?/);if(m)segs.push({n:m[1].replace(/\s*\(.*?\)\s*/g,'').trim(),a:m[2]||'',b:m[3]+(m[4]?' (+1)':'')});});
+  if(sv){yg.push(['सर्वार्थ सिद्धि योग',svt?svt.replace(/ – /,' से ')+' तक':'पूरे दिन']);}
+  var wdn=find('वार',true);
+  segs.forEach(function(g){if(/^पुष्य/.test(g.n)&&(wdn==='रविवार'||wdn==='गुरुवार'))yg.push([(wdn==='रविवार'?'रवि':'गुरु')+' पुष्य योग',ft(g.a,g.b)]);});
+  segs.forEach(function(g){if(/^(अश्विनी|आश्लेषा|मघा|ज्येष्ठा|मूल|रेवती)/.test(g.n))yg.push(['गंडमूल · '+g.n,ft(g.a,g.b)]);});
+ }catch(e){yg=[];}
+ return {yg:yg,city:hiCity(d.city),day:d.dd.replace(/^0/,''),mon:MON[d.mm-1]+' '+d.yy,dd:d.dd,mm:d.mm,yy:d.yy,wd:find('वार',true),pk:pk,
     sr:nz(sr[0]),ss:nz(sr[1]),five:[['तिथि',ti],['नक्षत्र',na],['योग',yo],['करण',ka]],shubh:shubh,ashubh:ashubh,
     dch:ch(find('चौघड़िया — दिन')),nch:ch(find('चौघड़िया — रात')),sv:svt,gh:gh,name:pf.show?(pf.pname||reg.name||''):'',mob:pf.show?(pf.pcontact||reg.mobile||''):'',photo:(pf.show&&pf.photo!==0)?getPhoto():''};
 }
@@ -7905,6 +7915,7 @@ function bTwo(t,d){var n=Math.max(1,Math.min(5,Math.max(d.shubh.length,d.ashubh.
   return {h:h,draw:function(c,W){var w=(W-12)/2;[['शुभ समय',d.shubh,t.good,0],['अशुभ समय',d.ashubh,t.bad,w+12]].forEach(function(S){var x=S[3],th=S[2];box(c,x,0,w,h,16,th.bg,th.bd,2);T(c,S[0],x+w/2,26,30,th.hd,'center',800);c.globalAlpha=.45;c.fillStyle=th.hd;c.fillRect(x+16,48,w-32,2);c.globalAlpha=1;
     S[1].slice(0,5).forEach(function(r,i){var y=48+22+i*44+4;c.font='600 25px '+FF;var nw=c.measureText(r[0]).width;fitT(c,r[1],x+w-16,y,25,th.tx,'right',800,w-32-nw-12);T(c,r[0],x+16,y,25,th.tx,'left',600);});});}};}
 function bCh(t,title,arr){return {h:120,draw:function(c,W){T(c,title,W/2,20,28,t.ttl,'center',700);var n=arr.length||1,g=6,w=(W-(n-1)*g)/n;arr.forEach(function(x,i){var cc=t['c'+x.t],X=i*(w+g);box(c,X,40,w,80,10,cc[0]);T(c,x.n,X+w/2,40+28,26,cc[1],'center',800);T(c,x.a,X+w/2,40+60,19,cc[1],'center',600);});}};}
+function bYg(t,d){var n=Math.min(3,d.yg.length),h=18+n*37;return {h:h,draw:function(c,W){box(c,0,0,W,h,12,t.sv[0],t.sv[1],2);d.yg.slice(0,3).forEach(function(r,i){T(c,r[0]+' · '+r[1],W/2,9+(h-18)/n*(i+.5)+9,25,t.sv[2],'center',800);});}};}
 function bSv(t,d){return {h:54,draw:function(c,W){box(c,0,0,W,54,12,t.sv[0],t.sv[1],2);T(c,'सर्वार्थ सिद्धि योग · '+d.sv,W/2,27,27,t.sv[2],'center',800);}};}
 function bGh(t,d,W){var c=document.createElement('canvas').getContext('2d');var L=wrap(c,d.gh,23,600,W-12);return {h:L.length*32+8,draw:function(c,W){L.forEach(function(s,i){T(c,s,W/2,18+i*32,23,t.gh,'center',600);});}};}
 function bCard(t,w0,x,h,lbl,val,sub,th,big){return {x:x};}
@@ -7923,7 +7934,7 @@ function render(d,fm,tk,cb){
     var blocks=[];
     if(fm==='main'||fm==='status'){
       blocks=[bDate(t,d,d.wd+(d.pk?' · '+d.pk:'')),bFive(t,d),bTwo(t,d),bCh(t,'दिन के चौघड़िया',d.dch),bCh(t,'रात्रि के चौघड़िया',d.nch)];
-      if(d.sv)blocks.push(bSv(t,d));
+      if(d.yg&&d.yg.length)blocks.push(bYg(t,d));else if(d.sv)blocks.push(bSv(t,d));
     }else if(fm==='short'){
       var f=d.five;function pick(a,k){for(var i=0;i<a.length;i++)if(a[i][0].indexOf(k)>-1)return a[i];return null;}
       var sa=pick(d.shubh,'अभिजित')||d.shubh[0],sb=pick(d.shubh,'अमृत')||d.shubh[1]||d.shubh[0];
