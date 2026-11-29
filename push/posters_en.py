@@ -19,7 +19,7 @@ def page(title, sub, body):
     return ('<html><head><meta charset="utf-8"><style>%s</style></head><body><div class="p"><div class="in">'
             '<div class="hd"><img class="lg" src="%s"><small>|| Shri Jinaya Namah ||</small>'
             '<h1>%s</h1><div class="sub">%s</div></div><div class="bd">%s</div>'
-            '<div class="ft">%s<span>Varahiya Jain Panchang &amp; Jyotish Vastu Darshan · %s</span></div></div></div></body></html>'
+            '<div class="ft">%s<span>Varahiya Jain Panchang &amp; Jyotish Vastu Darshan · %s</span><span style="margin-top:2px">Bhaktamar · Vastu Darshan also in the app</span></div></div></div></body></html>'
             % (CSS, P.LOGO, title, sub, body, FOOT, P.LINK))
 
 JS_EN = """()=>{

@@ -43,7 +43,7 @@ def page(title, sub, body):
     return ('<html><head><meta charset="utf-8"><style>%s</style></head><body><div class="p"><div class="in">'
             '<div class="hd"><img class="lg" src="%s"><small>॥ श्री जिनाय नमः ॥</small>'
             '<h1>%s</h1><div class="sub">%s</div></div><div class="bd">%s</div>'
-            '<div class="ft">%s<span>वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन · %s</span></div></div></div></body></html>'
+            '<div class="ft">%s<span>वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन · %s</span><span style="margin-top:2px">भक्तामर · वास्तु दर्शन भी ऐप में</span></div></div></div></body></html>'
             % (CSS, LOGO, title, sub, body, FOOT, LINK))
 
 def esc(x):
