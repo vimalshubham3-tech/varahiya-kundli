@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="476">
+<meta name="vj-ver" content="477">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -6097,7 +6097,7 @@ bar.insertBefore(l,bar.firstChild);
   if(location.protocol==="https:"&&"serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js");}catch(e){}}
   var dp=null;
   function dismissed(){try{return +localStorage.getItem(DK)>Date.now();}catch(e){return false;}}
-  function later(){try{localStorage.setItem(DK,String(Date.now()+7*864e5));}catch(e){}}
+  function later(){try{localStorage.setItem(DK,String(Date.now()+864e5));}catch(e){}}
   function bar(html){
     if(D.getElementById("vj_inst")||dismissed())return null;
     var d=D.createElement("div");d.id="vj_inst";
@@ -10941,5 +10941,33 @@ setInterval(mk,500);})();
 #pn_res .vjxp tr.open>td{display:block!important;border:0!important;background:none!important}
 #pn_res .vjxp tr.open>td:first-child{font-weight:800;color:#7a1428;padding:4px 34px 2px 6px}
 #pn_res .vjxp tr.open>td:first-child::after{content:none!important}
-</style></body>
+</style><script>
+/* v477: ऐप खुलते ही फ़ोन में रखने का प्रस्ताव अपने-आप — Android: पहले स्पर्श पर इंस्टॉल का संदेश स्वयं खुलता है; iPhone: बड़ा चित्र-निर्देश */
+(function(){try{
+var D=document,W=window;
+if((W.matchMedia&&W.matchMedia('(display-mode: standalone)').matches)||navigator.standalone)return;
+var ua=navigator.userAgent||'',ios=/iphone|ipad|ipod/i.test(ua),dp=null,asked=false,AK='vj_auto_inst';
+function skipped(){try{return +localStorage.getItem(AK)>Date.now();}catch(e){return false;}}
+function snooze(d){try{localStorage.setItem(AK,String(Date.now()+d*864e5));}catch(e){}}
+W.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
+W.addEventListener('appinstalled',function(){dp=null;snooze(3650);var x=D.getElementById('vj_ios');if(x)x.remove();});
+function auto(){
+  if(asked||!dp||skipped())return;
+  asked=true;
+  try{dp.prompt();dp.userChoice.then(function(r){snooze(r&&r.outcome==='accepted'?3650:2);dp=null;});}catch(e){}
+}
+['pointerup','touchend','click'].forEach(function(t){D.addEventListener(t,function(){setTimeout(auto,60);},{capture:true,passive:true});});
+if(ios&&/safari/i.test(ua)&&!/crios|fxios/i.test(ua)){
+  setTimeout(function(){
+    if(skipped()||D.getElementById('vj_ios'))return;
+    var d=D.createElement('div');d.id='vj_ios';
+    d.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#fff4d6;border:3px solid #6b1d2a;border-radius:18px;padding:16px 16px 12px;box-shadow:0 8px 28px rgba(0,0,0,.4);font-size:18px;line-height:1.55;color:#3b1d0a;text-align:center';
+    d.innerHTML='<b style="font-size:20px;color:#6b1d2a">📲 ऐप को फ़ोन में रखें</b><br>नीचे बीच में <b>Share ⬆️</b> दबाएँ,<br>फिर <b>"Add to Home Screen"</b> चुनें,<br>फिर <b>Add</b> दबाएँ। आइकन होम स्क्रीन पर आ जाएगा।<div style="font-size:34px;line-height:1.1;margin:4px 0">⬇️</div><button type="button" id="vj_ios_x" style="border:0;background:#6b1d2a;color:#fff;border-radius:10px;padding:8px 22px;font:inherit;font-weight:700">ठीक है</button>';
+    D.body.appendChild(d);
+    d.querySelector('#vj_ios_x').onclick=function(){snooze(1);d.remove();};
+  },2500);
+}
+}catch(e){console.error('v477',e);}})();
+</script>
+</body>
 </html>
