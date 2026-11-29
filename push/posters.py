@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'daily')
 APP = 'file://' + os.path.join(ROOT, 'index.html')
 CITIES = {'gwalior': 'ग्वालियर', 'sumaoli': 'सुमावली'}
-THEMES = ['saffron', 'royal', 'lotus', 'night']   # रोज़ बदलते रंग (ऐप के theme कुंजी)
+THEMES = ['saffron']   # ऐप के theme कुंजी (केसरिया-मैरून डिफ़ॉल्ट)
 FOOT = 'वरहिया हेल्प डेस्क · हर पल आपके साथ'
 LINK = 'tinyurl.com/varahiya-jyotish-darshan'
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
