@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="473">
+<meta name="vj-ver" content="474">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -7878,8 +7878,8 @@ function getData(){
   var ag=rl('अग्निवास'),un=[];ag.forEach(function(z){var nm=z.split(' ')[0];if(un.indexOf(nm)<0)un.push(nm);});
   var agt=ag.length?(un.length===1?un[0]+' पर':ag.join(' → ')):'';
   var dsh=nz((rl('दिशा शूल')[0]||'').split(' ')[0]);
-  INFO={top:'सूर्य: '+ayan+', '+gol+' · ऋतु: '+(rtM[ssn]||'')+' ऋतु',rows:[['पंचक',pkt],['भद्रा',bd],['अग्निवास',agt],['दिशाशूल',dsh?('आज '+dsh+' दिशा में'):'']].filter(function(r){return r[1];})};
-  if(pkt==='आज पंचक नहीं है')INFO.rows[0][1]='आज नहीं है';
+  INFO={top:'सूर्य: '+ayan+', '+gol+' · ऋतु: '+(rtM[ssn]||'')+' ऋतु',rows:[['अयन',ayan+' · '+gol],['ऋतु',(rtM[ssn]||'')+' ऋतु'],['पंचक',pkt],['भद्रा',bd],['अग्निवास',agt],['दिशाशूल',dsh?('आज '+dsh+' दिशा में'):'']].filter(function(r){return r[1];})};
+  INFO.rows.forEach(function(r){if(r[0]==='पंचक'&&r[1]==='आज पंचक नहीं है')r[1]='आज नहीं है';});
   var ghs=(gh||'').split(' · ').filter(Boolean);var mp={};ghs.forEach(function(z){var i=z.indexOf(' ');if(i>0)mp[z.slice(0,i)]=z.slice(i+1);});
   ['सूर्य','चंद्र','मंगल','बुध','गुरु','शुक्र','शनि','राहु','केतु'].forEach(function(k){if(mp[k])GR.push([k,mp[k]]);});
   try{var _sv=null;try{_sv=localStorage.getItem('vj_node');localStorage.setItem('vj_node','true');}catch(e){}
@@ -7947,6 +7947,20 @@ function bCh(t,title,arr){return {h:120,draw:function(c,W){T(c,title,W/2,20,28,t
 function tbl(c,x,y,w,h,cols,rows,col){c.save();c.strokeStyle=col;c.lineWidth=2;c.globalAlpha=.7;c.strokeRect(x,y,w,h);c.beginPath();for(var r=1;r<rows;r++){c.moveTo(x,y+h/rows*r);c.lineTo(x+w,y+h/rows*r);}cols.forEach(function(cx){c.moveTo(x+cx,y);c.lineTo(x+cx,y+h);});c.stroke();c.restore();}
 function bInfo(t,d){var I=d.info,n=I.rows.length,rh=44,h=96+n*rh+14;return {h:h,draw:function(c,W){box(c,0,0,W,h,14,t.card,t.cbd,2);T(c,'अन्य महत्वपूर्ण जानकारी',W/2,24,28,t.ttl,'center',800);fitT(c,I.top,W/2,62,24,t.cs,'center',700,W-30);var x0=14,y0=84,tw=W-28,lw=190;tbl(c,x0,y0,tw,n*rh,[lw],n,t.cl);I.rows.forEach(function(r,i){var cy=y0+i*rh+rh/2+1;T(c,r[0],x0+14,cy,24,t.cl,'left',800);fitT(c,r[1],x0+lw+14,cy,24,t.cv,'left',700,tw-lw-24);});}};}
 function bGrah(t,d){var G=d.grah,rows=Math.ceil(G.length/3),rh=40,h=62+rows*rh+14;return {h:h,draw:function(c,W){box(c,0,0,W,h,14,t.card,t.cbd,2);T(c,'सूर्योदय समय ग्रह-राशि विचार',W/2,28,28,t.ttl,'center',800);var x0=14,y0=56,tw=W-28,gw=tw/3,nw=gw*0.42;tbl(c,x0,y0,tw,rows*rh,[nw,gw,gw+nw,gw*2,gw*2+nw],rows,t.cl);G.forEach(function(g,i){var col=Math.floor(i/rows),r=i%rows,x=x0+col*gw,cy=y0+r*rh+rh/2+1;fitT(c,g[0],x+10,cy,24,t.cl,'left',800,nw-14);fitT(c,g[1],x+nw+10,cy,24,t.cv,'left',700,gw-nw-14);});}};}
+function ww(c,s,sz,wt,mw){c.font=wt+' '+sz+'px '+FF;var w=String(s).split(' '),L=[],cur='';w.forEach(function(p){var t=cur?cur+' '+p:p;if(c.measureText(t).width>mw&&cur){L.push(cur);cur=p;}else cur=t;});if(cur)L.push(cur);return L;}
+function bSide(t,d){var c0=document.createElement('canvas').getContext('2d'),fs=22,lh=27;
+ function prep(rows,lw,tw){return rows.map(function(r){var a=ww(c0,r[0],fs,800,lw-18),b=ww(c0,r[1],fs,700,tw-lw-18);return {a:a,b:b,h:Math.max(a.length,b.length)*lh+18};});}
+ var wl=(1080-128-12)/2-24,wr=wl;
+ var YR=d.yg.map(function(r){return [r[0].replace(/ योग$/,' योग'),r[1]];}),IR=d.info.rows;
+ var lp=prep(YR,wl*0.44,wl+0),rp=prep(IR,118,wr+0);
+ var sum=function(p){return p.reduce(function(x,y){return x+y.h;},0);},body=Math.max(sum(lp),sum(rp)),h=56+body+12;
+ return {h:h,draw:function(c,W){var w=(W-12)/2;
+  function side(x,title,P,lw,sumH){box(c,x,0,w,h,14,t.card,t.cbd,2);T(c,title,x+w/2,28,26,t.ttl,'center',800);
+   var ty=50,tw=w-24,tx=x+12,extra=(body-sumH)/P.length,yy=ty;c.save();c.strokeStyle=t.cl;c.lineWidth=2;c.globalAlpha=.7;c.strokeRect(tx,ty,tw,body);c.beginPath();c.moveTo(tx+lw,ty);c.lineTo(tx+lw,ty+body);
+   P.forEach(function(p,i){var rh=p.h+extra;if(i>0){c.moveTo(tx,yy);c.lineTo(tx+tw,yy);}p._y=yy;p._h=rh;yy+=rh;});c.stroke();c.restore();
+   P.forEach(function(p){var n=p.a.length,y0=p._y+p._h/2-(n-1)*lh/2;p.a.forEach(function(s,k){T(c,s,tx+10,y0+k*lh+1,fs,t.cl,'left',800);});
+    var m=p.b.length,y1=p._y+p._h/2-(m-1)*lh/2;p.b.forEach(function(s,k){T(c,s,tx+lw+10,y1+k*lh+1,fs,t.cv,'left',700);});});}
+  side(0,'आज के योग',lp,(w-24)*0.44,sum(lp));side(w+12,'अन्य महत्वपूर्ण जानकारी',rp,118,sum(rp));}};}
 function bYg(t,d){var n=Math.min(3,d.yg.length),h=18+n*37;return {h:h,draw:function(c,W){box(c,0,0,W,h,12,t.sv[0],t.sv[1],2);d.yg.slice(0,3).forEach(function(r,i){T(c,r[0]+' · '+r[1],W/2,9+(h-18)/n*(i+.5)+9,25,t.sv[2],'center',800);});}};}
 function bSv(t,d){return {h:54,draw:function(c,W){box(c,0,0,W,54,12,t.sv[0],t.sv[1],2);T(c,'सर्वार्थ सिद्धि योग · '+d.sv,W/2,27,27,t.sv[2],'center',800);}};}
 function bGh(t,d,W){var c=document.createElement('canvas').getContext('2d');var L=wrap(c,d.gh,23,600,W-12);return {h:L.length*32+8,draw:function(c,W){L.forEach(function(s,i){T(c,s,W/2,18+i*32,23,t.gh,'center',600);});}};}
@@ -7966,7 +7980,7 @@ function render(d,fm,tk,cb){
     var blocks=[];
     if(fm==='main'||fm==='status'){
       blocks=[bDate(t,d,d.wd+(d.pk?' · '+d.pk:'')),bFive(t,d),bTwo(t,d),bCh(t,'दिन के चौघड़िया',d.dch),bCh(t,'रात्रि के चौघड़िया',d.nch)];
-      if(d.yg&&d.yg.length)blocks.push(bYg(t,d));else if(d.sv)blocks.push(bSv(t,d)); if(d.info)blocks.push(bInfo(t,d)); if(d.grah&&d.grah.length>=10)blocks.push(bGrah(t,d));
+      if(d.yg&&d.yg.length&&d.info)blocks.push(bSide(t,d));else{if(d.yg&&d.yg.length)blocks.push(bYg(t,d));else if(d.sv)blocks.push(bSv(t,d)); if(d.info)blocks.push(bInfo(t,d));} if(d.grah&&d.grah.length>=10)blocks.push(bGrah(t,d));
     }else if(fm==='short'){
       var f=d.five;function pick(a,k){for(var i=0;i<a.length;i++)if(a[i][0].indexOf(k)>-1)return a[i];return null;}
       var sa=pick(d.shubh,'अभिजित')||d.shubh[0],sb=pick(d.shubh,'अमृत')||d.shubh[1]||d.shubh[0];
