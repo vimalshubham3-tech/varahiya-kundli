@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="468">
+<meta name="vj-ver" content="469">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -8026,7 +8026,7 @@ function open(){
 function toBlob(cb){if(!cur)return;cur.toBlob(function(b){cb(b);},'image/png');}
 function save(){var d=getData();toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname(d);document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);});}
 function share(){var d=getData();toBlob(function(b){var f=new File([b],fname(d),{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'वरहिया जैन पंचांग',text:'वरहिया जैन पंचांग — '+d.day+' '+d.mon}).catch(function(){});}
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'वरहिया जैन पंचांग',text:'वरहिया जैन पंचांग — '+d.day+' '+d.mon+'\nवरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन\nhttps://tinyurl.com/varahiya-jyotish-darshan'}).catch(function(){});}
   else{save();}});}
 window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-vjp]');if(!b)return;e.stopPropagation();e.preventDefault();
   var a=b.getAttribute('data-vjp');
