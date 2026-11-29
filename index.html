@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="474">
+<meta name="vj-ver" content="475">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -7880,6 +7880,7 @@ function getData(){
   var dsh=nz((rl('दिशा शूल')[0]||'').split(' ')[0]);
   INFO={top:'सूर्य: '+ayan+', '+gol+' · ऋतु: '+(rtM[ssn]||'')+' ऋतु',rows:[['अयन',ayan+' · '+gol],['ऋतु',(rtM[ssn]||'')+' ऋतु'],['पंचक',pkt],['भद्रा',bd],['अग्निवास',agt],['दिशाशूल',dsh?('आज '+dsh+' दिशा में'):'']].filter(function(r){return r[1];})};
   INFO.rows.forEach(function(r){if(r[0]==='पंचक'&&r[1]==='आज पंचक नहीं है')r[1]='आज नहीं है';});
+  try{var _c=CITIES[+document.getElementById('pn_place').value],_di=window.vjDayInfo&&window.vjDayInfo(+d.yy,d.mm,+d.dd,_c[2],_c[3]);if(_di)INFO.rows.push(['कल्याणक',_di.kal.length?_di.kal.join('; '):'आज कोई कल्याणक नहीं']);}catch(e){}
   var ghs=(gh||'').split(' · ').filter(Boolean);var mp={};ghs.forEach(function(z){var i=z.indexOf(' ');if(i>0)mp[z.slice(0,i)]=z.slice(i+1);});
   ['सूर्य','चंद्र','मंगल','बुध','गुरु','शुक्र','शनि','राहु','केतु'].forEach(function(k){if(mp[k])GR.push([k,mp[k]]);});
   try{var _sv=null;try{_sv=localStorage.getItem('vj_node');localStorage.setItem('vj_node','true');}catch(e){}
@@ -7995,7 +7996,7 @@ function render(d,fm,tk,cb){
     for(var pass=0;pass<2;pass++){
       var W=952/s,bl=blocks.slice();if((fm==='main'||fm==='status')&&d.gh&&!(d.grah&&d.grah.length>=10))bl.push(bGh(t,d,W));
       var sum=0;bl.forEach(function(b){sum+=b.h;});
-      var ns=Math.max(.9,Math.min(fm==='status'?1.35:(fm==='short'?1.35:1.12),(inner-(bl.length-1)*14)/sum));
+      var ns=Math.max((fm==='main'||fm==='status')?.76:.9,Math.min(fm==='status'?1.35:(fm==='short'?1.35:1.12),(inner-(bl.length-1)*14)/sum));
       if(Math.abs(ns-s)<.005)break;s=ns;
     }
     var Wl=952/s,all=blocks.slice();if((fm==='main'||fm==='status')&&d.gh&&!(d.grah&&d.grah.length>=10))all.push(bGh(t,d,Wl));
