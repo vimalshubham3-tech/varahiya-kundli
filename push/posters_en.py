@@ -43,7 +43,74 @@ JS_EN = """()=>{
 def tr(pg, s):
     return pg.evaluate("(s)=>window.__vjTr?window.__vjTr(s):s", s)
 
-def panchang_poster(city, x):
+
+PL_EN = {'सूर्य':'Sun','चंद्र':'Moon','मंगल':'Mars','बुध':'Mercury','गुरु':'Jupiter','शुक्र':'Venus','शनि':'Saturn','राहु':'Rahu','केतु':'Ketu','प्लूटो':'Pluto','नेपच्यून':'Neptune','हर्षल':'Uranus'}
+RITU_EN = {'हेमंत':'Hemant (early winter)','शिशिर':'Shishir (late winter)','वसंत':'Vasant (spring)','ग्रीष्म':'Grishma (summer)','वर्षा':'Varsha (monsoon)','शरद':'Sharad (autumn)'}
+LOK_EN = {'पृथ्वी':'Earth','आकाश':'Sky','पाताल':'Patal'}
+DIR_EN = {'पूर्व':'East','पश्चिम':'West','उत्तर':'North','दक्षिण':'South'}
+
+def extra_en(pgt, hd):
+    """hd = vjPoster.getData() from a Hindi-mode page -> English HTML tables (yog / other info / planets)."""
+    if not hd or not hd.get('info'):
+        return ''
+    T = lambda s: tr(pgt, s)
+    info = hd['info']
+    top = info.get('top', '')
+    ay = 'Dakshinayan · Dakshin Gol' if 'दक्षिणायन' in top else 'Uttarayan · Uttar Gol'
+    if 'उत्तरगोल' in top:
+        ay = ('Dakshinayan' if 'दक्षिणायन' in top else 'Uttarayan') + ' · Uttar Gol'
+    elif 'दक्षिणगोल' in top:
+        ay = ('Dakshinayan' if 'दक्षिणायन' in top else 'Uttarayan') + ' · Dakshin Gol'
+    rows = []
+    for lbl, val in info['rows']:
+        if lbl == 'अयन':
+            rows.append(('Ayan', ay))
+        elif lbl == 'ऋतु':
+            k = val.replace(' ऋतु', '').strip()
+            rows.append(('Season', RITU_EN.get(k, k)))
+        elif lbl == 'पंचक':
+            rows.append(('Panchak', 'Not today' if val == 'आज नहीं है' else 'Active · ' + T(val.replace('है · ', ''))))
+        elif lbl == 'भद्रा':
+            rows.append(('Bhadra', 'No Bhadra today' if 'नहीं' in val else T(val)))
+        elif lbl == 'अग्निवास':
+            v = val.replace(' पर', '')
+            rows.append(('Agnivas', ' → '.join('On ' + LOK_EN.get(z.strip(), z.strip()) if len(v.split('→')) == 1 else LOK_EN.get(z.strip(), z.strip()) for z in v.split('→'))))
+        elif lbl == 'दिशाशूल':
+            k = val.replace('आज ', '').replace(' दिशा में', '').strip()
+            rows.append(('Dishashool', DIR_EN.get(k, k)))
+        elif lbl == 'कल्याणक':
+            rows.append(('Kalyanak', 'No kalyanak today' if 'नहीं' in val else '; '.join(T(z.strip()) for z in val.split(';'))))
+    def ap(t):
+        def f(m):
+            h, mi = int(m.group(1)), m.group(2)
+            return '%d:%s %s' % ((h % 12) or 12, mi, 'AM' if h < 12 else 'PM')
+        return re.sub(r'\b(\d{1,2}):(\d\d)\b(?!\s?[AP]M)', f, t)
+    yg = ''.join('<tr><th>%s</th><td>%s</td></tr>' % (esc(T(a)), esc(T(ap(b)))) for a, b in (hd.get('yg') or []))
+    inf = ''.join('<tr><th>%s</th><td>%s</td></tr>' % (esc(a), esc(b)) for a, b in rows)
+    G = hd.get('grah') or []
+    n = (len(G) + 2) // 3
+    gr = ''
+    for r in range(n):
+        gr += '<tr>'
+        for c in range(3):
+            i = c * n + r
+            if i < len(G):
+                nm, rs = G[i]
+                rs2 = T(rs) if rs.split(' ')[0] not in PL_EN else rs
+                gr += '<th>%s</th><td>%s</td>' % (esc(PL_EN.get(nm, nm)), esc(rs2))
+            else:
+                gr += '<th></th><td></td>'
+        gr += '</tr>'
+    css = ('<style>.tb{display:flex;gap:12px;margin-top:16px;align-items:stretch}.tb .bx{flex:1;background:#fff;border:2px solid #e3c987;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column}'
+           '.tb h4{text-align:center;font-size:26px;color:#7a1a2c;font-weight:700;margin-bottom:6px}'
+           '.tb table,.gt{border-collapse:collapse;width:100%;flex:1}.tb th,.tb td,.gt th,.gt td{border:2px solid #cfae6a;padding:6px 10px;font-size:23px;text-align:left;color:#3b0c16;font-weight:600}'
+           '.tb th,.gt th{color:#7a1a2c;font-weight:700;width:34%}.gt{margin-top:0}.gb{background:#fff;border:2px solid #e3c987;border-radius:16px;padding:10px 12px;margin-top:14px}'
+           '.gb h4{text-align:center;font-size:26px;color:#7a1a2c;font-weight:700;margin-bottom:6px}.gt th{width:15%}.gt td{width:18.3%}</style>')
+    out = css + '<div class="tb"><div class="bx"><h4>Yogas today</h4><table>%s</table></div><div class="bx"><h4>Other important information</h4><table>%s</table></div></div>' % (yg, inf)
+    out += '<div class="gb"><h4>Planetary positions at sunrise</h4><table class="gt">%s</table></div>' % gr
+    return out
+
+def panchang_poster(city, x, extra=''):
     def seg(a):
         return ''.join('<div class="sg"><b>%s</b><span>%s</span></div>' % (esc(n), esc(t)) for n, t in a[:3])
     css = ('<style>.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}.c{background:#fff;border:2px solid #e3c987;border-radius:16px;padding:14px 18px}'
@@ -57,6 +124,7 @@ def panchang_poster(city, x):
     tm = ''.join('<div class="a"><span>%s</span><b>%s</b></div>' % (esc(a), esc(b)) for a, b in x['shubh'][:3])
     tm += ''.join('<div class="b"><span>%s</span><b>%s</b></div>' % (esc(a), esc(b)) for a, b in x['ashubh'][:3])
     body = '<style>.dtx{}</style>' + css + '<div class="dt">%s</div><div class="g">%s</div><div class="t">%s</div>' % (DATE_E, cards, tm)
+    body += extra
     return page('Daily Panchang', city, body)
 
 def chog_poster(city, x):
@@ -192,7 +260,22 @@ def main():
                 days.append(x)
                 if i == 0:
                     today_x = x
-            P.shot(ctx, panchang_poster(en, today_x), os.path.join(d, 'panchang.png'))
+            try:
+                ph = ctx.new_page()
+                ph.goto(P.APP)
+                ph.wait_for_timeout(2500)
+                ph.evaluate("document.documentElement.lang==='en'&&document.getElementById('lang').click()")
+                ph.wait_for_timeout(800)
+                ph.evaluate("""(n)=>{const s=document.getElementById('pn_place');const o=[...s.options].find(o=>o.textContent.trim()===n);
+                  s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));document.getElementById('pn_go').click();}""", hn)
+                ph.wait_for_timeout(1500)
+                hd = ph.evaluate("()=>window.vjPoster?window.vjPoster.getData():null")
+                ph.close()
+                extra = extra_en(pg, hd)
+            except Exception as ex:
+                print('extra_en failed:', ex)
+                extra = ''
+            P.shot(ctx, panchang_poster(en, today_x, extra), os.path.join(d, 'panchang.png'))
             P.shot(ctx, chog_poster(en, today_x), os.path.join(d, 'choghadiya.png'))
             P.shot(ctx, week_poster(en, days), os.path.join(d, 'saptah_panchang.png'))
             P.shot(ctx, shubh_poster(en, today_x), os.path.join(d, 'shubh_muhurat.png'))
