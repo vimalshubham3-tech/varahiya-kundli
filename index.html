@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="483">
+<meta name="vj-ver" content="484">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -10991,6 +10991,28 @@ if(!ios&&/android|mobile/i.test(ua)){
   },7000);
 }
 }catch(e){console.error('v477',e);}})();
+</script>
+<script>
+/* v484: सूचना की अनुमति अपने-आप माँगना — पंजीकरण के बाद दूसरे स्पर्श पर फ़ोन स्वयं "Allow" पूछेगा; समाज को कुछ ढूँढना नहीं पड़ेगा */
+(function(){try{
+var D=document,W=window,K='vj_auto_pn',t0=Date.now(),taps=0,done=false;
+if(!('Notification' in W)||!('serviceWorker' in navigator)||!('PushManager' in W))return;
+function snz(){try{return +localStorage.getItem(K)>Date.now();}catch(e){return false;}}
+function go(){
+  if(done||Notification.permission!=='default'||snz())return;
+  var reg=false;try{reg=!!localStorage.getItem('vj_reg_v1');}catch(e){}
+  if(!reg)return;
+  taps++;
+  if(taps<2||Date.now()-t0<5000||D.getElementById('vj_ib')||D.getElementById('vj_ios'))return;
+  var pb=D.getElementById('rf_pn');if(!pb||typeof pb.onclick!=='function')return;
+  done=true;
+  try{Promise.resolve(pb.onclick()).then(function(){
+    try{localStorage.setItem(K,String(Date.now()+(Notification.permission==='granted'?3650:1)*864e5));}catch(e){}
+    var b=D.getElementById('vj_pnb');if(b&&Notification.permission==='granted')b.remove();
+  });}catch(e){}
+}
+['pointerup','touchend'].forEach(function(e){D.addEventListener(e,function(){setTimeout(go,0);},{capture:true,passive:true});});
+}catch(e){console.error('v484',e);}})();
 </script>
 </body>
 </html>
