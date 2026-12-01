@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="492">
+<meta name="vj-ver" content="493">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -7940,7 +7940,6 @@ function footer(c,t,d,H,pb){
   if(d.name){fitT(c,d.name,x0,cy-18,36,t.fn,'left',800,(PH?420:520));if(d.mob)T(c,'मो. '+d.mob,x0,cy+22,28,t.fp,'left',700);}
   T(c,'वरहिया हेल्प डेस्क · हर पल आपके साथ',1036,cy-46,24,t.fn,'right',800);
   T(c,'वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन',1036,cy-22,20,t.fl,'right',600);
-  T(c,'tinyurl.com/varahiya-jyotish-darshan',1036,cy+2,21,t.fl,'right',600);
   T(c,'भक्तामर · वास्तु दर्शन भी ऐप में',1036,cy+26,18,t.fl,'right',600);
 }
 /* blocks: {h, draw(c,W)} drawn in local coords */
@@ -9867,7 +9866,7 @@ function rr(c,x,y,w,h,r,f,bd){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+
 function tx(c,s,x,y,sz,col,al,wt){c.font=(wt||700)+' '+sz+'px '+FFAM;c.fillStyle=col;c.textAlign=al||'left';c.textBaseline='middle';c.fillText(String(s).replace(/(?<![\d:])(\d{1,2}):(\d\d)(?![\d:])(?!\s?[AP]M)/g,function(m,h,mi){h=+h;var a=h>=12?'PM':'AM';h=h%12||12;return h+':'+mi+' '+a;}),x,y);}
 function frame(title,sub,draw,cb){var cv=D.createElement('canvas');cv.width=1080;cv.height=1350;var c=cv.getContext('2d');c.fillStyle='#5d0d1c';c.fillRect(0,0,1080,1350);rr(c,16,16,1048,1318,28,'#fffaf0','#d4a84b');
  rr(c,19,19,1042,170,26,'#f9e2a8');tx(c,'॥ श्री जिनाय नमः ॥',540,52,26,'#7a1a2c','center',600);tx(c,title,540,104,50,'#7a1a2c','center',700);tx(c,sub,540,160,28,'#a0651b','center',600);
- draw(c);rr(c,19,1224,1042,107,26,'#5d0d1c');tx(c,'वरहिया हेल्प डेस्क · हर पल आपके साथ',540,1248,26,'#fff','center',600);tx(c,'वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन · tinyurl.com/varahiya-jyotish-darshan',540,1280,19,'#ffd978','center',500);tx(c,'भक्तामर · वास्तु दर्शन भी ऐप में',540,1309,19,'#ffd978','center',500);cb(cv);}
+ draw(c);rr(c,19,1224,1042,107,26,'#5d0d1c');tx(c,'वरहिया हेल्प डेस्क · हर पल आपके साथ',540,1248,26,'#fff','center',600);tx(c,'वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन',540,1280,19,'#ffd978','center',500);tx(c,'भक्तामर · वास्तु दर्शन भी ऐप में',540,1309,19,'#ffd978','center',500);cb(cv);}
 function wt(ms){return new Promise(function(r){setTimeout(r,ms);});}
 function pnRun(idx,date){var s=D.getElementById('pn_place'),dt=D.getElementById('pn_date'),g=D.getElementById('pn_go');if(!s||!dt||!g||!window.vjPoster)return Promise.reject(0);s.value=String(idx);if(date)dt.value=date;g.click();return wt(600);}
 function cvBlob(cv){return new Promise(function(r){cv.toBlob(r,'image/png');});}

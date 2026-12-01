@@ -352,7 +352,7 @@ body{width:1080px;font-family:'Noto Sans Devanagari',sans-serif;color:#4a1020;ba
 <div class="bx bdh"><h3>⚠ अशुभ समय ⚠</h3><div class="strip">%AS%</div></div></div>
 <div class="dn"><div class="ch"><h3>दिन के शुभ चौघड़िया</h3><div class="ccs">%CHO%</div></div><div class="chn"><h3>रात्रि के चौघड़िया (सूर्यास्त से सूर्योदय)</h3><div class="ncs">%NCH%</div></div></div>
 <div class="t2"><div class="sec sL"><h3>👶 आज जन्मे बालक</h3><div class="bw">%BROWS%</div></div><div class="sec sR"><h3>🪙 लग्न व पाया (समय से शुरू)</h3><div class="pg">%PGRID%</div></div></div>
-<div class="ft"><div class="a">वरहिया हेल्प डेस्क<small>हर पल आपके साथ</small></div><div class="b">tinyurl.com/varahiya-jyotish-darshan<small>कुंडली · मिलान · मुहूर्त · वास्तु · जैन संस्कार</small></div></div>
+<div class="ft"><div class="a">वरहिया हेल्प डेस्क<small>हर पल आपके साथ</small></div><div class="b">वरहिया जैन पंचांग<small>कुंडली · मिलान · मुहूर्त · वास्तु · जैन संस्कार</small></div></div>
 </div></body></html>'''
 parv=rows['कल्याणक'] if 'कोई' not in rows['कल्याणक'] else 'आज कोई नहीं है।'
 import datetime as _d3
