@@ -7,4 +7,10 @@ for f in ('extra.py','gen.py'):
     if r.returncode: print(r.stdout[-800:],r.stderr[-1500:]);sys.exit(1)
 out=ROOT+'/daily/gwalior';os.makedirs(out,exist_ok=True)
 shutil.copy(HERE+'/poster.png',out+'/jain_panchang.png')
+d='%04d-%02d-%02d'%tuple(int(x) for x in a)
+shutil.copy(HERE+'/poster.png',out+'/jain_panchang_'+d+'.png')
+import glob
+old=sorted(glob.glob(out+'/jain_panchang_20*.png'))[:-7]
+for f in old: os.remove(f)
+open(HERE+'/caption.txt','w',encoding='utf-8').write('🪔 वरहिया जैन पंचांग · %s/%s/%s · ग्वालियर\n\nकुंडली, मिलान, मुहूर्त: tinyurl.com/varahiya-jyotish-darshan'%(a[2].zfill(2),a[1].zfill(2),a[0]))
 print('ok',a)
