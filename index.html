@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="493">
+<meta name="vj-ver" content="494">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -7360,7 +7360,6 @@ body.vjhm{overflow:hidden}
 #vjhome .hg{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:8px 8px 80px}
 #vjhome .hc{display:block;text-align:left;background:#fff3d3;border:0;border-radius:6px;box-shadow:0 2px 5px rgba(120,70,0,.28);padding:7px 8px 8px;font-family:inherit;cursor:pointer;color:#4a3410;min-width:0}
 #vjhome .hg>.hc:first-child{grid-column:1/-1;background:linear-gradient(135deg,#ffe9b5,#ffd978);border:2px solid #c9972b;padding:10px 12px}#vjhome .hg>.hc:first-child .t{font-size:19px}#vjhome .hg>.hc:first-child .t i{font-size:30px}#vjhome .hg>.hc:first-child .d{font-size:13px}
-#vjhome .hc.vjposc{display:none!important}
 #vjhome .hc:active{background:#ffe9b5}
 #vjhome .hc .t{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;color:#b3261e;line-height:1.2;margin-bottom:3px}
 #vjhome .hc .t i{font-style:normal;font-size:22px;flex:0 0 auto;line-height:1}
@@ -7938,9 +7937,9 @@ function footer(c,t,d,H,pb){
   var cy=pb+(H-pb)/2,x0=44;
   if(PH){var R=37,px=44+R,pc=cy;c.save();c.beginPath();c.arc(px,pc,R,0,Math.PI*2);c.closePath();c.clip();c.drawImage(PH,px-R,pc-R,2*R,2*R);c.restore();c.lineWidth=4;c.strokeStyle=t.frame;c.beginPath();c.arc(px,pc,R,0,Math.PI*2);c.stroke();x0=44+2*R+16;}
   if(d.name){fitT(c,d.name,x0,cy-18,36,t.fn,'left',800,(PH?420:520));if(d.mob)T(c,'मो. '+d.mob,x0,cy+22,28,t.fp,'left',700);}
-  T(c,'वरहिया हेल्प डेस्क · हर पल आपके साथ',1036,cy-46,24,t.fn,'right',800);
-  T(c,'वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन',1036,cy-22,20,t.fl,'right',600);
-  T(c,'भक्तामर · वास्तु दर्शन भी ऐप में',1036,cy+26,18,t.fl,'right',600);
+  T(c,'वरहिया हेल्प डेस्क · हर पल आपके साथ',1036,cy-34,24,t.fn,'right',800);
+  T(c,'वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन',1036,cy-10,20,t.fl,'right',600);
+  T(c,'भक्तामर · वास्तु दर्शन भी ऐप में',1036,cy+14,18,t.fl,'right',600);
 }
 /* blocks: {h, draw(c,W)} drawn in local coords */
 function bDate(t,d,sub){return {h:112,draw:function(c,W){box(c,0,0,W,112,16,t.dt);T(c,d.day,28,56,84,t.dtNum,'left',800);T(c,d.mon,W/2,36,38,t.dtTx,'center',700);T(c,sub,W/2,76,25,t.dtSub,'center',600);T(c,'सूर्योदय '+d.sr,W-28,40,24,t.dtSub,'right',700);T(c,'सूर्यास्त '+d.ss,W-28,72,24,t.dtSub,'right',700);}};}
@@ -8177,7 +8176,7 @@ function en(){return D.documentElement.lang==='en';}
 function mk(){try{
  var g=D.querySelector('#vjhome .hg');
  if(g&&!g.querySelector('.vjposc')){var b=D.createElement('button');b.type='button';b.className='hc vjposc';b.setAttribute('data-vjm','poster');
-  b.innerHTML='<div class="t"><i>\uD83D\uDDBC\uFE0F</i><span>'+(en()?'Panchang Image':'पंचांग का चित्र')+'</span></div><div class="d">'+(en()?'Make a shareable panchang poster — 6 colours, 4 sizes, WhatsApp/save':'पंचांग का सुंदर चित्र बनाएँ — 6 रंग, 4 आकार; वॉट्सऐप पर भेजें / सेव करें')+'</div>';
+  b.innerHTML='<div class="t"><i>\uD83D\uDDBC\uFE0F</i><span>'+(en()?'Panchang Image · Themes':'पंचांग चित्र · रंग/थीम')+'</span></div><div class="d">'+(en()?'Pick a colour theme & size, add your name/photo — share on WhatsApp / save':'6 रंग-थीम व 4 आकार चुनें, अपने नाम-फ़ोटो के साथ — वॉट्सऐप पर भेजें / सेव करें')+'</div>';
   var cs=g.querySelectorAll('.hc'),ref=cs[3]||cs[cs.length-1];if(ref&&ref.nextSibling)g.insertBefore(b,ref.nextSibling);else g.appendChild(b);}
  var t=D.querySelector('.vjg.vjtree');
  if(t&&!t.querySelector('.vjposbtn')){var d=D.createElement('button');d.type='button';d.className='vjposbtn';d.setAttribute('data-vjm','poster');d.textContent='\uD83D\uDDBC\uFE0F '+(en()?'Panchang Image (share)':'पंचांग का चित्र (शेयर)');t.insertBefore(d,t.firstChild);}
