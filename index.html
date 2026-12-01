@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="494">
+<meta name="vj-ver" content="495">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -9889,11 +9889,12 @@ var TEN=['🗓️ Daily Panchang','📅 Next 7 days Panchang','✅ Today\'s Shub
 function EN(){return D.documentElement.lang==='en';}
 function lab(i){return EN()?TEN[i]:TYPES[i][1];}
 function url(t){return BASE+(t[2]==='c'?city():'common')+'/'+(EN()&&!NOEN[t[0]]?'en/':'')+t[0]+'.png?d='+new Date(Date.now()+19800000).toISOString().slice(0,10);}
+function TT(i,b){var d=b.closest('.dt'),th=d&&d.getAttribute('data-th'),t=TYPES[i];return th?[t[0]+'_'+th,t[1],t[2]]:t;}
 function pkey(t){return new Request(url(t).split('?')[0]);}
 function pget(t){return fetch(url(t),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;var cp=r.clone();try{caches.open('vj-shell-1').then(function(c){c.put(pkey(t),cp);});}catch(e){}return {b:r.blob(),old:0};}).catch(function(){return caches.open('vj-shell-1').then(function(c){return c.match(pkey(t));}).then(function(h){if(!h)throw 0;return {b:h.blob(),old:1};});});}
 function pimg(im,t,d){pget(t).then(function(x){return x.b.then(function(b){im.src=URL.createObjectURL(b);var n=d.querySelector('.vjold');if(x.old){if(!n){n=D.createElement('div');n.className='vjold';n.style.cssText='font-size:12px;color:#a3202f;margin:4px 2px';im.parentNode.insertBefore(n,im.nextSibling);}n.textContent=EN()?'Offline — showing last saved poster (may be an older date)':'ऑफ़लाइन — पिछला सहेजा हुआ पोस्टर (पुरानी तारीख़ का हो सकता है)';}else if(n)n.remove();});}).catch(function(){});}
 function blobOf(t){if(dyn(t))return gen(t);return pget(t).then(function(x){return x.b;});}
-try{setTimeout(function(){var J=TYPES[TYPES.length-1],k='vj_jp_'+new Date(Date.now()+19800000).toISOString().slice(0,10);if(navigator.onLine&&!LS(k)){pget(J).then(function(){try{localStorage.setItem(k,'1');}catch(e){}}).catch(function(){});}},8000);}catch(e){}
+try{setTimeout(function(){var J0=TYPES[TYPES.length-1],th1=LS('vj_jp_th')||'',J=th1?[J0[0]+'_'+th1,J0[1],J0[2]]:J0,k='vj_jp_'+th1+'_'+new Date(Date.now()+19800000).toISOString().slice(0,10);if(navigator.onLine&&!LS(k)){pget(J).then(function(){try{localStorage.setItem(k,'1');}catch(e){}}).catch(function(){});}},8000);}catch(e){}
 function save(t){blobOf(t).then(function(b){var a=D.createElement('a');a.href=URL.createObjectURL(b);a.download=t[0]+'.png';D.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);}).catch(function(){alert('इंटरनेट चाहिए — पोस्टर लोड नहीं हो सका।');});}
 function share(ts){Promise.all(ts.map(blobOf)).then(function(bs){var fs=bs.map(function(b,i){return new File([b],ts[i][0]+'.png',{type:'image/png'});});
  if(navigator.canShare&&navigator.canShare({files:fs}))navigator.share({files:fs,title:'वरहिया जैन पंचांग',text:'वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन\nhttps://tinyurl.com/varahiya-jyotish-darshan'}).catch(function(){});
@@ -9908,10 +9909,14 @@ function open(){var old=D.getElementById('vjdp');if(old)old.remove();
  OI.forEach(function(i){var t=TYPES[i];if(E&&NOEN[t[0]]&&t[0]!=='jain_panchang')return;h+='<div class="dt" data-i="'+i+'"><h4>'+lab(i)+'</h4><img alt="" src=""><div class="bt"><button type="button" data-s="'+i+'">'+(E?'📤 Share':'📤 शेयर')+'</button><button type="button" data-v="'+i+'">'+(E?'💾 Save':'💾 सेव')+'</button></div></div>';});
  
  o.innerHTML=h;D.body.appendChild(o);D.getElementById('vjdp_c').value=pref();refresh(o);autoLoc(o);
+ try{var jd=o.querySelector('.dt[data-i="'+(TYPES.length-1)+'"]');if(jd){var th0=LS('vj_jp_th')||'';var cr=D.createElement('div');cr.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin:4px 2px 8px';
+  [['','केसरिया','Saffron'],['green','हल्का हरा','Green'],['blue','राजसी नीला','Blue'],['pink','कमल गुलाबी','Pink']].forEach(function(x){var c=D.createElement('button');c.type='button';c.setAttribute('data-th',x[0]);c.textContent='🎨 '+(E?x[2]:x[1]);c.style.cssText='border:2px solid '+(x[0]===th0?'#7a1428':'#d4a84b')+';background:'+(x[0]===th0?'#7a1428':'#fff8e4')+';color:'+(x[0]===th0?'#ffe9a8':'#7a1428')+';border-radius:16px;padding:4px 10px;font:700 13px inherit;font-family:inherit';cr.appendChild(c);});
+  jd.insertBefore(cr,jd.querySelector('.bt'));if(th0){jd.setAttribute('data-th',th0);pimg(jd.querySelector('img'),[TYPES[TYPES.length-1][0]+'_'+th0,'','x'],jd);}}}catch(e){}
  o.addEventListener('change',function(e){if(e.target.id!=='vjdp_c')return;try{localStorage.setItem('vj_dp_city',e.target.value);}catch(x){}
   refresh(o);});
  o.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  if(b.hasAttribute('data-x'))o.remove();else if(b.hasAttribute('data-chitra')){o.remove();var q=D.createElement('button');q.setAttribute('data-vjm','poster');D.body.appendChild(q);q.click();q.remove();}else if(b.hasAttribute('data-s'))share([TYPES[+b.getAttribute('data-s')]]);else if(b.hasAttribute('data-v'))save(TYPES[+b.getAttribute('data-v')]);else if(b.hasAttribute('data-all'))share(TYPES);});}
+  if(b.hasAttribute('data-th')){var dd=b.closest('.dt'),tv=b.getAttribute('data-th');dd.setAttribute('data-th',tv);try{localStorage.setItem('vj_jp_th',tv);}catch(x){}[].forEach.call(dd.querySelectorAll('button[data-th]'),function(c){var on=c===b;c.style.background=on?'#7a1428':'#fff8e4';c.style.color=on?'#ffe9a8':'#7a1428';c.style.borderColor=on?'#7a1428':'#d4a84b';});pimg(dd.querySelector('img'),[TYPES[TYPES.length-1][0]+(tv?'_'+tv:''),'','x'],dd);return;}
+  if(b.hasAttribute('data-x'))o.remove();else if(b.hasAttribute('data-chitra')){o.remove();var q=D.createElement('button');q.setAttribute('data-vjm','poster');D.body.appendChild(q);q.click();q.remove();}else if(b.hasAttribute('data-s'))share([TT(+b.getAttribute('data-s'),b)]);else if(b.hasAttribute('data-v'))save(TT(+b.getAttribute('data-v'),b));else if(b.hasAttribute('data-all'))share(TYPES);});}
 function add(){var g=D.querySelector('#vjhome .hg');if(!g||g.querySelector('.vjdpc'))return;
  var b=D.createElement('button');b.type='button';b.className='hc vjdpc';b.innerHTML=EN()?'<div class="t"><i>🖼️</i><span>Today\'s Posters</span></div><div class="d">Panchang, Choghadiya, horoscope, Jain tithi & habit — fresh daily, send on WhatsApp</div>':'<div class="t"><i>🖼️</i><span>आज के पोस्टर</span></div><div class="d">पंचांग, चौघड़िया, राशिफल, जैन तिथि व आदत — रोज़ नए, WhatsApp पर भेजें</div>';b.setAttribute('data-l',EN()?'en':'hi');
  b.addEventListener('click',function(){D.body.classList.remove('vjhm');open();});

@@ -374,9 +374,24 @@ _n=len(EX['ls']);_em=(-_n)%5
 pst2+='<div class="pn" style="grid-column:span %d">चंद्र भाव (लग्न से)<br>1/6/11 स्वर्ण · 2/5/9 रजत<br>3/7/10 ताम्र · 4/8/12 लौह</div>'%(_em if _em>=2 else 5)
 rep={'%BROWS%':bst2,'%PGRID%':pst2,'%PH%':str(PH),'%BAN%':BAN,'%BSTRIP%':bst,'%PSTRIP%':pst,'%GN8%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][8],EX['NADI'][8],EX['YONI'][8]),'%GN9%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][9],EX['NADI'][9],EX['YONI'][9]),'%MU%':mu_rows,'%MUO%':MU_OTHER,'%BROW%':brow,'%LROW%':lrow,'%SUN%':sun_html,'%SHUBH%':sh_html,'%AS%':as_html,'%DALL%':dch_all,'%NCH%':nch,'%LOGO%':LOGO,'%CITY%':'ग्वालियर','%VS%':str(VS),'%SH%':str(SH),'%VN%':str(VN),'%DS%':ds,'%AY%':rows['अयन'].replace(' · ',', '),'%RT%':rows['ऋतु'],'%FIVE%':five_html,'%YOGS%':yoglist,'%INF%':inf,'%RK0%':rk[0],'%RK1%':rk[1],'%AB0%':ab[0],'%AB1%':ab[1],'%PARV%':PARVT,'%CHO%':cho,'%GRAH%':grah_html,'%WHEEL%':svgw}
 for k,v in rep.items(): HTML=HTML.replace(k,v)
-open('poster.html','w',encoding='utf-8').write(HTML)
+import colorsys
+THEMES_J={'':None,'green':0.36,'blue':0.61,'pink':0.88}
+def recolor(h,tgt):
+    if tgt is None: return h
+    def f(m):
+        x=m.group(1);r,g,b=[int(x[i:i+2],16)/255 for i in (0,2,4)]
+        hh,ss,vv=colorsys.rgb_to_hsv(r,g,b)
+        if (hh<0.055 or hh>0.9) and ss>0.35:
+            d=((hh+0.5)%1)-0.5;nh=(tgt+d)%1
+            r,g,b=colorsys.hsv_to_rgb(nh,ss,vv);return '#%02x%02x%02x'%(round(r*255),round(g*255),round(b*255))
+        return m.group(0)
+    return re.sub(r'#([0-9a-fA-F]{6})\b',f,h)
 with sync_playwright() as p:
-    b=p.chromium.launch();pg=b.new_page(viewport={'width':1080,'height':3200});pg.goto(pathlib.Path(HERE+'/poster.html').as_uri());pg.wait_for_timeout(2055)
-    HH=pg.evaluate("()=>{const g=document.querySelector('.ft').previousElementSibling.getBoundingClientRect().bottom+window.scrollY;const H=Math.ceil(g+26+128);document.querySelector('.page').style.height=H+'px';return H}")
-    pg.screenshot(path=HERE+'/poster.png',clip={'x':0,'y':0,'width':1080,'height':HH})
+    b=p.chromium.launch()
+    for th,tgt in THEMES_J.items():
+        H2=recolor(HTML,tgt);fn='poster' if not th else 'poster_'+th
+        open(HERE+'/'+fn+'.html','w',encoding='utf-8').write(H2)
+        pg=b.new_page(viewport={'width':1080,'height':3200});pg.goto(pathlib.Path(HERE+'/'+fn+'.html').as_uri());pg.wait_for_timeout(2055)
+        HH=pg.evaluate("()=>{const g=document.querySelector('.ft').previousElementSibling.getBoundingClientRect().bottom+window.scrollY;const H=Math.ceil(g+26+128);document.querySelector('.page').style.height=H+'px';return H}")
+        pg.screenshot(path=HERE+'/'+fn+'.png',clip={'x':0,'y':0,'width':1080,'height':HH});pg.close()
 print('ok')
