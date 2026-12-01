@@ -1,0 +1,382 @@
+import re,json,sys,datetime,os,pathlib
+HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(HERE);os.chdir(HERE)
+_ist=datetime.datetime.utcnow()+datetime.timedelta(hours=5,minutes=30)
+from playwright.sync_api import sync_playwright
+src=open(ROOT+'/index.html',encoding='utf-8').read()
+LOGO=re.search(r"LOGO='(data:image/png;base64,[^']+)'",src).group(1)
+Y,M,D=(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3])) if len(sys.argv)>3 else (_ist.year,_ist.month,_ist.day)
+def data(pg):
+    return pg.evaluate("""([y,m,d])=>{const gi=CITIES.findIndex(c=>c[1]==='Gwalior');const pl=document.getElementById('pn_place'),dt=document.getElementById('pn_date');pl.value=String(gi);dt.value=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');pl.dispatchEvent(new Event('change',{bubbles:true}));dt.dispatchEvent(new Event('change',{bubbles:true}));document.getElementById('pn_go').click();
+      return new Promise(res=>setTimeout(()=>res(window.vjPoster.getData()),2055))}""",[Y,M,D])
+def h24(t):  # '12:12 AM (+1)' no; data already 24h 'HH:MM'
+    return t
+def hm(s):
+    s=s.strip();m=re.match(r'(\d+):(\d+)\s*(AM|PM)?',s)
+    h,mi=int(m[1]),int(m[2])
+    if m[3]:
+        h=h%12+(12 if m[3]=='PM' else 0)
+    return '%02d:%02d'%(h,mi)
+def to24(sub):
+    # '00:12 (+1) तक' -> '24:12'
+    m=re.match(r'(\d+):(\d+)(\s*\(\+1\))?',sub)
+    h=int(m[1]);mi=int(m[2])
+    if m[3]:h+=24
+    return '%02d:%02d'%(h,mi)
+with sync_playwright() as p:
+    b=p.chromium.launch();ctx=b.new_context(viewport={'width':390,'height':844},locale='hi-IN',service_workers='block')
+    ctx.add_init_script("localStorage.setItem('vj_reg_v1',JSON.stringify({name:'x',mobile:'9977004518',done:1}));")
+    pg=ctx.new_page();pg.goto(pathlib.Path(ROOT+'/index.html').as_uri(),wait_until='load');pg.wait_for_timeout(3500)
+    d=data(pg)
+    json.dump(d,open('data.json','w'),ensure_ascii=False)
+    # pk/ayan etc
+five={k:v for k,v in d['five']}
+tithi=five['तिथि'];nak=five['नक्षत्र'];yog=five['योग'];kar=five['करण']
+rows=dict(d['info']['rows'])
+g=dict(d['grah']);shubh=dict(d['shubh']);ash=dict(d['ashubh'])
+dch=d['dch']
+good=[x for x in dch if x['t'] in('g','n') and x['n'] in('अमृत','शुभ','चर','लाभ')]
+print(len(good),[ (x['n'],x['a'],x['b']) for x in good])
+
+T15=['प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी']
+YG=['विष्कुंभ','प्रीति','आयुष्मान','सौभाग्य','शोभन','अतिगंड','सुकर्मा','धृति','शूल','गंड','वृद्धि','ध्रुव','व्याघात','हर्षण','वज्र','सिद्धि','व्यतीपात','वरीयान','परिघ','शिव','सिद्ध','साध्य','शुभ','शुक्ल','ब्रह्म','इंद्र','वैधृति']
+NK=['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्वाफाल्गुनी','उत्तराफाल्गुनी','हस्त','चित्रा','स्वाति','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढ़ा','उत्तराषाढ़ा','श्रवण','धनिष्ठा','शतभिषा','पूर्वाभाद्रपद','उत्तराभाद्रपद','रेवती']
+KR=['बव','बालव','कौलव','तैतिल','गर','वणिज','विष्टि']
+def nxt(lst,name):
+    return lst[(lst.index(name)+1)%len(lst)] if name in lst else ''
+tn=tithi['v'].split()[-1]
+t_next=nxt(T15,tn) or ''
+if tn=='चतुर्दशी': t_next='पूर्णिमा/अमावस्या'
+n_next=nxt(NK,nak['v']);y_next=nxt(YG,yog['v']);k_next=nxt(KR,kar['v'])
+def line(name,s,nx):
+    t=to24(s['s']) if '(+1)' in s['s'] or True else ''
+    return name,s['v'],t,nx
+def tm(s):
+    m=re.match(r'(\d+):(\d+)(\s*\(\+1\))?',s['s']);h=int(m[1])+(24 if m[3] else 0);return '%02d:%02d'%(h,int(m[2]))
+mo={'आश्लेषा':'सिंह'}
+moon_line='%s में %s बजे तक'%(g['चंद्र'],tm(nak))+((', फिर '+mo[nak['v']]+' में') if nak['v'] in mo else '')
+VS,SH,VN=2083,1948,2553
+bh=rows['भद्रा']
+mt=re.findall(r'(\d+:\d+)\s*(AM|PM)',bh)
+bh_end=hm(' '.join(mt[1])) if len(mt)>1 else ''
+bh_txt=('आज %s बजे समाप्त।'%bh_end) if bh_end else bh
+fx=lambda a,b:'%s बजे से<br>%s बजे तक'%(a,b)
+def rg(x): return x.replace('–',' से ').replace('-',' से ')
+def trange(s):
+    a,b=re.split('[–-]',s);return a.strip(),b.strip()
+ab=trange(shubh['अभिजित']);rk=trange(ash['राहुकाल'])
+wd=d['wd'];ds='%02d/%02d/%d, %s'%(D,M,Y,wd)
+def tr(k,dd):
+    a,b=trange(dd[k]);return '%s – %s'%(a,b)
+sr,ss=d['sr'],d['ss']
+dm=(int(ss[:2])*60+int(ss[3:])-int(sr[:2])*60-int(sr[3:]))
+dinmaan='%d घं %d मि'%(dm//60,dm%60)
+nm=1440-dm;ratri='%d घं %d मि'%(nm//60,nm%60)
+sh_html=''.join('<div class="sc4"><b>%s</b><span>%s</span></div>'%(k,tr(k,shubh).replace(' – ','–')) for k in ['ब्रह्म मुहूर्त','अभिजित','विजय','गोधूलि'] if k in shubh)
+as_html=''.join('<div class="sc4"><b>%s</b><span>%s</span></div>'%(k,tr(k,ash).replace(' – ','–')) for k in ['राहुकाल','गुलिक','यमगंड','दुर्मुहूर्त','भद्रा'] if k in ash)
+ncls={'g':'gd','b':'bd','n':'nt'}
+nch=''.join('<div class="nc %s"><b>%s</b><span>%s<br>%s</span></div>'%(ncls[x['t']],x['n'],x['a'],x['b']) for x in d['nch'])
+dch_all=''.join('<div class="nc %s"><b>%s</b><span>%s<br>%s</span></div>'%(ncls[x['t']],x['n'],x['a'],x['b']) for x in d['dch'])
+import swisseph as _swe,datetime as _dtm
+def _moon(Y,M,D,lon=78.1828,lat=26.2183):
+    j=_swe.julday(Y,M,D,0.0)-5.5/24
+    def ist(jd):
+        y,m,d,h=_swe.revjul(jd);t=_dtm.datetime(y,m,d)+_dtm.timedelta(hours=h+5.5);return t
+    sr_=_swe.rise_trans(j,0,_swe.CALC_RISE,(lon,lat,213),1013.25,15)[1][0]
+    out=[]
+    for f in(_swe.CALC_RISE,_swe.CALC_SET):
+        t=ist(_swe.rise_trans(sr_,1,f,(lon,lat,213),1013.25,15)[1][0])+_dtm.timedelta(seconds=30)
+        out.append((t.hour,t.minute,t.day!=D))
+    return out
+(_mr,_ms)=_moon(Y,M,D)
+def _ft(x):
+    h,m,nx=x;ap='रात' if h<5 or h>=20 else ('सुबह' if h<12 else ('दोपहर' if h<16 else 'शाम'))
+    return '%02d:%02d'%(h,m),ap+(' (अगली)' if nx else '')
+_a,_b=_ft(_mr);_c2,_d2=_ft(_ms)
+sun_html='<div class="sunrow"><div><small>सूर्योदय</small><b>%s</b></div><div><small>सूर्यास्त</small><b>%s</b></div><div><small>दिनमान</small><b>%s</b></div><div><small>रात्रिमान</small><b>%s</b></div></div><div class="sunrow mo2"><div><small>चंद्रोदय · %s</small><b>%s</b></div><div><small>चंद्रास्त · %s</small><b>%s</b></div></div>'%(sr,ss,dinmaan,ratri,_b,_a,_d2,_c2)
+EX=json.load(open('extra.json',encoding='utf-8'))
+H=lambda m:'%02d:%02d'%(m//60%24,m%60)
+snap=[]
+for k in (tithi,nak,yog,kar):
+    mm=re.match(r'(\d+):(\d+)(\s*\(\+1\))?',k['s']);snap.append((int(mm[1])+(24 if mm[3] else 0))*60+int(mm[2]))
+def sn(m):
+    for x in snap:
+        if abs(x-m)<=6: return x
+    return m
+_ash=[(a,b,k) for k,v in ash.items() if k in('राहुकाल','गुलिक','यमगंड') for a,b in [trange(v)]]
+def mins(t):return int(t[:2])*60+int(t[3:])
+MU_SHOW=[('विवाह','विवाह'),('सगाई / वाग्दान','सगाई / वाग्दान'),('गृह-प्रवेश','गृह-प्रवेश'),('सोना-चाँदी / आभूषण ख़रीद','सोना-चाँदी / आभूषण ख़रीद'),('वाहन ख़रीद','वाहन ख़रीद'),('दुकान / कार्यालय उद्घाटन','दुकान / कार्यालय उद्घाटन'),('नामकरण','नामकरण'),('अन्नप्राशन','अन्नप्राशन'),('मुंडन (चूड़ाकर्म)','मुंडन (चूड़ाकर्म)'),('कर्णवेध','कर्णवेध'),('उपनयन (जनेऊ)','उपनयन (जनेऊ)'),('भूमि-पूजन / शिलान्यास','भूमि-पूजन / शिलान्यास'),('देव-प्रतिष्ठा / मूर्ति स्थापना','देव-प्रतिष्ठा / मूर्ति स्थापना')]
+mu_rows='';nol=[]
+for key,label in MU_SHOW:
+    e=EX['mu'][key];ws=[(sn(a),sn(b)) for a,b in e['w'] if b-a>=15]
+    if ws:
+        txt='';nt=''
+        for a,b in ws:
+            txt+='<b>%s – %s बजे</b> '%(H(a),H(b))
+            for x0,x1,kn in _ash:
+                A,B=mins(x0),mins(x1)
+                if A<b and B>a and A>a: nt+='%s से %s काल'%(H(A),kn)
+                elif A<=a and B>a and B<b: nt+='%s तक %s'%(H(B),kn)
+        mu_rows+='<tr><td class="l">✔ %s</td><td>%s</td><td class="gm">%s</td></tr>'%(label,txt,nt or '—')
+    else: nol.append(label.split(' /')[0].split(' (')[0])
+MU_OTHER=', '.join(nol)
+# जन्म: चंद्र नक्षत्र-चरण तालिका
+NAKH=EX['NAKH'];RAS=EX['RASHI']
+SYL={8:['डी','डू','डे','डो'],9:['मा','मी','मू','मे']}
+SYL.update({0:['चू','चे','चो','ला'],1:['ली','लू','ले','लो'],2:['अ','ई','उ','ए'],3:['ओ','वा','वी','वू'],4:['वे','वो','का','की'],5:['कू','घ','ङ','छ'],6:['के','को','हा','ही'],7:['हू','हे','हो','डा'],10:['मो','टा','टी','टू'],11:['टे','टो','पा','पी'],12:['पू','ष','ण','ठ'],13:['पे','पो','रा','री'],14:['रू','रे','रो','ता'],15:['ती','तू','ते','तो'],16:['ना','नी','नू','ने'],17:['नो','या','यी','यू'],18:['ये','यो','भा','भी'],19:['भू','धा','फा','ढा'],20:['भे','भो','जा','जी'],21:['खी','खू','खे','खो'],22:['गा','गी','गू','गे'],23:['गो','सा','सी','सू'],24:['से','सो','दा','दी'],25:['दू','थ','झ','ञ'],26:['दे','दो','चा','ची']})
+GN=lambda n:'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][n],EX['NADI'][n],EX['YONI'][n])
+brow='';_pb=0
+for x in EX['ms']:
+    n,pd=x['n'],x['pd'];a,b=x['a'],x['b']
+    a=_pb
+    b=sn(b) if b<1435 else 1440
+    _pb=b
+    mo_=EX['MOOL'].get(str(n))
+    if mo_: tx=mo_[pd] if isinstance(mo_[pd],str) and mo_[pd] else ''
+    else: tx=''
+    gm=('गंडमूल — '+tx) if mo_ and tx else ('गंडमूल (इस चरण में विशेष दोष नहीं माना)' if mo_ else 'गंडमूल नहीं')
+    syl=SYL.get(n,[''])[pd-1] if n in SYL else ''
+    brow+='<tr><td>%s–%s</td><td>%s · <b>%s %d</b></td><td class="sy">%s</td><td class="gm%s">%s</td></tr>'%(H(a),H(b) if b<1440 else '24:00',RAS[x['r']],NAKH[n],pd,syl,'' if mo_ else ' n',gm.replace('गंडमूल — ','').replace('(इस चरण में विशेष दोष नहीं माना)','दोष नहीं').replace('धन-हानि/अधिक खर्च','धन-हानि').replace('माता को कष्ट-संकेत','माता को कष्ट').replace('पिता को कष्ट-संकेत','पिता को कष्ट'))
+def paya(h):
+    for L,nm in (([1,6,11],'स्वर्ण'),([2,5,9],'रजत'),([3,7,10],'ताम्र'),([4,8,12],'लौह')):
+        if h in L:return nm
+PCOL={'स्वर्ण':'#c58a00','रजत':'#6b7a89','ताम्र':'#b4561f','लौह':'#3b3b44'}
+rows_l=[]
+for x in EX['ls']:
+    a,b=x['a'],x['b'];pn=paya(x['h'])
+    rows_l.append('<tr><td>%s–%s</td><td class="l2">%s</td><td><u style="background:%s">%s</u></td></tr>'%(H(a),H(b) if b<1440 else '24:00',RAS[x['l']],PCOL[pn],pn))
+half=(len(rows_l)+1)//2
+hdr='<tr><th>समय</th><th>लग्न</th><th>पाया</th></tr>'
+lrow='<table class="bt">%s%s</table>'%(hdr,''.join(rows_l))
+bst='';bst2='';_pb2=0
+for x in EX['ms']:
+    n,pd=x['n'],x['pd'];a_=_pb2;b_=sn(x['b']) if x['b']<1435 else 1440;_pb2=b_
+    mo_=EX['MOOL'].get(str(n));tx=(mo_[pd] if mo_ and isinstance(mo_[pd],str) else '')
+    tx=tx.replace('धन-हानि/अधिक खर्च','धन-हानि').replace('माता को कष्ट-संकेत','माता को कष्ट').replace('पिता को कष्ट-संकेत','पिता को कष्ट')
+    fl=('गंडमूल: '+tx) if tx else ('गंडमूल · दोष नहीं' if mo_ else '')
+    syl=SYL.get(n,[''])[pd-1]
+    bst+='<div class="sc2"><small>%s–%s</small><b>%s · %s %d</b><i>%s</i></div>'%(H(a_),H(b_) if b_<1440 else '24:00',RAS[x['r']],NAKH[n],pd,syl)
+    bst2+='<div class="br"><small>%s–%s</small><b>%s · %s %d</b><i>%s</i></div>'%(H(a_),H(b_) if b_<1440 else '24:00',RAS[x['r']],NAKH[n],pd,syl)
+pst='';pst2=''
+for x in EX['ls']:
+    pn=paya(x['h']);pst+='<div class="sc3"><small>%s</small><b>%s</b><u style="background:%s">%s</u></div>'%(H(x['a']),RAS[x['l']],PCOL[pn],pn)
+    pst2+='<div class="pc"><small>%s</small><b>%s</b><u style="background:%s">%s</u></div>'%(H(x['a']),RAS[x['l']],PCOL[pn],pn)
+GR=[('☉','सूर्य',g['सूर्य']),('☽','चंद्र',moon_line),('♂','मंगल',g['मंगल']),('☿','बुध',g['बुध']),('♃','गुरु',g['गुरु']),('♀','शुक्र',g['शुक्र']),('♄','शनि',g['शनि']),('☊','राहु',g['राहु']),('☋','केतु',g['केतु']),('♇','प्लूटो',g['प्लूटो']),('♆','नेपच्यून',g['नेपच्यून']),('⛢','हर्षल',g['हर्षल'])]
+RA=['मेष','वृष','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुंभ','मीन']
+import math
+cx=cy=100;wheel=''
+for i,r in enumerate(RA):
+    a0=math.radians(i*30-90);a1=math.radians((i+1)*30-90);R=96;r0=52
+    pts=[(cx+R*math.cos(a0),cy+R*math.sin(a0)),(cx+R*math.cos(a1),cy+R*math.sin(a1)),(cx+r0*math.cos(a1),cy+r0*math.sin(a1)),(cx+r0*math.cos(a0),cy+r0*math.sin(a0))]
+    col='#fff3cf' if i%2==0 else '#f6d98a'
+    wheel+='<path d="M%.1f %.1f A%d %d 0 0 1 %.1f %.1f L%.1f %.1f A%d %d 0 0 0 %.1f %.1f Z" fill="%s" stroke="#8a1c2f" stroke-width="1.2"/>'%(pts[0][0],pts[0][1],R,R,pts[1][0],pts[1][1],pts[2][0],pts[2][1],r0,r0,pts[3][0],pts[3][1],col)
+    am=math.radians(i*30+15-90);tx=cx+74*math.cos(am);ty=cy+74*math.sin(am)
+    wheel+='<text x="%.1f" y="%.1f" font-size="11" font-weight="700" fill="#7a1a2c" text-anchor="middle" dominant-baseline="middle">%s</text>'%(tx,ty,r)
+wheel+='<circle cx="100" cy="100" r="50" fill="#ffd978" stroke="#8a1c2f" stroke-width="2"/><circle cx="100" cy="100" r="30" fill="#e8892b"/><text x="100" y="101" font-size="34" fill="#fff6d8" text-anchor="middle" dominant-baseline="middle">☉</text>'
+svgw='<svg viewBox="0 0 200 200" width="250" height="250">%s</svg>'%wheel
+PHAL={'चर':'यात्रा व चल कार्य','लाभ':'धन-लाभ, व्यापार','अमृत':'सर्वकार्य सिद्ध','शुभ':'मांगलिक कार्य'}
+cho=''.join('<div class="cc"><b>%s</b><span>%s से<br>%s तक</span><em>%s</em></div>'%(x['n'],x['a'],x['b'],PHAL.get(x['n'],'')) for x in good)
+yoglist=''.join('<div class="yg"><b>%s</b><span>%s</span></div>'%(a,b.replace('सूर्योदय से ','सूर्योदय से ').replace('(अगले दिन)','(अगले दिन)')) for a,b in d['yg'])
+def row(ic,k,v): return '<div class="r"><i>%s</i><b>%s</b><span>%s</span></div>'%(ic,k,v)
+inf=''.join([row('⬠','पंचक',rows['पंचक'].replace('आज नहीं है','आज पंचक नहीं है।')),row('✋','भद्रा',bh_txt),row('🔥','अग्निवास','आज '+rows['अग्निवास'].replace('पर','में')+' रहेगा।' if 'आकाश' in rows['अग्निवास'] else rows['अग्निवास']),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','आज ')+' है।'),row('🪔','कल्याणक',rows['कल्याणक'])])
+yogs_gm=[a for a,b in d['yg']]
+ganda=row('◎','गंडमूल','दिन-रात है।') if len(d['yg'])>=2 else ''
+LORD={'सोमवार':'चंद्र','मंगलवार':'मंगल','बुधवार':'बुध','गुरुवार':'गुरु','शुक्रवार':'शुक्र','शनिवार':'शनि','रविवार':'सूर्य'}
+_av=[];_wn=''
+for key,label in MU_SHOW:
+    e=EX['mu'][key];ws=[(sn(a),sn(b)) for a,b in e['w'] if b-a>=15]
+    if ws:
+        _av.append(label.split(' /')[0]);_wn=H(ws[0][0])+'–'+H(ws[0][1])
+        for x0,x1,kn in _ash:
+            A,B=mins(x0),mins(x1)
+            if A<ws[0][1] and B>ws[0][0] and A>ws[0][0]: _nt=' ('+H(A)+' से '+kn+')'
+MUH=(' व '.join(_av)+' '+_wn+''+'; अन्य नहीं।') if _av else 'आज कोई मुहूर्त नहीं।'
+import subprocess as _sp,json as _j
+_tdp=_sp.run([sys.executable,HERE+'/td.py',str(Y),str(M),str(D)],capture_output=True,text=True).stdout
+_td=_j.loads(_tdp)
+import re as _r
+_c=_td['cells'];_h=_td['html2']
+_mn=_r.search(r'font-weight:700">([^<]+)</span>',_h).group(1)
+_ts=_r.findall(r'<b>([^<]+)</b> — ([^<]+)',_h)
+_jt=_mn+' · '+_ts[0][0].split()[-1]+' '+_ts[0][1].replace('सूर्योदय से ','').replace(' तक','')+' तक'
+_pp=(_c[3].split('🌿')[1].split('🌸')[0].replace(_td.get('parv',''),'').strip() if '🌿' in _c[3] else '')
+parv=_td.get('parv','') or ''
+PARVT_=parv
+HIND=''
+_w=_mn.split();_t0=_ts[0][0];_nxt=_ts[1][0] if len(_ts)>1 else ''
+_ends=_ts[0][1].replace('सूर्योदय से ','').strip()
+_kal=[x.strip() for x in _td.get('kal','').split(';') if x.strip()]
+_ptxt=_td.get('parv','')
+_tn=_t0.split()[-1]
+if _pp:
+    _nm='संयम, हरी सब्ज़ी का त्याग, सामायिक व स्वाध्याय'
+    if ('अष्टमी' in _pp or 'चतुर्दशी' in _pp): _nm='प्रोषधोपवास/एकासना यथाशक्ति · '+_nm
+else: _nm='देव-दर्शन, पूजन व स्वाध्याय'
+if _kal: _nm='जिनेन्द्र पूजन-अभिषेक, यथाशक्ति व्रत/दान · '+_nm
+_why=''
+if _kal:
+    _why='<div class="jk"><b>🌸 आज कल्याणक :</b> '+' &nbsp;|&nbsp; '.join(_kal)+'<br><span>क्यों : परंपरा में यह कल्याणक '+_w[0]+' '+_t0+' को माना जाता है (दिगंबर परंपरा, उदया तिथि)</span></div>'
+else:
+    _why='<div class="jk jk0"><b>🌸 कल्याणक :</b> आज किसी तीर्थंकर का कल्याणक नहीं है</div>'
+BAN='<div class="jwrap"><div class="jb"><div class="jl">🪔<br>जैन तिथि<br>दर्पण</div><div class="jm"><b>%s %s (%s)</b><span>सूर्योदय से %s%s</span></div><div class="jr">%s%s</div></div>%s<div class="jn"><b>📿 आज का नियम :</b> %s</div></div>'%(_w[0],_t0,_w[2] if len(_w)>2 else '',_ends,(' · फिर '+_nxt) if _nxt else '','<em>🌿 पंच-पर्व तिथि · हरी तिथि</em>' if _pp else '',('<em class="pq">🪔 '+PARVT_+'</em>' if PARVT_ and PARVT_!='आज कोई नहीं है।' else '')+('<em class="pq">🔱 हिंदू पर्व : '+HIND+'</em>' if HIND else ''),_why,_nm)
+PARVT=PARVT_
+inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🗓','माह/पक्ष',_mn.split()[0]+' · '+d['pk'].replace(' पक्ष','')),row('⬠','पंचक','आज नहीं है।'),row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','')+' है।'),row('💍','मुहूर्त',MUH)])
+def fv(name,v,s,nx):
+    return '<div class="f"><b>%s :</b><span>%s %s बजे तक%s</span></div>'%(name,v,tm({'s':s}) if False else s,(', फिर '+nx) if nx else '')
+five_html=''.join([
+ '<div class="f"><b>तिथि :</b><span>%s %s बजे तक, फिर %s</span></div>'%(tithi['v'],tm(tithi),t_next),
+ '<div class="f"><b>नक्षत्र :</b><span>%s %s बजे तक, फिर %s</span></div>'%(nak['v'],tm(nak),n_next),
+])
+yk_html=''.join(['<div class="f"><b>योग :</b><span>%s %s बजे तक, फिर %s</span></div>'%(yog['v'],tm(yog),y_next),
+ '<div class="f"><b>करण :</b><span>%s %s बजे तक, फिर %s</span></div>'%(kar['v'],tm(kar),k_next)])
+import re as _re
+_mt=_re.search(r'(\d\d:\d\d)',moon_line);_mr=[x for x in RAS if x in moon_line]
+grah_html=''.join('<div class="gc"><small>%s %s</small><b>%s</b>%s</div>'%(ic,n,('/'.join(_mr[:1]) if n=='चंद्र' else v),('<em>%s से %s</em>'%(_mt.group(1),_mr[1]) if n=='चंद्र' and _mt and len(_mr)>1 else '')) for ic,n,v in GR)
+HTML='''<!doctype html><html lang="hi"><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Serif+Devanagari:wght@700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;font-family:'Noto Sans Devanagari',sans-serif;color:#4a1020;background:#fbf0d4}
+.page{width:1080px;height:%PH%px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 30%,#fff8e0,#f8e6b6)}
+.hdr{height:215px;position:relative;display:flex;border-bottom:5px solid #b8862b;background:#6a0f22}
+.lg{width:210px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7d1228,#4f0816)}
+.lg img{width:176px;height:176px;border-radius:34px;background:radial-gradient(circle at 50% 35%,#fffefa 0%,#fff6dd 70%,#f7e2a8 100%);border:4px solid #e6bb55;box-shadow:0 0 0 4px #7d1228,0 0 0 7px #c9972b,0 6px 14px #00000055;padding:12px;object-fit:contain;box-sizing:border-box}
+.tt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#8a1630,#5a0b1b);border-left:4px solid #e6bb55;border-right:4px solid #e6bb55;text-align:center;padding:0 10px}
+.tt .n{font-family:'Noto Serif Devanagari',serif;font-size:54px;font-weight:800;color:#ffe08a;line-height:1.15;text-shadow:0 3px 0 #3a0610}
+.tt .s{font-size:27px;color:#fff;font-weight:600;margin-top:6px}
+.tt .s2{margin-top:8px;font-size:28px;color:#ffd978;font-weight:700;border:2px solid #e6bb55;border-radius:30px;padding:2px 26px;background:#4a0914}
+.sc{width:300px;position:relative;background:linear-gradient(#ffd37a 0%,#ff9b52 45%,#d9507a 75%,#5b2a6e 100%);overflow:hidden}
+.sun{position:absolute;left:100px;top:96px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,#fffbe6 30%,#ffe27a 60%,rgba(255,226,122,0) 72%)}
+.hill{position:absolute;left:0;right:0;bottom:50px;height:48px;background:#3b1a4d;clip-path:polygon(0 100%,0 55%,18% 30%,34% 55%,52% 20%,70% 52%,86% 28%,100% 50%,100% 100%)}
+.wat{position:absolute;left:0;right:0;bottom:0;height:56px;background:repeating-linear-gradient(#e9718f 0 6px,#c24b78 6px 12px)}
+.bird{position:absolute;color:#4a1020;font-size:22px}
+.row1{display:flex;gap:14px;padding:16px 22px 0;align-items:stretch}
+.sam{width:262px;border:3px solid #c99a3a;border-radius:20px;background:#fff7e0;text-align:center;padding:10px 6px;font-size:25px;font-weight:800;color:#7a1a2c;line-height:1.4;display:flex;flex-direction:column;justify-content:center}
+.mid{flex:1;text-align:center}
+.date{white-space:nowrap;background:linear-gradient(#8a1630,#5a0b1b);color:#ffe08a;font-size:33px;font-weight:800;border-radius:16px;border:3px solid #e6bb55;padding:6px 10px}
+.wish{white-space:nowrap;margin-top:14px;font-size:31px;font-weight:800;color:#b3261e}
+.ayn{width:262px;display:flex;flex-direction:column;justify-content:center;border:3px solid #c99a3a;border-radius:20px;background:#fff7e0;padding:10px 12px;font-size:24px;font-weight:700;color:#4a1020;line-height:1.5}
+.cols{display:flex;gap:14px;padding:16px 22px 0}
+.box{border:3px solid #c99a3a;border-radius:18px;background:#fffaf0;overflow:hidden}
+.box h2{background:linear-gradient(#8a1630,#5a0b1b);color:#ffe08a;font-size:29px;font-weight:800;text-align:center;padding:5px 6px}
+.c1{width:372px}.c2{width:330px}.c3{flex:1}
+.f{padding:8px 12px;border-bottom:1.5px dotted #d9b968;font-size:24px;line-height:1.3;display:flex;gap:8px}
+.f b{color:#8a1630;font-weight:800;white-space:nowrap}
+.f span{font-weight:700;color:#3a1520}
+.yg{padding:7px 12px;border-bottom:1.5px dotted #d9b968;font-size:24px;line-height:1.3}
+.yg b{display:block;color:#8a1630;font-weight:800;font-size:27px}
+.yg span{font-weight:700;color:#3a1520;font-size:23px}
+.r{display:flex;gap:8px;align-items:baseline;padding:4px 10px;border-bottom:1.5px dotted #d9b968;font-size:21px;line-height:1.3}
+.r i{font-style:normal;width:30px;text-align:center;flex:none}
+.r b{color:#8a1630;font-weight:800;white-space:nowrap}.r span{font-weight:700;color:#3a1520}
+.row3{display:flex;gap:12px;padding:14px 22px 0}
+.mini{border:3px solid #c99a3a;border-radius:18px;background:#fffaf0;text-align:center;overflow:hidden}
+.mini h3{background:linear-gradient(#8a1630,#5a0b1b);color:#ffe08a;font-size:27px;font-weight:800;padding:4px}
+.mini p{font-size:28px;font-weight:800;color:#3a1520;padding:8px 6px;line-height:1.3}
+.ch{flex:1;border:3px solid #c99a3a;border-radius:18px;background:#fffaf0;overflow:hidden}
+.ch h3{background:linear-gradient(#8a1630,#5a0b1b);color:#ffe08a;font-size:27px;font-weight:800;text-align:center;padding:4px}
+.ccs{display:flex}.cc{flex:1;text-align:center;border-left:2px solid #d9b968}.cc:first-child{border:0}
+.cc b{display:block;background:#fbe7ae;color:#7a1a2c;font-size:26px;font-weight:800;padding:3px}
+.cc span{display:block;font-size:19px;font-weight:700;padding:6px 2px;line-height:1.25;color:#3a1520}
+.gr{display:flex;gap:16px;padding:14px 22px 0}
+.gt{flex:1;border:3px solid #c99a3a;border-radius:18px;background:#fffaf0;overflow:hidden}
+.gt h2{background:linear-gradient(#8a1630,#5a0b1b);color:#ffe08a;font-size:29px;font-weight:800;text-align:center;padding:5px}
+.gg{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:12px;padding:6px 14px}
+.g{display:flex;align-items:baseline;gap:8px;font-size:22px;padding:4px 0;border-bottom:1.5px dotted #e2c985;line-height:1.25}
+.g i{font-style:normal;width:30px;text-align:center;color:#c0611b;flex:none}.g b{color:#8a1630;font-weight:800;min-width:70px}.g span{font-weight:700;color:#3a1520}
+.wh{width:270px;display:flex;align-items:center;justify-content:center}
+.r2{display:flex;gap:14px;padding:14px 22px 0}
+.bx{flex:1;border:3px solid #c99a3a;border-radius:18px;background:#fffaf0;overflow:hidden}
+.bx h3{font-size:28px;font-weight:800;text-align:center;padding:5px;color:#ffe08a}
+.bx.gdh h3{background:linear-gradient(#2f6b2a,#1d4a1a)}.bx.bdh h3{background:linear-gradient(#a3202f,#6a0f22)}
+.tr{display:flex;justify-content:space-between;gap:8px;padding:9px 14px;border-bottom:1.5px dotted #d9b968;font-size:24px}
+.tr b{font-weight:800;color:#8a1630}.tr span{font-weight:800;color:#3a1520}
+.sunrow{display:flex;border-bottom:2px solid #d9b968;background:#fff3cf}
+.sunrow div{flex:1;text-align:center;padding:8px 2px;border-left:2px solid #e2c985}.sunrow div:first-child{border:0}
+.sunrow small{display:block;font-size:18px;font-weight:700;color:#a0651b}.sunrow b{white-space:nowrap;font-size:21px;font-weight:800;color:#7a1a2c}
+.chn{margin:14px 22px 0;border:3px solid #c99a3a;border-radius:18px;background:#fffaf0;overflow:hidden}
+.chn h3{background:linear-gradient(#8a1630,#5a0b1b);color:#ffe08a;font-size:27px;font-weight:800;text-align:center;padding:4px}
+.ncs{display:flex}.nc{flex:1;text-align:center;border-left:2px solid #fffaf0;padding:6px 1px}.nc:first-child{border:0}
+.nc b{display:block;font-size:24px;font-weight:800}.nc span{display:block;font-size:18px;font-weight:700;line-height:1.25}
+.nc.gd{background:#f6e29a;color:#5a3a00}.nc.bd{background:#7a1a2c;color:#fff}.nc.nt{background:#e9d5a1;color:#3a1520}
+.leg{font-size:20px;text-align:center;padding:4px;color:#7a1a2c;font-weight:700}
+.ft{position:absolute;left:0;right:0;bottom:0;height:128px;background:linear-gradient(#6a0f22,#4a0914);border-top:5px solid #b8862b;display:flex;align-items:center;justify-content:space-between;padding:0 34px;color:#fff}
+.ft .a{font-size:30px;font-weight:800;color:#ffe08a;line-height:1.35}.ft .a small{display:block;font-size:24px;color:#fff;font-weight:600}
+.ft .b{text-align:right;font-size:30px;font-weight:800;line-height:1.4;color:#ffe08a}.ft .b small{display:block;font-size:24px;color:#fff;font-weight:600}
+
+.sec{margin:14px 22px 0;border:3px solid #c99a3a;border-radius:18px;background:#fffaf0;overflow:hidden}
+.sec h3{background:linear-gradient(#8a1630,#5a0b1b);color:#ffe08a;font-size:27px;font-weight:800;text-align:center;padding:5px}
+.sec .nt{font-size:20px;font-weight:700;color:#7a1a2c;text-align:center;padding:6px 10px;background:#fff3cf}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;padding:6px 14px}
+.mu{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 2px;border-bottom:1.5px dotted #e2c985;font-size:23px}
+.mu span{font-weight:800;color:#3a1520}.mu em{font-style:normal;font-weight:800;font-size:22px;text-align:right}.mu small{font-size:18px;font-weight:700;color:#a3202f;display:block}
+.mu.ok span{color:#1d5a1a}.mu.ok em{color:#1d5a1a}.mu.no span,.mu.no em{color:#8c7a6b;font-weight:700}
+.bt{width:100%;border-collapse:collapse;font-size:21px}.bt th{background:#fbe7ae;color:#7a1a2c;font-weight:800;padding:6px 4px;border:1.5px solid #e2c985}
+.bt td{padding:6px 6px;border:1.5px solid #e2c985;font-weight:700;color:#3a1520;vertical-align:middle;text-align:center}
+.bt td small{display:block;font-size:16px;font-weight:600;color:#7a5a3a}.bt .sy{font-size:30px;font-weight:800;color:#8a1630}
+.bt .gm{color:#a3202f;font-size:19px}.bt td.l{text-align:left;color:#1d5a1a;font-weight:800;white-space:nowrap}.bt .gm.n{color:#1d5a1a}
+.lg2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;padding:6px 14px 8px}
+.lt{display:flex;gap:0}.lt table{flex:1}.bt .l2{color:#8a1630;font-weight:800}.bt u{text-decoration:none;color:#fff;font-weight:800;font-size:18px;border-radius:12px;padding:1px 12px;white-space:nowrap}
+.lp{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1.5px dotted #e2c985;font-size:21px}
+.lp span{font-weight:700;color:#3a1520;width:150px}.lp b{font-weight:800;color:#8a1630;width:78px}
+.lp u{text-decoration:none;color:#fff;font-weight:800;font-size:18px;border-radius:12px;padding:1px 10px}
+.two{display:flex;gap:0;align-items:stretch;margin:14px 22px 0}.two .sec{margin:0;flex:1}.two .sec:first-child{flex:1.35;margin-right:14px}.two .bt{font-size:20px}.two .bt td{padding:5px 4px}.two .bt .gm{font-size:17px}.two .sy{font-size:28px}.two .nt{font-size:18px}.two .sec h3{font-size:24px}
+.two .sec{display:flex;flex-direction:column}.two .sec .bt{flex:1 1 auto}.two .sec .nt:last-child{margin-top:auto}.two .bt td{padding:3px 3px;font-size:19px}.two .bt th{padding:4px 3px;font-size:19px}.two .bt u{font-size:16px;padding:0 10px}.two .bt .gm{font-size:17px;white-space:nowrap}.two .sec h3{font-size:23px;padding:3px}.two .sy{font-size:24px}.two .nt{font-size:17px;padding:4px 6px}.two .sec .bt{flex:0 0 auto}.two .sec .nt:last-child{margin-top:0}
+.two .sec:first-child .bt{flex:1 1 auto}.two .sec:first-child .bt td{font-size:21px}.two .sec:first-child .bt .gm{font-size:18px}.two .sec:first-child .bt .sy{font-size:30px}
+.two .sec:first-child{margin-right:0}.two .sec:first-child .bt td{font-size:23px;padding:7px 6px}.two .sec:first-child .bt th{font-size:21px}.two .sec:first-child .bt .gm{font-size:21px}.two .sec:first-child .bt .sy{font-size:34px}.two .sec h3{font-size:26px}.two .nt{font-size:20px}
+.strip{display:flex}.sc2{flex:1;text-align:center;border-left:2px solid #e2c985;padding:6px 3px}.sc2:first-child{border:0}.sc2 small{display:block;font-size:19px;font-weight:700;color:#7a5a3a}.sc2 b{display:block;font-size:20px;font-weight:800;color:#3a1520;line-height:1.25}.sc2 i{display:block;font-style:normal;font-size:30px;font-weight:800;color:#8a1630}.sc2 em{display:block;font-style:normal;font-size:17px;font-weight:700;color:#a3202f;line-height:1.2}\n.sc3{flex:1;text-align:center;border-left:2px solid #e2c985;padding:5px 0;min-width:0}.sc3:first-child{border:0}.sc3 small{display:block;font-size:19px;font-weight:700;color:#7a5a3a}.sc3 b{display:block;font-size:19px;font-weight:800;color:#8a1630;padding:2px 0}.sc3 u{text-decoration:none;display:inline-block;color:#fff;font-size:17px;font-weight:800;border-radius:10px;padding:1px 5px}\n.sc4{flex:1;text-align:center;border-left:2px solid #e2c985;padding:8px 2px}.sc4:first-child{border:0}.sc4 b{display:block;font-size:21px;font-weight:800;color:#8a1630}.sc4 span{display:block;font-size:19px;font-weight:800;color:#2a1a1a;margin-top:2px}
+.r2 .bx{flex:1}
+.dn{display:flex;gap:12px;padding:14px 22px 0}.dn .ch{flex:5}.dn .chn{flex:8;margin:0}.dn h3{font-size:24px!important}.dn .cc b{font-size:22px}.dn .cc span{font-size:17px;padding:5px 1px}.dn .nc b{font-size:21px}.dn .nc span{font-size:17.5px}.dn .leg{font-size:18px}
+.gc{flex:1;text-align:center;border-left:2px solid #e2c985;padding:6px 0;min-width:0}.gc:first-child{border:0}.gc small{display:block;font-size:17px;font-weight:700;color:#7a5a3a}.gc b{display:block;font-size:21px;font-weight:800;color:#8a1630;margin-top:2px}.gc em{display:block;font-style:normal;font-size:15px;font-weight:700;color:#3a1520}
+.ms{white-space:nowrap;margin-top:8px;font-size:21px;font-weight:800;color:#7a1a2c;line-height:1.35}.wish{margin-top:10px!important}
+.pv{flex:1;display:flex;align-items:stretch}.pv h3{width:300px;display:flex;align-items:center;justify-content:center;font-size:26px}.pv p{flex:1;font-size:27px;color:#b3261e;display:flex;align-items:center;justify-content:center;padding:8px}
+.mo2{border-top:1.5px solid #e2c985!important}.mo2 small{font-size:15px}.dn .cc em{display:block;font-style:normal;font-size:14px;font-weight:800;color:#8a1630;line-height:1.2;padding:4px 3px 6px;background:#fff6dc;border-top:1px dashed #d9b968}
+.dn .chn{display:flex;flex-direction:column}.dn .ncs{flex:1;display:flex;align-items:stretch}.dn .nc{display:flex;flex-direction:column;justify-content:center}
+.r2{gap:12px}.r2 .sc4 b{font-size:19px}.r2 .sc4 span{font-size:17px}
+.jwrap{margin:14px 22px 0;border:3px solid #c9972b;border-radius:16px;background:linear-gradient(90deg,#fff3cf,#ffe39a);overflow:hidden}.jb{display:flex;align-items:center}.jk,.jn{padding:7px 20px;font-size:22px;font-weight:700;color:#3a1a10;border-top:2px solid #e2c985;line-height:1.4}.jk b{color:#1a4f8a}.jk span{font-size:19px;font-weight:700;color:#5a3a20}.jk0{font-size:20px;color:#6a5030}.jk0 b{color:#6a5030}.jn b{color:#7a0f24}.jn small{font-size:17px;color:#7a5a3a;font-weight:700}.jl{background:linear-gradient(180deg,#8a1630,#5e0e20);color:#ffe9a8;font-weight:800;font-size:23px;line-height:1.3;text-align:center;padding:12px 20px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}.jm{flex:1;padding:8px 22px}.jm b{display:block;font-size:35px;color:#7a0f24;line-height:1.25}.jm span{display:block;font-size:23px;font-weight:700;color:#4a2a10;margin-top:2px}.jr{padding:8px 18px;text-align:right}.jr em{display:block;font-style:normal;font-size:21px;font-weight:800;color:#1f5e1f;line-height:1.5}.jr em.pq{color:#a3202f}
+.t2{display:flex;gap:12px;margin:14px 22px 0}.t2 .sec{margin:0}.t2 .sL{flex:0 0 440px;display:flex;flex-direction:column}.t2 .sR{flex:1}.t2 h3{font-size:24px}.bw{flex:1;display:flex;flex-direction:column}.br{flex:1;display:flex;align-items:center;gap:8px;padding:4px 10px;border-top:1.5px dotted #d9b968}.br:first-child{border:0}.br small{width:132px;font-size:17px;font-weight:700;color:#7a5a3a;line-height:1.2}.br b{flex:1;font-size:19px;font-weight:800;color:#3a1520;line-height:1.2}.br i{font-style:normal;font-size:34px;font-weight:800;color:#8a1630;width:48px;text-align:center}.pg{display:grid;grid-template-columns:repeat(5,1fr)}.pc{text-align:center;padding:6px 0;border-left:2px solid #e2c985;border-top:2px solid #e2c985;min-width:0}.pc:nth-child(5n+1){border-left:0}.pc:nth-child(-n+5){border-top:0}.pc small{display:block;font-size:18px;font-weight:700;color:#7a5a3a}.pc b{display:block;font-size:20px;font-weight:800;color:#8a1630;padding:1px 0 3px}.pc u{text-decoration:none;display:inline-block;color:#fff;font-size:16px;font-weight:800;border-radius:10px;padding:1px 8px}
+.pn{border-left:2px solid #e2c985;border-top:2px solid #e2c985;background:#fff3cf;padding:6px 8px;font-size:16px;font-weight:700;color:#7a1a2c;line-height:1.4;display:flex;align-items:center;justify-content:center;text-align:center}
+.jwrap{border:4px solid #b8860b!important;background:linear-gradient(90deg,#fff6d6,#ffd873)!important;box-shadow:0 0 0 3px #fff3c4,0 6px 18px rgba(138,22,48,.35)}.jl{font-size:27px!important;padding:14px 26px!important;box-shadow:inset -4px 0 8px rgba(0,0,0,.25)}.jm b{font-size:43px!important}.jm span{font-size:26px!important;color:#3a1a10!important}.jr em{font-size:23px!important;background:#e6f4dc;border:2px solid #4a9a3a;border-radius:20px;padding:2px 14px;display:inline-block!important;margin:2px 0}.jk,.jn{font-size:24px!important;background:rgba(255,255,255,.45)}</style></head><body><div class="page">
+<div class="hdr"><div class="lg"><img src="%LOGO%"></div>
+<div class="tt"><div class="n">वरहिया जैन पंचांग</div><div class="s">संपूर्ण तिथि, पर्व, मुहूर्त</div><div class="s2">दैनिक पंचांग · %CITY%</div></div>
+<div class="sc"><svg viewBox="0 0 300 215" width="300" height="215" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a1a3a"/><stop offset=".38" stop-color="#d9534f"/><stop offset=".68" stop-color="#ff9e4a"/><stop offset="1" stop-color="#ffe08a"/></linearGradient><radialGradient id="sn" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffdf0"/><stop offset=".6" stop-color="#ffe9a0"/><stop offset="1" stop-color="#ffc94d"/></radialGradient><radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffd36a" stop-opacity="0"/></radialGradient><clipPath id="cp"><rect x="0" y="0" width="300" height="165"/></clipPath></defs><rect width="300" height="215" fill="url(#sk)"/><g clip-path="url(#cp)"><circle cx="150" cy="140" r="105" fill="url(#gl)"/><g stroke="#ffe9a0" stroke-opacity=".38" stroke-width="5"><line x1="150" y1="150" x2="406.1" y2="104.9"/><line x1="150" y1="150" x2="383.7" y2="36.0"/><line x1="150" y1="150" x2="343.2" y2="-24.0"/><line x1="150" y1="150" x2="287.8" y2="-70.5"/><line x1="150" y1="150" x2="221.7" y2="-99.9"/><line x1="150" y1="150" x2="150.0" y2="-110.0"/><line x1="150" y1="150" x2="78.3" y2="-99.9"/><line x1="150" y1="150" x2="12.2" y2="-70.5"/><line x1="150" y1="150" x2="-43.2" y2="-24.0"/><line x1="150" y1="150" x2="-83.7" y2="36.0"/><line x1="150" y1="150" x2="-106.1" y2="104.9"/></g><circle cx="150" cy="140" r="47" fill="url(#sn)"/></g><path d="M0 165 L0 150 Q40 128 78 150 Q108 134 140 152 Q176 126 214 150 Q250 132 300 150 L300 215 L0 215Z" fill="#5c1f45"/><path d="M0 182 Q50 162 100 180 Q160 160 220 182 Q265 168 300 178 L300 215 L0 215Z" fill="#3e1233"/><path d="M0 200 H300 V215 H0Z" fill="#2c0b24"/><g fill="none" stroke="#4a1020" stroke-width="2.4" stroke-linecap="round"><path d="M28 40 q6 -7 12 0 q6 -7 12 0"/><path d="M70 22 q5 -6 10 0 q5 -6 10 0"/><path d="M226 48 q6 -7 12 0 q6 -7 12 0"/></g></svg></div></div>
+<div class="row1"><div class="sam">श्री विक्रमसंवत् - %VS%<br>शाके - %SH%<br>श्री वीरनिर्वाण संवत् - %VN%</div>
+<div class="mid"><div class="date">दिनांक : %DS%</div><div class="wish">|| आप का दिन मंगलमय हो ||</div><div class="ms">🙏 मंगल स्मरण : णमो अरिहंताणं · सिद्धाणं<br>आयरियाणं · उवज्झायाणं · लोए सव्वसाहूणं</div></div>
+<div class="ayn">☀ सूर्य : %AY%<br>❄ ऋतु : %RT%</div></div>
+%BAN%
+<div class="gr"><div class="gt"><h2>सूर्योदय समय ग्रह राशि विचार</h2><div class="strip gs">%GRAH%</div></div></div>
+<div class="cols">
+<div class="box c1"><h2 style="font-size:26px;white-space:nowrap">आज की तिथि व नक्षत्र</h2>%SUN%%FIVE%</div>
+<div class="box c2" style="display:flex;flex-direction:column"><h2 style="font-size:26px;white-space:nowrap">आज के योग व करण</h2>%YOGS%</div>
+<div class="box c3"><h2>अन्य महत्वपूर्ण जानकारी</h2>%INF%</div></div>
+
+<div class="r2"><div class="bx gdh"><h3>✦ शुभ समय ✦</h3><div class="strip">%SHUBH%</div></div>
+<div class="bx bdh"><h3>⚠ अशुभ समय ⚠</h3><div class="strip">%AS%</div></div></div>
+<div class="dn"><div class="ch"><h3>दिन के शुभ चौघड़िया</h3><div class="ccs">%CHO%</div></div><div class="chn"><h3>रात्रि के चौघड़िया (सूर्यास्त से सूर्योदय)</h3><div class="ncs">%NCH%</div></div></div>
+<div class="t2"><div class="sec sL"><h3>👶 आज जन्मे बालक</h3><div class="bw">%BROWS%</div></div><div class="sec sR"><h3>🪙 लग्न व पाया (समय से शुरू)</h3><div class="pg">%PGRID%</div></div></div>
+<div class="ft"><div class="a">वरहिया हेल्प डेस्क<small>हर पल आपके साथ</small></div><div class="b">tinyurl.com/varahiya-jyotish-darshan<small>कुंडली · मिलान · मुहूर्त · वास्तु · जैन संस्कार</small></div></div>
+</div></body></html>'''
+parv=rows['कल्याणक'] if 'कोई' not in rows['कल्याणक'] else 'आज कोई नहीं है।'
+import datetime as _d3
+_TN={'प्रतिपदा':1,'द्वितीया':2,'तृतीया':3,'चतुर्थी':4,'पंचमी':5,'षष्ठी':6,'सप्तमी':7,'अष्टमी':8,'नवमी':9,'दशमी':10,'एकादशी':11,'द्वादशी':12,'त्रयोदशी':13,'चतुर्दशी':14,'पूर्णिमा':15,'अमावस्या':15}
+_SID={1:(('शुक्रवार',),(1,6,11),'नंदा'),2:None}
+_SIDW={'Tuesday':((3,8,13),'जया','मंगलवार'),'Wednesday':((2,7,12),'भद्रा','बुधवार'),'Thursday':((5,10,15),'पूर्णा','गुरुवार'),'Friday':((1,6,11),'नंदा','शुक्रवार'),'Saturday':((4,9,14),'रिक्ता','शनिवार')}
+_wk=_d3.date(Y,M,D).strftime('%A')
+_sid=''
+if _wk in _SIDW:
+    _nums,_cn,_hw=_SIDW[_wk]
+    _w0=_TN.get(_t0.split()[-1]);_w1=_TN.get(_nxt.split()[-1]) if _nxt else None
+    _txt=[]
+    if _w0 in _nums: _txt.append('सूर्योदय से '+_ends+' · '+_hw+' + '+_cn+' तिथि ('+_t0.split()[-1]+')')
+    if _w1 in _nums and len(_ts)>1: _txt.append(_ts[1][1].replace(' से ',' से ',1).strip()+' · '+_hw+' + '+_cn+' तिथि ('+_nxt.split()[-1]+')')
+    if _txt: _sid='<div class="yg"><b>सिद्धि योग</b><span>'+'<br>'.join(_txt)+'</span></div>'
+yoglist=_sid+yoglist+yk_html
+PH=2055+(35 if _kal else 0)+(30 if len(_kal)>=3 else 0)
+_n=len(EX['ls']);_em=(-_n)%5
+pst2+='<div class="pn" style="grid-column:span %d">चंद्र भाव (लग्न से)<br>1/6/11 स्वर्ण · 2/5/9 रजत<br>3/7/10 ताम्र · 4/8/12 लौह</div>'%(_em if _em>=2 else 5)
+rep={'%BROWS%':bst2,'%PGRID%':pst2,'%PH%':str(PH),'%BAN%':BAN,'%BSTRIP%':bst,'%PSTRIP%':pst,'%GN8%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][8],EX['NADI'][8],EX['YONI'][8]),'%GN9%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][9],EX['NADI'][9],EX['YONI'][9]),'%MU%':mu_rows,'%MUO%':MU_OTHER,'%BROW%':brow,'%LROW%':lrow,'%SUN%':sun_html,'%SHUBH%':sh_html,'%AS%':as_html,'%DALL%':dch_all,'%NCH%':nch,'%LOGO%':LOGO,'%CITY%':'ग्वालियर','%VS%':str(VS),'%SH%':str(SH),'%VN%':str(VN),'%DS%':ds,'%AY%':rows['अयन'].replace(' · ',', '),'%RT%':rows['ऋतु'],'%FIVE%':five_html,'%YOGS%':yoglist,'%INF%':inf,'%RK0%':rk[0],'%RK1%':rk[1],'%AB0%':ab[0],'%AB1%':ab[1],'%PARV%':PARVT,'%CHO%':cho,'%GRAH%':grah_html,'%WHEEL%':svgw}
+for k,v in rep.items(): HTML=HTML.replace(k,v)
+open('poster.html','w',encoding='utf-8').write(HTML)
+with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':1080,'height':3200});pg.goto(pathlib.Path(HERE+'/poster.html').as_uri());pg.wait_for_timeout(2055)
+    HH=pg.evaluate("()=>{const g=document.querySelector('.ft').previousElementSibling.getBoundingClientRect().bottom+window.scrollY;const H=Math.ceil(g+26+128);document.querySelector('.page').style.height=H+'px';return H}")
+    pg.screenshot(path=HERE+'/poster.png',clip={'x':0,'y':0,'width':1080,'height':HH})
+print('ok')

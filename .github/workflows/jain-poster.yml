@@ -1,0 +1,29 @@
+name: jain-poster
+on:
+  schedule:
+    - cron: '55 22 * * *'   # रोज़ सुबह लगभग 4:25 (भारतीय समय)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-posters
+  cancel-in-progress: false
+jobs:
+  poster:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-core fonts-noto-ui-core
+      - run: pip install playwright pyswisseph pillow && python -m playwright install --with-deps chromium
+      - run: python jainposter/run.py
+      - name: commit
+        run: |
+          git config user.name "daily-posters"
+          git config user.email "actions@users.noreply.github.com"
+          git add daily/gwalior/jain_panchang.png
+          git diff --cached --quiet || git commit -m "jain poster $(TZ=Asia/Kolkata date +%F)"
+          git pull --rebase origin main
+          git push
