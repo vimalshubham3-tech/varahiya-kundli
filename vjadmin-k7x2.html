@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>मास्टर एडमिन</title><meta name="theme-color" content="#6b1c28">
+<style>
+body{margin:0;background:#fbf0d4;font-family:"Noto Sans Devanagari","Nirmala UI",sans-serif;color:#3a1a1f}
+header{background:#6b1c28;color:#ffd978;padding:12px 14px;font-weight:700;font-size:18px}
+main{max-width:560px;margin:auto;padding:10px}
+.c{background:#fff;border:1px solid #d9c38a;border-radius:12px;padding:10px;margin:10px 0}
+h3{margin:0 0 8px;color:#6b1c28;font-size:16px}
+button,a.d{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:8px;padding:9px 12px;margin:3px;background:#ffd978;color:#5d0d1c;text-decoration:none;display:inline-block}
+button.g{background:#2e7d32;color:#fff}button.r{background:#c62828;color:#fff}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:9px;border:1px solid #c9a15a;border-radius:8px;margin:4px 0}
+img{width:100%;border-radius:8px}
+.u{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eee;padding:6px 0}.u b{flex:1;font-size:16px}
+.sw{min-width:92px}.m{font-size:13px;color:#6b4a1d;margin-top:6px;white-space:pre-wrap}
+#lock{max-width:420px;margin:60px auto}
+</style></head><body>
+<div id="lock" class="c" style="display:none"><h3 id="lt">🔐 पासवर्ड</h3><input id="pw" type="password" placeholder="पासवर्ड"><button class="g" id="lg">खोलें</button><div class="m" id="lm"></div></div>
+<div id="app" style="display:none">
+<header>🛠️ मास्टर एडमिन — वरहिया पंचांग</header><main>
+
+<div class="c"><h3>🖼️ आज का जैन पोस्टर</h3><img id="p" alt="">
+<div><button class="g" id="wa">WhatsApp पर भेजें</button><a class="d" id="dl" download="jain_panchang.png">डाउनलोड</a><button id="ins" class="g" style="display:none">📲 ऐप इंस्टॉल</button></div>
+<div><a class="d" href="./?v=live" target="_blank">🔆 लाइव पंचांग खोलें</a><a class="d" href="aaj.html" target="_blank">आज का पोस्टर पेज</a><button id="gen">🔄 पोस्टर अभी नया बनाएँ</button></div>
+<div class="m" id="pm"></div></div>
+
+<div class="c"><h3>👥 उपयोगकर्ता चालू / बंद</h3>
+<div class="m">मोबाइल नंबर जोड़ें। "बंद" वाले नंबर के लिए ऐप रुक जाएगा, "चालू" करते ही फिर खुलेगा।</div>
+<input id="nn" inputmode="numeric" placeholder="10 अंक का मोबाइल नंबर"><button class="r" id="add">+ बंद सूची में जोड़ें</button>
+<div id="ul"></div>
+<label style="font-size:13px">रोक के समय दिखने वाला संदेश (खाली = सामान्य)</label><textarea id="msg" rows="2"></textarea>
+<button class="g" id="sv">💾 सहेजें (सबके लिए लागू)</button><div class="m" id="sm"></div></div>
+
+<div class="c"><h3>⚙️ सेटिंग</h3>
+<div class="m">सहेजने के लिए GitHub टोकन चाहिए (एक बार डालें, सिर्फ़ इसी फ़ोन में रहेगा)।</div>
+<input id="tk" type="password" placeholder="GitHub टोकन (github_pat_...)"><button id="tks">टोकन रखें</button>
+<button id="np">पासवर्ड बदलें</button><button id="lo">बाहर निकलें</button></div>
+</main></div>
+
+<script>
+var REPO='vimalshubham3-tech/varahiya-kundli',$=function(i){return document.getElementById(i)},LS=localStorage;
+function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('vj|'+s)).then(function(b){return[].map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
+function boot(){var h=LS.getItem('vjadm_h');if(sessionStorage.getItem('vjadm_ok')==='1'&&h){open_();return}
+ $('lock').style.display='block';$('lt').textContent=h?'🔐 पासवर्ड डालें':'🔐 नया पासवर्ड बनाएँ (पहली बार)';
+ $('lg').onclick=function(){var v=$('pw').value;if(v.length<4){$('lm').textContent='कम से कम 4 अक्षर।';return}
+  sha(v).then(function(x){if(!h){LS.setItem('vjadm_h',x);sessionStorage.setItem('vjadm_ok','1');open_()}else if(x===h){sessionStorage.setItem('vjadm_ok','1');open_()}else $('lm').textContent='गलत पासवर्ड।'})}}
+$('np')&&0;
+function open_(){$('lock').style.display='none';$('app').style.display='block';LS.setItem('vj_admin','1');init()}
+$('lo').onclick=function(){sessionStorage.removeItem('vjadm_ok');location.reload()};
+$('np').onclick=function(){LS.removeItem('vjadm_h');sessionStorage.removeItem('vjadm_ok');location.reload()};
+
+var n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),z=function(x){return('0'+x).slice(-2)};
+var base='daily/common/',u=base+'jain_panchang_'+n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate())+'.png';
+function init(){var p=$('p');p.onerror=function(){p.onerror=null;u=base+'jain_panchang.png';p.src=u+'?t='+Date.now();$('dl').href=u};p.src=u+'?t='+Date.now();$('dl').href=u;
+ $('wa').onclick=function(){fetch(u,{cache:'no-store'}).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'jain_panchang.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('pm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+ loadBL()}
+var ev=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;$('ins').style.display='inline-block'});
+$('ins').onclick=function(){if(ev){ev.prompt();ev=null}};
+
+var BL={numbers:[],msg:'',contact:'99770 04518'},SHA=null;
+function tok(){return LS.getItem('vjadm_t')||''}
+$('tks').onclick=function(){var v=$('tk').value.trim();if(v){LS.setItem('vjadm_t',v);$('tk').value='';$('sm').textContent='टोकन रख लिया।'}};
+function gh(path,opt){opt=opt||{};opt.headers=Object.assign({Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json'},opt.headers||{});return fetch('https://api.github.com/repos/'+REPO+path,opt)}
+function loadBL(){fetch('blocked.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){BL=j;BL.numbers=j.numbers||[];$('msg').value=j.msg||'';draw()}).catch(function(){draw()})}
+function draw(){var h='';if(!BL.numbers.length)h='<div class="m">अभी कोई बंद नहीं है — सब चालू हैं।</div>';
+ BL.numbers.forEach(function(x,i){h+='<div class="u"><b>'+x+'</b><span style="color:#c62828">बंद</span><button class="g sw" data-i="'+i+'">चालू करें</button></div>'});$('ul').innerHTML=h;
+ [].forEach.call($('ul').querySelectorAll('button'),function(b){b.onclick=function(){BL.numbers.splice(+b.dataset.i,1);draw();$('sm').textContent='बदलाव हुआ — "सहेजें" दबाएँ।'}})}
+$('add').onclick=function(){var v=$('nn').value.replace(/\D/g,'').slice(-10);if(v.length!==10){$('sm').textContent='10 अंक का नंबर डालें।';return}
+ if(BL.numbers.indexOf(v)<0)BL.numbers.push(v);$('nn').value='';draw();$('sm').textContent='जुड़ गया — "सहेजें" दबाएँ।'};
+$('sv').onclick=function(){if(!tok()){$('sm').textContent='पहले नीचे सेटिंग में GitHub टोकन रखें।';return}
+ $('sm').textContent='सहेज रहा हूँ…';
+ gh('/contents/blocked.json').then(function(r){return r.json()}).then(function(f){
+  var body={numbers:BL.numbers,msg:$('msg').value.trim(),contact:BL.contact||'99770 04518'};
+  var b64=btoa(unescape(encodeURIComponent(JSON.stringify(body))));
+  return gh('/contents/blocked.json',{method:'PUT',body:JSON.stringify({message:'admin: update block list',content:b64,sha:f.sha,branch:'main'})})})
+ .then(function(r){$('sm').textContent=r.ok?'✅ सहेज लिया। 1–2 मिनट में सबके फ़ोन पर लागू।':'❌ नहीं हुआ (टोकन/अनुमति जाँचें) — कोड '+r.status}).catch(function(){$('sm').textContent='❌ नेटवर्क समस्या।'})};
+$('gen').onclick=function(){if(!tok()){$('pm').textContent='पहले सेटिंग में GitHub टोकन रखें।';return}
+ gh('/actions/workflows/jain-poster.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})}).then(function(r){$('pm').textContent=r.status===204?'✅ नया पोस्टर बनना शुरू। 3–4 मिनट बाद पेज फिर खोलें।':'❌ नहीं हुआ — कोड '+r.status})};
+boot();
+</script></body></html>
