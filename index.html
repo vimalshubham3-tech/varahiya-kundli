@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="496">
+<meta name="vj-ver" content="497">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -1384,6 +1384,11 @@ function curChog(lat,lon){
   if(!x){const p=new Date(Date.UTC(y,mo-1,dd-1));x=find(p.getUTCFullYear(),p.getUTCMonth()+1,p.getUTCDate(),h+24);base=-24;}
   return x?{n:x.n,a:x.a+base,b:x.b+base,h}:null;
 }
+function cbSegs(lat,lon,ymd){const out=[];for(let k=-1;k<=1;k++){const dt=new Date(Date.UTC(ymd[0],ymd[1]-1,ymd[2]+k)),c=choghadiya(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate(),lat,lon,5.5);c.day.concat(c.night).forEach(x=>out.push({n:x.n,a:+x.a+24*k,b:+x.b+24*k}));}out.sort((p,q)=>p.a-q.a);return out;}
+function cbInfo(sg,h){let i=sg.findIndex(x=>h>=x.a&&h<x.b);if(i<0){h+=24;i=sg.findIndex(x=>h>=x.a&&h<x.b);}return i<0?null:{c:sg[i],n:sg[i+1]||null};}
+const CB_LB={'अमृत':'सर्वोत्तम','शुभ':'उत्तम','लाभ':'उन्नति','चर':'सामान्य','काल':'हानि','रोग':'चिंता','उद्वेग':'अशुभ'};
+function cbBg(n){const g=CHD_GOOD[n];return g===1?'#6b8e23':g?'#b8860b':'#c62828';}
+function cbNextHTML(n){if(!n)return '';return '<span style="opacity:.9">➡️ अगला चौघड़िया:</span> <b>'+n.n+' - '+(CB_LB[n.n]||'')+(CHD_GOOD[n.n]===1?' ✓':CHD_GOOD[n.n]?'':' ✗')+'</b> · '+hmS(n.a)+' – '+hmS(n.b);}
 function chBanner(d){
   const t=new Date(Date.now()+5.5*3600000);
   if(d.ymd[0]!==t.getUTCFullYear()||d.ymd[1]!==t.getUTCMonth()+1||d.ymd[2]!==t.getUTCDate())return '';
@@ -1395,9 +1400,12 @@ function chBanner(d){
    if(ab)L.push('<b>अभिजित:</b> '+hmS(ab[0])+' – '+hmS(ab[1])+(hh>=ab[1]?' (बीत गया)':''));
    if(nxt)L.push('<b>अगला शुभ चौघड़िया:</b> '+nxt.n+' '+hmS(nxt.a)+' – '+hmS(nxt.b));
    sm='<div style="background:#fff7de;border:1px solid #d9c38a;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px;line-height:1.7"><div style="font-weight:700;color:#6b1c28;margin-bottom:2px">आज का सार</div>'+L.join('<br>')+'</div>';}catch(e){}
-  return sm+'<div class="vjcb" data-e="'+c.b+'" style="display:flex;border-radius:10px;overflow:hidden;margin:6px 0;border:1px solid #d9c38a"><div style="flex:1;background:#fff0c2;padding:8px;text-align:center"><div style="font-size:20px;font-weight:700;color:#6b5a00">'+hmS(c.a)+' – '+hmS(c.b)+'</div><div style="font-size:18px;color:#444">⏳ <span class="vjcc">--:--:--</span> शेष</div></div><div style="flex:1;background:'+bg+';color:#fff;padding:8px;text-align:center"><div style="font-size:12px;opacity:.9">वर्तमान चौघड़िया</div><div style="font-size:20px;font-weight:700">'+c.n+' - '+lb+(g===1?' ✓':g?'':' ✗')+'</div></div></div>';
+  let sg=[],nx=null;try{sg=cbSegs(d.ymd[3],d.ymd[4],d.ymd);const inf=cbInfo(sg,c.h);nx=inf&&inf.n;}catch(e){}
+  return sm+'<div class="vjcw" data-s=\''+JSON.stringify(sg.map(x=>[x.n,+x.a.toFixed(4),+x.b.toFixed(4)]))+'\'><div class="vjcb" data-e="'+c.b+'" style="display:flex;border-radius:10px 10px 0 0;overflow:hidden;margin:6px 0 0;border:1px solid #d9c38a"><div style="flex:1;background:#fff0c2;padding:8px;text-align:center"><div class="vjct" style="font-size:20px;font-weight:700;color:#6b5a00">'+hmS(c.a)+' – '+hmS(c.b)+'</div><div style="font-size:18px;color:#444">⏳ <span class="vjcc">--:--:--</span> शेष</div></div><div class="vjcl" style="flex:1;background:'+bg+';color:#fff;padding:8px;text-align:center"><div style="font-size:12px;opacity:.9">वर्तमान चौघड़िया</div><div class="vjcm" style="font-size:20px;font-weight:700">'+c.n+' - '+lb+(g===1?' ✓':g?'':' ✗')+'</div></div></div><div class="vjnx" style="background:'+(nx?cbBg(nx.n):'#999')+';color:#fff;padding:7px 10px;text-align:center;font-size:15px;border-radius:0 0 10px 10px;margin:0 0 6px">'+cbNextHTML(nx)+'</div></div>';
 }
-if(!window.__vjcbT)window.__vjcbT=setInterval(()=>{document.querySelectorAll('.vjcb').forEach(el=>{const t=new Date(Date.now()+5.5*3600000),h=t.getUTCHours()+t.getUTCMinutes()/60+t.getUTCSeconds()/3600;let r=+el.dataset.e-h;if(r<0)r+=24;if(r>12||r<=0){return;}const S=Math.round(r*3600),f=n=>String(n).padStart(2,'0');el.querySelector('.vjcc').textContent=f(Math.floor(S/3600))+':'+f(Math.floor(S%3600/60))+':'+f(S%60);});},1000);
+if(!window.__vjcbT)window.__vjcbT=setInterval(()=>{document.querySelectorAll('.vjcb').forEach(el=>{const t=new Date(Date.now()+5.5*3600000),h=t.getUTCHours()+t.getUTCMinutes()/60+t.getUTCSeconds()/3600;
+  try{const w=el.parentNode;if(w&&w.dataset&&w.dataset.s){const sg=JSON.parse(w.dataset.s).map(x=>({n:x[0],a:x[1],b:x[2]})),inf=cbInfo(sg,h);if(inf&&Math.abs(inf.c.b-(+el.dataset.e))>0.0005){el.dataset.e=inf.c.b;el.querySelector('.vjct').textContent=hmS(inf.c.a)+' – '+hmS(inf.c.b);const g=CHD_GOOD[inf.c.n];el.querySelector('.vjcl').style.background=cbBg(inf.c.n);el.querySelector('.vjcm').textContent=inf.c.n+' - '+(CB_LB[inf.c.n]||'')+(g===1?' ✓':g?'':' ✗');const nxe=w.querySelector('.vjnx');if(nxe){nxe.innerHTML=cbNextHTML(inf.n);nxe.style.background=inf.n?cbBg(inf.n.n):'#999';}}}}catch(e){}
+  let r=+el.dataset.e-h;if(r<0)r+=24;if(r>12||r<=0){return;}const S=Math.round(r*3600),f=n=>String(n).padStart(2,'0');el.querySelector('.vjcc').textContent=f(Math.floor(S/3600))+':'+f(Math.floor(S%3600/60))+':'+f(S%60);});},1000);
 function panchangHTML(d,title,showPl){
   const pc=d.pc;
   let h='<div class="res-card"><h2 class="kh">'+esc(title)+'</h2>'+(()=>{try{return chBanner(d);}catch(e){return '';}})()+'<div class="tw"><table><tbody>'
