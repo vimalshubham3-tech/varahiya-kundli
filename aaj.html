@@ -1,12 +1,21 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>आज का जैन पंचांग – वरहिया</title><meta name="theme-color" content="#7E1810">
-<style>body{margin:0;background:#fbf0d4;font-family:sans-serif;text-align:center}img{width:100%;max-width:560px;display:block;margin:0 auto}.b{position:sticky;bottom:0;background:#7E1810;padding:10px}button,a.d{font-size:18px;font-weight:700;border:0;border-radius:10px;padding:12px 20px;margin:4px;background:#ffd978;color:#5d0d1c;text-decoration:none;display:inline-block}</style></head>
-<body><img id="p" alt="आज का जैन पंचांग"><div class="b"><button id="s">WhatsApp पर भेजें</button><a class="d" id="d" download="jain_panchang.png">डाउनलोड</a><a class="d" href="https://vimalshubham3-tech.github.io/varahiya-kundli/" style="background:#fff;color:#7E1810">🔴 लाइव पंचांग खोलें</a></div>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>आज का जैन पंचांग – वरहिया</title><meta name="theme-color" content="#7E1810">
+<style>body{margin:0;background:#fbf0d4;font-family:sans-serif;text-align:center}img{width:100%;max-width:560px;display:block;margin:0 auto}.b{position:sticky;bottom:0;background:#7E1810;padding:10px}button,a.d{font-size:18px;font-weight:700;border:0;border-radius:10px;padding:12px 20px;margin:4px;background:#ffd978;color:#5d0d1c;text-decoration:none;display:inline-block}#i{display:none}.h{display:none;background:#fff8e0;color:#5d0d1c;font-size:15px;padding:8px 12px}</style></head>
+<body><img id="p" alt="आज का जैन पंचांग"><div class="h" id="h"></div><div class="b"><button id="i" style="background:#2e7d32;color:#fff">📲 ऐप इंस्टॉल करें</button><button id="s">WhatsApp पर भेजें</button><a class="d" id="d" download="jain_panchang.png">डाउनलोड</a><a class="d" href="https://vimalshubham3-tech.github.io/varahiya-kundli/" style="background:#fff;color:#7E1810">🔴 लाइव पंचांग खोलें</a></div>
 <script>
 var n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),z=function(x){return('0'+x).slice(-2)};
 var base='daily/gwalior/',u=base+'jain_panchang_'+n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate())+'.png',p=document.getElementById('p');
 p.onerror=function(){p.onerror=null;u=base+'jain_panchang.png';p.src=u;document.getElementById('d').href=u};p.src=u;document.getElementById('d').href=u;
 document.getElementById('s').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'jain_panchang.png',{type:'image/png'});
 if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else location.href='https://wa.me/?text='+encodeURIComponent(location.href)})};
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+var ev=null,ib=document.getElementById('i'),hh=document.getElementById('h'),st=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!st){ib.style.display='inline-block';}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e});
+window.addEventListener('appinstalled',function(){ib.style.display='none';hh.style.display='none'});
+ib.onclick=function(){if(ev){ev.prompt();ev=null;return}
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ hh.style.display='block';hh.innerHTML=ios?'iPhone में: नीचे <b>Share</b> दबाएँ → <b>Add to Home Screen</b> चुनें। ऐप इंस्टॉल हो जाएगा।':'ब्राउज़र के ऊपर ⋮ मेन्यू दबाएँ → <b>ऐप इंस्टॉल करें / होम स्क्रीन पर जोड़ें</b> चुनें।'};
 </script></body></html>
