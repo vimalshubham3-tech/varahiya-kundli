@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="489">
+<meta name="vj-ver" content="490">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -7359,6 +7359,7 @@ body.vjhm{overflow:hidden}
 #vjhome .hb button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:6px 12px;font:700 15px inherit;font-family:inherit}
 #vjhome .hg{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:8px 8px 80px}
 #vjhome .hc{display:block;text-align:left;background:#fff3d3;border:0;border-radius:6px;box-shadow:0 2px 5px rgba(120,70,0,.28);padding:7px 8px 8px;font-family:inherit;cursor:pointer;color:#4a3410;min-width:0}
+#vjhome .hg>.hc:first-child{grid-column:1/-1;background:linear-gradient(135deg,#ffe9b5,#ffd978);border:2px solid #c9972b;padding:10px 12px}#vjhome .hg>.hc:first-child .t{font-size:19px}#vjhome .hg>.hc:first-child .t i{font-size:30px}#vjhome .hg>.hc:first-child .d{font-size:13px}
 #vjhome .hc:active{background:#ffe9b5}
 #vjhome .hc .t{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;color:#b3261e;line-height:1.2;margin-bottom:3px}
 #vjhome .hc .t i{font-style:normal;font-size:22px;flex:0 0 auto;line-height:1}
@@ -7372,7 +7373,7 @@ var D=document;
 function L(){return D.documentElement.lang==='en'?1:0;}
 var MAIN=[
 ['📅','जैन पंचांग पोस्टर','Jain Panchang Poster','आज का जैन पंचांग — देखें, WhatsApp पर भेजें व डाउनलोड करें','Today\'s Jain panchang — view, share on WhatsApp & download','POSTER'],
-['🌅','दैनिक पंचांग','Daily Panchang','आज/चुनी तारीख़ का पूरा पंचांग — शुभ-अशुभ समय सहित','Full panchang of any date with auspicious/inauspicious times',['pn_all']],
+['🌅','आज का पंचांग','Today\'s Panchang','आज/चुनी तारीख़ का पूरा पंचांग — शुभ-अशुभ समय सहित','Full panchang of any date with auspicious/inauspicious times',['pn_all']],
 ['📜','मासिक पंचांग','Monthly Panchang','पूरे माह की तिथि, नक्षत्र, योग, करण व विशेष योग','Tithi, nakshatra, yoga, karan & special yogas for the month',['nm_all']],
 ['📆','वार्षिक पंचांग','Annual Panchang','पूरे वर्ष के व्रत, पर्व व कल्याणक','Vrats, festivals & kalyanaks of the whole year',['yr_all']],
 ['🪔','जैन तिथि दर्पण','Jain Tithi Darpan','जैन पर्व, तीर्थंकर पंच कल्याणक, आचार्य दर्पण','Jain parvs, Tirthankar Panch Kalyanak, Acharya Darpan',['td_all']],
@@ -10110,7 +10111,7 @@ all();setTimeout(all,500);setTimeout(all,1500);
 </script>
 <script id="vj398js">
 /* v398: मेनू-कार्ड क्रम — तिथि दर्पण, दैनिक, मासिक, वार्षिक, मुहूर्त, पोस्टर... */
-(function(){try{var D=document,ORD=[['जैन पंचांग पोस्टर','Jain Panchang Poster'],['जैन तिथि दर्पण','Jain Tithi Darpan'],['दैनिक पंचांग','Daily Panchang'],['मासिक पंचांग','Monthly Panchang'],['वार्षिक पंचांग','Annual Panchang'],['दैनिक मुहूर्त','Daily Muhurta'],'.vjdpc','.vjposc','.vjvkc','.vjtac','.vjpjc'].concat([["दैनिक राशिफल", "Daily Rashifal"], ["राशि-स्वभाव (12 राशियाँ)", "Rashi Nature (12 signs)"], ["मासिक · वार्षिक · संपूर्ण फल", "Monthly · Yearly · Full Forecast"], ["राशिफल — लग्न से", "Rashifal by Lagna"], ["कुंडली व फलादेश", "Kundli & Predictions"], ["विवाह व मिलान", "Marriage & Matching"], ["लाल किताब", "Lal Kitab"], ["सामुद्रिक व शकुन", "Samudrik & Shakun"], ["हस्तरेखा", "Palmistry"], ["अंक ज्योतिष", "Numerology"], ["वाहन-सुरक्षा", "Vehicle Safety"], ["फलित ज्योतिष", "Phalit Jyotish"], ["रत्न ज्योतिष", "Ratna Jyotish"], ["स्वास्थ्य ज्योतिष", "Health Astrology"], ["प्रश्न चूड़ामणि", "Prashna Chudamani"], ["स्वर-विज्ञान", "Swar Vigyan"], ["समस्या व उपाय", "Problems & Remedies"], ["भृगु · होरा · सामुद्रिक", "Bhrigu · Hora · Samudrik"], ["व्यक्तित्व विकास", "Personality Growth"], ["जैन ज्योतिष", "Jain Jyotish"], ["वास्तु", "Vastu"], ["वास्तु उपाय", "Vastu Upay"], ["करियर वास्तु", "Career Vastu"], ["वास्तु रंग-सलाह", "Vastu Colour Advice"], ["भक्तामर", "Bhaktamar"], ["णमोकार व जैन संस्कार", "Namokar & Jain Sanskar"], ["पूजन, यंत्र व मंत्र", "Pujan, Yantra & Mantra"], ["स्वाध्याय पुस्तकालय", "Swadhyay Library"], ["सभी टैब की सूची", "All tabs list"]]),busy=false;
+(function(){try{var D=document,ORD=[['आज का पंचांग',"Today's Panchang"],['जैन पंचांग पोस्टर','Jain Panchang Poster'],['जैन तिथि दर्पण','Jain Tithi Darpan'],['मासिक पंचांग','Monthly Panchang'],['वार्षिक पंचांग','Annual Panchang'],['दैनिक मुहूर्त','Daily Muhurta'],'.vjdpc','.vjposc','.vjvkc','.vjtac','.vjpjc'].concat([["दैनिक राशिफल", "Daily Rashifal"], ["राशि-स्वभाव (12 राशियाँ)", "Rashi Nature (12 signs)"], ["मासिक · वार्षिक · संपूर्ण फल", "Monthly · Yearly · Full Forecast"], ["राशिफल — लग्न से", "Rashifal by Lagna"], ["कुंडली व फलादेश", "Kundli & Predictions"], ["विवाह व मिलान", "Marriage & Matching"], ["लाल किताब", "Lal Kitab"], ["सामुद्रिक व शकुन", "Samudrik & Shakun"], ["हस्तरेखा", "Palmistry"], ["अंक ज्योतिष", "Numerology"], ["वाहन-सुरक्षा", "Vehicle Safety"], ["फलित ज्योतिष", "Phalit Jyotish"], ["रत्न ज्योतिष", "Ratna Jyotish"], ["स्वास्थ्य ज्योतिष", "Health Astrology"], ["प्रश्न चूड़ामणि", "Prashna Chudamani"], ["स्वर-विज्ञान", "Swar Vigyan"], ["समस्या व उपाय", "Problems & Remedies"], ["भृगु · होरा · सामुद्रिक", "Bhrigu · Hora · Samudrik"], ["व्यक्तित्व विकास", "Personality Growth"], ["जैन ज्योतिष", "Jain Jyotish"], ["वास्तु", "Vastu"], ["वास्तु उपाय", "Vastu Upay"], ["करियर वास्तु", "Career Vastu"], ["वास्तु रंग-सलाह", "Vastu Colour Advice"], ["भक्तामर", "Bhaktamar"], ["णमोकार व जैन संस्कार", "Namokar & Jain Sanskar"], ["पूजन, यंत्र व मंत्र", "Pujan, Yantra & Mantra"], ["स्वाध्याय पुस्तकालय", "Swadhyay Library"], ["सभी टैब की सूची", "All tabs list"]]),busy=false;
 function nm(c){var sp=c.querySelector('.t span');return sp?sp.textContent.trim():'';}
 function fix(){if(busy)return;var g=D.querySelector('#vjhome .hg');if(!g)return;var ch=[].slice.call(g.children),first=[];
  ORD.forEach(function(o){var f=ch.filter(function(c){return typeof o==='string'?c.matches(o):(nm(c)===o[0]||nm(c)===o[1]);})[0];if(f&&first.indexOf(f)<0)first.push(f);});
