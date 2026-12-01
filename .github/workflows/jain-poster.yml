@@ -23,7 +23,7 @@ jobs:
         run: |
           git config user.name "daily-posters"
           git config user.email "actions@users.noreply.github.com"
-          git add -A daily/gwalior
+          git add -A daily/common
           git diff --cached --quiet || git commit -m "jain poster $(TZ=Asia/Kolkata date +%F)"
           git pull --rebase origin main
           git push
@@ -34,6 +34,6 @@ jobs:
         run: |
           if [ -n "$TG_BOT_TOKEN" ] && [ -n "$TG_CHAT_IDS" ]; then
             for id in $(echo "$TG_CHAT_IDS" | tr ',' ' '); do
-              curl -s -F chat_id="$id" -F photo=@daily/gwalior/jain_panchang.png -F caption="$(cat jainposter/caption.txt)" "https://api.telegram.org/bot$TG_BOT_TOKEN/sendPhoto" | head -c 200; echo
+              curl -s -F chat_id="$id" -F photo=@daily/common/jain_panchang.png -F caption="$(cat jainposter/caption.txt)" "https://api.telegram.org/bot$TG_BOT_TOKEN/sendPhoto" | head -c 200; echo
             done
           fi

@@ -5,7 +5,7 @@
 <body><img id="p" alt="आज का जैन पंचांग"><div class="h" id="h"></div><div class="b"><button id="i" style="background:#2e7d32;color:#fff">📲 ऐप इंस्टॉल करें</button><button id="s">WhatsApp पर भेजें</button><a class="d" id="d" download="jain_panchang.png">डाउनलोड</a><a class="d" href="https://vimalshubham3-tech.github.io/varahiya-kundli/" style="background:#fff;color:#7E1810">🔴 लाइव पंचांग खोलें</a></div>
 <script>
 var n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),z=function(x){return('0'+x).slice(-2)};
-var base='daily/gwalior/',u=base+'jain_panchang_'+n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate())+'.png',p=document.getElementById('p');
+var base='daily/common/',u=base+'jain_panchang_'+n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate())+'.png',p=document.getElementById('p');
 p.onerror=function(){p.onerror=null;u=base+'jain_panchang.png';p.src=u;document.getElementById('d').href=u};p.src=u;document.getElementById('d').href=u;
 document.getElementById('s').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'jain_panchang.png',{type:'image/png'});
 if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else location.href='https://wa.me/?text='+encodeURIComponent(location.href)})};

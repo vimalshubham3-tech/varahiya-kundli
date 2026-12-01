@@ -5,7 +5,7 @@ a=sys.argv[1:4] if len(sys.argv)>3 else [str(ist.year),str(ist.month),str(ist.da
 for f in ('extra.py','gen.py'):
     r=subprocess.run([sys.executable,HERE+'/'+f]+a,capture_output=True,text=True)
     if r.returncode: print(r.stdout[-800:],r.stderr[-1500:]);sys.exit(1)
-out=ROOT+'/daily/gwalior';os.makedirs(out,exist_ok=True)
+out=ROOT+'/daily/common';os.makedirs(out,exist_ok=True)
 shutil.copy(HERE+'/poster.png',out+'/jain_panchang.png')
 d='%04d-%02d-%02d'%tuple(int(x) for x in a)
 shutil.copy(HERE+'/poster.png',out+'/jain_panchang_'+d+'.png')

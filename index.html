@@ -201,7 +201,7 @@ input[type=date],input[type=time]{min-height:48px}
 .about b{color:var(--maroon)}.about p{margin:4px 0}
 @media print{.brand .pbtn,.nmtools,.totop,.lang,.about{display:none!important}.brand{background:#fff;color:#000;border-bottom:2px solid #000}.brand b{color:#000}.brand span{color:#000}#nm_body{font-size:13px}}
 </style>
-<meta name="vj-ver" content="490">
+<meta name="vj-ver" content="491">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
 
@@ -7360,6 +7360,7 @@ body.vjhm{overflow:hidden}
 #vjhome .hg{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:8px 8px 80px}
 #vjhome .hc{display:block;text-align:left;background:#fff3d3;border:0;border-radius:6px;box-shadow:0 2px 5px rgba(120,70,0,.28);padding:7px 8px 8px;font-family:inherit;cursor:pointer;color:#4a3410;min-width:0}
 #vjhome .hg>.hc:first-child{grid-column:1/-1;background:linear-gradient(135deg,#ffe9b5,#ffd978);border:2px solid #c9972b;padding:10px 12px}#vjhome .hg>.hc:first-child .t{font-size:19px}#vjhome .hg>.hc:first-child .t i{font-size:30px}#vjhome .hg>.hc:first-child .d{font-size:13px}
+#vjhome .hc.vjposc{display:none!important}
 #vjhome .hc:active{background:#ffe9b5}
 #vjhome .hc .t{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;color:#b3261e;line-height:1.2;margin-bottom:3px}
 #vjhome .hc .t i{font-style:normal;font-size:22px;flex:0 0 auto;line-height:1}
@@ -7372,7 +7373,6 @@ body.vjhm{overflow:hidden}
 var D=document;
 function L(){return D.documentElement.lang==='en'?1:0;}
 var MAIN=[
-['📅','जैन पंचांग पोस्टर','Jain Panchang Poster','आज का जैन पंचांग — देखें, WhatsApp पर भेजें व डाउनलोड करें','Today\'s Jain panchang — view, share on WhatsApp & download','POSTER'],
 ['🌅','आज का पंचांग','Today\'s Panchang','आज/चुनी तारीख़ का पूरा पंचांग — शुभ-अशुभ समय सहित','Full panchang of any date with auspicious/inauspicious times',['pn_all']],
 ['📜','मासिक पंचांग','Monthly Panchang','पूरे माह की तिथि, नक्षत्र, योग, करण व विशेष योग','Tithi, nakshatra, yoga, karan & special yogas for the month',['nm_all']],
 ['📆','वार्षिक पंचांग','Annual Panchang','पूरे वर्ष के व्रत, पर्व व कल्याणक','Vrats, festivals & kalyanaks of the whole year',['yr_all']],
@@ -7452,7 +7452,7 @@ function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';
   SUB.forEach(function(c){g.appendChild(card(c,function(){openRows(c[5]);}));});}
  else MAIN.forEach(function(c){var a=c[5];g.appendChild(card(c,function(){
   if(a==='SUB')render('sub');else if(a==='RASHI')openRashi();else if(a==='LAGNA'){openRashi();setTimeout(function(){window.vjLagna&&window.vjLagna();},500);}else if(a==='DRAWER'){closeHome();D.body.classList.add('vjdr');}
-  else if(a==='POSTER'){location.href='aaj.html?v='+Date.now();}
+  
   else if(a[0]==='SEC'){goTab(a[1],a[2]);setTimeout(function(){window.vjSec&&window.vjSec(a[2],a[3]);},400);}
   else if(a[0].charAt(0)==='G')goTab(+a[0].slice(1),a[1]);else openBanner(a[0]);}));});
  h.appendChild(g);h.scrollTop=0;}
@@ -9852,7 +9852,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)pull
 (function(){
 var D=document,BASE='https://vimalshubham3-tech.github.io/varahiya-kundli/daily/';
 var TYPES=[['panchang','🗓️ दैनिक पंचांग','c'],['saptah_panchang','📅 अगले 7 दिन का पंचांग','c'],['shubh_muhurat','✅ आज का शुभ मुहूर्त','c'],['panchang_status','📱 पंचांग — स्टेटस (लंबा)','c'],['panchang_chhota','🟧 पंचांग — छोटा कार्ड','c'],['choghadiya','⏱️ चौघड़िया','c'],
- ['rashifal_1','🌟 आज का राशिफल (मेष–कन्या)','m'],['rashifal_2','🌟 आज का राशिफल (तुला–मीन)','m'],['jain_tithi','🪔 जैन तिथि व कल्याणक','m'],['aaj_ki_aadat','💡 आज की आदत व सीख','m'],['vrat_calendar','🪔 आगामी कल्याणक व पर्व','m'],['jain_sutra','📿 आज का जैन सूत्र','m']];
+ ['rashifal_1','🌟 आज का राशिफल (मेष–कन्या)','m'],['rashifal_2','🌟 आज का राशिफल (तुला–मीन)','m'],['jain_tithi','🪔 जैन तिथि व कल्याणक','m'],['aaj_ki_aadat','💡 आज की आदत व सीख','m'],['vrat_calendar','🪔 आगामी कल्याणक व पर्व','m'],['jain_sutra','📿 आज का जैन सूत्र','m'],['jain_panchang','🪔 जैन पंचांग पोस्टर (आज)','x']];
 function LS(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function gwIdx(n){for(var i=0;i<CITIES.length;i++)if(CITIES[i][0]===n)return i;return 0;}
 function pref(){var p=LS('vj_dp_city')||'auto';if(p==='gwalior')return String(gwIdx('ग्वालियर'));if(p==='sumaoli')return String(gwIdx('सुमावली'));return p;}
@@ -9887,7 +9887,7 @@ function dyn(t){return t[2]==='c'&&!city();}
 function refresh(o){[].forEach.call(o.querySelectorAll('.dt'),function(d){var t=TYPES[+d.getAttribute('data-i')],im=d.querySelector('img');if(!dyn(t)){im.removeAttribute('data-k');im.src=url(t);return;}var k=cidx()+'|'+istDay()+'|'+thm()+'|'+(LS('vj_reg_v1')||'').length;if(im.getAttribute('data-k')===k+t[0])return;im.setAttribute('data-k',k+t[0]);im.removeAttribute('src');gen(t).then(function(b){if(im.getAttribute('data-k')===k+t[0])im.src=URL.createObjectURL(b);}).catch(function(){});});
  var n=o.querySelector('#vjdp_n');if(n)n.textContent=(pref()==='auto'?'📍 ऑटो: ':'स्थान: ')+CITIES[cidx()][0]+(pref()==='auto'?' (आपके फ़ोन की लोकेशन के सबसे नज़दीकी शहर के अनुसार)':'');}
 function autoLoc(o){if(pref()!=='auto'||!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(p){try{localStorage.setItem('vj_dp_loc',JSON.stringify([p.coords.latitude,p.coords.longitude]));}catch(e){}if(D.body.contains(o))refresh(o);},function(){},{timeout:9000,maximumAge:3600000});}
-var TEN=['🗓️ Daily Panchang','📅 Next 7 days Panchang','✅ Today\'s Shubh Muhurta','📱 Panchang — Status','🟧 Panchang — small card','⏱️ Choghadiya','🌟 Today\'s Horoscope (Aries–Virgo)','🌟 Today\'s Horoscope (Libra–Pisces)','🪔 Jain Tithi & Kalyanak','💡 Today\'s Habit & Lesson','🪔 Upcoming Kalyanak & Parv','📿 Today\'s Jain Sutra'],NOEN={panchang_status:1,panchang_chhota:1};
+var TEN=['🗓️ Daily Panchang','📅 Next 7 days Panchang','✅ Today\'s Shubh Muhurta','📱 Panchang — Status','🟧 Panchang — small card','⏱️ Choghadiya','🌟 Today\'s Horoscope (Aries–Virgo)','🌟 Today\'s Horoscope (Libra–Pisces)','🪔 Jain Tithi & Kalyanak','💡 Today\'s Habit & Lesson','🪔 Upcoming Kalyanak & Parv','📿 Today\'s Jain Sutra','🪔 Jain Panchang Poster (today)'],NOEN={panchang_status:1,panchang_chhota:1,jain_panchang:1};
 function EN(){return D.documentElement.lang==='en';}
 function lab(i){return EN()?TEN[i]:TYPES[i][1];}
 function url(t){return BASE+(t[2]==='c'?city():'common')+'/'+(EN()&&!NOEN[t[0]]?'en/':'')+t[0]+'.png?d='+new Date(Date.now()+19800000).toISOString().slice(0,10);}
@@ -9900,14 +9900,16 @@ function open(){var old=D.getElementById('vjdp');if(old)old.remove();
  var o=D.createElement('div');o.id='vjdp';
  var E=EN();var h='<div class="dh"><b>'+(E?'🖼️ Today\'s Posters':'🖼️ आज के पोस्टर')+'</b><button type="button" data-x="1">'+(E?'✕ Close':'✕ बंद')+'</button></div>'
   +'<div class="dc"><span>'+(E?'Place:':'स्थान:')+'</span><select id="vjdp_c"><option value="auto">'+(E?'📍 My location (Auto)':'📍 मेरा स्थान (ऑटो)')+'</option>'+CITIES.map(function(c,i){return '<option value="'+i+'">'+(E?c[1]:c[0])+'</option>';}).join('')+'</select></div><div class="dn" id="vjdp_n"></div>'
+  +'<button type="button" data-chitra="1" style="display:block;width:100%;margin:6px 0 10px;padding:10px;border:0;border-radius:10px;background:#7a1428;color:#ffe9a8;font:inherit;font-weight:800;font-size:15px">'+(E?'🖼️ Make Panchang Image (6 colours, 4 sizes)':'🖼️ पंचांग का चित्र बनाएँ (6 रंग, 4 आकार)')+'</button>'
   +'<div class="dn">'+(E?'New ones are made automatically every morning. Tap Share to send straight to WhatsApp. (Internet needed)':'हर सुबह अपने-आप नए बन जाते हैं। शेयर दबाकर सीधे WhatsApp पर भेजें। (इंटरनेट चाहिए)')+'</div>';
- TYPES.forEach(function(t,i){if(E&&NOEN[t[0]])return;h+='<div class="dt" data-i="'+i+'"><h4>'+lab(i)+'</h4><img alt="" src=""><div class="bt"><button type="button" data-s="'+i+'">'+(E?'📤 Share':'📤 शेयर')+'</button><button type="button" data-v="'+i+'">'+(E?'💾 Save':'💾 सेव')+'</button></div></div>';});
+ var OI=[TYPES.length-1];TYPES.forEach(function(t,i){if(i<TYPES.length-1)OI.push(i);});
+ OI.forEach(function(i){var t=TYPES[i];if(E&&NOEN[t[0]]&&t[0]!=='jain_panchang')return;h+='<div class="dt" data-i="'+i+'"><h4>'+lab(i)+'</h4><img alt="" src=""><div class="bt"><button type="button" data-s="'+i+'">'+(E?'📤 Share':'📤 शेयर')+'</button><button type="button" data-v="'+i+'">'+(E?'💾 Save':'💾 सेव')+'</button></div></div>';});
  
  o.innerHTML=h;D.body.appendChild(o);D.getElementById('vjdp_c').value=pref();refresh(o);autoLoc(o);
  o.addEventListener('change',function(e){if(e.target.id!=='vjdp_c')return;try{localStorage.setItem('vj_dp_city',e.target.value);}catch(x){}
   refresh(o);});
  o.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  if(b.hasAttribute('data-x'))o.remove();else if(b.hasAttribute('data-s'))share([TYPES[+b.getAttribute('data-s')]]);else if(b.hasAttribute('data-v'))save(TYPES[+b.getAttribute('data-v')]);else if(b.hasAttribute('data-all'))share(TYPES);});}
+  if(b.hasAttribute('data-x'))o.remove();else if(b.hasAttribute('data-chitra')){o.remove();var q=D.createElement('button');q.setAttribute('data-vjm','poster');D.body.appendChild(q);q.click();q.remove();}else if(b.hasAttribute('data-s'))share([TYPES[+b.getAttribute('data-s')]]);else if(b.hasAttribute('data-v'))save(TYPES[+b.getAttribute('data-v')]);else if(b.hasAttribute('data-all'))share(TYPES);});}
 function add(){var g=D.querySelector('#vjhome .hg');if(!g||g.querySelector('.vjdpc'))return;
  var b=D.createElement('button');b.type='button';b.className='hc vjdpc';b.innerHTML=EN()?'<div class="t"><i>🖼️</i><span>Today\'s Posters</span></div><div class="d">Panchang, Choghadiya, horoscope, Jain tithi & habit — fresh daily, send on WhatsApp</div>':'<div class="t"><i>🖼️</i><span>आज के पोस्टर</span></div><div class="d">पंचांग, चौघड़िया, राशिफल, जैन तिथि व आदत — रोज़ नए, WhatsApp पर भेजें</div>';b.setAttribute('data-l',EN()?'en':'hi');
  b.addEventListener('click',function(){D.body.classList.remove('vjhm');open();});
@@ -10109,9 +10111,19 @@ try{new MutationObserver(all).observe(D.body,{childList:true,subtree:true});new 
 all();setTimeout(all,500);setTimeout(all,1500);
 })();
 </script>
+<script id="vjcov_js">
+/* v491: मेनू-कार्ड दबाने पर बीच की स्क्रीन न दिखे — सीधे चुना हुआ खंड */
+(function(){var D=document;
+function cov(){var c=D.getElementById('vjcov');if(c)return c;c=D.createElement('div');c.id='vjcov';c.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;background:#7E1810;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffd978;font-family:sans-serif;font-weight:700;font-size:17px';c.innerHTML='<img src="icon-192.png" width="72" height="72" alt="" style="border-radius:16px;margin-bottom:10px">खुल रहा है…';D.body.appendChild(c);return c;}
+D.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#vjhome .hc');if(!c||/vjdpc|vjsetc|vjsupc|vjposc/.test(c.className))return;
+ var t0=Date.now(),v=cov(),pn=/आज का पंचांग|Today|मासिक|Monthly|वार्षिक|Annual|दर्पण|Darpan/.test(c.textContent);
+ setTimeout(function(){if(D.body.classList.contains('vjhm')){v.remove();return;}
+  var iv=setInterval(function(){var el=Date.now()-t0;if(el>3000||(el>900&&(!pn||D.querySelector('#pn_res .tw>table,#nm_res table,#yr_res table,#td_res table,#pn_res .panel')))){clearInterval(iv);v.style.transition='opacity .2s';v.style.opacity=0;setTimeout(function(){v.remove();},220);}},100);},80);
+},true);})();
+</script>
 <script id="vj398js">
 /* v398: मेनू-कार्ड क्रम — तिथि दर्पण, दैनिक, मासिक, वार्षिक, मुहूर्त, पोस्टर... */
-(function(){try{var D=document,ORD=[['आज का पंचांग',"Today's Panchang"],['जैन पंचांग पोस्टर','Jain Panchang Poster'],['जैन तिथि दर्पण','Jain Tithi Darpan'],['मासिक पंचांग','Monthly Panchang'],['वार्षिक पंचांग','Annual Panchang'],['दैनिक मुहूर्त','Daily Muhurta'],'.vjdpc','.vjposc','.vjvkc','.vjtac','.vjpjc'].concat([["दैनिक राशिफल", "Daily Rashifal"], ["राशि-स्वभाव (12 राशियाँ)", "Rashi Nature (12 signs)"], ["मासिक · वार्षिक · संपूर्ण फल", "Monthly · Yearly · Full Forecast"], ["राशिफल — लग्न से", "Rashifal by Lagna"], ["कुंडली व फलादेश", "Kundli & Predictions"], ["विवाह व मिलान", "Marriage & Matching"], ["लाल किताब", "Lal Kitab"], ["सामुद्रिक व शकुन", "Samudrik & Shakun"], ["हस्तरेखा", "Palmistry"], ["अंक ज्योतिष", "Numerology"], ["वाहन-सुरक्षा", "Vehicle Safety"], ["फलित ज्योतिष", "Phalit Jyotish"], ["रत्न ज्योतिष", "Ratna Jyotish"], ["स्वास्थ्य ज्योतिष", "Health Astrology"], ["प्रश्न चूड़ामणि", "Prashna Chudamani"], ["स्वर-विज्ञान", "Swar Vigyan"], ["समस्या व उपाय", "Problems & Remedies"], ["भृगु · होरा · सामुद्रिक", "Bhrigu · Hora · Samudrik"], ["व्यक्तित्व विकास", "Personality Growth"], ["जैन ज्योतिष", "Jain Jyotish"], ["वास्तु", "Vastu"], ["वास्तु उपाय", "Vastu Upay"], ["करियर वास्तु", "Career Vastu"], ["वास्तु रंग-सलाह", "Vastu Colour Advice"], ["भक्तामर", "Bhaktamar"], ["णमोकार व जैन संस्कार", "Namokar & Jain Sanskar"], ["पूजन, यंत्र व मंत्र", "Pujan, Yantra & Mantra"], ["स्वाध्याय पुस्तकालय", "Swadhyay Library"], ["सभी टैब की सूची", "All tabs list"]]),busy=false;
+(function(){try{var D=document,ORD=[['आज का पंचांग',"Today's Panchang"],['जैन तिथि दर्पण','Jain Tithi Darpan'],['मासिक पंचांग','Monthly Panchang'],['वार्षिक पंचांग','Annual Panchang'],['दैनिक मुहूर्त','Daily Muhurta'],'.vjdpc','.vjposc','.vjvkc','.vjtac','.vjpjc'].concat([["दैनिक राशिफल", "Daily Rashifal"], ["राशि-स्वभाव (12 राशियाँ)", "Rashi Nature (12 signs)"], ["मासिक · वार्षिक · संपूर्ण फल", "Monthly · Yearly · Full Forecast"], ["राशिफल — लग्न से", "Rashifal by Lagna"], ["कुंडली व फलादेश", "Kundli & Predictions"], ["विवाह व मिलान", "Marriage & Matching"], ["लाल किताब", "Lal Kitab"], ["सामुद्रिक व शकुन", "Samudrik & Shakun"], ["हस्तरेखा", "Palmistry"], ["अंक ज्योतिष", "Numerology"], ["वाहन-सुरक्षा", "Vehicle Safety"], ["फलित ज्योतिष", "Phalit Jyotish"], ["रत्न ज्योतिष", "Ratna Jyotish"], ["स्वास्थ्य ज्योतिष", "Health Astrology"], ["प्रश्न चूड़ामणि", "Prashna Chudamani"], ["स्वर-विज्ञान", "Swar Vigyan"], ["समस्या व उपाय", "Problems & Remedies"], ["भृगु · होरा · सामुद्रिक", "Bhrigu · Hora · Samudrik"], ["व्यक्तित्व विकास", "Personality Growth"], ["जैन ज्योतिष", "Jain Jyotish"], ["वास्तु", "Vastu"], ["वास्तु उपाय", "Vastu Upay"], ["करियर वास्तु", "Career Vastu"], ["वास्तु रंग-सलाह", "Vastu Colour Advice"], ["भक्तामर", "Bhaktamar"], ["णमोकार व जैन संस्कार", "Namokar & Jain Sanskar"], ["पूजन, यंत्र व मंत्र", "Pujan, Yantra & Mantra"], ["स्वाध्याय पुस्तकालय", "Swadhyay Library"], ["सभी टैब की सूची", "All tabs list"]]),busy=false;
 function nm(c){var sp=c.querySelector('.t span');return sp?sp.textContent.trim():'';}
 function fix(){if(busy)return;var g=D.querySelector('#vjhome .hg');if(!g)return;var ch=[].slice.call(g.children),first=[];
  ORD.forEach(function(o){var f=ch.filter(function(c){return typeof o==='string'?c.matches(o):(nm(c)===o[0]||nm(c)===o[1]);})[0];if(f&&first.indexOf(f)<0)first.push(f);});
