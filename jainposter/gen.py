@@ -63,7 +63,7 @@ fx=lambda a,b:'%s बजे से<br>%s बजे तक'%(a,b)
 def rg(x): return x.replace('–',' से ').replace('-',' से ')
 def trange(s):
     a,b=re.split('[–-]',s);return a.strip(),b.strip()
-ab=trange(shubh['अभिजित']);rk=trange(ash['राहुकाल'])
+ab=trange(shubh['अभिजित']) if 'अभिजित' in shubh else ('','');rk=trange(ash['राहुकाल'])
 wd=d['wd'];ds='%02d/%02d/%d, %s'%(D,M,Y,wd)
 def tr(k,dd):
     a,b=trange(dd[k]);return '%s – %s'%(a,b)
