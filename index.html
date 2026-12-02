@@ -9020,16 +9020,18 @@ function add(){
     var def=isToday?String(n.getUTCHours()).padStart(2,'0')+':'+String(n.getUTCMinutes()).padStart(2,'0'):hm(d.sun.rise);
     var w=D.createElement('div');w.className='vjbl';
     w.innerHTML='<h3 class="vjah" id="bl_h">👶 आज जन्मे बालक का भविष्यफल</h3><div class="vjab" id="bl_b"><p class="kmeta">जन्म का समय चुनें — लग्न लगभग हर 2 घंटे में बदलता है, इसलिए सही समय डालें।</p>'
-     +'<label for="bl_t">जन्म समय</label><input id="bl_t" type="time" value="'+def+'"><button class="go" id="bl_go" type="button">भविष्यफल देखें</button><div id="bl_res"></div></div>';
+     +'<label for="bl_d">जन्म तारीख़</label><input id="bl_d" type="date" value="'+v+'"><label for="bl_t">जन्म समय</label><input id="bl_t" type="time" value="'+def+'"><button class="go" id="bl_go" type="button">भविष्यफल देखें</button><div id="bl_res"></div></div>';
     g.appendChild(w);
     D.getElementById('bl_go').addEventListener('click',run);
+    try{var pd=D.getElementById('pn_date'),bd=D.getElementById('bl_d');pd.addEventListener('change',function(){if(pd.value){bd.value=pd.value;var r=D.getElementById('bl_res');if(r)r.innerHTML='';}});}catch(e){}
     D.getElementById('bl_h').addEventListener('click',function(){D.getElementById('bl_h').classList.toggle('open');D.getElementById('bl_b').classList.toggle('open');});
   }catch(e){console.error('v353 bl add',e);}
 }
 function run(){
   var out=D.getElementById('bl_res');
   try{
-    var v=D.getElementById('pn_date').value,tm=D.getElementById('bl_t').value;
+    var bdE=D.getElementById('bl_d'),v=(bdE&&bdE.value)||D.getElementById('pn_date').value,tm=D.getElementById('bl_t').value;
+    if(!v){out.innerHTML='<p class="warn">जन्म तारीख़ डालें।</p>';return;}
     if(!tm){out.innerHTML='<p class="warn">जन्म समय डालें।</p>';return;}
     var c=CITIES[+D.getElementById('pn_place').value],a=v.split('-').map(Number),b=tm.split(':').map(Number);
     var K=buildKundli({y:a[0],mo:a[1],dd:a[2],hh:b[0],mm:b[1],off:5.5,lat:c[2],lon:c[3],name:'',dob:a[2]+'/'+a[1]+'/'+a[0],tm:tm,place:c[0]});
