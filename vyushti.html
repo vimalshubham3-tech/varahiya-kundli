@@ -98,7 +98,7 @@ $('oc').addEventListener('change',setOc);
 ['nm','dt','ag','ms','sn','tt','th'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
 $('ph').addEventListener('change',function(){var f=this.files[0];if(!f){img=null;draw();return}var u=URL.createObjectURL(f),i=new Image();i.onload=function(){img=i;draw()};i.src=u});
 $('wa').onclick=function(){cv.toBlob(function(b){var f=new File([b],'shubhkamna.png',{type:'image/png'});
- if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:'जय जिनेन्द्र 🙏\nवरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन — निःशुल्क, ऑफ़लाइन भी चलता है\nखोलें: https://tinyurl.com/varahiya-jyotish-darshan\n(Play Store से नहीं, लिंक खोलकर "होम स्क्रीन पर जोड़ें" दबाएँ)'});else $('mm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'},'image/png')};
+ if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('mm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'},'image/png')};
 (function(){var n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000);$('dt').value=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)})();
 setOc();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);setTimeout(draw,600);
 </script></body></html>

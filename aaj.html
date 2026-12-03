@@ -8,7 +8,7 @@ var n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),z=function
 var base='daily/common/',u=base+'jain_panchang_'+n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate())+'.png',p=document.getElementById('p');
 p.onerror=function(){p.onerror=null;u=base+'jain_panchang.png';p.src=u;document.getElementById('d').href=u};p.src=u;document.getElementById('d').href=u;
 document.getElementById('s').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'jain_panchang.png',{type:'image/png'});
-if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:'जय जिनेन्द्र 🙏\nवरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन — निःशुल्क, ऑफ़लाइन भी चलता है\nखोलें: https://tinyurl.com/varahiya-jyotish-darshan\n(Play Store से नहीं, लिंक खोलकर "होम स्क्रीन पर जोड़ें" दबाएँ)'});else location.href='https://wa.me/?text='+encodeURIComponent(location.href)})};
+if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else location.href='https://wa.me/?text='+encodeURIComponent(location.href)})};
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 var ev=null,ib=document.getElementById('i'),hh=document.getElementById('h'),st=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
