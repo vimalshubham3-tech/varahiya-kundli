@@ -25,6 +25,11 @@ img{width:100%;border-radius:8px}
 <div class="m" id="pm"></div></div>
 
 <div class="c"><h3>🎉 शुभकामना पोस्टर बनाएँ</h3><div class="m">63 अवसर · शीर्षक · संदेश · 5 रंग-थीम · फोटो/नाम/तारीख</div><div><a class="d" id="gpl" href="vyushti.html" target="_blank">🎉 पोस्टर मेकर खोलें</a></div></div>
+<div class="c"><h3>➕ पोस्टर में नया अवसर जोड़ें</h3>
+<input id="oe" placeholder="इमोजी (जैसे 🎂)" maxlength="4"><input id="on" placeholder="अवसर का नाम">
+<input id="ot1" placeholder="शीर्षक पंक्ति 1 (छोटी)"><input id="ot2" placeholder="शीर्षक पंक्ति 2 (बड़ी, सुनहरी)">
+<textarea id="om" rows="3" style="width:100%;box-sizing:border-box;font:inherit;padding:9px;border:1px solid #c9a15a;border-radius:8px;margin-top:6px" placeholder="संदेश (2 पंक्तियाँ, Enter से नई पंक्ति)"></textarea>
+<button class="r" id="oadd">+ अवसर जोड़ें</button><div id="ol"></div><button class="g" id="osv">💾 सहेजें (पोस्टर मेकर में जुड़ जाएगा)</button><div class="m" id="osm"></div></div>
 <div class="c"><h3>👥 उपयोगकर्ता चालू / बंद</h3>
 <div class="m">मोबाइल नंबर जोड़ें। "बंद" वाले नंबर के लिए ऐप रुक जाएगा, "चालू" करते ही फिर खुलेगा।</div>
 <input id="nn" inputmode="numeric" placeholder="10 अंक का मोबाइल नंबर"><button class="r" id="add">+ बंद सूची में जोड़ें</button>
@@ -80,5 +85,17 @@ $('sv').onclick=function(){if(!tok()){$('sm').textContent='पहले नी�
 $('gen').onclick=function(){if(!tok()){$('pm').textContent='पहले सेटिंग में GitHub टोकन रखें।';return}
  gh('/actions/workflows/jain-poster.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})}).then(function(r){$('pm').textContent=r.status===204?'✅ नया पोस्टर बनना शुरू। 3–4 मिनट बाद पेज फिर खोलें।':'❌ नहीं हुआ — कोड '+r.status})};
 boot();
+
+var CO={items:[]};
+function odraw(){var h=CO.items.length?'':'<div class="m">अभी कोई अपना अवसर नहीं जुड़ा है।</div>';CO.items.forEach(function(c,i){h+='<div class="u"><b>'+c.e+' '+c.n+'</b><button class="r" data-i="'+i+'">हटाएँ</button></div>'});$('ol').innerHTML=h;[].forEach.call($('ol').querySelectorAll('button'),function(b){b.onclick=function(){CO.items.splice(+b.dataset.i,1);odraw();$('osm').textContent='बदलाव हुआ — "सहेजें" दबाएँ।'}})}
+fetch('custom_occasions.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){CO.items=j.items||[];odraw()}).catch(odraw);
+$('oadd').onclick=function(){var n=$('on').value.trim(),a=$('ot1').value.trim(),b=$('ot2').value.trim(),m=$('om').value.trim();if(!n||!a||!b||!m){$('osm').textContent='नाम, दोनों शीर्षक पंक्तियाँ और संदेश भरें।';return}
+ CO.items.push({n:n,e:$('oe').value.trim()||'🙏',t:[[a,b]],m:[m]});['on','oe','ot1','ot2','om'].forEach(function(i){$(i).value=''});odraw();$('osm').textContent='जुड़ गया — "सहेजें" दबाएँ।'};
+$('osv').onclick=function(){if(!tok()){$('osm').textContent='पहले नीचे सेटिंग में GitHub टोकन रखें।';return}
+ $('osm').textContent='सहेज रहा हूँ…';
+ gh('/contents/custom_occasions.json').then(function(r){return r.json()}).then(function(f){
+  var b64=btoa(unescape(encodeURIComponent(JSON.stringify(CO))));
+  return gh('/contents/custom_occasions.json',{method:'PUT',body:JSON.stringify({message:'admin: custom occasions',content:b64,sha:f.sha,branch:'main'})})})
+ .then(function(r){$('osm').textContent=r.ok?'✅ सहेज लिया। 1–2 मिनट में पोस्टर मेकर में दिखेगा।':'❌ नहीं हुआ (टोकन/अनुमति जाँचें) — कोड '+r.status}).catch(function(){$('osm').textContent='❌ नेटवर्क समस्या।'})};
 try{$('gpl').href='vyushti.html?r='+Date.now()}catch(e){}
 </script></body></html>

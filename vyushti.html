@@ -171,5 +171,6 @@ $('ph').addEventListener('change',function(){var f=this.files[0];if(!f){img=null
 $('wa').onclick=function(){cv.toBlob(function(b){var f=new File([b],'shubhkamna.png',{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('mm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'},'image/png')};
 (function(){var n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000);$('dt').value=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)})();
+fetch('custom_occasions.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var k=0;(j.items||[]).forEach(function(c){if(!c.n||!c.t||!c.m)return;OC.push({g:'✍️ मेरे जोड़े अवसर',n:c.n,e:c.e||'🙏',t:c.t,m:c.m,ag:'',al:'संख्या (इस अवसर पर उपयोग नहीं होती)',cl:(c.e||'🙏')+'  ।। जय जिनेन्द्र ।।  '+(c.e||'🙏')});k++});if(k){var v=$('oc').value;fill($('oc'),OC,function(v){return v.n});$('oc').value=v;mkOc2();setOc()}}).catch(function(){});
 mkOc2();setOc();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);setTimeout(draw,600);
 </script></body></html>
