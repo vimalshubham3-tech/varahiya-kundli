@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>व्युष्टि (वर्षवर्धन) पोस्टर</title><meta name="theme-color" content="#6b1c28"><link rel="icon" href="icon-192.png">
+<style>
+body{margin:0;background:#fbf0d4;font-family:"Noto Sans Devanagari","Nirmala UI",sans-serif;color:#3a1a1f}
+header{background:#6b1c28;color:#ffd978;padding:12px 14px;font-weight:700;font-size:18px}
+main{max-width:520px;margin:auto;padding:10px}
+.c{background:#fff;border:1px solid #d9c38a;border-radius:12px;padding:10px;margin:10px 0}
+label{display:block;font-size:13px;color:#6b1c28;font-weight:700;margin-top:8px}
+input,select{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:9px;border:1px solid #c9a15a;border-radius:8px;margin-top:3px;background:#fff}
+button,a.d{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:8px;padding:10px 14px;margin:4px 3px 0 0;background:#ffd978;color:#5d0d1c;text-decoration:none;display:inline-block}
+button.g{background:#2e7d32;color:#fff}
+canvas{width:100%;border-radius:10px;display:block;box-shadow:0 2px 8px #0003}
+.m{font-size:12.5px;color:#6b4a1d;margin-top:6px}
+</style></head><body>
+<header>🎂 व्युष्टि (वर्षवर्धन) पोस्टर</header>
+<main>
+<div class="c">
+<label>नाम</label><input id="nm" placeholder="जैसे: श्री अमित जैन" value="श्री अमित जैन">
+<label>जन्म तारीख़ / वर्षवर्धन की तारीख़</label><input id="dt" type="date">
+<label>अब कौन-सा वर्ष शुरू हो रहा है (खाली छोड़ सकते हैं)</label><input id="ag" type="number" min="1" max="120" placeholder="जैसे: 50">
+<label>फ़ोटो (चाहें तो)</label><input id="ph" type="file" accept="image/*">
+<label>शुभकामना संदेश</label>
+<select id="ms">
+<option value="0">धर्ममय दीर्घायु — सामान्य</option>
+<option value="1">स्वास्थ्य व समृद्धि</option>
+<option value="2">समाज सेवा व यश</option>
+</select>
+<label>भेजने वाला / संस्था</label><input id="sn" value="वरहिया जैन समाज">
+</div>
+<div class="c"><canvas id="cv" width="1080" height="1350"></canvas>
+<button class="g" id="wa">WhatsApp पर भेजें</button><a class="d" id="dl" download="vyushti.png">डाउनलोड</a>
+<div class="m" id="mm">फ़ोटो और नाम सिर्फ़ आपके फ़ोन में रहते हैं, कहीं भेजे नहीं जाते।</div></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},cv=$('cv'),x=cv.getContext('2d'),W=1080,H=1350,img=null;
+var FONT='"Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif';
+var MSG=[
+ 'आपका जीवन धर्म, स्वास्थ्य और सुख से परिपूर्ण हो।\nजिनेन्द्र भगवान की कृपा सदा आप पर बनी रहे।',
+ 'आप स्वस्थ रहें, समृद्ध रहें और आनंद से जिएँ।\nप्रभु का आशीर्वाद सदा आपके साथ रहे।',
+ 'आपकी समाज-सेवा और यश दिन-दूनी बढ़े।\nदेव-शास्त्र-गुरु की कृपा आप पर बनी रहे।'];
+var MON=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+function T(s,px,y,col,w,al){x.font=(w||700)+' '+px+'px '+FONT;x.fillStyle=col;x.textAlign=al||'center';x.fillText(s,W/2,y)}
+function fit(s,px,maxw,w){var p=px;x.font=(w||700)+' '+p+'px '+FONT;while(x.measureText(s).width>maxw&&p>20){p-=2;x.font=(w||700)+' '+p+'px '+FONT}return p}
+function draw(){
+ var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#8a1a30');g.addColorStop(.55,'#6b1c28');g.addColorStop(1,'#4a1220');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='#ffd978';x.lineWidth=6;x.strokeRect(24,24,W-48,H-48);x.lineWidth=2;x.strokeRect(40,40,W-80,H-80);
+ T('🙏 जय जिनेन्द्र 🙏',46,118,'#ffd978',800);
+ T('णमो अरिहंताणं · णमो सिद्धाणं · णमो आयरियाणं',27,170,'#ffe9a8',500);
+ T('णमो उवज्झायाणं · णमो लोए सव्वसाहूणं',27,206,'#ffe9a8',500);
+ x.strokeStyle='#ffd978';x.lineWidth=2;x.beginPath();x.moveTo(140,236);x.lineTo(W-140,236);x.stroke();
+ T('व्युष्टि (वर्षवर्धन) की',48,306,'#fff',700);
+ T('हार्दिक शुभकामनाएँ',64,380,'#ffd978',800);
+ // photo / emblem
+ var cx=W/2,cy=600,r=150;
+ x.save();x.beginPath();x.arc(cx,cy,r+10,0,7);x.fillStyle='#ffd978';x.fill();x.restore();
+ x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();
+ if(img){var s=Math.max(2*r/img.width,2*r/img.height),w=img.width*s,h=img.height*s;x.drawImage(img,cx-w/2,cy-h/2,w,h)}
+ else{x.fillStyle='#fff3cf';x.fillRect(cx-r,cy-r,2*r,2*r);x.font='160px '+FONT;x.textAlign='center';x.fillStyle='#000';x.fillText('🪔',cx,cy+55)}
+ x.restore();
+ var nm=$('nm').value.trim()||'श्री ______';
+ var p=fit(nm,84,W-160,800);x.font='800 '+p+'px '+FONT;x.fillStyle='#fff';x.textAlign='center';x.fillText(nm,W/2,848);
+ var d=$('dt').value,ag=$('ag').value,ln=[];
+ if(d){var a=d.split('-').map(Number);ln.push(a[2]+' '+MON[a[1]-1]+' '+a[0])}
+ if(ag)ln.push(ag+' वें वर्ष में प्रवेश');
+ if(ln.length)T(ln.join('  ·  '),38,914,'#ffd978',700);
+ x.strokeStyle='#ffd978';x.beginPath();x.moveTo(300,960);x.lineTo(W-300,960);x.stroke();
+ var m=MSG[+$('ms').value].split('\n');
+ T(m[0],36,1030,'#ffe9a8',600);T(m[1],36,1084,'#ffe9a8',600);
+ T('🌺  ।। जय जिनेन्द्र ।।  🌺',40,1170,'#ffd978',800);
+ var sn=$('sn').value.trim();
+ if(sn){var q=fit(sn,38,W-200,700);x.font='700 '+q+'px '+FONT;x.fillStyle='#fff';x.textAlign='center';x.fillText(sn,W/2,1262)}
+ $('dl').href=cv.toDataURL('image/png')}
+['nm','dt','ag','ms','sn'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('ph').addEventListener('change',function(){var f=this.files[0];if(!f){img=null;draw();return}var u=URL.createObjectURL(f),i=new Image();i.onload=function(){img=i;draw()};i.src=u});
+$('wa').onclick=function(){cv.toBlob(function(b){var f=new File([b],'vyushti.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('mm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'},'image/png')};
+(function(){var n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000);$('dt').value=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)})();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);draw();setTimeout(draw,600);
+</script></body></html>
