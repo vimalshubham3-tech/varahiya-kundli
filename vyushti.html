@@ -10,13 +10,14 @@ label{display:block;font-size:13px;color:#6b1c28;font-weight:700;margin-top:8px}
 input,select{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:9px;border:1px solid #c9a15a;border-radius:8px;margin-top:3px;background:#fff}
 button,a.d{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:8px;padding:10px 14px;margin:4px 3px 0 0;background:#ffd978;color:#5d0d1c;text-decoration:none;display:inline-block}
 button.g{background:#2e7d32;color:#fff}
+#ocs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}#ocs button{margin:0;padding:8px 11px;font-size:14px;background:#f3e3b5;color:#5d0d1c;border:1px solid #d9c38a}#ocs button.on{background:#6b1c28;color:#ffd978;border-color:#6b1c28}
 canvas{width:100%;border-radius:10px;display:block;box-shadow:0 2px 8px #0003}
 .m{font-size:12.5px;color:#6b4a1d;margin-top:6px}
 </style></head><body>
 <header>🎉 शुभकामना पोस्टर — समाज के लिए</header>
 <main>
 <div class="c">
-<label>अवसर</label><select id="oc"></select>
+<label>अवसर चुनें</label><div id="ocs"></div><select id="oc" style="display:none"></select>
 <label>शीर्षक</label><select id="tt"></select>
 <label>नाम (जोड़े के लिए: श्री … एवं श्रीमती …)</label><input id="nm" placeholder="जैसे: श्री अमित जैन" value="श्री अमित जैन">
 <label>तारीख़</label><input id="dt" type="date">
@@ -34,22 +35,32 @@ canvas{width:100%;border-radius:10px;display:block;box-shadow:0 2px 8px #0003}
 var $=function(i){return document.getElementById(i)},cv=$('cv'),x=cv.getContext('2d'),W=1080,H=1350,img=null;
 var FONT='"Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif';
 var OC=[
- {n:'जन्मदिन',e:'🪔',t:[['आपके जन्मदिन की','हार्दिक शुभकामनाएँ'],['जन्मदिवस की','मंगल कामनाएँ'],['जन्मदिन पर','मंगल आशीर्वाद'],['जिनेन्द्र कृपा','सदा बनी रहे']],
-  m:['आपका जीवन धर्म, स्वास्थ्य और सुख से परिपूर्ण हो।\nजिनेन्द्र भगवान की कृपा सदा आप पर बनी रहे।','आप स्वस्थ रहें, समृद्ध रहें और आनंद से जिएँ।\nप्रभु का आशीर्वाद सदा आपके साथ रहे।','आपकी समाज-सेवा और यश दिन-दूनी बढ़े।\nदेव-शास्त्र-गुरु की कृपा आप पर बनी रहे।'],ag:'वें वर्ष में प्रवेश',al:'अब कौन-सा वर्ष शुरू हो रहा है (खाली छोड़ सकते हैं)',cl:'🌺  ।। जय जिनेन्द्र ।।  🌺'},
- {n:'विवाह वर्षगांठ',e:'💞',t:[['विवाह वर्षगांठ की','हार्दिक शुभकामनाएँ'],['वैवाहिक जीवन की','मंगल कामनाएँ'],['आपके साथ का','मंगल उत्सव']],
-  m:['आपका दांपत्य जीवन प्रेम, धर्म और सौहार्द से भरा रहे।\nजिनेन्द्र भगवान की कृपा आप दोनों पर बनी रहे।','आप दोनों सदा साथ रहें, सुखी रहें और स्वस्थ रहें।\nप्रभु का आशीर्वाद सदा आपके साथ रहे।'],ag:'वीं वर्षगांठ',al:'कौन-सी वर्षगांठ है (खाली छोड़ सकते हैं)',cl:'🌸  ।। जय जिनेन्द्र ।।  🌸'},
- {n:'बधाई (सफलता / सम्मान / नई शुरुआत)',e:'🏆',t:[['हार्दिक','बधाई एवं शुभकामनाएँ'],['आपकी सफलता पर','मंगल बधाई'],['नई शुरुआत की','अनेक शुभकामनाएँ']],
+ {n:'जन्मदिन',e:'🪔',t:[['आपके जन्मदिन की','हार्दिक शुभकामनाएँ'],['जन्मदिवस की','मंगल कामनाएँ'],['जन्मदिन पर','मंगल आशीर्वाद'],['जिनेन्द्र कृपा','सदा बनी रहे'],['जन्मदिन की','अनंत शुभकामनाएँ'],['जन्मोत्सव की','हार्दिक बधाई']],
+  m:['आपका जीवन धर्म, स्वास्थ्य और सुख से परिपूर्ण हो।\nजिनेन्द्र भगवान की कृपा सदा आप पर बनी रहे।','आप स्वस्थ रहें, समृद्ध रहें और आनंद से जिएँ।\nप्रभु का आशीर्वाद सदा आपके साथ रहे।','आपकी समाज-सेवा और यश दिन-दूनी बढ़े।\nदेव-शास्त्र-गुरु की कृपा आप पर बनी रहे।','आप दीर्घायु हों और धर्म-मार्ग पर सदा आगे बढ़ें।\nजिनेन्द्र प्रभु की कृपा आपके परिवार पर बनी रहे।','यह नया वर्ष आपके लिए सफलता और शांति लाए।\nजय जिनेन्द्र, आपको अनेक शुभकामनाएँ।'],ag:'वें वर्ष में प्रवेश',al:'अब कौन-सा वर्ष शुरू हो रहा है (खाली छोड़ सकते हैं)',cl:'🌺  ।। जय जिनेन्द्र ।।  🌺'},
+ {n:'विवाह वर्षगांठ',e:'💞',t:[['विवाह वर्षगांठ की','हार्दिक शुभकामनाएँ'],['वैवाहिक जीवन की','मंगल कामनाएँ'],['आपके साथ का','मंगल उत्सव'],['आपकी जोड़ी को','मंगल बधाई']],
+  m:['आपका दांपत्य जीवन प्रेम, धर्म और सौहार्द से भरा रहे।\nजिनेन्द्र भगवान की कृपा आप दोनों पर बनी रहे।','आप दोनों सदा साथ रहें, सुखी रहें और स्वस्थ रहें।\nप्रभु का आशीर्वाद सदा आपके साथ रहे।','आपका साथ यूँ ही बना रहे और घर में धर्म का वातावरण रहे।\nदेव-शास्त्र-गुरु की कृपा सदा बनी रहे।'],ag:'वीं वर्षगांठ',al:'कौन-सी वर्षगांठ है (खाली छोड़ सकते हैं)',cl:'🌸  ।। जय जिनेन्द्र ।।  🌸'},
+ {n:'बधाई (सफलता / सम्मान / नई शुरुआत)',e:'🏆',t:[['हार्दिक','बधाई एवं शुभकामनाएँ'],['आपकी सफलता पर','मंगल बधाई'],['नई शुरुआत की','अनेक शुभकामनाएँ'],['आपके सम्मान पर','गर्व और बधाई'],['परीक्षा / चयन में सफलता पर','हार्दिक बधाई']],
   m:['आपकी यह उपलब्धि समाज के लिए गौरव की बात है।\nजिनेन्द्र भगवान की कृपा से आप यूँ ही आगे बढ़ते रहें।','आपका नया कदम शुभ और सफल हो।\nदेव-शास्त्र-गुरु का आशीर्वाद आपके साथ रहे।'],ag:'',al:'संख्या (इस अवसर पर उपयोग नहीं होती)',cl:'🌟  ।। जय जिनेन्द्र ।।  🌟'},
  {n:'शुभ विवाह',e:'💐',t:[['शुभ विवाह की','हार्दिक शुभकामनाएँ'],['वैवाहिक जीवन की','मंगल शुरुआत']],
   m:['आपका नया जीवन प्रेम, धर्म और सुख से परिपूर्ण हो।\nजिनेन्द्र भगवान की कृपा सदा बनी रहे।','आप दोनों का जीवन सुख, शांति और सौभाग्य से भरा रहे।\nदेव-शास्त्र-गुरु का आशीर्वाद सदा साथ रहे।'],ag:'',al:'संख्या (इस अवसर पर उपयोग नहीं होती)',cl:'💐  ।। जय जिनेन्द्र ।।  💐'},
  {n:'नवजात का स्वागत (पुत्र / पुत्री जन्म)',e:'👶',t:[['नन्हे मेहमान के आगमन पर','हार्दिक बधाई'],['घर में आई खुशियों की','अनेक शुभकामनाएँ']],
   m:['आपके घर आए इस नन्हे सदस्य को धर्म के संस्कार और स्वस्थ जीवन मिले।\nजिनेन्द्र भगवान की कृपा सदा बनी रहे।','यह नन्हा सदस्य परिवार और समाज का नाम रोशन करे।\nप्रभु का आशीर्वाद सदा साथ रहे।'],ag:'',al:'संख्या (इस अवसर पर उपयोग नहीं होती)',cl:'🍼  ।। जय जिनेन्द्र ।।  🍼'},
- {n:'श्रद्धांजलि',e:'🙏',t:[['विनम्र','श्रद्धांजलि'],['भावभीनी','श्रद्धांजलि']],
+
+ {n:'गृह-प्रवेश',e:'🏠',t:[['नए गृह-प्रवेश की','हार्दिक शुभकामनाएँ'],['आपके नए घर में','मंगल प्रवेश']],
+  m:['आपका नया घर धर्म, सुख और शांति का धाम बने।\nजिनेन्द्र भगवान की कृपा सदा बनी रहे।','इस घर में सदा सौहार्द और समृद्धि रहे।\nदेव-शास्त्र-गुरु का आशीर्वाद साथ रहे।'],ag:'',al:'संख्या (इस अवसर पर उपयोग नहीं होती)',cl:'🏠  ।। जय जिनेन्द्र ।।  🏠'},
+ {n:'नई दुकान / प्रतिष्ठान',e:'🏪',t:[['नए प्रतिष्ठान के शुभारंभ की','हार्दिक बधाई'],['नई दुकान के उद्घाटन की','शुभकामनाएँ']],
+  m:['आपका व्यापार दिन-दूना और रात-चौगुना बढ़े।\nजिनेन्द्र भगवान की कृपा सदा बनी रहे।','ईमानदारी और धर्म के साथ आपका व्यापार फले-फूले।\nदेव-शास्त्र-गुरु का आशीर्वाद साथ रहे।'],ag:'',al:'संख्या (इस अवसर पर उपयोग नहीं होती)',cl:'🪔  ।। जय जिनेन्द्र ।।  🪔'},
+ {n:'क्षमावाणी / पर्युषण',e:'🙏',t:[['उत्तम क्षमा','मिच्छामि दुक्कडं'],['क्षमावाणी की','हार्दिक शुभकामनाएँ']],
+  m:['जाने-अनजाने हुई किसी भी भूल के लिए हृदय से क्षमा चाहता हूँ।\nआप भी मुझे क्षमा करें।','मैत्री सब जीवों से हो, वैर किसी से नहीं।\nउत्तम क्षमा।'],ag:'',al:'संख्या (इस अवसर पर उपयोग नहीं होती)',cl:'🙏  ।। उत्तम क्षमा ।।  🙏'},
+ {n:'पर्व / जयंती की शुभकामनाएँ',e:'🪷',t:[['पर्व की','हार्दिक शुभकामनाएँ'],['जयंती महोत्सव की','मंगल कामनाएँ'],['दीपावली / निर्वाण महोत्सव की','शुभकामनाएँ']],
+  m:['भगवान के बताए मार्ग पर चलकर हमारा जीवन उज्ज्वल हो।\nसभी को जय जिनेन्द्र।','अहिंसा, सत्य और करुणा का संदेश घर-घर पहुँचे।\nजिनेन्द्र प्रभु की कृपा सब पर बनी रहे।'],ag:'',al:'संख्या (इस अवसर पर उपयोग नहीं होती)',cl:'🪷  ।। जय जिनेन्द्र ।।  🪷'},
+ {n:'श्रद्धांजलि',e:'🙏',t:[['विनम्र','श्रद्धांजलि'],['भावभीनी','श्रद्धांजलि'],['आत्मा को शांति मिले','विनम्र श्रद्धांजलि']],
   m:['दिवंगत आत्मा को शांति और सद्गति प्राप्त हो।\nपरिवार को यह दुःख सहने की शक्ति मिले।','णमोकार मंत्र के स्मरण के साथ आत्मा को सद्गति मिले।\nजिनेन्द्र भगवान की शरण सदा बनी रहे।'],ag:'',al:'संख्या (इस अवसर पर उपयोग नहीं होती)',cl:'।। ॐ शांति शांति शांति ।।'}];
 var TH=[['#8a1a30','#6b1c28','#4a1220','#ffd978'],['#1f6b3a','#165a30','#0d3d20','#ffe08a'],['#1f4f8a','#183f72','#0f2a4e','#ffe08a'],['#a8325e','#8a2650','#5e1636','#ffe9a8'],['#d96a12','#b4530c','#7a3507','#fff0b0']];
 var MON=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
 function fill(sel,arr,fn){sel.innerHTML=arr.map(function(v,i){return '<option value="'+i+'">'+fn(v)+'</option>'}).join('')}
-function setOc(){var o=OC[+$('oc').value];fill($('tt'),o.t,function(v){return v[0]+' '+v[1]});fill($('ms'),o.m,function(v){return v.split('\n')[0]});$('agl').textContent=o.al;$('ag').disabled=!o.ag;if(!o.ag)$('ag').value='';draw()}
+function chips(){var h='';OC.forEach(function(o,i){h+='<button type="button" data-i="'+i+'" class="'+(+$('oc').value===i?'on':'')+'">'+o.e+' '+o.n.split(' (')[0]+'</button>'});$('ocs').innerHTML=h;[].forEach.call($('ocs').querySelectorAll('button'),function(b){b.onclick=function(){$('oc').value=b.dataset.i;setOc()}})}
+function setOc(){chips();var o=OC[+$('oc').value];fill($('tt'),o.t,function(v){return v[0]+' '+v[1]});fill($('ms'),o.m,function(v){return v.split('\n')[0]});$('agl').textContent=o.al;$('ag').disabled=!o.ag;if(!o.ag)$('ag').value='';draw()}
 function T(s,px,y,col,w,al){x.font=(w||700)+' '+px+'px '+FONT;x.fillStyle=col;x.textAlign=al||'center';x.fillText(s,W/2,y)}
 function fit(s,px,maxw,w){var p=px;x.font=(w||700)+' '+p+'px '+FONT;while(x.measureText(s).width>maxw&&p>20){p-=2;x.font=(w||700)+' '+p+'px '+FONT}return p}
 function draw(){
@@ -63,24 +74,24 @@ function draw(){
  var tt=o.t[+$('tt').value]||o.t[0];
  var p1=fit(tt[0],52,W-160,700);x.font='700 '+p1+'px '+FONT;x.fillStyle='#fff';x.textAlign='center';x.fillText(tt[0],W/2,306);
  var p2=fit(tt[1],68,W-160,800);x.font='800 '+p2+'px '+FONT;x.fillStyle=G;x.fillText(tt[1],W/2,382);
- var cx=W/2,cy=600,r=150;
+ var cx=W/2,cy=625,r=190;
  x.save();x.beginPath();x.arc(cx,cy,r+10,0,7);x.fillStyle=G;x.fill();x.restore();
  x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();
  if(img){var s=Math.max(2*r/img.width,2*r/img.height),w=img.width*s,h=img.height*s;x.drawImage(img,cx-w/2,cy-h/2,w,h)}
- else{x.fillStyle='#fff3cf';x.fillRect(cx-r,cy-r,2*r,2*r);x.font='160px '+FONT;x.textAlign='center';x.fillStyle='#000';x.fillText(o.e,cx,cy+55)}
+ else{x.fillStyle='#fff3cf';x.fillRect(cx-r,cy-r,2*r,2*r);x.font='210px '+FONT;x.textAlign='center';x.fillStyle='#000';x.fillText(o.e,cx,cy+72)}
  x.restore();
  var nm=$('nm').value.trim()||'श्री ______';
- var p=fit(nm,84,W-160,800);x.font='800 '+p+'px '+FONT;x.fillStyle='#fff';x.textAlign='center';x.fillText(nm,W/2,848);
+ var p=fit(nm,84,W-160,800);x.font='800 '+p+'px '+FONT;x.fillStyle='#fff';x.textAlign='center';x.fillText(nm,W/2,912);
  var d=$('dt').value,ag=$('ag').value,ln=[];
  if(d){var a=d.split('-').map(Number);ln.push(a[2]+' '+MON[a[1]-1]+' '+a[0])}
  if(ag&&o.ag)ln.push(ag+' '+o.ag);
- if(ln.length)T(ln.join('  ·  '),38,914,G,700);
- x.strokeStyle=G;x.beginPath();x.moveTo(300,960);x.lineTo(W-300,960);x.stroke();
- var m=(o.m[+$('ms').value]||o.m[0]).split('\n'),y=1030;
+ if(ln.length)T(ln.join('  ·  '),38,972,G,700);
+ x.strokeStyle=G;x.beginPath();x.moveTo(300,1005);x.lineTo(W-300,1005);x.stroke();
+ var m=(o.m[+$('ms').value]||o.m[0]).split('\n'),y=1062;
  m.forEach(function(l){var q=fit(l,36,W-120,600);x.font='600 '+q+'px '+FONT;x.fillStyle='#fff3cf';x.textAlign='center';x.fillText(l,W/2,y);y+=54});
- T(o.cl,40,1170,G,800);
+ T(o.cl,40,1192,G,800);
  var sn=$('sn').value.trim();
- if(sn){var q2=fit(sn,38,W-200,700);x.font='700 '+q2+'px '+FONT;x.fillStyle='#fff';x.textAlign='center';x.fillText(sn,W/2,1262)}
+ if(sn){var q2=fit(sn,38,W-200,700);x.font='700 '+q2+'px '+FONT;x.fillStyle='#fff';x.textAlign='center';x.fillText(sn,W/2,1268)}
  $('dl').href=cv.toDataURL('image/png')}
 fill($('oc'),OC,function(v){return v.n});
 $('oc').addEventListener('change',setOc);
