@@ -10142,7 +10142,7 @@ D.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest(
 /* शुभकामना पोस्टर (जन्मदिन, वर्षगांठ, बधाई, श्रद्धांजलि आदि) — मेनू कार्ड */
 (function(){var D=document;function en(){return /^en/i.test(D.documentElement.lang||'');}
 function add(){var g=D.querySelector('#vjhome .hg');if(!g)return;var b=g.querySelector('.vjgpc');
- if(!b){b=D.createElement('button');b.type='button';b.className='hc vjgpc';b.addEventListener('click',function(){location.href='vyushti.html';});g.insertBefore(b,g.children[2]||null);}
+ if(!b){b=D.createElement('button');b.type='button';b.className='hc vjgpc';b.addEventListener('click',function(){location.href='vyushti.html?r='+Date.now();});g.insertBefore(b,g.children[2]||null);}
  var k=en()?'en':'hi';if(b.getAttribute('data-l')!==k){b.setAttribute('data-l',k);b.innerHTML=k==='en'?'<div class="t"><i>🎉</i><span>Greeting Poster</span></div><div class="d">Birthday, anniversary, congratulations, condolence — for community groups</div>':'<div class="t"><i>🎉</i><span>शुभकामना पोस्टर</span></div><div class="d">जन्मदिन, वर्षगांठ, बधाई, श्रद्धांजलि — समाज के ग्रुपों के लिए</div>';}}
 function all(){try{add();}catch(e){}}
 try{new MutationObserver(all).observe(D.body,{childList:true,subtree:true});}catch(e){}
