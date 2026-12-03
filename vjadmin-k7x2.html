@@ -24,6 +24,7 @@ img{width:100%;border-radius:8px}
 <div><a class="d" href="./?v=live" target="_blank">🔆 लाइव पंचांग खोलें</a><a class="d" href="aaj.html" target="_blank">आज का पोस्टर पेज</a><button id="gen">🔄 पोस्टर अभी नया बनाएँ</button></div>
 <div class="m" id="pm"></div></div>
 
+<div class="c"><h3>🎉 शुभकामना पोस्टर बनाएँ</h3><div class="m">63 अवसर · शीर्षक · संदेश · 5 रंग-थीम · फोटो/नाम/तारीख</div><div><a class="d" id="gpl" href="vyushti.html" target="_blank">🎉 पोस्टर मेकर खोलें</a></div></div>
 <div class="c"><h3>👥 उपयोगकर्ता चालू / बंद</h3>
 <div class="m">मोबाइल नंबर जोड़ें। "बंद" वाले नंबर के लिए ऐप रुक जाएगा, "चालू" करते ही फिर खुलेगा।</div>
 <input id="nn" inputmode="numeric" placeholder="10 अंक का मोबाइल नंबर"><button class="r" id="add">+ बंद सूची में जोड़ें</button>
@@ -79,4 +80,5 @@ $('sv').onclick=function(){if(!tok()){$('sm').textContent='पहले नी�
 $('gen').onclick=function(){if(!tok()){$('pm').textContent='पहले सेटिंग में GitHub टोकन रखें।';return}
  gh('/actions/workflows/jain-poster.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})}).then(function(r){$('pm').textContent=r.status===204?'✅ नया पोस्टर बनना शुरू। 3–4 मिनट बाद पेज फिर खोलें।':'❌ नहीं हुआ — कोड '+r.status})};
 boot();
+try{$('gpl').href='vyushti.html?r='+Date.now()}catch(e){}
 </script></body></html>
