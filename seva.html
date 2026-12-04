@@ -63,6 +63,10 @@ label{font-size:13px;font-weight:700;color:#6b4a1d;display:block;margin-top:6px}
 <textarea id="c_u" rows="2" placeholder="बताए उपाय"></textarea>
 <label>अगला फ़ॉलो-अप (वैकल्पिक)</label><input id="c_f" type="date">
 <button class="g" id="c_add">+ परामर्श सहेजें</button><div class="m" id="c_msg"></div></div>
+<div class="c"><h3>💍 कुंडली मिलान — कारण व उपाय सहित</h3><div class="m">दोनों ग्राहक सूची से चुनें (जन्म-तारीख़ ज़रूरी; समय न हो तो चंद्र-नक्षत्र से)। आठों कूट, मांगलिक, परिहार, कारण व उपाय।</div>
+<div class="r2"><select id="m_g"></select><select id="m_b"></select></div>
+<button class="g" id="m_go">💍 मिलान निकालें</button><div class="m" id="m_msg"></div><div id="m_res"></div>
+<div id="m_hist"></div></div>
 <div class="c"><h3>🗂️ इस ग्राहक का परामर्श-इतिहास</h3><div id="c_log"></div>
 <button class="g" id="c_rep">🖨️ परामर्श रिपोर्ट (PDF / प्रिंट)</button></div>
 </section>
@@ -126,7 +130,7 @@ $('ex').onclick=function(){var b=new Blob([JSON.stringify(ld(),null,1)],{type:'a
 $('im').onclick=function(){$('imf').click()};
 $('imf').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;if(confirm(d.length+' रिकॉर्ड वापस लाएँ? (मौजूदा रिकॉर्ड बदल जाएगा)')){sv(d);R();mkS()}}catch(e){alert('फ़ाइल सही नहीं है')}};r.readAsText(f)};
 /* --- उपाय पर्ची --- */
-function mkS(){cSel();cFU();var L=ld();$('s_c').innerHTML='<option value="">— ग्राहक चुनें —</option>'+L.map(function(c,i){return '<option value="'+i+'">'+E(c.n)+'</option>'}).join('');
+function mkS(){cSel();cFU();mSel();var L=ld();$('s_c').innerHTML='<option value="">— ग्राहक चुनें —</option>'+L.map(function(c,i){return '<option value="'+i+'">'+E(c.n)+'</option>'}).join('');
  if(ready&&!$('s_g').innerHTML)$('s_g').innerHTML=UP.map(function(u,i){return '<label class="ck"><input type="checkbox" value="'+i+'"> '+E(PL[i])+' ('+E(u[0])+')</label>'}).join('')}
 $('s_b').onclick=function(){if(!ready){alert('इंजन लोड हो रहा है');return}var L=ld(),ci=$('s_c').value,nm=$('s_n').value.trim()||(ci!==''?L[ci].n:''),sel=[].slice.call(document.querySelectorAll('#s_g input:checked')).map(function(x){return +x.value});
  if(!nm||!sel.length){alert('नाम और कम से कम एक ग्रह चुनें');return}
@@ -183,5 +187,31 @@ $('c_rep').onclick=function(){var i=$('c_c').value;if(i===''){alert('ग्र�
  (c.log||[]).forEach(function(g){h+='<div class="g1"><b>'+dmy(g.d)+' — '+E(g.tp)+'</b>'+(g.q?'<br>प्रश्न: '+E(g.q):'')+(g.a?'<br>संकेत: '+E(g.a):'')+(g.u?'<br>उपाय: '+E(g.u):'')+(g.f?'<br><i>अगला फ़ॉलो-अप: '+dmy(g.f)+'</i>':'')+'</div>'});
  h+='<p class="m" style="margin-top:10px">ये संकेत परंपरागत गणना व आस्था पर आधारित सामान्य सुझाव हैं, किसी फल की गारंटी नहीं। चिकित्सा, क़ानूनी या आर्थिक विषय में विशेषज्ञ की सलाह साथ रखें। सेवा निःशुल्क है।</p></div><button class="g" id="sp2">🖨️ PDF / प्रिंट</button>';
  $('slipwrap').innerHTML=h;$('sp2').onclick=function(){window.print()};$('slipwrap').scrollIntoView({behavior:'smooth'})};
-cSel();cFU();R();loadEng();
+
+/* --- कुंडली मिलान (कारण व उपाय सहित) --- */
+var MK='vj_seva_mil';function mLd(){try{return JSON.parse(localStorage.getItem(MK))||[]}catch(e){return []}}
+function mSel(){var L=ld(),o='<option value="">— '+'ग्राहक'+' —</option>'+L.map(function(c,i){return '<option value="'+i+'">'+E(c.n)+'</option>'}).join('');var g=$('m_g').value,b=$('m_b').value;$('m_g').innerHTML=o.replace('— ग्राहक —','— वर —');$('m_b').innerHTML=o.replace('— ग्राहक —','— कन्या —');$('m_g').value=g;$('m_b').value=b}
+function mHist(){var H=mLd();$('m_hist').innerHTML=H.length?'<div class="m" style="margin-top:8px"><b>पहले के मिलान</b></div>'+H.slice().reverse().slice(0,10).map(function(h,k){var idx=H.length-1-k;return '<div class="cl"><b>'+E(h.g)+' ⇄ '+E(h.b)+'</b><span class="bd">'+E(h.sc)+'</span><span class="bd">'+dmy(h.d)+'</span><br><button class="s" data-mv="'+idx+'">देखें</button><button class="s r" data-md="'+idx+'">हटाएँ</button></div>'}).join(''):''}
+function mRender(h){$('m_res').innerHTML='<div class="cl"><b>'+E(h.g)+' ⇄ '+E(h.b)+'</b><span class="bd">'+E(h.sc)+'</span><div class="m">'+h.html+'</div></div><button class="g" id="m_pr">🖨️ मिलान रिपोर्ट (PDF / प्रिंट)</button>';
+ $('m_pr').onclick=function(){$('slipwrap').innerHTML='<div id="slip"><div class="bh">॥ श्री जिनाय नमः ॥</div><h2>कुंडली मिलान रिपोर्ट</h2><div class="bh">निःशुल्क ज्योतिष परामर्श सेवा</div><p><b>वर:</b> '+E(h.g)+' &nbsp; <b>कन्या:</b> '+E(h.b)+' &nbsp; <b>दिनांक:</b> '+dmy(h.d)+'</p>'+h.html+'<p class="m" style="margin-top:10px">गुण-मिलान परंपरागत सूचक है, विवाह का एकमात्र आधार नहीं; परिवार की सहमति, स्वभाव व स्वास्थ्य पर भी विचार करें। उपाय आस्था व परंपरा पर आधारित सामान्य सुझाव हैं। सेवा निःशुल्क है।</p></div><button class="g" id="sp3">🖨️ PDF / प्रिंट</button>';$('sp3').onclick=function(){window.print()};$('slipwrap').scrollIntoView({behavior:'smooth'})}}
+$('m_go').onclick=function(){var gi=$('m_g').value,bi=$('m_b').value,m=$('m_msg');if(gi===''||bi===''||gi===bi){m.textContent='वर व कन्या दो अलग ग्राहक चुनें।';return}if(!ready){m.textContent='इंजन लोड हो रहा है, कुछ क्षण बाद दबाएँ।';return}
+ var L=ld(),g=L[gi],b=L[bi];if(!g.d||!b.d){m.textContent='दोनों की जन्म-तारीख़ दर्ज होनी चाहिए।';return}
+ try{var d=W.document;d.body.classList.remove('vjhm');d.getElementById('tab-b').click();
+  var S=function(id,v){var e=d.getElementById(id);if(e){e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}},U=function(k,c){S(k+'_name',c.n);S(k+'_date',c.d);var u=d.getElementById(k+'_unk');if(u){u.checked=!c.t;u.dispatchEvent(new Event('change',{bubbles:true}))}if(c.t)S(k+'_time',c.t);S(k+'_place',String(c.c));S(k+'_off','5.5')};
+  U('bg',g);U('bb',b);d.getElementById('go2').click();
+  var r=d.getElementById('result2'),pk=r.querySelectorAll('.pk');if(!pk.length){m.textContent='मिलान नहीं निकल सका — जन्म-विवरण जाँचें।';return}
+  var T=function(e){return e?E((e.textContent||'').replace(/\s+/g,' ').trim()):''},h='';
+  var lf=function(e){return [].filter.call(e.querySelectorAll('*'),function(x){return !x.children.length&&(x.textContent||'').trim()}).map(function(x){return x.textContent.trim()})};
+  var rw=lf(r.querySelector('.ring-wrap')||r),tot=rw[0]||'',vd=rw[2]||'';
+  h+='<p><b>कुल: '+E(tot)+' / 36 — '+E(vd)+'</b></p>';
+  var pr=r.querySelector('.pair');if(pr){[].forEach.call(pr.children,function(x){h+='<p>'+lf(x).map(E).join(' · ')+'</p>'})}
+  [].forEach.call(r.querySelectorAll('.dosha'),function(e){h+='<p>'+[].map.call(e.children.length?e.children:[e],T).join('<br>')+'</p>'});
+  [].forEach.call(pk,function(e){var z=e.querySelector('h4'),v=e.querySelector('.vs'),dv=[].filter.call(e.children,function(x){return x.tagName==='DIV'&&x.className===''})[0],up=e.querySelector('.up');h+='<p><b>'+T(z)+'</b>'+(v?' <i>('+T(v)+')</i>':'')+'<br><b>कारण:</b> '+T(dv)+(up?'<br><b>उपाय:</b> '+T(up):'')+'</p>'});
+  [].forEach.call(r.querySelectorAll(':scope > .res-card > .mg, :scope > .res-card > .par'),function(e){h+='<p>'+[].map.call(e.children,T).join('<br>')+'</p>'});
+  var ov=r.querySelector('.phal .ov');if(ov)h+='<p><b>समग्र:</b> '+T(ov)+'</p>';
+  var tx=[tot];
+  var rec={g:g.n,b:b.n,d:td(),sc:(tx[0]||'')+'/36',html:h},H=mLd();H.push(rec);try{localStorage.setItem(MK,JSON.stringify(H.slice(-30)))}catch(e){}
+  m.textContent='✅ मिलान तैयार';mRender(rec);mHist()}catch(e){m.textContent='मिलान नहीं निकल सका।'}};
+$('m_hist').onclick=function(e){var b=e.target.closest('button');if(!b)return;var H=mLd();if(b.getAttribute('data-mv')!==null)mRender(H[+b.getAttribute('data-mv')]);if(b.getAttribute('data-md')!==null&&confirm('यह मिलान हटाएँ?')){H.splice(+b.getAttribute('data-md'),1);localStorage.setItem(MK,JSON.stringify(H));mHist()}};
+mSel();mHist();cSel();cFU();R();loadEng();
 </script></body></html>
