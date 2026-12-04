@@ -1307,11 +1307,26 @@ function PNR(d){
    if(out.length&&out[out.length-1].n===nm)out[out.length-1].b=c[i+1];else out.push({n:nm,a:c[i],b:c[i+1]});}
   return out;
 }
+var _vjUpcC={};
+function vjUpc(d){try{var k=d.ymd.join('-');if(_vjUpcC[k])return _vjUpcC[k];var out=[],base=Date.UTC(d.ymd[0],d.ymd[1]-1,d.ymd[2]);
+ for(var i=1;i<=7;i++){var t=new Date(base+i*86400000),r=window.vjDayInfo(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate(),d.ymd[3],d.ymd[4]),ev=r.parv.concat(r.kal);if(r.vrat&&!ev.length)ev=['पंच-पर्व तिथि · '+r.tithi];if(ev.length)out.push('<b>'+t.getUTCDate()+'/'+(t.getUTCMonth()+1)+'</b> — '+ev.join('; '));}
+ return _vjUpcC[k]=out.length?out.join('<br>'):'अगले 7 दिन कोई विशेष पर्व नहीं';}catch(e){return '—';}}
+function vjJapKey(){var n=new Date(Date.now()+19800000);return n.toISOString().slice(0,10);}
+function vjJapGet(){try{return JSON.parse(localStorage.getItem('vj_jap')||'{}')}catch(e){return {}}}
+function vjJapTxt(){var o=vjJapGet(),c=o[vjJapKey()]||0,st=0,d=c>0?0:1;while(d<400){var k=new Date(Date.now()+19800000-d*86400000).toISOString().slice(0,10);if(o[k]>0){st++;d++;}else break;}return '<b>'+c+' माला</b> ('+(c*108)+' जाप) · लगातार '+st+' दिन';}
+function vjJapAdd(n){var o=vjJapGet(),k=vjJapKey();o[k]=Math.max(0,(o[k]||0)+n);try{localStorage.setItem('vj_jap',JSON.stringify(o))}catch(e){}var e=document.querySelectorAll('.vjjapt');for(var i=0;i<e.length;i++)e[i].innerHTML=vjJapTxt();}
+function vjJapRow(){return '<span class="vjjapt">'+vjJapTxt()+'</span><br><button type="button" onclick="vjJapAdd(1)" style="margin:4px 4px 0 0;padding:6px 10px;border:0;border-radius:6px;background:#2e7d32;color:#fff;font:inherit;font-weight:700">+1 माला</button><button type="button" onclick="vjJapAdd(-1)" style="margin-top:4px;padding:6px 10px;border:0;border-radius:6px;background:#e6dcc3;font:inherit">−1</button>';}
 function JNH(d){
   const r=d.sun.rise,s=d.sun.set,dm=s-r,o=(l,t)=>'<tr><td>'+l+'</td><td>'+t+'</td></tr>',R=(a,b)=>tt(a)+' – '+tt(b),mid=(r+s)/2;
   return o('<b>भोजन-काल</b> (सूर्योदय के 48 मिनट बाद से सूर्यास्त के 48 मिनट पहले तक)',R(r+0.8,s-0.8))
    +o('<b>रात्रि-भोजन त्याग</b>','सूर्यास्त के '+'48 मिनट पहले से अगले दिन भोजन-काल तक · अन्न-जल का नियम')
    +o('प्रातः सामायिक',R(r-dm/8,r+0.4))+o('मध्याह्न सामायिक',R(mid-0.4,mid+0.4))+o('सायं सामायिक',R(s-0.4,s+dm/8))
+   +o('रात्रि (मध्यरात्रि) सामायिक',R(s+(24-dm)/2-0.4,s+(24-dm)/2+0.4))
+   +o('<b>प्रतिक्रमण</b> (दिगंबर परंपरा)','रात्रिक (प्रातः): '+R(r-1.2,r)+'<br>दैवसिक (सायं): '+R(s-0.4,s+0.8))
+   +o('<b>प्रत्याख्यान</b> (त्याग/नियम ग्रहण)','प्रातः, दिन भर का नियम: '+R(r,r+0.8)+'<br>सायं, रात्रि हेतु आहार-जल त्याग: '+R(s-0.8,s))
+   +o('<b>आलोचना</b> (दोष-निवेदन)','रात्रिक: '+R(r-1.2,r-0.8)+'<br>दैवसिक: '+R(s-0.4,s))
+   +o('<b>आगामी 7 दिन के पर्व</b>',vjUpc(d))
+   +o('<b>📿 आज की णमोकार माला</b>',vjJapRow())
    +o('<small>नोट</small>','<small>समय सूर्योदय-सूर्यास्त से गणित द्वारा; अपने गुरु/संघ की विधि के अनुसार मिलाएँ।</small>');
 }
 function XR(d){
