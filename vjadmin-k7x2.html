@@ -28,6 +28,8 @@ img{width:100%;border-radius:8px}
 
 <div class="c"><h3>🔔 सूचना (नोटिफ़िकेशन) चालू उपयोगकर्ता</h3><div style="font-size:34px;font-weight:800;color:#7a1228" id="sbn">—</div><div class="m" id="sbt">गिनती रोज़ रात 9 बजे अपडेट होती है।</div></div>
 
+<div class="c"><h3>🧘 आज का सामायिक समय</h3><div class="m" id="smd"></div><select id="smc" style="width:100%;padding:8px;margin:6px 0;border:1px solid #d9c9a8;border-radius:8px;font:inherit"></select><div id="smr"></div><div class="m" id="smn">समय सूर्योदय-सूर्यास्त से गणित द्वारा (±2-3 मिनट); अपने गुरु/संघ की विधि के अनुसार मिलाएँ।</div><button id="smw" style="margin-top:8px;padding:9px 14px;border:0;border-radius:8px;background:#25a244;color:#fff;font:inherit;font-weight:700">📤 WhatsApp पर भेजें</button></div>
+
 <div class="c"><h3>📣 ऐप व पेज शेयर करें</h3><div class="m">लिंक कॉपी करें या सीधे WhatsApp पर भेजें</div><div id="shl"></div><div class="m" id="shm"></div></div>
 
 <div class="c"><h3>🎉 शुभकामना पोस्टर बनाएँ</h3><div class="m">63 अवसर · शीर्षक · संदेश · 5 रंग-थीम · फोटो/नाम/तारीख</div><div><a class="d" id="gpl" href="vyushti.html" target="_blank">🎉 पोस्टर मेकर खोलें</a><a class="d" href="landing_balak.html" target="_blank">👶 बालक भविष्यफल लैंडिंग पेज</a></div></div>
@@ -113,4 +115,39 @@ e.onclick=function(ev){var t=ev.target,w=t.getAttribute('data-w'),c=t.getAttribu
  if(c!==null){var u=L[+c][1],m=document.getElementById('shm');(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){m.textContent='लिंक कॉपी हो गया।'},function(){m.textContent=u})}}})();
 
 (function(){fetch('subs_count.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){document.getElementById('sbn').textContent=d.n;document.getElementById('sbt').textContent='अंतिम गिनती: '+d.at+' (भारतीय समय) · रोज़ रात 9 बजे अपडेट'}).catch(function(){document.getElementById('sbt').textContent='गिनती अभी उपलब्ध नहीं — आज रात 9 बजे पहली बार आएगी।'})})();
+</script>
+<script>
+(function(){
+var C=[['मुरैना',26.50,78.00],['सुमावली',26.42,77.90],['जौरा',26.34,77.80],['ग्वालियर',26.22,78.18],['अंबाह',26.70,78.23],['भिंड',26.56,78.79],['दतिया',25.67,78.46],['शिवपुरी',25.42,77.66],['दिल्ली',28.61,77.21]];
+var R=Math.PI/180;
+function sun(y,m,d,la,lo){
+ var N=Math.floor((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),g=2*Math.PI/365*(N-1+(12-12)/24);
+ var eot=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+ var dc=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+ var c=(Math.cos(90.833*R)-Math.sin(la*R)*Math.sin(dc))/(Math.cos(la*R)*Math.cos(dc));
+ var H=Math.acos(Math.max(-1,Math.min(1,c)))/R/15,noon=12-(lo-82.5)/15-eot/60;
+ return {r:noon-H,s:noon+H};}
+function t(h){var m=Math.round(h*60),H=Math.floor(m/60)%24,M=m%60,ap=H>=12?'अपराह्न':(H<4?'रात्रि':'पूर्वाह्न');var h12=H%12||12;return h12+':'+(M<10?'0':'')+M+' '+(H>=12?'PM':'AM');}
+var sel=document.getElementById('smc');
+C.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c[0];sel.appendChild(o);});
+try{var sv=localStorage.getItem('vj_sm_city');if(sv!==null&&C[sv])sel.value=sv;}catch(e){}
+var W=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'],MN=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+var txt='';
+function draw(){
+ var c=C[sel.value],n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})),y=n.getFullYear(),m=n.getMonth()+1,d=n.getDate(),cur=n.getHours()+n.getMinutes()/60;
+ var u=sun(y,m,d,c[1],c[2]),r=u.r,s=u.s,dm=s-r,mid=(r+s)/2;
+ var rows=[['🌅 प्रातः सामायिक',r-dm/8,r+0.4],['☀️ मध्याह्न सामायिक',mid-0.4,mid+0.4],['🌇 सायं सामायिक',s-0.4,s+dm/8]];
+ var nx=-1;for(var i=0;i<3;i++){if(cur<=rows[i][2]){nx=i;break;}}
+ document.getElementById('smd').textContent=W[n.getDay()]+', '+d+' '+MN[m-1]+' '+y+' · सूर्योदय '+t(r)+' · सूर्यास्त '+t(s);
+ var h='',tx='🧘 *आज का सामायिक समय* — '+c[0]+'\n'+W[n.getDay()]+', '+d+' '+MN[m-1]+' '+y+'\n';
+ rows.forEach(function(x,i){var on=cur>=x[1]&&cur<=x[2],isn=(i===nx&&!on);
+  h+='<div style="display:flex;justify-content:space-between;padding:8px 10px;margin:4px 0;border-radius:8px;background:'+(on?'#d8f3dc':isn?'#fff3cd':'#faf5e8')+'"><b>'+x[0]+'</b><span>'+t(x[1])+' – '+t(x[2])+(on?' ✅ अभी':isn?' ⏭ अगला':'')+'</span></div>';
+  tx+='\n'+x[0]+': '+t(x[1])+' – '+t(x[2]);});
+ tx+='\n\n🍽 भोजन-काल: '+t(r+0.8)+' – '+t(s-0.8)+'\n\nवरहिया जैन पंचांग एवं वास्तु दर्शन';
+ h+='<div style="padding:6px 10px;font-size:13px;color:#555">🍽 भोजन-काल (सूर्योदय के 48 मिनट बाद से सूर्यास्त के 48 मिनट पहले तक): '+t(r+0.8)+' – '+t(s-0.8)+'</div>';
+ document.getElementById('smr').innerHTML=h;txt=tx;}
+sel.onchange=function(){try{localStorage.setItem('vj_sm_city',sel.value);}catch(e){}draw();};
+document.getElementById('smw').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');};
+draw();setInterval(draw,60000);
+})();
 </script></body></html>
