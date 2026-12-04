@@ -71,6 +71,11 @@ sr,ss=d['sr'],d['ss']
 dm=(int(ss[:2])*60+int(ss[3:])-int(sr[:2])*60-int(sr[3:]))
 dinmaan='%d घं %d मि'%(dm//60,dm%60)
 nm=1440-dm;ratri='%d घं %d मि'%(nm//60,nm%60)
+_srm=int(sr[:2])*60+int(sr[3:]);_ssm=int(ss[:2])*60+int(ss[3:])
+_H=lambda m:'%02d:%02d'%(m//60%24,m%60)
+_bh=[('नवकारसी',_H(_srm+48),'सूर्योदय के 48 मि बाद'),('पोरसी',_H(_srm+dm//4),'दिनमान का ¼'),('साढ़ पोरसी',_H(_srm+dm*3//8),'दिनमान का ⅜'),('पुरिमड्ढ',_H(_srm+dm//2),'मध्याह्न'),('भोजन अंतिम समय',_H(_ssm-48),'सूर्यास्त से 48 मि पहले (चौविहार)')]
+bhj_html='<div class="r2"><div class="bx gdh" style="flex:1"><h3>🍽 भोजन संबंधी समय (जैन प्रत्याख्यान)</h3><div class="strip">'+''.join('<div class="sc4"><b>%s</b><span>%s</span><small style="display:block;font-size:14px;font-weight:600;color:#7a5a3a">%s</small></div>'%(k,t,n) for k,t,n in _bh)+'</div></div></div>'
+
 sh_html=''.join('<div class="sc4"><b>%s</b><span>%s</span></div>'%(k,tr(k,shubh).replace(' – ','–')) for k in ['ब्रह्म मुहूर्त','अभिजित','विजय','गोधूलि'] if k in shubh)
 as_html=''.join('<div class="sc4"><b>%s</b><span>%s</span></div>'%(k,tr(k,ash).replace(' – ','–')) for k in ['राहुकाल','गुलिक','यमगंड','दुर्मुहूर्त','भद्रा'] if k in ash)
 ncls={'g':'gd','b':'bd','n':'nt'}
@@ -350,6 +355,7 @@ body{width:1080px;font-family:'Noto Sans Devanagari',sans-serif;color:#4a1020;ba
 
 <div class="r2"><div class="bx gdh"><h3>✦ शुभ समय ✦</h3><div class="strip">%SHUBH%</div></div>
 <div class="bx bdh"><h3>⚠ अशुभ समय ⚠</h3><div class="strip">%AS%</div></div></div>
+%BHJ%
 <div class="dn"><div class="ch"><h3>दिन के शुभ चौघड़िया</h3><div class="ccs">%CHO%</div></div><div class="chn"><h3>रात्रि के चौघड़िया (सूर्यास्त से सूर्योदय)</h3><div class="ncs">%NCH%</div></div></div>
 <div class="t2"><div class="sec sL"><h3>👶 आज जन्मे बालक</h3><div class="bw">%BROWS%</div></div><div class="sec sR"><h3>🪙 लग्न व पाया (समय से शुरू)</h3><div class="pg">%PGRID%</div></div></div>
 <div class="ft"><div class="a">वरहिया हेल्प डेस्क<small>हर पल आपके साथ</small></div><div class="b">वरहिया जैन पंचांग<small>कुंडली · मिलान · मुहूर्त · वास्तु · जैन संस्कार</small></div></div>
@@ -372,7 +378,7 @@ yoglist=_sid+yoglist+yk_html
 PH=2055+(35 if _kal else 0)+(30 if len(_kal)>=3 else 0)
 _n=len(EX['ls']);_em=(-_n)%5
 pst2+='<div class="pn" style="grid-column:span %d">चंद्र भाव (लग्न से)<br>1/6/11 स्वर्ण · 2/5/9 रजत<br>3/7/10 ताम्र · 4/8/12 लौह</div>'%(_em if _em>=2 else 5)
-rep={'%BROWS%':bst2,'%PGRID%':pst2,'%PH%':str(PH),'%BAN%':BAN,'%BSTRIP%':bst,'%PSTRIP%':pst,'%GN8%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][8],EX['NADI'][8],EX['YONI'][8]),'%GN9%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][9],EX['NADI'][9],EX['YONI'][9]),'%MU%':mu_rows,'%MUO%':MU_OTHER,'%BROW%':brow,'%LROW%':lrow,'%SUN%':sun_html,'%SHUBH%':sh_html,'%AS%':as_html,'%DALL%':dch_all,'%NCH%':nch,'%LOGO%':LOGO,'%CITY%':'ग्वालियर','%VS%':str(VS),'%SH%':str(SH),'%VN%':str(VN),'%DS%':ds,'%AY%':rows['अयन'].split(' · ')[0]+(',' if ' · ' in rows['अयन'] else ''),'%GL%':(rows['अयन'].split(' · ')+[''])[1],'%RT%':rows['ऋतु'],'%FIVE%':five_html,'%YOGS%':yoglist,'%INF%':inf,'%RK0%':rk[0],'%RK1%':rk[1],'%AB0%':ab[0],'%AB1%':ab[1],'%PARV%':PARVT,'%CHO%':cho,'%GRAH%':grah_html,'%WHEEL%':svgw}
+rep={'%BHJ%':bhj_html,'%BROWS%':bst2,'%PGRID%':pst2,'%PH%':str(PH),'%BAN%':BAN,'%BSTRIP%':bst,'%PSTRIP%':pst,'%GN8%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][8],EX['NADI'][8],EX['YONI'][8]),'%GN9%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][9],EX['NADI'][9],EX['YONI'][9]),'%MU%':mu_rows,'%MUO%':MU_OTHER,'%BROW%':brow,'%LROW%':lrow,'%SUN%':sun_html,'%SHUBH%':sh_html,'%AS%':as_html,'%DALL%':dch_all,'%NCH%':nch,'%LOGO%':LOGO,'%CITY%':'ग्वालियर','%VS%':str(VS),'%SH%':str(SH),'%VN%':str(VN),'%DS%':ds,'%AY%':rows['अयन'].split(' · ')[0]+(',' if ' · ' in rows['अयन'] else ''),'%GL%':(rows['अयन'].split(' · ')+[''])[1],'%RT%':rows['ऋतु'],'%FIVE%':five_html,'%YOGS%':yoglist,'%INF%':inf,'%RK0%':rk[0],'%RK1%':rk[1],'%AB0%':ab[0],'%AB1%':ab[1],'%PARV%':PARVT,'%CHO%':cho,'%GRAH%':grah_html,'%WHEEL%':svgw}
 for k,v in rep.items(): HTML=HTML.replace(k,v)
 import colorsys
 THEMES_J={'':None,'green':0.36,'blue':0.61,'pink':0.88}
