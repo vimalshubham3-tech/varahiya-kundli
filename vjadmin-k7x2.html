@@ -26,6 +26,8 @@ img{width:100%;border-radius:8px}
 <div><a class="d" href="./?v=live" target="_blank">🔆 लाइव पंचांग खोलें</a><a class="d" href="aaj.html" target="_blank">आज का पोस्टर पेज</a><a class="d" href="aahar.html" target="_blank">🍽 आहार समय पोस्टर</a><button id="gen">🔄 पोस्टर अभी नया बनाएँ</button></div>
 <div class="m" id="pm"></div></div>
 
+<div class="c"><h3>📣 ऐप व पेज शेयर करें</h3><div class="m">लिंक कॉपी करें या सीधे WhatsApp पर भेजें</div><div id="shl"></div><div class="m" id="shm"></div></div>
+
 <div class="c"><h3>🎉 शुभकामना पोस्टर बनाएँ</h3><div class="m">63 अवसर · शीर्षक · संदेश · 5 रंग-थीम · फोटो/नाम/तारीख</div><div><a class="d" id="gpl" href="vyushti.html" target="_blank">🎉 पोस्टर मेकर खोलें</a><a class="d" href="landing_balak.html" target="_blank">👶 बालक भविष्यफल लैंडिंग पेज</a></div></div>
 <div class="c"><h3>➕ पोस्टर में नया अवसर जोड़ें</h3>
 <input id="oe" placeholder="इमोजी (जैसे 🎂)" maxlength="4"><input id="on" placeholder="अवसर का नाम">
@@ -100,4 +102,11 @@ $('osv').onclick=function(){if(!tok()){$('osm').textContent='पहले नी
   return gh('/contents/custom_occasions.json',{method:'PUT',body:JSON.stringify({message:'admin: custom occasions',content:b64,sha:f.sha,branch:'main'})})})
  .then(function(r){$('osm').textContent=r.ok?'✅ सहेज लिया। 1–2 मिनट में पोस्टर मेकर में दिखेगा।':'❌ नहीं हुआ (टोकन/अनुमति जाँचें) — कोड '+r.status}).catch(function(){$('osm').textContent='❌ नेटवर्क समस्या।'})};
 try{$('gpl').href='vyushti.html?r='+Date.now()}catch(e){}
+
+(function(){var B='https://vimalshubham3-tech.github.io/varahiya-kundli/',L=[['🔆 वरहिया जैन पंचांग (ऐप)',B,'🙏 जय जिनेन्द्र! वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन — निःशुल्क ऐप: पंचांग, चौघड़िया, आहार समय, कुंडली, मुहूर्त, वास्तु। यहाँ खोलें 👇'],['🍽 आहार समय पोस्टर',B+'aahar.html','🙏 आज का आहार संबंधी समय — वरहिया जैन पंचांग 👇'],['📅 आज का पोस्टर',B+'aaj.html','🙏 आज का जैन पंचांग — वरहिया जैन पंचांग 👇'],['👶 बालक भविष्यफल',B+'landing_balak.html','🙏 जन्म तारीख़ से बालक का भविष्यफल देखें — निःशुल्क 👇'],['📿 भक्तामर से आरोग्यता',B+'landing_bhaktamar.html','🙏 भक्तामर स्तोत्र — काव्य-वार ऋद्धि, मंत्र व विधि 👇'],['🏠 वास्तु',B+'landing_vastu.html','🙏 वास्तु के सरल नियम व उपाय — निःशुल्क 👇']],h='';
+L.forEach(function(x,i){h+='<div style="margin:8px 0"><b>'+x[0]+'</b><div><button class="g" data-w="'+i+'">WhatsApp</button><button data-c="'+i+'">🔗 लिंक कॉपी</button></div></div>'});
+var e=document.getElementById('shl');if(!e)return;e.innerHTML=h;
+e.onclick=function(ev){var t=ev.target,w=t.getAttribute('data-w'),c=t.getAttribute('data-c');
+ if(w!==null){var x=L[+w];window.open('https://wa.me/?text='+encodeURIComponent(x[2]+'\n'+x[1]),'_blank')}
+ if(c!==null){var u=L[+c][1],m=document.getElementById('shm');(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){m.textContent='लिंक कॉपी हो गया।'},function(){m.textContent=u})}}})();
 </script></body></html>
