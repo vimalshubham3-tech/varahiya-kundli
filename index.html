@@ -6707,10 +6707,10 @@ document.body.appendChild(f);
   var pn=D.createElement('div');pn.id='pane-sp';pn.hidden=true;
   pn.innerHTML='<div class="panel"><h3>🕊️ सूतक-पातक समाधान</h3><p class="kmeta">परिवार में जन्म (सूतक) या मृत्यु (पातक) होने पर कितने दिन का अशौच माना जाता है, यह तारीख से निकालें। आधार: दिगंबर आचार-परंपरा का त्रैवर्णिकाचार (गुणभद्र) — विभिन्न क्षेत्रों/संघों में कुछ भेद संभव है।</p>'
    +'<div class="res-card"><label for="sp_e">घटना</label><select id="sp_e"><option value="b">जन्म (सूतक)</option><option value="d">मृत्यु (पातक)</option><option value="m">गर्भपात / गर्भस्राव</option></select>'
-   +'<div id="sp_rw"><label for="sp_r" style="margin-top:8px;display:block">आपका संबंध (परिवार की पीढ़ी)</label><select id="sp_r"><option value="10">निकट परिजन — 4 पीढ़ी तक (माता-पिता, भाई-बहन, पुत्र-पुत्री, दादा-दादी, चाचा-ताऊ आदि)</option><option value="6">5वीं पीढ़ी</option><option value="4">6वीं पीढ़ी</option><option value="3">7वीं पीढ़ी</option><option value="0">7 पीढ़ी से आगे</option></select></div>'
+   +'<div id="sp_rw"><label for="sp_r" style="margin-top:8px;display:block">आपका संबंध (परिवार की पीढ़ी)</label><select id="sp_r"><option value="45" id="sp_o45">प्रसूता माता — 45 दिन (केवल जन्म में)</option><option value="10">निकट परिजन — 4 पीढ़ी तक (माता-पिता, भाई-बहन, पुत्र-पुत्री, दादा-दादी, चाचा-ताऊ आदि)</option><option value="6">5वीं पीढ़ी</option><option value="4">6वीं पीढ़ी</option><option value="3">7वीं पीढ़ी</option><option value="0">7 पीढ़ी से आगे</option></select></div>'
    +'<div id="sp_mw" hidden><label for="sp_mo" style="margin-top:8px;display:block">गर्भ कितने माह का था</label><select id="sp_mo"><option value="1">1 माह</option><option value="2">2 माह</option><option value="3">3 माह</option><option value="4">4 माह</option><option value="5">5 माह</option><option value="6">6 माह</option><option value="7">7 माह</option><option value="8">8 माह</option></select></div>'
    +'<label for="sp_d" style="margin-top:8px;display:block" id="sp_dl">जन्म की तारीख</label><input id="sp_d" type="date">'
-   +'<label style="margin-top:8px;display:flex;gap:8px;align-items:center"><input type="checkbox" id="sp_n"> समाचार देर से / दूर स्थान से मिला</label>'
+   +'<div id="sp_cw" hidden><label for="sp_c" style="margin-top:8px;display:block">दाह-संस्कार की तारीख (पातक की गिनती इसी दिन से)</label><input id="sp_c" type="date"></div><label style="margin-top:8px;display:flex;gap:8px;align-items:center"><input type="checkbox" id="sp_n"> समाचार देर से / दूर स्थान से मिला</label>'
    +'<div id="sp_nw" hidden><label for="sp_nd" style="margin-top:6px;display:block">समाचार मिलने की तारीख</label><input id="sp_nd" type="date"></div>'
    +'<button type="button" class="go" id="sp_go" style="font-size:15px;padding:12px;margin-top:10px">🔍 अवधि देखें</button><div id="sp_o" style="margin-top:10px"></div></div>'
    +'<div class="res-card" style="margin-top:12px"><h3 style="margin-top:0">⚠️ इस अवधि में क्या नहीं करें</h3><p style="margin:6px 0">देवपूजन, अभिषेक और साधुओं को आहारदान जैसे धर्म-कार्य अवधि पूरी होने तक नहीं किए जाते। अवधि पूरी होने पर स्नान व शुद्धि के बाद सामान्य पूजन-दान आरंभ करें।</p><p class="kmeta">साधु-त्यागी व्रती पर ये नियम लागू नहीं माने गए हैं।</p></div>'
@@ -6728,12 +6728,12 @@ document.body.appendChild(f);
    'दूर स्थान का समाचार मिलने पर मृत्यु में अवधि के शेष दिन पालें; जन्म का समाचार हो तो 3 दिन; एक वर्ष बाद मृत्यु का समाचार मिले तो केवल स्नान।',
    'अकाल, प्राकृतिक आपदा आदि में मृत्यु तथा राजा आदि के लिए ग्रंथ में सूतक नहीं बताया गया है।'];
   $('sp_s').innerHTML=SPC.map(function(x){return '<p style="margin:7px 0">• '+esc(x)+'</p>';}).join('');
-  $('sp_d').value=iso(todayT());$('sp_nd').value=iso(todayT());
-  function sw(){var e=$('sp_e').value;$('sp_rw').hidden=e==='m';$('sp_mw').hidden=e!=='m';$('sp_dl').textContent=e==='b'?'जन्म की तारीख':e==='d'?'मृत्यु की तारीख':'गर्भपात की तारीख';}
+  $('sp_d').value=iso(todayT());$('sp_c').value=iso(todayT());$('sp_nd').value=iso(todayT());$('sp_d').onchange=function(){if($('sp_e').value==='d')$('sp_c').value=this.value;};
+  function sw(){var e=$('sp_e').value;$('sp_rw').hidden=e==='m';$('sp_mw').hidden=e!=='m';$('sp_cw').hidden=e!=='d';$('sp_o45').hidden=e!=='b';$('sp_o45').disabled=e!=='b';if(e!=='b'&&$('sp_r').value==='45')$('sp_r').value='10';if(e==='d')$('sp_c').value=$('sp_d').value;$('sp_dl').textContent=e==='b'?'जन्म की तारीख':e==='d'?'मृत्यु की तारीख':'गर्भपात की तारीख';}
   $('sp_e').onchange=sw;$('sp_n').onchange=function(){$('sp_nw').hidden=!this.checked;};
-  $('sp_go').onclick=function(){var e=$('sp_e').value,t=U($('sp_d').value||iso(todayT())),n,note='',late=$('sp_n').checked,nt=late?U($('sp_nd').value||iso(todayT())):0;
+  $('sp_go').onclick=function(){var e=$('sp_e').value,t=U((e==='d'&&$('sp_c').value)||$('sp_d').value||iso(todayT())),n,note='',late=$('sp_n').checked,nt=late?U($('sp_nd').value||iso(todayT())):0;
     if(e==='m'){var mo=+$('sp_mo').value;n=mo<=3?3:mo<=5?mo:10;note=mo<=3?'तीन माह तक के गर्भ में 3 दिन।':mo<=5?'तीन से छह माह के गर्भ में माह के अनुसार दिन माने जाते हैं।':'छह से आठ माह के गर्भ में पूरे 10 दिन। पिता स्नान मात्र से शुद्ध माने गए हैं।';}
-    else n=+$('sp_r').value;
+    else{n=+$('sp_r').value;if(n===45)note='प्रसूता माता के लिए 45 दिन माने जाते हैं; शेष परिजनों के लिए संबंध अनुसार 10 दिन आदि अलग से देखें।';if(e==='d')note='पातक की गिनती दाह-संस्कार के दिन से की गई है।';}
     var o=$('sp_o');
     if(n===0){o.innerHTML='<p style="margin:6px 0;font-size:17px"><b>7 पीढ़ी से आगे सूतक/पातक नहीं माना जाता।</b> केवल स्नान पर्याप्त।</p>';return;}
     var start=t,last,len=n;
