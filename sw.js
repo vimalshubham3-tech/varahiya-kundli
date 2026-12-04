@@ -5,6 +5,8 @@ self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(func
 function isPage(r){var u=new URL(r.url);return r.method==='GET'&&u.origin===self.location.origin&&(r.mode==='navigate')&&/\/(index\.html)?$/.test(u.pathname);}
 self.addEventListener('fetch',function(e){
   var r=e.request;
+  if(r.method==='GET'&&/\/img\/bhk\/\d+\.webp$/.test(new URL(r.url).pathname)){
+    e.respondWith(caches.open(C).then(function(c){return c.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){c.put(r,res.clone());}return res;});});}));return;}
   if(!isPage(r)){return;}
   var u=new URL(r.url),key=new Request(u.origin+u.pathname),fresh=u.searchParams.has('v');
   var net=function(){return fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put(key,cp);});}return res;});};
