@@ -44,7 +44,7 @@ HTML="""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 <div class="sun"><div>सूर्योदय<b>%SR%</b></div><div>सूर्यास्त<b>%SS%</b></div><div>दिनमान<b>%DM%</b></div></div>
 %R%
 <div class="nt">1 घड़ी = 24 मिनट · समय सूर्योदय-सूर्यास्त से गणित द्वारा; अपने गुरु/संघ की विधि के अनुसार मिलाएँ</div>
-<div class="ft"><div>वरहिया हेल्प डेस्क<small>हर पल आपके साथ</small></div><div class="b">वरहिया जैन पंचांग<small>कुंडली · मिलान · मुहूर्त</small></div></div>
+<div class="ft"><div>वरहिया हेल्प डेस्क की प्रस्तुति<small>हर पल आपके साथ</small></div><div class="b">वरहिया जैन पंचांग<small>कुंडली · मिलान · मुहूर्त</small></div></div>
 </div></body></html>"""
 for k,v in {'%LOGO%':LOGO,'%DT%':dt,'%WD%':wd,'%SR%':sr,'%SS%':ss,'%DM%':'%d घं %d मि'%(dm//60,dm%60),'%R%':R}.items(): HTML=HTML.replace(k,v)
 open(HERE+'/aahar.html','w',encoding='utf-8').write(HTML)
