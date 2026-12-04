@@ -239,7 +239,8 @@ $('m_hist').onclick=function(e){var b=e.target.closest('button');if(!b)return;va
 
 /* सशुल्क सेवा: दर, UPI, ऑर्डर-रजिस्टर */
 var PK='vj_seva_pay';
-function pL(){try{var o=JSON.parse(localStorage.getItem(PK));if(o&&o.rates)return o}catch(e){}return {upi:'',pn:'',rates:[['पूरी कुंडली रिपोर्ट (PDF)',0],['कुंडली मिलान रिपोर्ट',0],['वार्षिक फलादेश / भविष्य-पत्र',0],['व्यक्तिगत मुहूर्त',0],['वास्तु परामर्श रिपोर्ट',0]],orders:[]}}
+var PDR=[['पूरी कुंडली रिपोर्ट (PDF)',501],['कुंडली मिलान रिपोर्ट',301],['वार्षिक फलादेश / भविष्य-पत्र',501],['व्यक्तिगत मुहूर्त',251],['वास्तु परामर्श रिपोर्ट',1100]];
+function pL(){try{var o=JSON.parse(localStorage.getItem(PK));if(o&&o.rates){if(!o.rates.some(function(r){return r[1]>0}))o.rates=PDR.map(function(r){return r.slice()});return o}}catch(e){}return {upi:'',pn:'',rates:PDR.map(function(r){return r.slice()}),orders:[]}}
 function pS(o){try{localStorage.setItem(PK,JSON.stringify(o))}catch(e){alert('सहेजना विफल')}}
 function pT(){var n=new Date(Date.now()+19800000);return n.toISOString().slice(0,10)}
 function pFd(k){var a=String(k||'').split('-');return a.length===3?a[2]+'/'+a[1]+'/'+a[0]:''}
