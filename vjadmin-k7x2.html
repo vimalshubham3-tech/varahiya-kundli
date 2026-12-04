@@ -241,6 +241,7 @@ function load(){var p=null;try{p=JSON.parse(localStorage.getItem('vj_menu_ord')|
  fetch(FILE+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.order){cur=norm(j.order);draw();st('सबके लिए प्रकाशित क्रम दिख रहा है।')}else st('अभी सबके लिए कोई अलग क्रम नहीं है (डिफ़ॉल्ट)।')}).catch(function(){})}
 $('mo_me').onclick=function(){try{localStorage.setItem('vj_menu_ord',JSON.stringify(cur));st('इस डिवाइस में लागू। ऐप खोलकर देखें (ऐप को एक-दो बार बंद-चालू करना पड़ सकता है)।')}catch(e){st('सहेजना विफल')}};
 $('mo_mr').onclick=function(){try{localStorage.removeItem('vj_menu_ord')}catch(e){}st('इस डिवाइस का अपना क्रम हटा दिया।');load()};
+var AK={};function ask(id,msg){var n=Date.now();if(AK[id]&&n-AK[id]<8000){AK[id]=0;return true}AK[id]=n;st('❓ '+msg);return false}
 function tok(){try{return localStorage.getItem('vj_gh_tok')||''}catch(e){return ''}}
 $('mo_ts').onclick=function(){var v=$('mo_t').value.trim();if(!v){st('टोकन भरें');return}try{localStorage.setItem('vj_gh_tok',v)}catch(e){}$('mo_t').value='';st('टोकन इस डिवाइस में सहेजा गया।')};
 $('mo_td').onclick=function(){try{localStorage.removeItem('vj_gh_tok')}catch(e){}st('टोकन हटाया गया।')};
@@ -248,10 +249,10 @@ function api(m,b){return fetch('https://api.github.com/repos/'+REPO+'/contents/'
 function b64(t){var by=new TextEncoder().encode(t),s='';by.forEach(function(c){s+=String.fromCharCode(c)});return btoa(s)}
 function sha(){return api('GET').then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error('GitHub '+r.status);return r.json().then(function(j){return j.sha})})}
 $('mo_pub').onclick=function(){if(!tok()){st('पहले नीचे GitHub टोकन सहेजें।');return}
- if(!confirm('यह सभी उपयोगकर्ताओं के ऐप का मेन्यू-क्रम बदल देगा। प्रकाशित करें?'))return;st('प्रकाशित हो रहा है…');
+ if(!ask('mo_pub','यह सभी उपयोगकर्ताओं का मेन्यू-क्रम बदल देगा। पक्का हो तो इसी बटन को एक बार फिर दबाएँ।'))return;st('⏳ प्रकाशित हो रहा है…');
  sha().then(function(h){var b={message:'menu order (admin)',content:b64(JSON.stringify({order:cur,at:new Date().toISOString()})),branch:'main'};if(h)b.sha=h;return api('PUT',b)}).then(function(r){if(!r.ok)throw new Error('GitHub '+r.status);st('✅ प्रकाशित। उपयोगकर्ताओं को नया क्रम ऐप खोलने पर (कुछ मिनट में) दिखेगा।')}).catch(function(e){st('विफल: '+e.message+' (टोकन/अनुमति जाँचें)')})};
 $('mo_rs').onclick=function(){if(!tok()){st('पहले नीचे GitHub टोकन सहेजें।');return}
- if(!confirm('सबके लिए क्रम डिफ़ॉल्ट पर लौटाएँ?'))return;st('हो रहा है…');
+ if(!ask('mo_rs','सबके लिए क्रम डिफ़ॉल्ट पर लौटेगा। पक्का हो तो इसी बटन को एक बार फिर दबाएँ।'))return;st('⏳ हो रहा है…');
  sha().then(function(h){if(!h){st('सबके लिए पहले से डिफ़ॉल्ट क्रम है।');return}return api('DELETE',{message:'menu order reset (admin)',sha:h,branch:'main'}).then(function(r){if(!r.ok)throw new Error('GitHub '+r.status);st('✅ सबके लिए डिफ़ॉल्ट क्रम लौटा दिया।')})}).catch(function(e){st('विफल: '+e.message)})};
 load();
 })();
