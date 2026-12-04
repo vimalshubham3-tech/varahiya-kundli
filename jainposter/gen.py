@@ -28,6 +28,7 @@ with sync_playwright() as p:
     pg=ctx.new_page();pg.goto(pathlib.Path(ROOT+'/index.html').as_uri(),wait_until='load');pg.wait_for_timeout(3500)
     d=data(pg)
     d['rs']=pg.evaluate("([y,m,dd])=>{const c=CITIES[CITIES.findIndex(c=>c[1]==='Gwalior')];const pd=panchangDay(y,m,dd,c[2],c[3],5.5);return [pd.sun.rise,pd.sun.set]}",[Y,M,D])
+    d['lm']=pg.evaluate("([y,m,dd])=>{const jd=toJD(y,m,dd,12,0,5.5);const l=lunarMonthOf(jd),p=panchangAt(jd);return [l.m,p.t<=15?1:0]}",[Y,M,D])
     json.dump(d,open('data.json','w'),ensure_ascii=False)
     # pk/ayan etc
 five={k:v for k,v in d['five']}
