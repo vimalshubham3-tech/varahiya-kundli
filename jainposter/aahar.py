@@ -11,9 +11,12 @@ def T(h):
     if Mm==60:Hh=(Hh+1)%24;Mm=0
     return '%02d:%02d'%(Hh,Mm)
 RG=lambda a,b:T(a)+' – '+T(b)
+_m,_d=int(d['mm']),int(d['dd']);_k=_m*100+_d
+RT=('शीत ऋतु (कार्तिक पूर्णिमा से फाल्गुन पूर्णिमा)','7 दिन') if (_k>=1115 or _k<315) else (('ग्रीष्म ऋतु (फाल्गुन पूर्णिमा से आषाढ़ पूर्णिमा)','5 दिन') if _k<715 else ('वर्षा ऋतु (आषाढ़ पूर्णिमा से कार्तिक पूर्णिमा)','3 दिन'))
 rows=[('🍽','श्रावक भोजन-काल',RG(rh+0.8,sh-0.8),'सूर्योदय के 48 मि बाद से सूर्यास्त के 48 मि पहले तक'),
 ('🙏','मुनि आहार काल',RG(rh+1.2,sh-1.2),'सूर्योदय व सूर्यास्त के 3-3 घड़ी छोड़कर (72 मि)'),
 ('🌙','रात्रि-भोजन त्याग',T(sh-0.8)+' से',' सूर्यास्त के 48 मि पहले से अगले दिन भोजन-काल तक · अन्न-जल का नियम'),
+('🌾','आटे आदि की मर्यादा',RT[1],RT[0]),
 ('🌅','प्रातः सामायिक',RG(rh-dmh/8,rh+0.4),'सूर्योदय के आसपास'),
 ('☀','मध्याह्न सामायिक',RG(mid-0.4,mid+0.4),'दोपहर'),
 ('🌇','सायं सामायिक',RG(sh-0.4,sh+dmh/8),'सूर्यास्त के आसपास')]
@@ -27,7 +30,7 @@ HTML="""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 .dt{margin:22px auto 0;width:760px;text-align:center;background:linear-gradient(#8a1630,#5a0b1b);color:#ffe08a;border-radius:16px;padding:10px;font-size:38px;font-weight:800}
 .sub{text-align:center;font-size:27px;font-weight:700;color:#7a1a2c;margin-top:10px}
 .sun{display:flex;gap:16px;margin:18px 40px 0}.sun div{flex:1;text-align:center;background:#fffaf0;border:3px solid #c99a3a;border-radius:14px;padding:8px;font-size:23px;font-weight:700;color:#7a5a3a}.sun b{display:block;font-size:40px;color:#8a1630}
-.r{display:flex;align-items:center;gap:18px;margin:16px 40px 0;background:#fffaf0;border:3px solid #c99a3a;border-radius:18px;padding:14px 22px}
+.r{display:flex;align-items:center;gap:18px;margin:9px 40px 0;background:#fffaf0;border:3px solid #c99a3a;border-radius:18px;padding:8px 22px}
 .ic{font-size:50px;width:70px;text-align:center}.tx{flex:1}.tx b{display:block;font-size:35px;color:#7a1228;font-weight:800}.tx span{display:block;font-size:24px;color:#5a4420;font-weight:600;margin-top:2px;line-height:1.25}
 .tm{font-size:44px;white-space:nowrap;font-weight:800;color:#1d5a1a;min-width:300px;text-align:right}
 .nt{margin:18px 40px 0;text-align:center;background:#fff3cf;border-radius:14px;padding:10px 16px;font-size:23px;font-weight:700;color:#7a1a2c;line-height:1.35}
