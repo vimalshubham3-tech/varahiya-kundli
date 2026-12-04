@@ -6626,6 +6626,56 @@ document.body.appendChild(f);
   applyLang();
 }catch(e){console&&console.error&&console.error("ni",e);}})();
 
+/* आटा आदि की मर्यादा — दिनांक अंकित करें */
+(function(){try{
+  var D=document,KEY='vj_mry_v1';
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  var WD=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+  var SN=[['शीतकाल','❄️',7],['ग्रीष्मकाल','☀️',5],['वर्षाकाल','🌧️',3]];
+  function p2(n){return (n<10?'0':'')+n;}
+  function U(iso){var a=iso.split('-');return Date.UTC(+a[0],+a[1]-1,+a[2]);}
+  function iso(t){var d=new Date(t);return d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate());}
+  function fmt(t){var d=new Date(t);return WD[d.getUTCDay()]+', '+p2(d.getUTCDate())+'/'+p2(d.getUTCMonth()+1)+'/'+d.getUTCFullYear();}
+  function todayT(){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());}
+  /* ऋतु: कार्तिक शु.15 से फाल्गुन शु.14 = शीत; फाल्गुन शु.15 से आषाढ़ शु.14 = ग्रीष्म; आषाढ़ शु.15 से कार्तिक शु.14 = वर्षा */
+  function sea(t){var d=new Date(t),r=window.vjDayInfo&&window.vjDayInfo(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),26.5,78.0);
+    if(!r)return 0;var m=String(r.mas).replace(/\s*\(.*\)/,''),pu=r.tithi==='शुक्ल पूर्णिमा';
+    if(m==='कार्तिक')return pu?0:2;if(m==='फाल्गुन')return pu?1:0;if(m==='आषाढ़')return pu?2:1;
+    if(m==='मार्गशीर्ष'||m==='पौष'||m==='माघ')return 0;if(m==='श्रावण'||m==='भाद्रपद'||m==='आश्विन')return 2;return 1;}
+  var pn=D.createElement('div');pn.id='pane-ma';pn.hidden=true;
+  pn.innerHTML='<div class="panel"><h3>🌾 आटा आदि की मर्यादा</h3><p class="kmeta">आटा, बेसन, पिसी दाल, सूजी, पिसे मसाले आदि की उपयोग-मर्यादा ऋतु के अनुसार। पिसवाने/लाने की तारीख यहाँ अंकित करें, अंतिम तारीख अपने-आप दिखेगी।</p>'
+   +'<div class="res-card"><p id="ma_now" style="margin:4px 0;font-size:17px"></p>'
+   +'<p class="kmeta" style="margin:6px 0 0">❄️ शीतकाल (कार्तिक शु. 15 – फाल्गुन शु. 14): 7 दिन · ☀️ ग्रीष्मकाल (फाल्गुन शु. 15 – आषाढ़ शु. 14): 5 दिन · 🌧️ वर्षाकाल (आषाढ़ शु. 15 – कार्तिक शु. 14): 3 दिन</p></div>'
+   +'<div class="res-card" style="margin-top:12px"><h3 style="margin-top:0">✍️ दिनांक अंकित करें</h3><label for="ma_n">वस्तु (जैसे: गेहूँ का आटा)</label><input id="ma_n" type="text" maxlength="40" placeholder="वस्तु का नाम"><label for="ma_d" style="margin-top:8px;display:block">पिसवाने / लाने की तारीख</label><input id="ma_d" type="date"><button type="button" class="go" id="ma_a" style="font-size:15px;padding:12px;margin-top:10px">➕ अंकित करें</button></div>'
+   +'<div class="res-card" style="margin-top:12px"><h3 style="margin-top:0">📋 मेरी सूची</h3><div id="ma_l"></div><p class="kmeta">पिसाई का दिन पहला दिन गिना गया है; ऋतु पिसाई की तारीख से ली गई है। सूची केवल आपके फ़ोन में रहती है। अपनी परंपरा/गुरु-आम्नाय में भिन्न मान हो तो उसी का पालन करें।</p></div></div>';
+  var pd=D.getElementById('pane-ni')||D.getElementById('pane-pd')||D.getElementById('pane-t')||D.getElementById('pane-h');
+  pd.parentNode.insertBefore(pn,pd.nextSibling);
+  var b=D.createElement('button');b.type='button';b.className='tab';b.id='tab-ma';b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.setAttribute('data-i','tabMA');
+  var a=D.getElementById('tab-ni')||D.getElementById('tab-t');a.parentNode.insertBefore(b,a.nextSibling);
+  I18N.hi.tabMA='आटा आदि की मर्यादा';I18N.en.tabMA='Flour Maryada';
+  function $(i){return D.getElementById(i);}
+  var L=[];try{L=JSON.parse(localStorage.getItem(KEY)||'[]')||[];}catch(e){L=[];}
+  function sv(){try{localStorage.setItem(KEY,JSON.stringify(L));}catch(e){}}
+  function draw(){
+    var t0=todayT(),sn=SN[sea(t0)];
+    $('ma_now').innerHTML='आज की ऋतु: <b>'+sn[1]+' '+sn[0]+'</b> — मर्यादा <b>'+sn[2]+' दिन</b>';
+    var h='';
+    L.forEach(function(x,i){var t=U(x.d),s=SN[sea(t)],last=t+(s[2]-1)*86400000,rem=Math.round((last-t0)/86400000);
+      var st=rem<0?'<span style="color:#b91c1c"><b>मर्यादा पूर्ण — उपयोग न करें</b></span>':rem===0?'<span style="color:#b45309"><b>आज अंतिम दिन</b></span>':'<span style="color:#166534"><b>शेष '+rem+' दिन</b></span>';
+      h+='<div style="border-bottom:1px solid var(--line);padding:9px 0"><div style="display:flex;gap:8px;align-items:center"><b style="flex:1;font-size:16px">'+esc(x.n||'आटा')+'</b><button type="button" data-x="'+i+'" aria-label="हटाएँ" style="border:0;background:none;font-size:18px;cursor:pointer">🗑️</button></div>'
+       +'<div class="kmeta" style="margin:3px 0">अंकित: '+fmt(t)+' · '+s[1]+' '+s[0]+' ('+s[2]+' दिन)</div>'
+       +'<div style="margin:2px 0">अंतिम तिथि: <b>'+fmt(last)+'</b> · '+st+'</div></div>';});
+    $('ma_l').innerHTML=h||'<p class="kmeta">अभी कुछ अंकित नहीं है।</p>';
+  }
+  $('ma_d').value=iso(todayT());
+  $('ma_a').onclick=function(){var v=$('ma_d').value;if(!v)return;L.unshift({n:$('ma_n').value.trim().slice(0,40),d:v});L=L.slice(0,60);sv();$('ma_n').value='';draw();};
+  $('ma_l').onclick=function(e){var x=e.target.closest('button[data-x]');if(!x)return;L.splice(+x.getAttribute('data-x'),1);sv();draw();};
+  var o=setMode;
+  setMode=function(m){o(m);pn.hidden=m!=='ma';b.setAttribute('aria-selected',m==='ma');if(m==='ma')draw();};
+  b.addEventListener('click',function(){setMode('ma');try{b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}catch(e){}});
+  applyLang();
+}catch(e){console&&console.error&&console.error("ma",e);}})();
+
 /* व्यक्तित्व विकास — विस्तार: चार स्वभाव (परीक्षण), प्रेरणा, लक्ष्य, पुस्तक-सूची */
 (function(){try{
   var D=document,pn=D.getElementById('pane-pd');if(!pn)return;var pl=pn.querySelector('.panel');if(!pl)return;
@@ -7008,7 +7058,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();
          ['🔮 कुंडली व ज्योतिष',['tab-k','tab-f','tab-a','tab-q','tab-r','tab-g','tab-d','tab-o','tab-pd','tab-lk','tab-sm','tab-hr']],
          ['💍 विवाह व मिलान',['tab-n','tab-b','tab-vl','tab-x']],
          ['🏠 वास्तु',['tab-v','tab-u']],
-         ['🙏 जैन धर्म',['tab-j','tab-y','tab-w','tab-ni','tab-z','tab-l']]];
+         ['🙏 जैन धर्म',['tab-j','tab-y','tab-w','tab-ni','tab-ma','tab-z','tab-l']]];
   var of={},ord={};G.forEach(function(g,i){g[1].forEach(function(id,k){of[id]=i;ord[id]=k;});});
   var st=document.createElement('style');
   st.textContent='.vjg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.vjg button{font:inherit;font-size:14px;font-weight:700;color:#6b1d2a;background:#fff;border:1.5px solid #c9a15a;border-radius:12px;padding:9px 12px;cursor:pointer}.vjg button[aria-pressed=true]{background:#6b1d2a;color:#fff;border-color:#6b1d2a}@media print{.vjg{display:none!important}}';
@@ -7557,6 +7607,7 @@ var MAIN=[
 ['📿','भक्तामर स्तोत्र दिव्य शक्ति','Bhaktamar Stotra Divya Shakti','भक्तामर स्तोत्र — पाठ, अर्थ, साधना, यंत्र व वास्तु-समाधान','Bhaktamar Stotra — text, meaning, sadhana, yantra & vastu remedies',['G4','tab-y']],
 ['🙏','णमोकार व जैन संस्कार','Namokar & Jain Sanskar','णमोकार मंत्र व जैन संस्कार-विधियाँ','Namokar mantra & Jain sanskar vidhis',['G4','tab-w']],
 ['🌿','आज का त्याग एवं नियम','Daily Tyag & Niyam','रोज़ के चार नियम — आहार, जीवदया, वाणी व साधना; WhatsApp पर भेजें','Four daily niyams — food, compassion, speech & sadhana; share on WhatsApp',['G4','tab-ni']],
+['🌾','आटा आदि की मर्यादा','Flour Maryada','आटे आदि की पिसाई की तारीख अंकित करें; ऋतु अनुसार अंतिम तिथि व शेष दिन','Record grinding date; last-use date & days left by season',['G4','tab-ma']],
 ['🕯️','पूजन, यंत्र व मंत्र','Pujan, Yantra & Mantra','जैन पूजन, यंत्र व मंत्र-साधना','Jain pujan, yantra & mantra sadhana',['G4','tab-z']],
 ['📚','स्वाध्याय पुस्तकालय','Swadhyay Library','जैन ग्रंथ व स्वाध्याय-सामग्री','Jain texts & study material',['G4','tab-l']],
 
@@ -10543,7 +10594,7 @@ all();setTimeout(all,500);setTimeout(all,1500);setTimeout(toast,2500);window.vjU
 /* मेनू समूह: भविष्यफल · ज्योतिष · वास्तु (एक-एक कार्ड, भीतर सभी टैब) */
 (function(){var D=document;
 var G=[{k:'ps',e:'🖼️',n:'पोस्टर',d:'आज के पोस्टर, पंचांग चित्र, शुभकामना, आहार समय — शेयर के लिए',m:['आज के पोस्टर','पंचांग चित्र · रंग/थीम','शुभकामना पोस्टर','आहार समय पोस्टर'],c:['vjdpc','vjposc','vjgpc','vjahc'],en:'Posters',ed:'Today\'s posters, panchang picture, greeting, meal timings — to share'},
-{k:'pu',e:'🙏',n:'पूजन व स्वाध्याय',d:'पूजन, पाठ, णमोकार, यंत्र-मंत्र, व्रत-कथा-विधान, तीर्थंकर, स्वाध्याय पुस्तकालय',m:['पूजन, पाठ व सामग्री','पूजन, यंत्र व मंत्र','णमोकार व जैन संस्कार','आज का त्याग एवं नियम','जैन व्रत, कथा व विधान','तीर्थंकर, शलाका पुरुष व अनुयोग','स्वाध्याय पुस्तकालय'],c:['vjvkc','vjtac','vjpjc'],x:['Daily Tyag & Niyam','Namokar and Jain Sanskar','Namokar & Jain Sanskar','Puja & Yantra','Puja, Yantra & Mantra','Swadhyay library','Swadhyay Library'],en:'Puja & Swadhyay',ed:'Puja, path, Bhaktamar, Namokar, yantra-mantra, vrat-katha, Tirthankar, library'},
+{k:'pu',e:'🙏',n:'पूजन व स्वाध्याय',d:'पूजन, पाठ, णमोकार, यंत्र-मंत्र, व्रत-कथा-विधान, तीर्थंकर, स्वाध्याय पुस्तकालय',m:['पूजन, पाठ व सामग्री','पूजन, यंत्र व मंत्र','णमोकार व जैन संस्कार','आज का त्याग एवं नियम','आटा आदि की मर्यादा','जैन व्रत, कथा व विधान','तीर्थंकर, शलाका पुरुष व अनुयोग','स्वाध्याय पुस्तकालय'],c:['vjvkc','vjtac','vjpjc'],x:['Daily Tyag & Niyam','Flour Maryada','Namokar and Jain Sanskar','Namokar & Jain Sanskar','Puja & Yantra','Puja, Yantra & Mantra','Swadhyay library','Swadhyay Library'],en:'Puja & Swadhyay',ed:'Puja, path, Bhaktamar, Namokar, yantra-mantra, vrat-katha, Tirthankar, library'},
 {k:'up',e:'🧰',n:'उपयोगी साधन',d:'चौघड़िया, जन्मदिन-याद, पर्व अलार्म, नियम चार्ट, निर्देशिका, मंदिर, बायोडाटा, गोचर, शुभ दिन',m:[],c:['vjuxa','vjuxb','vjuxc','vjuxd','vjuxe','vjuxf','vjuxg','vjuxh','vjuxi'],en:'Utility tools',ed:'Choghadiya, birthday reminders, parv alarms, niyam chart, directory, temples, biodata, gochar, auspicious days'},
 {k:'bh',e:'🔮',n:'भविष्यफल',d:'राशिफल, राशि-स्वभाव, मासिक व वार्षिक फल, लग्न से राशिफल',m:['दैनिक राशिफल','राशि-स्वभाव (12 राशियाँ)','मासिक · वार्षिक · संपूर्ण फल','राशिफल — लग्न से'],x:['Daily Horoscope','Daily Rashifal','Rashi Nature (12 signs)','Monthly · Yearly · Complete forecast','Monthly · Yearly · Full Forecast','Horoscope — by Lagna','Rashifal by Lagna'],en:'Predictions',ed:'Rashifal, rashi nature, monthly & yearly forecast, by lagna'},
 {k:'jy',e:'🪐',n:'ज्योतिष',d:'कुंडली, मिलान, लाल किताब, हस्तरेखा, अंक, रत्न, प्रश्न व अन्य सभी',m:['लाल किताब','सामुद्रिक व शकुन','हस्तरेखा','अंक ज्योतिष','वाहन-सुरक्षा','फलित ज्योतिष','रत्न ज्योतिष','स्वास्थ्य ज्योतिष','प्रश्न चूड़ामणि','स्वर-विज्ञान','समस्या व उपाय','भृगु · होरा · सामुद्रिक','जैन ज्योतिष'],x:['Lal Kitab','Samudrik and Shakun','Samudrik & Shakun','Palmistry','Numerology','Vehicle Safety','Phalit Jyotish','Gem astrology','Ratna Jyotish','Health Astrology','Prashna Chudamani','Swar Vigyan','Problems and Remedies','Problems & Remedies','Bhrigu · Hora · Samudrik','Jain Jyotish'],en:'Jyotish',ed:'Kundli, matching, Lal Kitab, palmistry, numerology, gems, prashna & more'},
