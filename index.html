@@ -1786,6 +1786,7 @@ function grahaShantiHTML(K,cur){try{
   for(let i=0;i<9;i++){const g=GSP[i],u=UPY[i],on=i===cur.lord;
     h+='<details'+(on?' open':'')+'><summary class="sm"><b>'+esc(PL_H[i])+'</b> — '+esc(g.c)+' · '+esc(u[0])+(on?' ← चल रही महादशा':'')+'</summary><div class="par">';
     h+='<p><b>जैन पाठ:</b> '+esc(g.c)+' (पुस्तक पृ. '+PGP[i]+') — '+esc(u[0])+' को नियमित पढ़ें; साथ में णमोकार (मंत्र) चालीसा व समंतभद्र कृत स्वयम्भू-स्तोत्र में उन तीर्थंकर की स्तुति। <a href="https://jainqq.org/explore/009247/1" target="_blank" rel="noopener">जैन चालीसा संग्रह (पुस्तक) ↗</a> · <a href="https://www.google.com/search?q='+encodeURIComponent(g.c.split(" / ")[0])+'" target="_blank" rel="noopener">पाठ खोजें ↗</a></p>';
+    h+='<p class="vjclp" data-g="'+i+'"></p>';
     h+='<p><b>जैन पूजन:</b> '+esc(g.pj)+'।</p>';
     h+='<p><b>णमोकार जाप:</b> '+esc(g.nk)+' — '+esc(g.cl)+' रंग का ध्यान, प्रतिदिन 1000 बार।</p>';
     if(g.tj) h+='<p><b>तीर्थंकर जाप-मंत्र:</b> '+esc(g.tj)+(g.n?' ('+esc(g.n)+')':'')+'</p>';
@@ -10509,6 +10510,18 @@ function toast(){try{var L=ld(BK,[]);if(!L.length||ld('vj_bd_seen','')===iso.app
 function all(){try{add();kbtn()}catch(e){}}
 try{new MutationObserver(all).observe(D.body,{childList:true,subtree:true})}catch(e){}
 all();setTimeout(all,500);setTimeout(all,1500);setTimeout(toast,2500);window.vjUxOpen=function(i){ov(CARDS[i][2],CARDS[i][4])}})();
+</script>
+<script id="vjcl_js">
+/* चालीसा पाठक — chalisa/data.json में अनुमति-प्राप्त पाठ हो तभी बटन दिखता है */
+(function(){var D=document,MAP=[['padmaprabh'],['chandraprabh'],['vasupujya'],['shantinath'],['rishabhdev','mahavir'],['pushpadant'],['munisuvrat'],['neminath'],['mallinath','parshvanath']],DATA=null,P=null;
+function load(){if(P)return P;P=fetch('./chalisa/data.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(d){DATA=d;return d});return P}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rd(k){var e=DATA[k],o=D.getElementById('vjclr');if(!o){o=D.createElement('div');o.id='vjclr';o.style.cssText='position:fixed;inset:0;z-index:9999;background:#fffaf0;overflow-y:auto';D.body.appendChild(o)}
+ o.innerHTML='<div style="position:sticky;top:0;background:linear-gradient(135deg,#7a1424,#a82a3a);color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center"><button type="button" id="vjclx" style="background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:9px;padding:7px 12px;font:700 15px inherit">← वापस</button><b style="flex:1">'+esc(e.title)+'</b></div><div style="padding:14px;max-width:640px;margin:0 auto;font-size:18px;line-height:1.9;white-space:pre-wrap">'+esc(e.text)+(e.src?'<div style="font-size:12px;color:#6b5a3a;margin-top:14px;white-space:normal">स्रोत: '+esc(e.src)+'</div>':'')+'</div>';
+ o.style.display='block';D.getElementById('vjclx').onclick=function(){o.style.display='none'}}
+function fill(){var ps=D.querySelectorAll('.vjclp:not([data-done])');if(!ps.length)return;load().then(function(d){[].forEach.call(D.querySelectorAll('.vjclp:not([data-done])'),function(p){p.setAttribute('data-done','1');(MAP[+p.getAttribute('data-g')]||[]).forEach(function(k){if(d[k]&&d[k].text&&d[k].text.trim()){var b=D.createElement('button');b.type='button';b.textContent='📖 '+d[k].title+' पढ़ें';b.style.cssText='margin:4px 6px 0 0;padding:8px 12px;border:1.5px solid #c9972b;border-radius:10px;background:#fff3d0;color:#7a1424;font:700 14px inherit';b.addEventListener('click',function(){rd(k)});p.appendChild(b)}})})})}
+try{new MutationObserver(fill).observe(D.body,{childList:true,subtree:true})}catch(e){}
+fill()})();
 </script>
 <script id="vjgrp_js">
 /* मेनू समूह: भविष्यफल · ज्योतिष · वास्तु (एक-एक कार्ड, भीतर सभी टैब) */
