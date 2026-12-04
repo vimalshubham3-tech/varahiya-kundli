@@ -136,8 +136,8 @@ var txt='';
 function draw(){
  var c=C[sel.value],n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})),y=n.getFullYear(),m=n.getMonth()+1,d=n.getDate(),cur=n.getHours()+n.getMinutes()/60;
  var u=sun(y,m,d,c[1],c[2]),r=u.r,s=u.s,dm=s-r,mid=(r+s)/2;
- var rows=[['🌅 प्रातः सामायिक',r-dm/8,r+0.4],['☀️ मध्याह्न सामायिक',mid-0.4,mid+0.4],['🌇 सायं सामायिक',s-0.4,s+dm/8]];
- var nx=-1;for(var i=0;i<3;i++){if(cur<=rows[i][2]){nx=i;break;}}
+ var rows=[['🌅 प्रातः सामायिक',r-dm/8,r+0.4],['☀️ मध्याह्न सामायिक',mid-0.4,mid+0.4],['🌇 सायं सामायिक',s-0.4,s+dm/8],['🌙 रात्रि (मध्यरात्रि) सामायिक',s+(24-dm)/2-0.4,s+(24-dm)/2+0.4]];
+ var nx=-1;for(var i=0;i<rows.length;i++){if(cur<=rows[i][2]){nx=i;break;}}
  document.getElementById('smd').textContent=W[n.getDay()]+', '+d+' '+MN[m-1]+' '+y+' · सूर्योदय '+t(r)+' · सूर्यास्त '+t(s);
  var h='',tx='🧘 *आज का सामायिक समय* — '+c[0]+'\n'+W[n.getDay()]+', '+d+' '+MN[m-1]+' '+y+'\n';
  rows.forEach(function(x,i){var on=cur>=x[1]&&cur<=x[2],isn=(i===nx&&!on);
