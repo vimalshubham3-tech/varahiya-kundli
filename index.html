@@ -10196,7 +10196,7 @@ all();setTimeout(all,500);setTimeout(all,1500);})();
 (function(){var D=document;function en(){return /^en/i.test(D.documentElement.lang||'');}
 function add(){var g=D.querySelector('#vjhome .hg');if(!g)return;var b=g.querySelector('.vjblc');
  if(!b){b=D.createElement('button');b.type='button';b.className='hc vjblc';b.addEventListener('click',function(){location.href='./?bl=1&r='+Date.now();});g.insertBefore(b,g.children[3]||null);}
- var k=en()?'en':'hi';if(b.getAttribute('data-l')!==k){b.setAttribute('data-l',k);b.innerHTML=k==='en'?'<div class="t"><i>👶</i><span>Newborn Horoscope</span></div><div class="d">Enter birth date and time — lagna, rashi, nakshatra, kundli and predictions</div>':'<div class="t"><i>👶</i><span>जन्मे बालक का भविष्यफल</span></div><div class="d">जन्म तारीख़ व समय डालें — लग्न, राशि, नक्षत्र, कुंडली और फल</div>';}}
+ var k=en()?'en':'hi';if(b.getAttribute('data-l')!==k){b.setAttribute('data-l',k);b.innerHTML=k==='en'?'<div class="t"><i>👶</i><span>Newborn Horoscope (Today)</span></div><div class="d">Enter birth date and time — chart, nature, dasha, yogas, Jain sanskar, naming, career, life</div>':'<div class="t"><i>👶</i><span>आज जन्मे बालक का भविष्यफल</span></div><div class="d">जन्म तारीख़ व समय डालें — कुंडली, स्वभाव, दशा, योग, जैन संस्कार, नामकरण, करियर, जीवन</div>';}}
 function all(){try{add();}catch(e){}}
 try{new MutationObserver(all).observe(D.body,{childList:true,subtree:true});}catch(e){}
 all();setTimeout(all,500);setTimeout(all,1500);})();
@@ -10210,6 +10210,36 @@ function add(){var g=D.querySelector('#vjhome .hg');if(!g)return;var b=g.querySe
 function all(){try{add();}catch(e){}}
 try{new MutationObserver(all).observe(D.body,{childList:true,subtree:true});}catch(e){}
 all();setTimeout(all,500);setTimeout(all,1500);})();
+</script>
+<script id="vjblsub_js">
+/* आज जन्मे बालक का भविष्यफल — उप-मेनू टैब */
+(function(){var D=document;
+var GR=[['kd','🔮 कुंडली'],['sv','🧬 स्वभाव'],['ds','⏳ दशा-गोचर'],['yf','⭐ योग व फल'],['jn','🪷 जैन उपाय'],['nm','🏷 नाम-पंचांग'],['jv','💼 जीवन'],['sr','📌 सार'],['all','📖 सभी']];
+function grp(t){
+ if(/^ग्रह-स्थिति/.test(t))return 'kd';
+ if(/स्वभाव|नक्षत्र: |नक्षत्र-विशेष|गंड-मूल|चंद्र पाया|नक्षत्र अनुसार उपाय/.test(t))return 'sv';
+ if(/महादशा|क्रिया व चेष्टा|दशा:|योगिनी|जीवन के चरण|गोचर/.test(t)&&!/संस्कार|आदिपुराण/.test(t))return 'ds';
+ if(/^प्रबल योग|^योग$|^फलादेश/.test(t))return 'yf';
+ if(/ज्योतिषीय उपाय|धार्मिक उपाय|संस्कार|आदिपुराण/.test(t))return 'jn';
+ if(/जन्म-पंचांग|नामकरण/.test(t))return 'nm';
+ return 'jv';}
+function build(){try{var o=D.getElementById('bl_res');if(!o||o.querySelector('.vjsub'))return;var ch=[].slice.call(o.children);if(!ch.some(function(c){return c.classList.contains('vjah')}))return;
+ var cur='kd',have={all:1};
+ ch.forEach(function(c){
+  if(c.classList.contains('vjprw')){c.setAttribute('data-sg','*');return}
+  if(c.classList.contains('vjconc')){c.setAttribute('data-sg','sr');have.sr=1;return}
+  if(c.classList.contains('vjah')){cur=grp(c.textContent.trim());}
+  else if(c.classList.contains('disc')){c.setAttribute('data-sg','*');return}
+  c.setAttribute('data-sg',cur);have[cur]=1;});
+ var bar=D.createElement('div');bar.className='vjsub';bar.style.cssText='display:flex;gap:6px;overflow-x:auto;padding:6px 0 8px;position:sticky;top:0;background:#fffaf0;z-index:5';
+ GR.forEach(function(g){if(!have[g[0]])return;var b=D.createElement('button');b.type='button';b.setAttribute('data-g',g[0]);b.textContent=g[1];b.style.cssText='flex:0 0 auto;font:inherit;font-weight:800;font-size:14px;padding:8px 12px;border-radius:18px;border:1.5px solid #c9a15a;background:#fffdf7;color:#6b1d2a;white-space:nowrap';bar.appendChild(b)});
+ function show(g){[].forEach.call(bar.children,function(b){var on=b.getAttribute('data-g')===g;b.style.background=on?'#6b1d2a':'#fffdf7';b.style.color=on?'#fff':'#6b1d2a'});
+  [].forEach.call(o.children,function(c){if(c===bar)return;var s=c.getAttribute('data-sg');c.style.display=(g==='all'||s==='*'||s===g)?'':'none'})}
+ bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;show(b.getAttribute('data-g'));var r=bar.getBoundingClientRect();if(r.top<0||r.top>200){try{bar.scrollIntoView({block:'start',behavior:'smooth'})}catch(x){}}});
+ var first=ch.filter(function(c){return c.getAttribute('data-sg')==='*'})[0];o.insertBefore(bar,first&&first.nextSibling||o.firstChild);show('kd');
+}catch(e){console.error('blsub',e)}}
+try{new MutationObserver(function(){build()}).observe(D.body,{childList:true,subtree:true});}catch(e){}
+})();
 </script>
 <script id="vjgrp_js">
 /* मेनू समूह: भविष्यफल · ज्योतिष · वास्तु (एक-एक कार्ड, भीतर सभी टैब) */
