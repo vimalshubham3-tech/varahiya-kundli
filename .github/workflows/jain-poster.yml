@@ -23,7 +23,7 @@ jobs:
         run: |
           git config user.name "daily-posters"
           git config user.email "actions@users.noreply.github.com"
-          git add -A daily/common
+          git add -A daily/common jainposter/data.json jainposter/upcoming.json
           git diff --cached --quiet || git commit -m "jain poster $(TZ=Asia/Kolkata date +%F)"
           git pull --rebase --autostash origin main
           git push

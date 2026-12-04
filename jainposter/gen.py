@@ -30,6 +30,15 @@ with sync_playwright() as p:
     d['rs']=pg.evaluate("([y,m,dd])=>{const c=CITIES[CITIES.findIndex(c=>c[1]==='Gwalior')];const pd=panchangDay(y,m,dd,c[2],c[3],5.5);return [pd.sun.rise,pd.sun.set]}",[Y,M,D])
     d['lm']=pg.evaluate("([y,m,dd])=>{const jd=toJD(y,m,dd,12,0,5.5);const l=lunarMonthOf(jd),p=panchangAt(jd);return [l.m,p.t<=15?1:0]}",[Y,M,D])
     json.dump(d,open('data.json','w'),ensure_ascii=False)
+    # आने वाले 200 दिनों के पर्व/व्रत/कल्याणक (एडमिन-पेज के कार्ड के लिए)
+    try:
+        up=pg.evaluate("""([y,m,dd])=>{const c=CITIES[CITIES.findIndex(c=>c[1]==='Gwalior')];const out=[];
+          for(let i=0;i<200;i++){const t=new Date(Date.UTC(y,m-1,dd+i));const Y=t.getUTCFullYear(),M=t.getUTCMonth()+1,D=t.getUTCDate();
+            const r=vjDayInfo(Y,M,D,c[2],c[3]);out.push({d:Y+'-'+String(M).padStart(2,'0')+'-'+String(D).padStart(2,'0'),t:r.tithi,m:r.mas,v:r.vrat?1:0,k:r.kal,p:r.parv});}
+          return out}""",[Y,M,D])
+        json.dump({'gen':'%04d-%02d-%02d'%(Y,M,D),'days':up},open(ROOT+'/jainposter/upcoming.json','w'),ensure_ascii=False)
+    except Exception as e:
+        print('upcoming failed',e)
     # pk/ayan etc
 five={k:v for k,v in d['five']}
 tithi=five['तिथि'];nak=five['नक्षत्र'];yog=five['योग'];kar=five['करण']

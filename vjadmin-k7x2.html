@@ -30,6 +30,10 @@ img{width:100%;border-radius:8px}
 
 <div class="c"><h3>🧘 आज का सामायिक समय</h3><div class="m" id="smd"></div><select id="smc" style="width:100%;padding:8px;margin:6px 0;border:1px solid #d9c9a8;border-radius:8px;font:inherit"></select><div id="smr"></div><div id="smp"></div><div class="m" id="smn">समय सूर्योदय-सूर्यास्त से गणित द्वारा (±2-3 मिनट); अपने गुरु/संघ की विधि के अनुसार मिलाएँ।</div><button id="smw" style="margin-top:8px;padding:9px 14px;border:0;border-radius:8px;background:#25a244;color:#fff;font:inherit;font-weight:700">📤 WhatsApp पर भेजें</button></div>
 
+<div class="c"><h3>📅 आज के पर्व व आगामी पर्व</h3><div id="pvt"></div><div id="pvn"></div><div id="pvc"></div><div class="m" id="pvm"></div></div>
+
+<div class="c"><h3>📿 णमोकार जाप — आज की गिनती</h3><div style="font-size:34px;font-weight:800;color:#7a1228" id="jpn">0</div><div class="m" id="jpt"></div><div><button class="g" id="jp1">+1 माला (108)</button><button id="jpm">−1</button><button id="jpr">आज की गिनती शून्य</button></div><div id="jpd" style="margin-top:6px"></div></div>
+
 <div class="c"><h3>📣 ऐप व पेज शेयर करें</h3><div class="m">लिंक कॉपी करें या सीधे WhatsApp पर भेजें</div><div id="shl"></div><div class="m" id="shm"></div></div>
 
 <div class="c"><h3>🎉 शुभकामना पोस्टर बनाएँ</h3><div class="m">63 अवसर · शीर्षक · संदेश · 5 रंग-थीम · फोटो/नाम/तारीख</div><div><a class="d" id="gpl" href="vyushti.html" target="_blank">🎉 पोस्टर मेकर खोलें</a><a class="d" href="landing_balak.html" target="_blank">👶 बालक भविष्यफल लैंडिंग पेज</a></div></div>
@@ -174,5 +178,47 @@ function go(){
  }).catch(function(){});
 }
 go();setInterval(go,600000);
+})();
+
+(function(){
+function ist(add){var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));n.setDate(n.getDate()+(add||0));return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);}
+var W=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+function fd(k){var a=k.split('-'),d=new Date(+a[0],a[1]-1,+a[2]);return a[2]+'/'+a[1]+' '+W[d.getDay()].slice(0,3);}
+function E(x){return String(x).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]});}
+fetch('jainposter/upcoming.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(u){
+ var D=u.days||[],t0=ist(0),i0=-1;D.forEach(function(x,i){if(i0<0&&x.d>=t0)i0=i;});
+ if(i0<0){document.getElementById('pvm').textContent='पर्व-सूची पुरानी है; अगली सुबह अपडेट होगी।';return;}
+ var T=D[i0],h='<div style="padding:8px 10px;border-radius:8px;background:#fdf1d6"><b>आज:</b> '+E(T.t)+' · '+E(T.m);
+ if(T.v)h+='<br>🌿 <b>पंच-पर्व/व्रत की तिथि</b> — हरी सब्ज़ी का त्याग व तप का विशेष दिन';
+ T.p.concat(T.k).forEach(function(z){h+='<br>🪔 '+E(z);});
+ if(!T.v&&!T.p.length&&!T.k.length)h+='<br>आज कोई विशेष पर्व नहीं।';
+ document.getElementById('pvt').innerHTML=h+'</div>';
+ var n='',c=0;for(var i=i0+1;i<D.length&&i<=i0+7;i++){var x=D[i],ev=x.p.concat(x.k);if(x.v&&!ev.length)ev=['पंच-पर्व तिथि · '+x.t];if(ev.length){c++;n+='<div style="padding:6px 8px;margin:3px 0;border-radius:8px;background:#faf5e8"><b>'+fd(x.d)+'</b> — '+ev.map(E).join('; ')+'</div>';}}
+ document.getElementById('pvn').innerHTML='<div style="margin-top:8px;font-weight:700;color:#6b1c28">अगले 7 दिन के पर्व</div>'+(n||'<div class="m">अगले 7 दिन कोई विशेष पर्व नहीं।</div>');
+ var q='',dl=function(d){return Math.round((new Date(d+'T00:00:00')-new Date(t0+'T00:00:00'))/864e5);};
+ var inA=D[i0].p.filter(function(z){return /अष्टान्हिका/.test(z)})[0];
+ if(inA)q+='<div>🪔 चल रहा है: '+E(inA)+'</div>';
+ var fa=null,fv=null;for(var j=i0;j<D.length;j++){var P=D[j].p.join('|');if(!fa&&/अष्टान्हिका पर्व — दिन 1\/8/.test(P)&&j>i0)fa=D[j];if(!fv&&/वर्षायोग \(मुनि-चातुर्मास\) स्थापना/.test(P)&&j>i0)fv=D[j];}
+ if(fa)q+='<div>अगली अष्टान्हिका (नंदीश्वर पूजा): <b>'+fd(fa.d)+'</b> से — '+dl(fa.d)+' दिन बाद ('+E(fa.m)+')</div>';
+ if(fv)q+='<div>वर्षायोग (मुनि-चातुर्मास) स्थापना: <b>'+fd(fv.d)+'</b> — '+dl(fv.d)+' दिन बाद</div>';
+ var rv=null;for(var k=i0+1;k<D.length;k++){if(D[k].p.indexOf('रोहिणी व्रत')>=0){rv=D[k];break;}}
+ if(rv)q+='<div>अगला रोहिणी व्रत: <b>'+fd(rv.d)+'</b> — '+dl(rv.d)+' दिन बाद</div>';
+ document.getElementById('pvc').innerHTML='<div style="margin-top:8px;font-weight:700;color:#6b1c28">आगामी बड़े अवसर</div>'+(q||'<div class="m">200 दिन में नहीं मिला।</div>');
+ document.getElementById('pvm').textContent='गणना ग्वालियर के सूर्योदय से; स्रोत: ऐप की तिथि-गणना (सूची रोज़ सुबह अपडेट होती है, बनी: '+u.gen+')।';
+}).catch(function(){document.getElementById('pvm').textContent='पर्व-सूची अभी उपलब्ध नहीं।';});
+/* जाप-गिनती */
+function ld(){try{return JSON.parse(localStorage.getItem('vj_jap')||'{}')}catch(e){return {}}}
+function sv(o){try{localStorage.setItem('vj_jap',JSON.stringify(o))}catch(e){}}
+function jr(){var o=ld(),t=ist(0),c=o[t]||0;document.getElementById('jpn').textContent=c+' माला';
+ var st=0,d=(o[ist(0)]>0)?0:1;while(o[ist(-d)]>0&&d<400){st++;d++;}
+ var tot=0;for(var k in o)tot+=o[k];
+ var dots='';for(var i=20;i>=0;i--){var ok=o[ist(-i)]>0;dots+='<span title="'+ist(-i)+'" style="display:inline-block;width:18px;height:18px;margin:2px;border-radius:50%;background:'+(ok?'#2e7d32':'#e6dcc3')+'"></span>';}
+ var done=0;for(var i2=0;i2<21;i2++)if(o[ist(-i2)]>0)done++;
+ document.getElementById('jpt').textContent='आज '+(c*108)+' जाप · लगातार '+st+' दिन · पिछले 21 दिन में '+done+'/21 दिन · कुल '+tot+' माला (इसी फ़ोन में सहेजा)';
+ document.getElementById('jpd').innerHTML=dots;}
+document.getElementById('jp1').onclick=function(){var o=ld(),t=ist(0);o[t]=(o[t]||0)+1;sv(o);jr();};
+document.getElementById('jpm').onclick=function(){var o=ld(),t=ist(0);o[t]=Math.max(0,(o[t]||0)-1);sv(o);jr();};
+document.getElementById('jpr').onclick=function(){var o=ld();delete o[ist(0)];sv(o);jr();};
+jr();
 })();
 </script></body></html>
