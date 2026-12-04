@@ -33,7 +33,7 @@ label{font-size:13px;font-weight:700;color:#6b4a1d;display:block;margin-top:6px}
 </style></head><body>
 <header>🙏 निःशुल्क ज्योतिष सेवा — कार्यालय <a href="vjadmin-k7x2.html">← मास्टर एडमिन</a></header>
 <main>
-<div class="tb"><button class="on" data-t="cl">👥 ग्राहक</button><button data-t="tl">🔮 औज़ार</button><button data-t="sl">🙏 उपाय पर्ची</button><button data-t="ms">📣 संदेश</button></div>
+<div class="tb"><button class="on" data-t="cl">👥 ग्राहक</button><button data-t="tl">🔮 औज़ार</button><button data-t="cn">📋 परामर्श</button><button data-t="sl">🙏 उपाय पर्ची</button><button data-t="ms">📣 संदेश</button></div>
 
 <section id="cl">
 <div class="c"><div class="st"><div><b id="n1">0</b>कुल</div><div><b id="n2">0</b>आज फ़ॉलो-अप</div><div><b id="n3">0</b>लंबित</div></div></div>
@@ -50,6 +50,21 @@ label{font-size:13px;font-weight:700;color:#6b4a1d;display:block;margin-top:6px}
 <section id="tl" style="display:none">
 <div class="c"><h3>🔮 ऐप के औज़ार — सीधे यहीं</h3><div class="m">ऐप खोले बिना, इसी पेज पर। कुंडली खुलने के बाद ऊपर "कुंडली PDF / प्रिंट" से PDF बना सकते हैं।</div><div class="m" id="eng_st">इंजन लोड हो रहा है…</div>
 <div id="tools"></div></div>
+</section>
+
+<section id="cn" style="display:none">
+<div class="c"><h3>📅 फ़ॉलो-अप (आज व बाकी)</h3><div id="fu"></div></div>
+<div class="c"><h3>📋 परामर्श दर्ज करें</h3>
+<label>ग्राहक</label><select id="c_c"></select>
+<button class="g" id="c_k">🔮 कुंडली सार निकालें (लग्न, राशि, नक्षत्र, दशा)</button><div id="c_ks" class="m"></div>
+<div class="r2"><input id="c_dt" type="date"><select id="c_tp"><option>विवाह</option><option>नौकरी / करियर</option><option>व्यापार / धन</option><option>संतान</option><option>स्वास्थ्य</option><option>शिक्षा</option><option>वास्तु</option><option>मुहूर्त</option><option>अन्य</option></select></div>
+<textarea id="c_q" rows="2" placeholder="प्रश्न / समस्या"></textarea>
+<textarea id="c_a" rows="3" placeholder="आपका विश्लेषण / संकेत"></textarea>
+<textarea id="c_u" rows="2" placeholder="बताए उपाय"></textarea>
+<label>अगला फ़ॉलो-अप (वैकल्पिक)</label><input id="c_f" type="date">
+<button class="g" id="c_add">+ परामर्श सहेजें</button><div class="m" id="c_msg"></div></div>
+<div class="c"><h3>🗂️ इस ग्राहक का परामर्श-इतिहास</h3><div id="c_log"></div>
+<button class="g" id="c_rep">🖨️ परामर्श रिपोर्ट (PDF / प्रिंट)</button></div>
 </section>
 
 <section id="sl" style="display:none">
@@ -94,7 +109,7 @@ $('ovb').onclick=function(){$('ovbar').classList.remove('show');eng().classList.
 $('tools').innerHTML=TOOLS.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');
 $('tools').onclick=function(e){var b=e.target.closest('button');if(b)openApp(b.getAttribute('data-t'),b.textContent)};
 /* --- टैब --- */
-document.querySelector('.tb').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(document.querySelectorAll('.tb button'),function(x){x.classList.toggle('on',x===b)});['cl','tl','sl','ms'].forEach(function(s){$(s).style.display=s===b.getAttribute('data-t')?'block':'none'})};
+document.querySelector('.tb').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(document.querySelectorAll('.tb button'),function(x){x.classList.toggle('on',x===b)});['cl','tl','cn','sl','ms'].forEach(function(s){$(s).style.display=s===b.getAttribute('data-t')?'block':'none'})};
 /* --- ग्राहक --- */
 function R(){var L=ld(),q=($('q').value||'').toLowerCase(),t=td();
  $('n1').textContent=L.length;$('n2').textContent=L.filter(function(c){return c.fu&&c.fu<=t&&c.st!=='पूरा'}).length;$('n3').textContent=L.filter(function(c){return c.st!=='पूरा'}).length;
@@ -111,7 +126,7 @@ $('ex').onclick=function(){var b=new Blob([JSON.stringify(ld(),null,1)],{type:'a
 $('im').onclick=function(){$('imf').click()};
 $('imf').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;if(confirm(d.length+' रिकॉर्ड वापस लाएँ? (मौजूदा रिकॉर्ड बदल जाएगा)')){sv(d);R();mkS()}}catch(e){alert('फ़ाइल सही नहीं है')}};r.readAsText(f)};
 /* --- उपाय पर्ची --- */
-function mkS(){var L=ld();$('s_c').innerHTML='<option value="">— ग्राहक चुनें —</option>'+L.map(function(c,i){return '<option value="'+i+'">'+E(c.n)+'</option>'}).join('');
+function mkS(){cSel();cFU();var L=ld();$('s_c').innerHTML='<option value="">— ग्राहक चुनें —</option>'+L.map(function(c,i){return '<option value="'+i+'">'+E(c.n)+'</option>'}).join('');
  if(ready&&!$('s_g').innerHTML)$('s_g').innerHTML=UP.map(function(u,i){return '<label class="ck"><input type="checkbox" value="'+i+'"> '+E(PL[i])+' ('+E(u[0])+')</label>'}).join('')}
 $('s_b').onclick=function(){if(!ready){alert('इंजन लोड हो रहा है');return}var L=ld(),ci=$('s_c').value,nm=$('s_n').value.trim()||(ci!==''?L[ci].n:''),sel=[].slice.call(document.querySelectorAll('#s_g input:checked')).map(function(x){return +x.value});
  if(!nm||!sel.length){alert('नाम और कम से कम एक ग्रह चुनें');return}
@@ -129,5 +144,34 @@ $('mt').value='जय जिनेन्द्र 🙏\nजैन पंचा�
 $('mw').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent($('mt').value),'_blank')};
 function cp(id){var t=$(id);t.select();try{document.execCommand('copy');alert('कॉपी हो गया')}catch(e){}}
 $('mc').onclick=function(){cp('mt')};$('mc2').onclick=function(){cp('mt2')};
-R();loadEng();
+
+/* --- परामर्श (व्यावसायिक) --- */
+function cSel(keep){var L=ld(),v=keep||$('c_c').value;$('c_c').innerHTML='<option value="">— ग्राहक चुनें —</option>'+L.map(function(c,i){return '<option value="'+i+'">'+E(c.n)+'</option>'}).join('');$('c_c').value=v}
+function dmy(x){return x?x.split('-').reverse().join('/'):''}
+function cFU(){var L=ld(),t=td(),a=[];L.forEach(function(c,i){if(c.st==='पूरा')return;var f=c.fu;(c.log||[]).forEach(function(g){if(g.f&&(!f||g.f>f))f=g.f});if(f)a.push({i:i,n:c.n,f:f})});a.sort(function(x,y){return x.f.localeCompare(y.f)});
+ $('fu').innerHTML=a.length?a.slice(0,15).map(function(x){var due=x.f<=t;return '<div class="cl'+(due?' fu':'')+'"><b>'+E(x.n)+'</b><span class="bd">'+(due?'आज/बीत चुका · ':'')+dmy(x.f)+'</span> <button class="s" data-fu="'+x.i+'">खोलें</button></div>'}).join(''):'<div class="m">कोई फ़ॉलो-अप तय नहीं।</div>'}
+function cLog(){var L=ld(),i=$('c_c').value;if(i===''){$('c_log').innerHTML='<div class="m">ग्राहक चुनें।</div>';return}var c=L[i];
+ var h=c.ks?'<div class="cl"><b>कुंडली सार</b><div class="m">'+E(c.ks)+'</div></div>':'';
+ h+=(c.log||[]).slice().reverse().map(function(g,k){var idx=(c.log.length-1-k);return '<div class="cl"><b>'+dmy(g.d)+' · '+E(g.tp)+'</b>'+(g.f?'<span class="bd">फ़ॉलो-अप '+dmy(g.f)+'</span>':'')+'<div class="m">'+(g.q?'❓ '+E(g.q)+'<br>':'')+(g.a?'🔎 '+E(g.a)+'<br>':'')+(g.u?'🙏 '+E(g.u):'')+'</div><button class="s r" data-ld="'+idx+'">हटाएँ</button></div>'}).join('')||'<div class="m">अभी कोई परामर्श दर्ज नहीं।</div>';
+ $('c_log').innerHTML=h}
+$('c_c').onchange=function(){$('c_ks').textContent='';cLog()};
+$('c_dt').value=td();
+$('fu').onclick=function(e){var b=e.target.closest('button[data-fu]');if(!b)return;$('c_c').value=b.getAttribute('data-fu');cLog()};
+$('c_k').onclick=function(){var i=$('c_c').value;if(i===''){$('c_ks').textContent='पहले ग्राहक चुनें।';return}if(!ready){$('c_ks').textContent='इंजन लोड हो रहा है, कुछ क्षण बाद दबाएँ।';return}
+ var L=ld(),c=L[i];if(!c.d){$('c_ks').textContent='इस ग्राहक की जन्म-तारीख़ दर्ज नहीं है।';return}
+ try{var d=c.d.split('-').map(Number),tm=(c.t||'12:00').split(':').map(Number),ct=CT[c.c]||CT[1];
+  var K=W.buildKundli({y:d[0],mo:d[1],dd:d[2],hh:tm[0],mm:tm[1]||0,off:5.5,lat:ct[2],lon:ct[3],name:c.n,dob:c.d,tm:c.t||'',place:ct[0]});
+  var RH=W.vjEng.RASHI_H,NH=W.vjEng.NAK_H,now=Date.now(),mh=K.dasha.filter(function(x){return x.start<=now&&now<x.end})[0],an=mh&&mh.subs.filter(function(x){return x.start<=now&&now<x.end})[0];
+  var fy=function(ms){return new Date(ms).getFullYear()};
+  var t='लग्न: '+RH[K.ascR]+' · चंद्र राशि: '+RH[K.P[1].r]+' · नक्षत्र: '+NH[K.P[1].n]+' (पद '+K.P[1].pd+')'+(c.t?'':' · (जन्म-समय नहीं दिया, लग्न अनुमानित)')+(mh?' · चल रही महादशा: '+PL[mh.lord]+' ('+fy(mh.start)+'–'+fy(mh.end)+')'+(an?', अंतर्दशा: '+PL[an.lord]:''):'');
+  c.ks=t;sv(L);$('c_ks').textContent=t;cLog()}catch(e){$('c_ks').textContent='गणना नहीं हो सकी — जन्म-विवरण जाँचें।'}};
+$('c_add').onclick=function(){var i=$('c_c').value;if(i===''){$('c_msg').textContent='ग्राहक चुनें';return}var q=$('c_q').value.trim(),a=$('c_a').value.trim(),u=$('c_u').value.trim();if(!q&&!a&&!u){$('c_msg').textContent='कुछ लिखें';return}
+ var L=ld(),c=L[i];(c.log=c.log||[]).push({d:$('c_dt').value||td(),tp:$('c_tp').value,q:q,a:a,u:u,f:$('c_f').value});if(c.st==='नया')c.st='परामर्श दिया';sv(L);['c_q','c_a','c_u','c_f'].forEach(function(x){$(x).value=''});$('c_msg').textContent='✅ सहेजा गया';cLog();cFU();R()};
+$('c_log').onclick=function(e){var b=e.target.closest('button[data-ld]');if(!b)return;if(!confirm('यह परामर्श हटाएँ?'))return;var L=ld(),c=L[$('c_c').value];c.log.splice(+b.getAttribute('data-ld'),1);sv(L);cLog();cFU()};
+$('c_rep').onclick=function(){var i=$('c_c').value;if(i===''){alert('ग्राहक चुनें');return}var c=ld()[i];
+ var h='<div id="slip"><div class="bh">॥ श्री जिनाय नमः ॥</div><h2>परामर्श रिपोर्ट</h2><div class="bh">निःशुल्क ज्योतिष परामर्श सेवा</div><p><b>नाम:</b> '+E(c.n)+(c.d?' &nbsp; <b>जन्म:</b> '+dmy(c.d)+(c.t?' '+E(c.t):'')+' &nbsp; <b>स्थान:</b> '+E((CT[c.c]||[''])[0]):'')+'</p>'+(c.ks?'<div class="g1"><b>कुंडली सार</b><br>'+E(c.ks)+'</div>':'');
+ (c.log||[]).forEach(function(g){h+='<div class="g1"><b>'+dmy(g.d)+' — '+E(g.tp)+'</b>'+(g.q?'<br>प्रश्न: '+E(g.q):'')+(g.a?'<br>संकेत: '+E(g.a):'')+(g.u?'<br>उपाय: '+E(g.u):'')+(g.f?'<br><i>अगला फ़ॉलो-अप: '+dmy(g.f)+'</i>':'')+'</div>'});
+ h+='<p class="m" style="margin-top:10px">ये संकेत परंपरागत गणना व आस्था पर आधारित सामान्य सुझाव हैं, किसी फल की गारंटी नहीं। चिकित्सा, क़ानूनी या आर्थिक विषय में विशेषज्ञ की सलाह साथ रखें। सेवा निःशुल्क है।</p></div><button class="g" id="sp2">🖨️ PDF / प्रिंट</button>';
+ $('slipwrap').innerHTML=h;$('sp2').onclick=function(){window.print()};$('slipwrap').scrollIntoView({behavior:'smooth'})};
+cSel();cFU();R();loadEng();
 </script></body></html>
