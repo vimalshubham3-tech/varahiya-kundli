@@ -28,7 +28,7 @@ img{width:100%;border-radius:8px}
 
 <div class="c"><h3>🔔 सूचना (नोटिफ़िकेशन) चालू उपयोगकर्ता</h3><div style="font-size:34px;font-weight:800;color:#7a1228" id="sbn">—</div><div class="m" id="sbt">गिनती रोज़ रात 9 बजे अपडेट होती है।</div></div>
 
-<div class="c"><h3>🧘 आज का सामायिक समय</h3><div class="m" id="smd"></div><select id="smc" style="width:100%;padding:8px;margin:6px 0;border:1px solid #d9c9a8;border-radius:8px;font:inherit"></select><div id="smr"></div><div class="m" id="smn">समय सूर्योदय-सूर्यास्त से गणित द्वारा (±2-3 मिनट); अपने गुरु/संघ की विधि के अनुसार मिलाएँ।</div><button id="smw" style="margin-top:8px;padding:9px 14px;border:0;border-radius:8px;background:#25a244;color:#fff;font:inherit;font-weight:700">📤 WhatsApp पर भेजें</button></div>
+<div class="c"><h3>🧘 आज का सामायिक समय</h3><div class="m" id="smd"></div><select id="smc" style="width:100%;padding:8px;margin:6px 0;border:1px solid #d9c9a8;border-radius:8px;font:inherit"></select><div id="smr"></div><div id="smp"></div><div class="m" id="smn">समय सूर्योदय-सूर्यास्त से गणित द्वारा (±2-3 मिनट); अपने गुरु/संघ की विधि के अनुसार मिलाएँ।</div><button id="smw" style="margin-top:8px;padding:9px 14px;border:0;border-radius:8px;background:#25a244;color:#fff;font:inherit;font-weight:700">📤 WhatsApp पर भेजें</button></div>
 
 <div class="c"><h3>📣 ऐप व पेज शेयर करें</h3><div class="m">लिंक कॉपी करें या सीधे WhatsApp पर भेजें</div><div id="shl"></div><div class="m" id="shm"></div></div>
 
@@ -143,8 +143,8 @@ function draw(){
  rows.forEach(function(x,i){var on=cur>=x[1]&&cur<=x[2],isn=(i===nx&&!on);
   h+='<div style="display:flex;justify-content:space-between;padding:8px 10px;margin:4px 0;border-radius:8px;background:'+(on?'#d8f3dc':isn?'#fff3cd':'#faf5e8')+'"><b>'+x[0]+'</b><span>'+t(x[1])+' – '+t(x[2])+(on?' ✅ अभी':isn?' ⏭ अगला':'')+'</span></div>';
   tx+='\n'+x[0]+': '+t(x[1])+' – '+t(x[2]);});
- var PR=[['🌄 राई (प्रातः) प्रतिक्रमण',r-1.2,r],['🌆 देवसिक (सायं) प्रतिक्रमण',s-0.4,s+0.8]];
- h+='<div style="margin-top:8px;font-weight:700;color:#6b1c28">🙏 प्रतिक्रमण</div>';tx+='\n\n🙏 प्रतिक्रमण';
+ var PR=[['🌄 रात्रिक (प्रातः) प्रतिक्रमण',r-1.2,r],['🌆 दैवसिक (सायं) प्रतिक्रमण',s-0.4,s+0.8]];
+ h+='<div style="margin-top:8px;font-weight:700;color:#6b1c28">🙏 प्रतिक्रमण (दिगंबर जैन परंपरा)</div>';tx+='\n\n🙏 प्रतिक्रमण (दिगंबर परंपरा)';
  PR.forEach(function(x){var on=cur>=x[1]&&cur<=x[2];h+='<div style="display:flex;justify-content:space-between;padding:8px 10px;margin:4px 0;border-radius:8px;background:'+(on?'#d8f3dc':'#faf5e8')+'"><b>'+x[0]+'</b><span>'+t(x[1])+' – '+t(x[2])+(on?' ✅ अभी':'')+'</span></div>';tx+='\n'+x[0]+': '+t(x[1])+' – '+t(x[2]);});
  tx+='\n\n🍽 भोजन-काल: '+t(r+0.8)+' – '+t(s-0.8)+'\n\nवरहिया जैन पंचांग एवं वास्तु दर्शन';
  h+='<div style="padding:6px 10px;font-size:13px;color:#555">🍽 भोजन-काल (सूर्योदय के 48 मिनट बाद से सूर्यास्त के 48 मिनट पहले तक): '+t(r+0.8)+' – '+t(s-0.8)+'</div>';
@@ -152,5 +152,24 @@ function draw(){
 sel.onchange=function(){try{localStorage.setItem('vj_sm_city',sel.value);}catch(e){}draw();};
 document.getElementById('smw').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');};
 draw();setInterval(draw,60000);
+})();
+
+(function(){
+var D={};
+function pad(n){return (n<10?'0':'')+n}
+function go(){
+ var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})),k=pad(n.getDate())+'/'+(n.getMonth()+1)+'/'+n.getFullYear();
+ fetch('jainposter/data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  var el=document.getElementById('smp');if(!el)return;
+  if(d.dd+'/'+d.mm+'/'+d.yy!==k){el.innerHTML='';return;}
+  var tv=((d.five||[])[0]||[])[1]||{},t=tv.v||'',lm=d.lm||[],h='<div style="padding:8px 10px;margin:6px 0;border-radius:8px;background:#fdf1d6"><b>📅 आज की तिथि:</b> '+t+(tv.s?' ('+tv.s+')':'');
+  var ch=/चतुर्दशी/.test(t),sh=/^शुक्ल/.test(t);
+  if(ch)h+='<br>🙏 <b>पाक्षिक प्रतिक्रमण का दिन</b> (चतुर्दशी — दिगंबर परंपरा में प्रत्येक पक्ष)';
+  if(ch&&sh&&(lm[0]===3||lm[0]===7||lm[0]===11))h+='<br>🙏 <b>चातुर्मासिक प्रतिक्रमण का दिन</b> (आषाढ़/कार्तिक/फाल्गुन शुक्ल चतुर्दशी)';
+  if(ch&&sh&&lm[0]===5)h+='<br>🙏 <b>सांवत्सरिक प्रतिक्रमण/क्षमावाणी का समय</b> (भाद्रपद शुक्ल चतुर्दशी — दशलक्षण पर्व का समापन)';
+  h+='</div>';el.innerHTML=h;
+ }).catch(function(){});
+}
+go();setInterval(go,600000);
 })();
 </script></body></html>
