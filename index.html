@@ -7638,6 +7638,10 @@ body.vjtdo #pn_res .vjtdc>*:not(.vjtsm){display:none!important}
 body.vjtdo #pn_res .vjtdc>.vjtsm{display:block!important}
 body.vjtdo #pn_res .vjtdc::before{content:'🪔 वरहिया जैन तिथि दर्पण 🪔';display:block;text-align:center;padding:11px 8px;margin:0 0 8px;border-radius:14px;border:2px solid #d4a84b;background:linear-gradient(135deg,#a01c36,#6b0f1f);color:#ffd96a;font-weight:800;font-size:18px}
 .vjbl{display:none!important}html.vjbl-direct .vjbl{display:block!important}
+html.vjbl-direct #pane-p>*:not(:first-child){display:none!important}
+html.vjbl-direct #pane-p>.panel:first-child>*:not(#pn_res){display:none!important}
+html.vjbl-direct #pn_res>*:not(.vjtdc){display:none!important}
+html.vjbl-direct #pn_res .vjtdc>*:not(.vjbl){display:none!important}
 body.vjhm{overflow:hidden}
 #vjhome .hb{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:#8e1c1c;color:#fff;padding:12px 14px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #vjhome .hb b{flex:1;font-size:17px}
@@ -7727,7 +7731,7 @@ function openRows(idx){closeHome();ensurePane();setTimeout(function(){var b=$('p
    if(first&&(any||!done)){done=1;setTimeout(function(){try{first.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}},80);}}
    if(k++<12)setTimeout(ap,300);})();})();},150);}
 function openTdx(){closeHome();ensurePane();setTimeout(function(){var r=$('pn_res'),b=$('pn_all');if(!(r&&r.querySelector('.vjtdc'))){try{b&&b.click();}catch(e){}}D.body.classList.add('vjtdo');setTimeout(function(){try{var c=$('pn_ctl')||$('pn_res');c.scrollIntoView({block:'start'});}catch(e){}},400);},150);}
-D.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.closest('.tabs,.vjg,#vj_menu'))D.body.classList.remove('vjtdo');},true);
+D.addEventListener('click',function(e){var t=e.target;if(e.isTrusted&&t&&t.closest&&t.closest('.tabs,.vjg,#vj_menu')){D.body.classList.remove('vjtdo');D.documentElement.classList.remove('vjbl-direct');}},true);
 function openRashi(){closeHome();ensurePane();setTimeout(function(){var h=[].slice.call(D.querySelectorAll('#pane-p h3')).find(function(x){return /दैनिक राशिफल|Daily Rashifal/i.test(x.textContent);});if(h){var pn=h.closest('.panel')||h.parentNode;if(!h.classList.contains('open'))h.click();try{h.scrollIntoView({block:'start'});}catch(e){}}},150);}
 function card(c,onclick){var b=D.createElement('button');b.type='button';b.className='hc';var en=L();b.innerHTML='<div class="t"><i>'+c[0]+'</i><span>'+(en?c[2]:c[1])+'</span></div><div class="d">'+(en?c[4]:c[3])+'</div>';b.addEventListener('click',onclick);return b;}
 function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';
