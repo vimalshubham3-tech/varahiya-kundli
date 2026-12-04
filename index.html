@@ -6758,6 +6758,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(p&&h){h.parentNode.insertBefore(p,h);}
   /* v159: खुलते ही जैन तिथि पन्ना (गहरे लिंक ?rf/?jt/?pd हों तो वही) */
   if(!/[?&](rf|jt|pd)=1/.test(location.search)&&typeof setMode==='function'){setMode('p');}}catch(e){}})();
+/* गहरा लिंक ?bl=1 : सीधे 'आज जन्मे बालक का भविष्यफल' खोलना */
+(function(){try{if(!/[?&]bl=1/.test(location.search))return;var n=0,ok=0,t=setInterval(function(){n++;try{document.body.classList.remove('vjhm');var go=document.getElementById('pn_go'),h=document.getElementById('bl_h');if(!h){ok=0;if(go)go.click()}else ok++;if(h&&ok>=3){clearInterval(t);if(!h.classList.contains('open'))h.click();setTimeout(function(){h.scrollIntoView({behavior:'smooth',block:'start'})},300)}}catch(e){}if(n>60)clearInterval(t)},500)}catch(e){}})();
 </script>
 <script>
 /* v217: वरहिया जैन तिथि दर्पण — मासिक बैनर के नीचे */
