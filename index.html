@@ -7630,6 +7630,12 @@ document.addEventListener('click',function(e){var l=e.target.closest&&e.target.c
 #vjhome{display:none;position:fixed;inset:0;z-index:9996;background:linear-gradient(180deg,#f9e3ad,#f3d28a);overflow-y:auto;-webkit-overflow-scrolling:touch}
 body.vjhm #vjhome{display:block}
 #pn_res .vjtdc>h4,#pn_res .vjtdc .vjtl{display:none!important}
+#pane-p #pn_res>.vjtdc{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;overflow:visible!important}
+body.vjtdo #pane-p #pn_res>.vjtdc{background:linear-gradient(165deg,#fffbee 0%,#fdf0c4 55%,#f7dc8c 100%)!important;border:2px solid #d4a84b!important;box-shadow:0 6px 18px rgba(150,110,20,.28)!important;padding:9px 11px!important;margin:0 0 12px!important}
+#pn_ctl .vjpb2{margin:6px 0 10px}
+#pn_ctl .vjpb2 button{display:flex!important;position:relative!important;justify-content:center!important;align-items:center;width:100%;padding:11px 16px!important;border-radius:14px!important;border:2px solid #d4a84b!important;background:linear-gradient(135deg,#a01c36,#6b0f1f)!important;color:#ffd96a!important;font:700 16px/1.2 inherit;font-family:inherit}
+#pn_ctl .vjpb2 .vjar{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:16px}
+body.vjtdo #pn_ctl .vjpb2{display:none!important}
 #pn_res .vjtdc>.vjtsm{display:none!important}
 body.vjtdo #pane-p>*:not(:first-child){display:none!important}
 body.vjtdo #pane-p>.panel:first-child>*:not(#pn_ctl):not(#pn_res){display:none!important}
@@ -11226,10 +11232,13 @@ function fix(){var r=document.getElementById('pn_res');if(!r)return;var sg=docum
  var c1=r.querySelector(':scope>.vjcw:not(.vjcw2)');if(c1)c1.classList.add('vjcw1');
  var t=r.querySelector('.vjcw2');if(!t)return;
  [].forEach.call(t.querySelectorAll('tr'),function(tr){var x=tr.cells&&tr.cells[0];if(!x||tr.classList.contains('vjdup'))return;var l=x.textContent.replace(/[▸▾\s]+/g,' ').trim();for(var i=0;i<DUP.length;i++){if(l.indexOf(DUP[i])===0){tr.classList.add('vjdup');break;}}});
- var q=r.querySelector('.vjpb2');
+ var q=r.querySelector('.vjpb2')||document.querySelector('#pn_ctl .vjpb2');
  if(!q){q=document.createElement('div');q.className='vjpb2';q.innerHTML='<button type="button">🌅 आज का पंचांग <span class="vjar">▸</span></button>';q.addEventListener('click',function(){var tt=r.querySelector('.vjapb');if(!tt)return;var h=!tt.classList.contains('vjopen');tt.classList.toggle('vjopen',h);q.querySelector('.vjar').textContent=h?'▾':'▸';});}
  var card=r.querySelector(':scope>.vjtdc'),bx=card&&card.querySelector(':scope>.vjtsm');
- if(bx){if(q.parentNode!==card||card.firstElementChild!==q)card.insertBefore(q,card.firstElementChild);
+ var ctl=document.getElementById('pn_ctl'),nv=ctl&&ctl.querySelector(':scope>.vjnav');
+ if(nv){if(q.parentNode!==ctl||q.previousElementSibling!==nv)ctl.insertBefore(q,nv.nextSibling);}
+ else if(bx&&(q.parentNode!==card||card.firstElementChild!==q))card.insertBefore(q,card.firstElementChild);
+ if(bx){
   var bl=r.querySelector('.vjbl');if(bl&&(bl.parentNode!==card||bl.previousElementSibling!==bx))card.insertBefore(bl,bx.nextSibling);
   var an=(bl&&bl.parentNode===card)?bl:bx;
   var body=card.querySelector(':scope>.vjapb');if(!body){body=document.createElement('div');body.className='vjapb';card.insertBefore(body,an.nextSibling);}
@@ -11497,7 +11506,7 @@ setTimeout(run,600);})();
 </script><script id="vj465js">
 (function(){var D=document;
 function card(){return D.querySelector('#pn_res .vjtdc');}
-function openSec(){var c=card();if(!c)return null;c.classList.remove('vjcc');var b=c.querySelector(':scope>.vjapb');if(b&&!b.classList.contains('vjopen')){var q=c.querySelector('.vjpb2 button');if(q)q.click();else b.classList.add('vjopen');}return b;}
+function openSec(){var c=card();if(!c)return null;c.classList.remove('vjcc');var b=c.querySelector(':scope>.vjapb');if(b&&!b.classList.contains('vjopen')){var q=document.querySelector('#pn_ctl .vjpb2 button,#pn_res .vjpb2 button');if(q)q.click();else b.classList.add('vjopen');}return b;}
 function rowBy(re){var rs=D.querySelectorAll('#pn_res .vjcw2 tr');for(var i=0;i<rs.length;i++){if(re.test(rs[i].cells[0].textContent))return rs[i];}return null;}
 function showRow(tr){if(!tr)return;if(!tr.classList.contains('open'))tr.cells[0].click();setTimeout(function(){try{tr.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){tr.scrollIntoView();}},120);}
 D.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
