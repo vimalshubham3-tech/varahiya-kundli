@@ -27,6 +27,7 @@ with sync_playwright() as p:
     ctx.add_init_script("localStorage.setItem('vj_reg_v1',JSON.stringify({name:'x',mobile:'9977004518',done:1}));")
     pg=ctx.new_page();pg.goto(pathlib.Path(ROOT+'/index.html').as_uri(),wait_until='load');pg.wait_for_timeout(3500)
     d=data(pg)
+    d['rs']=pg.evaluate("([y,m,dd])=>{const c=CITIES[CITIES.findIndex(c=>c[1]==='Gwalior')];const pd=panchangDay(y,m,dd,c[2],c[3],5.5);return [pd.sun.rise,pd.sun.set]}",[Y,M,D])
     json.dump(d,open('data.json','w'),ensure_ascii=False)
     # pk/ayan etc
 five={k:v for k,v in d['five']}
@@ -73,8 +74,15 @@ dinmaan='%d घं %d मि'%(dm//60,dm%60)
 nm=1440-dm;ratri='%d घं %d मि'%(nm//60,nm%60)
 _srm=int(sr[:2])*60+int(sr[3:]);_ssm=int(ss[:2])*60+int(ss[3:])
 _H=lambda m:'%02d:%02d'%(m//60%24,m%60)
-_bh=[('मुनि आहार काल आरंभ',_H(_srm+72),'सूर्योदय के 3 घड़ी (72 मि) बाद'),('मध्याह्न',_H(_srm+dm//2),'आधा दिन · दोपहर की सामायिक वेला'),('मुनि आहार काल अंत',_H(_ssm-72),'सूर्यास्त के 3 घड़ी (72 मि) पहले तक'),('श्रावक · रात्रि-भोजन त्याग',_H(_ssm),'सूर्यास्त के बाद अन्न-जल का त्याग')]
-bhj_html='<div class="r2"><div class="bx gdh" style="flex:1"><h3>🍽 आहार संबंधी समय (दिगंबर जैन परंपरा · 1 घड़ी = 24 मि)</h3><div class="strip">'+''.join('<div class="sc4"><b>%s</b><span>%s</span><small style="display:block;font-size:15px;font-weight:600;color:#7a5a3a;line-height:1.25;padding:0 4px">%s</small></div>'%(k,t,n) for k,t,n in _bh)+'</div></div></div>'
+_rh,_sh=d['rs'];_dmh=_sh-_rh;_mid=(_rh+_sh)/2
+def _T(h):
+    h=h%24;Hh=int(h);Mm=round((h-Hh)*60)
+    if Mm==60:Hh=(Hh+1)%24;Mm=0
+    return '%02d:%02d'%(Hh,Mm)
+_RG=lambda a,b:_T(a)+'–'+_T(b)
+_bh=[('भोजन-काल',_RG(_rh+0.8,_sh-0.8),'सूर्योदय के 48 मि बाद से सूर्यास्त के 48 मि पहले तक'),('मुनि आहार काल',_RG(_rh+1.2,_sh-1.2),'सूर्योदय व सूर्यास्त के 3-3 घड़ी छोड़कर'),('प्रातः सामायिक',_RG(_rh-_dmh/8,_rh+0.4),'सूर्योदय के आसपास'),('मध्याह्न सामायिक',_RG(_mid-0.4,_mid+0.4),'दोपहर'),('सायं सामायिक',_RG(_sh-0.4,_sh+_dmh/8),'सूर्यास्त के आसपास')]
+_rbt=_T(_sh-0.8)
+bhj_html='<div class="r2"><div class="bx gdh" style="flex:1"><h3>🍽 आहार संबंधी समय (दिगंबर जैन परंपरा · 1 घड़ी = 24 मि)</h3><div class="strip">'+''.join('<div class="sc4"><b>%s</b><span>%s</span><small style="display:block;font-size:15px;font-weight:600;color:#7a5a3a;line-height:1.25;padding:0 4px">%s</small></div>'%(k,t,n) for k,t,n in _bh)+'</div><div class="nt" style="font-size:19px;padding:6px 10px;background:#fff3cf;color:#7a1a2c;font-weight:700;text-align:center">रात्रि-भोजन त्याग: सूर्यास्त के 48 मि पहले (%s) से अगले दिन भोजन-काल तक · अन्न-जल का नियम</div></div></div>'%_rbt
 
 sh_html=''.join('<div class="sc4"><b>%s</b><span>%s</span></div>'%(k,tr(k,shubh).replace(' – ','–')) for k in ['ब्रह्म मुहूर्त','अभिजित','विजय','गोधूलि'] if k in shubh)
 as_html=''.join('<div class="sc4"><b>%s</b><span>%s</span></div>'%(k,tr(k,ash).replace(' – ','–')) for k in ['राहुकाल','गुलिक','यमगंड','दुर्मुहूर्त','भद्रा'] if k in ash)
