@@ -7630,6 +7630,13 @@ document.addEventListener('click',function(e){var l=e.target.closest&&e.target.c
 #vjhome{display:none;position:fixed;inset:0;z-index:9996;background:linear-gradient(180deg,#f9e3ad,#f3d28a);overflow-y:auto;-webkit-overflow-scrolling:touch}
 body.vjhm #vjhome{display:block}
 #pn_res .vjtdc>h4,#pn_res .vjtdc .vjtl{display:none!important}
+#pn_res .vjtdc>.vjtsm{display:none!important}
+body.vjtdo #pane-p>*:not(:first-child){display:none!important}
+body.vjtdo #pane-p>.panel:first-child>*:not(#pn_ctl):not(#pn_res){display:none!important}
+body.vjtdo #pn_res>*:not(.vjtdc){display:none!important}
+body.vjtdo #pn_res .vjtdc>*:not(.vjtsm){display:none!important}
+body.vjtdo #pn_res .vjtdc>.vjtsm{display:block!important}
+body.vjtdo #pn_res .vjtdc::before{content:'🪔 वरहिया जैन तिथि दर्पण 🪔';display:block;text-align:center;padding:11px 8px;margin:0 0 8px;border-radius:14px;border:2px solid #d4a84b;background:linear-gradient(135deg,#a01c36,#6b0f1f);color:#ffd96a;font-weight:800;font-size:18px}
 .vjbl{display:none!important}html.vjbl-direct .vjbl{display:block!important}
 body.vjhm{overflow:hidden}
 #vjhome .hb{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:#8e1c1c;color:#fff;padding:12px 14px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
@@ -7654,6 +7661,7 @@ var MAIN=[
 ['📜','मासिक पंचांग','Monthly Panchang','पूरे माह की तिथि, नक्षत्र, योग, करण व विशेष योग','Tithi, nakshatra, yoga, karan & special yogas for the month',['nm_all']],
 ['📆','वार्षिक पंचांग','Annual Panchang','पूरे वर्ष के व्रत, पर्व व कल्याणक','Vrats, festivals & kalyanaks of the whole year',['yr_all']],
 ['🪔','जैन तिथि दर्पण','Jain Tithi Darpan','जैन पर्व, तीर्थंकर पंच कल्याणक, आचार्य दर्पण','Jain parvs, Tirthankar Panch Kalyanak, Acharya Darpan',['td_all']],
+['🪔','वरहिया जैन तिथि दर्पण','Varahiya Jain Tithi Darpan','आज की तिथि, पक्ष, संवत्, सूर्योदय-सूर्यास्त व आज के नियम','Today\'s tithi, paksha, samvat, sunrise-sunset & daily niyam',['TDX']],
 ['🕰️','दैनिक मुहूर्त','Daily Muhurta','चौघड़िया, होरा, लग्न, चंद्रबल, ताराबल व अन्य','Choghadiya, Hora, Lagna, Chandrabal, Tarabal & more','SUB'],
 ['🌟','दैनिक राशिफल','Daily Rashifal','चंद्र राशि के अनुसार आज का राशिफल','Today\'s horoscope by Moon sign','RASHI'],
 ['🪐','राशि-स्वभाव (12 राशियाँ)','Rashi Nature (12 signs)','चिन्ह, स्वभाव, प्रेम, विवाह, स्वास्थ्य व भाग्यशाली अंक-रंग-रत्न','Traits, love, marriage, health & lucky number-colour-gem',['SEC',0,'tab-p','राशि-स्वभाव']],
@@ -7718,6 +7726,8 @@ function openRows(idx){closeHome();ensurePane();setTimeout(function(){var b=$('p
    idx.forEach(function(i){var r=(function(){var LB={10:'राहुकाल',11:'गुलिक',12:'यमगंड',13:'अभिजित',22:'दुर्मुहूर्त',23:'भद्रा (',24:'चंद्र वास',25:'अग्निवास',26:'शिववास',27:'भद्रा वास',28:'चौघड़िया — दिन',29:'चौघड़िया — रात',30:'ग्रह-होरा',31:'विवाह मुहूर्त',32:'अमृत काल',33:'वर्ज्य',35:'दिशा शूल',37:'चंद्र बल',38:'तारा बल',39:'पंचक रहित',40:'दैनिक नियम',41:'लग्न'}[i];if(LB)for(var k=0;k<rows.length;k++){if((rows[k].cells[0].textContent||'').trim().indexOf(LB)===0)return rows[k];}return rows[i];})();if(r){if(!r.classList.contains('open')){r.classList.add('open');any=true;}if(!first)first=r;}});
    if(first&&(any||!done)){done=1;setTimeout(function(){try{first.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}},80);}}
    if(k++<12)setTimeout(ap,300);})();})();},150);}
+function openTdx(){closeHome();ensurePane();setTimeout(function(){var r=$('pn_res'),b=$('pn_all');if(!(r&&r.querySelector('.vjtdc'))){try{b&&b.click();}catch(e){}}D.body.classList.add('vjtdo');setTimeout(function(){try{var c=$('pn_ctl')||$('pn_res');c.scrollIntoView({block:'start'});}catch(e){}},400);},150);}
+D.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.closest('.tabs,.vjg,#vj_menu'))D.body.classList.remove('vjtdo');},true);
 function openRashi(){closeHome();ensurePane();setTimeout(function(){var h=[].slice.call(D.querySelectorAll('#pane-p h3')).find(function(x){return /दैनिक राशिफल|Daily Rashifal/i.test(x.textContent);});if(h){var pn=h.closest('.panel')||h.parentNode;if(!h.classList.contains('open'))h.click();try{h.scrollIntoView({block:'start'});}catch(e){}}},150);}
 function card(c,onclick){var b=D.createElement('button');b.type='button';b.className='hc';var en=L();b.innerHTML='<div class="t"><i>'+c[0]+'</i><span>'+(en?c[2]:c[1])+'</span></div><div class="d">'+(en?c[4]:c[3])+'</div>';b.addEventListener('click',onclick);return b;}
 function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';
@@ -7733,6 +7743,7 @@ function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';
  else MAIN.forEach(function(c){var a=c[5];g.appendChild(card(c,function(){
   if(a==='SUB')render('sub');else if(a==='RASHI')openRashi();else if(a==='LAGNA'){openRashi();setTimeout(function(){window.vjLagna&&window.vjLagna();},500);}else if(a==='DRAWER'){closeHome();D.body.classList.add('vjdr');}
   
+  else if(a[0]==='TDX'){openTdx();}
   else if(a[0]==='SEC'){goTab(a[1],a[2]);setTimeout(function(){window.vjSec&&window.vjSec(a[2],a[3]);},400);}
   else if(a[0].charAt(0)==='G')goTab(+a[0].slice(1),a[1]);else openBanner(a[0]);}));});
  h.appendChild(g);h.scrollTop=0;}
@@ -10693,7 +10704,7 @@ all();setTimeout(all,500);setTimeout(all,1500);setTimeout(all,3000);})();
 </script>
 <script id="vj398js">
 /* v398: मेनू-कार्ड क्रम — तिथि दर्पण, दैनिक, मासिक, वार्षिक, मुहूर्त, पोस्टर... */
-(function(){try{var D=document,ORD=['.vjgback',['आज का पंचांग',"Today's Panchang"],['दैनिक मुहूर्त','Daily Muhurta'],['जैन तिथि दर्पण','Jain Tithi Darpan'],['मासिक पंचांग','Monthly Panchang'],['वार्षिक पंचांग','Annual Panchang'],'.vjgrp[data-k="up"]','.vjgrp[data-k="pu"]',['भोज्य पदार्थों की मर्यादा','Food Maryada'],['सूतक-पातक समाधान','Sutak-Patak'],['भक्तामर स्तोत्र दिव्य शक्ति','Bhaktamar Stotra Divya Shakti'],['जन्म कुंडली','Birth Kundli'],['कुंडली मिलान','Kundli Matching'],'.vjnjc','.vjdpc','.vjposc','.vjgpc','.vjahc','.vjvkc','.vjtac','.vjpjc','.vjgrp[data-k="bh"]','.vjblc','.vjgrp[data-k="jy"]','.vjgrp[data-k="vs"]'].concat([["दैनिक राशिफल", "Daily Rashifal"], ["राशि-स्वभाव (12 राशियाँ)", "Rashi Nature (12 signs)"], ["मासिक · वार्षिक · संपूर्ण फल", "Monthly · Yearly · Full Forecast"], ["राशिफल — लग्न से", "Rashifal by Lagna"], ["लाल किताब", "Lal Kitab"], ["सामुद्रिक व शकुन", "Samudrik & Shakun"], ["हस्तरेखा", "Palmistry"], ["अंक ज्योतिष", "Numerology"], ["वाहन-सुरक्षा", "Vehicle Safety"], ["फलित ज्योतिष", "Phalit Jyotish"], ["रत्न ज्योतिष", "Ratna Jyotish"], ["स्वास्थ्य ज्योतिष", "Health Astrology"], ["प्रश्न चूड़ामणि", "Prashna Chudamani"], ["स्वर-विज्ञान", "Swar Vigyan"], ["समस्या व उपाय", "Problems & Remedies"], ["भृगु · होरा · सामुद्रिक", "Bhrigu · Hora · Samudrik"], ["व्यक्तित्व विकास", "Personality Growth"],'.vjgrp[data-k="ps"]', ["जैन ज्योतिष", "Jain Jyotish"], ["वास्तु", "Vastu"], ["वास्तु उपाय", "Vastu Upay"], ["करियर वास्तु", "Career Vastu"], ["वास्तु रंग-सलाह", "Vastu Colour Advice"], ["णमोकार व जैन संस्कार", "Namokar & Jain Sanskar"], ["पूजन, यंत्र व मंत्र", "Pujan, Yantra & Mantra"], ["स्वाध्याय पुस्तकालय", "Swadhyay Library"], ["सभी टैब की सूची", "All tabs list"]]),busy=false;
+(function(){try{var D=document,ORD=['.vjgback',['आज का पंचांग',"Today's Panchang"],['दैनिक मुहूर्त','Daily Muhurta'],['जैन तिथि दर्पण','Jain Tithi Darpan'],['वरहिया जैन तिथि दर्पण','Varahiya Jain Tithi Darpan'],['मासिक पंचांग','Monthly Panchang'],['वार्षिक पंचांग','Annual Panchang'],'.vjgrp[data-k="up"]','.vjgrp[data-k="pu"]',['भोज्य पदार्थों की मर्यादा','Food Maryada'],['सूतक-पातक समाधान','Sutak-Patak'],['भक्तामर स्तोत्र दिव्य शक्ति','Bhaktamar Stotra Divya Shakti'],['जन्म कुंडली','Birth Kundli'],['कुंडली मिलान','Kundli Matching'],'.vjnjc','.vjdpc','.vjposc','.vjgpc','.vjahc','.vjvkc','.vjtac','.vjpjc','.vjgrp[data-k="bh"]','.vjblc','.vjgrp[data-k="jy"]','.vjgrp[data-k="vs"]'].concat([["दैनिक राशिफल", "Daily Rashifal"], ["राशि-स्वभाव (12 राशियाँ)", "Rashi Nature (12 signs)"], ["मासिक · वार्षिक · संपूर्ण फल", "Monthly · Yearly · Full Forecast"], ["राशिफल — लग्न से", "Rashifal by Lagna"], ["लाल किताब", "Lal Kitab"], ["सामुद्रिक व शकुन", "Samudrik & Shakun"], ["हस्तरेखा", "Palmistry"], ["अंक ज्योतिष", "Numerology"], ["वाहन-सुरक्षा", "Vehicle Safety"], ["फलित ज्योतिष", "Phalit Jyotish"], ["रत्न ज्योतिष", "Ratna Jyotish"], ["स्वास्थ्य ज्योतिष", "Health Astrology"], ["प्रश्न चूड़ामणि", "Prashna Chudamani"], ["स्वर-विज्ञान", "Swar Vigyan"], ["समस्या व उपाय", "Problems & Remedies"], ["भृगु · होरा · सामुद्रिक", "Bhrigu · Hora · Samudrik"], ["व्यक्तित्व विकास", "Personality Growth"],'.vjgrp[data-k="ps"]', ["जैन ज्योतिष", "Jain Jyotish"], ["वास्तु", "Vastu"], ["वास्तु उपाय", "Vastu Upay"], ["करियर वास्तु", "Career Vastu"], ["वास्तु रंग-सलाह", "Vastu Colour Advice"], ["णमोकार व जैन संस्कार", "Namokar & Jain Sanskar"], ["पूजन, यंत्र व मंत्र", "Pujan, Yantra & Mantra"], ["स्वाध्याय पुस्तकालय", "Swadhyay Library"], ["सभी टैब की सूची", "All tabs list"]]),busy=false;
 function nm(c){var sp=c.querySelector('.t span');return sp?sp.textContent.trim():'';}
 function fix(){if(busy)return;var g=D.querySelector('#vjhome .hg:not([data-sub])');if(!g)return;var ch=[].slice.call(g.children),first=[];
  ORD.forEach(function(o){var f=ch.filter(function(c){return typeof o==='string'?c.matches(o):(nm(c)===o[0]||nm(c)===o[1]);})[0];if(f&&first.indexOf(f)<0)first.push(f);});
