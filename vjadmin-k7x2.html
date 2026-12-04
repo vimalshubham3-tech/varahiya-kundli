@@ -26,6 +26,8 @@ img{width:100%;border-radius:8px}
 <div><a class="d" href="./?v=live" target="_blank">🔆 लाइव पंचांग खोलें</a><a class="d" href="aaj.html" target="_blank">आज का पोस्टर पेज</a><a class="d" href="aahar.html" target="_blank">🍽 आहार समय पोस्टर</a><button id="gen">🔄 पोस्टर अभी नया बनाएँ</button></div>
 <div class="m" id="pm"></div></div>
 
+<div class="c"><h3>🔔 सूचना (नोटिफ़िकेशन) चालू उपयोगकर्ता</h3><div style="font-size:34px;font-weight:800;color:#7a1228" id="sbn">—</div><div class="m" id="sbt">गिनती रोज़ रात 9 बजे अपडेट होती है।</div></div>
+
 <div class="c"><h3>📣 ऐप व पेज शेयर करें</h3><div class="m">लिंक कॉपी करें या सीधे WhatsApp पर भेजें</div><div id="shl"></div><div class="m" id="shm"></div></div>
 
 <div class="c"><h3>🎉 शुभकामना पोस्टर बनाएँ</h3><div class="m">63 अवसर · शीर्षक · संदेश · 5 रंग-थीम · फोटो/नाम/तारीख</div><div><a class="d" id="gpl" href="vyushti.html" target="_blank">🎉 पोस्टर मेकर खोलें</a><a class="d" href="landing_balak.html" target="_blank">👶 बालक भविष्यफल लैंडिंग पेज</a></div></div>
@@ -109,4 +111,6 @@ var e=document.getElementById('shl');if(!e)return;e.innerHTML=h;
 e.onclick=function(ev){var t=ev.target,w=t.getAttribute('data-w'),c=t.getAttribute('data-c');
  if(w!==null){var x=L[+w];window.open('https://wa.me/?text='+encodeURIComponent(x[2]+'\n'+x[1]),'_blank')}
  if(c!==null){var u=L[+c][1],m=document.getElementById('shm');(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){m.textContent='लिंक कॉपी हो गया।'},function(){m.textContent=u})}}})();
+
+(function(){fetch('subs_count.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){document.getElementById('sbn').textContent=d.n;document.getElementById('sbt').textContent='अंतिम गिनती: '+d.at+' (भारतीय समय) · रोज़ रात 9 बजे अपडेट'}).catch(function(){document.getElementById('sbt').textContent='गिनती अभी उपलब्ध नहीं — आज रात 9 बजे पहली बार आएगी।'})})();
 </script></body></html>

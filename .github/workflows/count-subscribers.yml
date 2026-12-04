@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '30 15 * * *'   # रोज़ 21:00 IST
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   count:
     runs-on: ubuntu-latest
@@ -14,3 +16,11 @@ jobs:
         env:
           CLOUD_URL: ${{ secrets.CLOUD_URL }}
           PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+      - name: commit count
+        run: |
+          git config user.name "daily-posters"
+          git config user.email "actions@users.noreply.github.com"
+          git add subs_count.json
+          git diff --cached --quiet || git commit -m "subscriber count"
+          git pull --rebase --autostash origin main
+          git push
