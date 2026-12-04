@@ -34,6 +34,8 @@ img{width:100%;border-radius:8px}
 
 <div class="c"><h3>📿 णमोकार जाप — आज की गिनती</h3><div style="font-size:34px;font-weight:800;color:#7a1228" id="jpn">0</div><div class="m" id="jpt"></div><div><button class="g" id="jp1">+1 माला (108)</button><button id="jpm">−1</button><button id="jpr">आज की गिनती शून्य</button></div><div id="jpd" style="margin-top:6px"></div></div>
 
+<div class="c"><h3>↕️ ऐप के मेन्यू का क्रम</h3><div class="m">⬆️⬇️ से कार्ड ऊपर-नीचे करें। पहले "इस डिवाइस में लागू करें" से अपने ऐप में देखें; ठीक लगे तो "सबके लिए प्रकाशित करें" दबाएँ।</div><div id="mo_l"></div><div><button class="g" id="mo_me">📱 इस डिवाइस में लागू करें</button><button id="mo_mr">इस डिवाइस का क्रम हटाएँ</button></div><div><button class="g" id="mo_pub">📢 सबके लिए प्रकाशित करें</button><button class="r" id="mo_rs">सबके लिए डिफ़ॉल्ट क्रम</button></div><div class="m" id="mo_s"></div><details style="margin-top:6px"><summary class="m">प्रकाशित करने हेतु GitHub टोकन (एक बार)</summary><div class="m">GitHub → Settings → Developer settings → Fine-grained tokens → केवल "varahiya-kundli" रिपॉज़िटरी चुनें, अनुमति: Contents = Read and write। टोकन केवल इसी डिवाइस में रहेगा; किसी को न दें।</div><input id="mo_t" type="password" placeholder="GitHub टोकन"><button id="mo_ts">टोकन सहेजें</button><button id="mo_td">टोकन हटाएँ</button></details></div>
+
 <div class="c"><h3>📣 ऐप व पेज शेयर करें</h3><div class="m">लिंक कॉपी करें या सीधे WhatsApp पर भेजें</div><div id="shl"></div><div class="m" id="shm"></div></div>
 
 <div class="c"><h3>🎉 शुभकामना पोस्टर बनाएँ</h3><div class="m">63 अवसर · शीर्षक · संदेश · 5 रंग-थीम · फोटो/नाम/तारीख</div><div><a class="d" id="gpl" href="vyushti.html" target="_blank">🎉 पोस्टर मेकर खोलें</a><a class="d" href="landing_balak.html" target="_blank">👶 बालक भविष्यफल लैंडिंग पेज</a></div></div>
@@ -220,5 +222,37 @@ document.getElementById('jp1').onclick=function(){var o=ld(),t=ist(0);o[t]=(o[t]
 document.getElementById('jpm').onclick=function(){var o=ld(),t=ist(0);o[t]=Math.max(0,(o[t]||0)-1);sv(o);jr();};
 document.getElementById('jpr').onclick=function(){var o=ld();delete o[ist(0)];sv(o);jr();};
 jr();
+})();
+
+(function(){
+var DEF=[['आज का पंचांग','🌅 आज का पंचांग'],['दैनिक मुहूर्त','🕰️ दैनिक मुहूर्त'],['जैन तिथि दर्पण','🪔 जैन तिथि दर्पण'],['मासिक पंचांग','📜 मासिक पंचांग'],['वार्षिक पंचांग','📆 वार्षिक पंचांग'],['.vjgrp[data-k="up"]','🧰 उपयोगी साधन'],['.vjgrp[data-k="pu"]','🙏 पूजन व स्वाध्याय'],['भक्तामर स्तोत्र दिव्य शक्ति','📿 भक्तामर स्तोत्र दिव्य शक्ति'],['जन्म कुंडली','🔮 जन्म कुंडली'],['कुंडली मिलान','💍 कुंडली मिलान'],['.vjnjc','🧭 नष्ट जातक कुंडली'],['.vjgrp[data-k="bh"]','🔮 भविष्यफल'],['.vjblc','👶 आज जन्मे बालक का भविष्यफल'],['.vjgrp[data-k="jy"]','🪐 ज्योतिष'],['.vjgrp[data-k="vs"]','🏠 वास्तु'],['व्यक्तित्व विकास','🌱 व्यक्तित्व विकास'],['.vjgrp[data-k="ps"]','🖼️ पोस्टर'],['सभी टैब की सूची','📋 सभी टैब की सूची']];
+var LB={};DEF.forEach(function(d){LB[d[0]]=d[1]});
+var REPO='vimalshubham3-tech/varahiya-kundli',FILE='menu_order.json',cur=[];
+function $(i){return document.getElementById(i)}
+function E(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function st(m){$('mo_s').textContent=m}
+function norm(a){var o=[];(a||[]).forEach(function(k){if(LB[k]&&o.indexOf(k)<0)o.push(k)});DEF.forEach(function(d){if(o.indexOf(d[0])<0)o.push(d[0])});return o}
+function draw(){$('mo_l').innerHTML=cur.map(function(k,i){return '<div style="display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid #eee"><b style="flex:1;font-size:15px">'+(i+1)+'. '+E(LB[k])+'</b><button data-u="'+i+'">⬆️</button><button data-d="'+i+'">⬇️</button></div>'}).join('')}
+$('mo_l').onclick=function(e){var b=e.target.closest('button');if(!b)return;var u=b.getAttribute('data-u'),d=b.getAttribute('data-d'),i;
+ if(u!==null){i=+u;if(i>0){var t=cur[i];cur[i]=cur[i-1];cur[i-1]=t}}else if(d!==null){i=+d;if(i<cur.length-1){var t2=cur[i];cur[i]=cur[i+1];cur[i+1]=t2}}draw()};
+function load(){var p=null;try{p=JSON.parse(localStorage.getItem('vj_menu_ord')||'null')}catch(e){}
+ if(p&&p.length){cur=norm(p);draw();st('इस डिवाइस का अपना क्रम दिख रहा है।');return}
+ cur=norm([]);draw();
+ fetch(FILE+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.order){cur=norm(j.order);draw();st('सबके लिए प्रकाशित क्रम दिख रहा है।')}else st('अभी सबके लिए कोई अलग क्रम नहीं है (डिफ़ॉल्ट)।')}).catch(function(){})}
+$('mo_me').onclick=function(){try{localStorage.setItem('vj_menu_ord',JSON.stringify(cur));st('इस डिवाइस में लागू। ऐप खोलकर देखें (ऐप को एक-दो बार बंद-चालू करना पड़ सकता है)।')}catch(e){st('सहेजना विफल')}};
+$('mo_mr').onclick=function(){try{localStorage.removeItem('vj_menu_ord')}catch(e){}st('इस डिवाइस का अपना क्रम हटा दिया।');load()};
+function tok(){try{return localStorage.getItem('vj_gh_tok')||''}catch(e){return ''}}
+$('mo_ts').onclick=function(){var v=$('mo_t').value.trim();if(!v){st('टोकन भरें');return}try{localStorage.setItem('vj_gh_tok',v)}catch(e){}$('mo_t').value='';st('टोकन इस डिवाइस में सहेजा गया।')};
+$('mo_td').onclick=function(){try{localStorage.removeItem('vj_gh_tok')}catch(e){}st('टोकन हटाया गया।')};
+function api(m,b){return fetch('https://api.github.com/repos/'+REPO+'/contents/'+FILE+(m==='GET'?'?ref=main':''),{method:m,headers:{'Authorization':'Bearer '+tok(),'Accept':'application/vnd.github+json'},body:b?JSON.stringify(b):undefined})}
+function b64(t){var by=new TextEncoder().encode(t),s='';by.forEach(function(c){s+=String.fromCharCode(c)});return btoa(s)}
+function sha(){return api('GET').then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error('GitHub '+r.status);return r.json().then(function(j){return j.sha})})}
+$('mo_pub').onclick=function(){if(!tok()){st('पहले नीचे GitHub टोकन सहेजें।');return}
+ if(!confirm('यह सभी उपयोगकर्ताओं के ऐप का मेन्यू-क्रम बदल देगा। प्रकाशित करें?'))return;st('प्रकाशित हो रहा है…');
+ sha().then(function(h){var b={message:'menu order (admin)',content:b64(JSON.stringify({order:cur,at:new Date().toISOString()})),branch:'main'};if(h)b.sha=h;return api('PUT',b)}).then(function(r){if(!r.ok)throw new Error('GitHub '+r.status);st('✅ प्रकाशित। उपयोगकर्ताओं को नया क्रम ऐप खोलने पर (कुछ मिनट में) दिखेगा।')}).catch(function(e){st('विफल: '+e.message+' (टोकन/अनुमति जाँचें)')})};
+$('mo_rs').onclick=function(){if(!tok()){st('पहले नीचे GitHub टोकन सहेजें।');return}
+ if(!confirm('सबके लिए क्रम डिफ़ॉल्ट पर लौटाएँ?'))return;st('हो रहा है…');
+ sha().then(function(h){if(!h){st('सबके लिए पहले से डिफ़ॉल्ट क्रम है।');return}return api('DELETE',{message:'menu order reset (admin)',sha:h,branch:'main'}).then(function(r){if(!r.ok)throw new Error('GitHub '+r.status);st('✅ सबके लिए डिफ़ॉल्ट क्रम लौटा दिया।')})}).catch(function(e){st('विफल: '+e.message)})};
+load();
 })();
 </script></body></html>
