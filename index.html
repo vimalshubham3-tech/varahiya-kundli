@@ -6559,16 +6559,8 @@ document.body.appendChild(f);
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   var pn=D.createElement('div');pn.id='pane-pd';pn.hidden=true;
   var d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000),tod=HB[doy%HB.length];
-  var TNA=['बाज़ार की तली-भुनी चाट व बाहर की मिठाई का आज त्याग करें।','आज रात्रि-भोजन का पूर्ण त्याग करें।','आज हरी सब्ज़ी का त्याग करें।','आज कंदमूल (आलू, प्याज़, लहसुन आदि) का त्याग करें।','आज थाली में उतना ही लें जितना खा सकें; जूठा न छोड़ें।','आज बाज़ार के ठंडे पेय का त्याग करें; केवल छना हुआ जल पिएँ।','आज एक समय सादा, कम नमक-मसाले का भोजन करें (एकासना की भावना से)।','आज अपनी एक प्रिय खाने की चीज़ का त्याग करें।'],
-  TNB=['आज चमड़े से बनी वस्तुओं (बेल्ट, पर्स, जूते आदि) का उपयोग न करें।','आज किसी पशु-पक्षी को दाना-पानी दें।','आज पानी और बिजली की बर्बादी न करें।','आज प्लास्टिक की थैली/डिस्पोज़ेबल चीज़ों का उपयोग न करें।','आज चलते समय देखकर पैर रखें, ताकि कोई जीव दबे नहीं।','आज किसी भी जीव को कष्ट न पहुँचाने का संकल्प लें।'],
-  TNC=['आज किसी की निंदा या चुगली न करें।','आज क्रोध आए तो 10 तक गिनकर मौन रहें।','आज झूठ व बढ़ा-चढ़ाकर बात करने से बचें।','आज मोबाइल व सोशल मीडिया का समय एक घंटा घटाएँ।','आज जिनसे मनमुटाव हो, उनसे मन ही मन क्षमा माँगें।','आज किसी के लिए कठोर शब्द न बोलें।'],
-  TND=['किसी एक तीर्थक्षेत्र का मन में स्मरण करते हुए भावयात्रा करें।','आज जिनवाणी का कोई एक पृष्ठ श्रद्धा से पढ़ें।','आज जिनेंद्र भगवान के दर्शन करें; मंदिर न जा सकें तो घर पर ही स्मरण करें।','आज णमोकार मंत्र की एक माला (108) जपें।','आज 48 मिनट सामायिक करें।','आज 15 मिनट स्वाध्याय करें।','आज किसी ज़रूरतमंद को चुपचाप कुछ दान दें।','आज माता-पिता व बड़ों के चरण छूकर आशीर्वाद लें।'],
-  TNS=['जैसा आहार, वैसा विचार; जैसा विचार, वैसा आचरण।','त्याग से कुछ घटता नहीं, भीतर का बोझ घटता है।','अहिंसा केवल मारना छोड़ना नहीं, किसी को दुख न देना भी है।','नियम वही सफल है जो आज, इसी समय निभाया जाए।','जो अपने मन को जीत ले, वही सच्चा विजेता है।','छोटा-सा संयम भी आत्मा को हल्का करता है।','क्षमा से बड़ा कोई आभूषण नहीं।','स्वाध्याय से दृष्टि निर्मल होती है और निर्मल दृष्टि से आचरण।'],
-  tnl=[TNA[doy%TNA.length],TNB[(doy*2+1)%TNB.length],TNC[(doy*3+2)%TNC.length],TND[(doy*5+3)%TND.length]],tns=TNS[doy%TNS.length],
-  tnm='🌿 *आज के लिए त्याग एवं नियम* 🌿\n\n'+tnl.map(function(x){return '🔅 '+x;}).join('\n')+'\n\n🔆 *विशेष सूत्र:* '+tns+'\n\n▪️ 3 बार *णमोकार मंत्र* पढ़कर संकल्प लें: "आज मैं यह नियम लेता/लेती हूँ और इसके विपरीत का त्याग करता/करती हूँ।"\n▪️ स्वास्थ्य व परिस्थिति के अनुसार ही नियम लें; परिवार के साथ अपनाएँ।\n\n_वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन_\nhttps://tinyurl.com/varahiya-jyotish-darshan';
   var h='<div class="panel"><h3>🌟 व्यक्तित्व विकास</h3><p class="kmeta">सरल हिंदी में आत्म-सुधार के सुझाव। यह सामान्य मार्गदर्शन है, चिकित्सा या मनोवैज्ञानिक सलाह नहीं।</p>'+
    '<div class="res-card"><h3 style="margin-top:0">💡 आज की आदत</h3><p id="pd_td" style="font-size:17px;margin:4px 0">'+esc(tod)+'</p><button type="button" class="go" id="pd_wa" style="font-size:15px;padding:11px">📤 WhatsApp पर भेजें</button></div>'+
-   '<div class="res-card" style="margin-top:12px"><h3 style="margin-top:0">🌿 आज के लिए त्याग एवं नियम</h3>'+tnl.map(function(x){return '<p style="margin:6px 0">🔅 '+esc(x)+'</p>';}).join('')+'<p style="margin:8px 0"><b>🔆 विशेष सूत्र:</b> '+esc(tns)+'</p><p class="kmeta">▪️ 3 बार णमोकार मंत्र पढ़कर संकल्प लें: "आज मैं यह नियम लेता/लेती हूँ और इसके विपरीत का त्याग करता/करती हूँ।" स्वास्थ्य व परिस्थिति के अनुसार ही नियम लें; परिवार के साथ अपनाएँ।</p><button type="button" class="go" id="pd_nw" style="font-size:15px;padding:11px">📤 WhatsApp पर भेजें</button></div>'+
    '<div class="res-card" style="margin-top:12px"><h3 style="margin-top:0">♈ राशि के अनुसार सुझाव</h3><p class="kmeta">ज्योतिष में बताई सामान्य प्रवृत्तियों के आधार पर। हर व्यक्ति अलग होता है।</p><label for="pd_r">अपनी चंद्र-राशि चुनें</label><select id="pd_r"><option value="">— चुनें —</option>'+RS.map(function(x,i){return'<option value="'+i+'">'+x[0]+'</option>';}).join('')+'</select><div id="pd_rr"></div></div>'+
    '<div class="res-card" style="margin-top:12px"><h3 style="margin-top:0">📋 आत्म-मूल्यांकन (8 प्रश्न)</h3><p class="kmeta">ईमानदारी से चुनें। उत्तर कहीं भेजे या सहेजे नहीं जाते।</p><div id="pd_q"></div><button type="button" class="go" id="pd_go" style="font-size:15px;padding:12px">परिणाम देखें</button><div id="pd_res"></div></div>'+
    '<div class="res-card" style="margin-top:12px"><h3 style="margin-top:0">🎯 21 दिन की आदत-ट्रैकर</h3><p class="kmeta">एक अच्छी आदत चुनें और हर दिन पूरा होने पर निशान लगाएँ। यह केवल आपके फ़ोन में रहता है।</p><label for="pd_h">आपकी आदत</label><input id="pd_h" type="text" maxlength="60" placeholder="जैसे: रोज़ 15 मिनट स्वाध्याय"><div id="pd_g" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0"></div><p class="kmeta" id="pd_gc"></p></div>'+
@@ -6580,7 +6572,6 @@ document.body.appendChild(f);
   var a=D.getElementById('tab-t')||D.getElementById('tab-l')||D.getElementById('tab-h');a.parentNode.insertBefore(b,a.nextSibling);
   I18N.hi.tabPD='व्यक्तित्व विकास';I18N.en.tabPD='Personality';
   function $(i){return D.getElementById(i);}
-  $('pd_nw').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(tnm),'_blank');};
   $('pd_wa').onclick=function(){var m="🌟 *आज की आदत*\n"+tod+"\n\n_वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन_\nhttps://tinyurl.com/varahiya-jyotish-darshan";window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank");};
   $('pd_r').onchange=function(){var v=this.value,o=$('pd_rr');if(v===""){o.innerHTML="";return;}var x=RS[+v];
     o.innerHTML='<p style="margin:10px 0 4px"><b>✅ ताक़त:</b> '+esc(x[1])+'</p><p style="margin:4px 0"><b>🌱 सुधार का क्षेत्र:</b> '+esc(x[2])+'</p><p style="margin:4px 0"><b>📌 इस हफ़्ते की आदत:</b> '+esc(x[3])+'</p>';};
@@ -6607,6 +6598,33 @@ document.body.appendChild(f);
   b.addEventListener('click',function(){setMode('pd');try{b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}catch(e){}});
   applyLang();
 }catch(e){console&&console.error&&console.error("v154",e);}})();
+
+/* आज का त्याग एवं नियम — अलग टैब */
+(function(){try{
+  var D=document,d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  var TNA=['बाज़ार की तली-भुनी चाट व बाहर की मिठाई का आज त्याग करें।','आज रात्रि-भोजन का पूर्ण त्याग करें।','आज हरी सब्ज़ी का त्याग करें।','आज कंदमूल (आलू, प्याज़, लहसुन आदि) का त्याग करें।','आज थाली में उतना ही लें जितना खा सकें; जूठा न छोड़ें।','आज बाज़ार के ठंडे पेय का त्याग करें; केवल छना हुआ जल पिएँ।','आज एक समय सादा, कम नमक-मसाले का भोजन करें (एकासना की भावना से)।','आज अपनी एक प्रिय खाने की चीज़ का त्याग करें।'],
+  TNB=['आज चमड़े से बनी वस्तुओं (बेल्ट, पर्स, जूते आदि) का उपयोग न करें।','आज किसी पशु-पक्षी को दाना-पानी दें।','आज पानी और बिजली की बर्बादी न करें।','आज प्लास्टिक की थैली/डिस्पोज़ेबल चीज़ों का उपयोग न करें।','आज चलते समय देखकर पैर रखें, ताकि कोई जीव दबे नहीं।','आज किसी भी जीव को कष्ट न पहुँचाने का संकल्प लें।'],
+  TNC=['आज किसी की निंदा या चुगली न करें।','आज क्रोध आए तो 10 तक गिनकर मौन रहें।','आज झूठ व बढ़ा-चढ़ाकर बात करने से बचें।','आज मोबाइल व सोशल मीडिया का समय एक घंटा घटाएँ।','आज जिनसे मनमुटाव हो, उनसे मन ही मन क्षमा माँगें।','आज किसी के लिए कठोर शब्द न बोलें।'],
+  TND=['किसी एक तीर्थक्षेत्र का मन में स्मरण करते हुए भावयात्रा करें।','आज जिनवाणी का कोई एक पृष्ठ श्रद्धा से पढ़ें।','आज जिनेंद्र भगवान के दर्शन करें; मंदिर न जा सकें तो घर पर ही स्मरण करें।','आज णमोकार मंत्र की एक माला (108) जपें।','आज 48 मिनट सामायिक करें।','आज 15 मिनट स्वाध्याय करें।','आज किसी ज़रूरतमंद को चुपचाप कुछ दान दें।','आज माता-पिता व बड़ों के चरण छूकर आशीर्वाद लें।'],
+  TNS=['जैसा आहार, वैसा विचार; जैसा विचार, वैसा आचरण।','त्याग से कुछ घटता नहीं, भीतर का बोझ घटता है।','अहिंसा केवल मारना छोड़ना नहीं, किसी को दुख न देना भी है।','नियम वही सफल है जो आज, इसी समय निभाया जाए।','जो अपने मन को जीत ले, वही सच्चा विजेता है।','छोटा-सा संयम भी आत्मा को हल्का करता है।','क्षमा से बड़ा कोई आभूषण नहीं।','स्वाध्याय से दृष्टि निर्मल होती है और निर्मल दृष्टि से आचरण।'],
+  tnl=[TNA[doy%TNA.length],TNB[(doy*2+1)%TNB.length],TNC[(doy*3+2)%TNC.length],TND[(doy*5+3)%TND.length]],tns=TNS[doy%TNS.length],
+  tnm='🌿 *आज के लिए त्याग एवं नियम* 🌿\n\n'+tnl.map(function(x){return '🔅 '+x;}).join('\n')+'\n\n🔆 *विशेष सूत्र:* '+tns+'\n\n▪️ 3 बार *णमोकार मंत्र* पढ़कर संकल्प लें: "आज मैं यह नियम लेता/लेती हूँ और इसके विपरीत का त्याग करता/करती हूँ।"\n▪️ स्वास्थ्य व परिस्थिति के अनुसार ही नियम लें; परिवार के साथ अपनाएँ।\n\n_वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन_\nhttps://tinyurl.com/varahiya-jyotish-darshan';
+  var WD=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'],MO=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+  var pn=D.createElement('div');pn.id='pane-ni';pn.hidden=true;
+  pn.innerHTML='<div class="panel"><h3>🌿 आज का त्याग एवं नियम</h3><p class="kmeta">'+WD[d.getDay()]+', '+d.getDate()+' '+MO[d.getMonth()]+' '+d.getFullYear()+' — रोज़ नए नियम। जो आसानी से निभा सकें, वही चुनें।</p>'
+   +'<div class="res-card">'+tnl.map(function(x){return '<p style="margin:8px 0;font-size:17px">🔅 '+esc(x)+'</p>';}).join('')+'<p style="margin:12px 0 8px"><b>🔆 विशेष सूत्र:</b> '+esc(tns)+'</p><p class="kmeta">▪️ 3 बार णमोकार मंत्र पढ़कर संकल्प लें: "आज मैं यह नियम लेता/लेती हूँ और इसके विपरीत का त्याग करता/करती हूँ।"<br>▪️ स्वास्थ्य व परिस्थिति के अनुसार ही नियम लें; परिवार के साथ अपनाएँ।</p><button type="button" class="go" id="ni_wa" style="font-size:15px;padding:11px">📤 WhatsApp पर भेजें</button></div></div>';
+  var pd=D.getElementById('pane-pd')||D.getElementById('pane-t')||D.getElementById('pane-l')||D.getElementById('pane-h');
+  pd.parentNode.insertBefore(pn,pd.nextSibling);
+  var b=D.createElement('button');b.type='button';b.className='tab';b.id='tab-ni';b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.setAttribute('data-i','tabNI');
+  var a=D.getElementById('tab-pd')||D.getElementById('tab-t');a.parentNode.insertBefore(b,a.nextSibling);
+  I18N.hi.tabNI='आज का त्याग व नियम';I18N.en.tabNI='Daily Tyag & Niyam';
+  D.getElementById('ni_wa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(tnm),'_blank');};
+  var o=setMode;
+  setMode=function(m){o(m);pn.hidden=m!=='ni';b.setAttribute('aria-selected',m==='ni');};
+  b.addEventListener('click',function(){setMode('ni');try{b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}catch(e){}});
+  applyLang();
+}catch(e){console&&console.error&&console.error("ni",e);}})();
 
 /* व्यक्तित्व विकास — विस्तार: चार स्वभाव (परीक्षण), प्रेरणा, लक्ष्य, पुस्तक-सूची */
 (function(){try{
@@ -6990,7 +7008,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();
          ['🔮 कुंडली व ज्योतिष',['tab-k','tab-f','tab-a','tab-q','tab-r','tab-g','tab-d','tab-o','tab-pd','tab-lk','tab-sm','tab-hr']],
          ['💍 विवाह व मिलान',['tab-n','tab-b','tab-vl','tab-x']],
          ['🏠 वास्तु',['tab-v','tab-u']],
-         ['🙏 जैन धर्म',['tab-j','tab-y','tab-w','tab-z','tab-l']]];
+         ['🙏 जैन धर्म',['tab-j','tab-y','tab-w','tab-ni','tab-z','tab-l']]];
   var of={},ord={};G.forEach(function(g,i){g[1].forEach(function(id,k){of[id]=i;ord[id]=k;});});
   var st=document.createElement('style');
   st.textContent='.vjg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.vjg button{font:inherit;font-size:14px;font-weight:700;color:#6b1d2a;background:#fff;border:1.5px solid #c9a15a;border-radius:12px;padding:9px 12px;cursor:pointer}.vjg button[aria-pressed=true]{background:#6b1d2a;color:#fff;border-color:#6b1d2a}@media print{.vjg{display:none!important}}';
@@ -7538,6 +7556,7 @@ var MAIN=[
 ['🌌','जैन ज्योतिष','Jain Jyotish','जैन परंपरा का ज्योतिष — ग्रह, काल व गणना','Jain-tradition jyotish — planets, time & calculation',['G4','tab-j']],
 ['📿','भक्तामर स्तोत्र दिव्य शक्ति','Bhaktamar Stotra Divya Shakti','भक्तामर स्तोत्र — पाठ, अर्थ, साधना, यंत्र व वास्तु-समाधान','Bhaktamar Stotra — text, meaning, sadhana, yantra & vastu remedies',['G4','tab-y']],
 ['🙏','णमोकार व जैन संस्कार','Namokar & Jain Sanskar','णमोकार मंत्र व जैन संस्कार-विधियाँ','Namokar mantra & Jain sanskar vidhis',['G4','tab-w']],
+['🌿','आज का त्याग एवं नियम','Daily Tyag & Niyam','रोज़ के चार नियम — आहार, जीवदया, वाणी व साधना; WhatsApp पर भेजें','Four daily niyams — food, compassion, speech & sadhana; share on WhatsApp',['G4','tab-ni']],
 ['🕯️','पूजन, यंत्र व मंत्र','Pujan, Yantra & Mantra','जैन पूजन, यंत्र व मंत्र-साधना','Jain pujan, yantra & mantra sadhana',['G4','tab-z']],
 ['📚','स्वाध्याय पुस्तकालय','Swadhyay Library','जैन ग्रंथ व स्वाध्याय-सामग्री','Jain texts & study material',['G4','tab-l']],
 
@@ -10524,7 +10543,7 @@ all();setTimeout(all,500);setTimeout(all,1500);setTimeout(toast,2500);window.vjU
 /* मेनू समूह: भविष्यफल · ज्योतिष · वास्तु (एक-एक कार्ड, भीतर सभी टैब) */
 (function(){var D=document;
 var G=[{k:'ps',e:'🖼️',n:'पोस्टर',d:'आज के पोस्टर, पंचांग चित्र, शुभकामना, आहार समय — शेयर के लिए',m:['आज के पोस्टर','पंचांग चित्र · रंग/थीम','शुभकामना पोस्टर','आहार समय पोस्टर'],c:['vjdpc','vjposc','vjgpc','vjahc'],en:'Posters',ed:'Today\'s posters, panchang picture, greeting, meal timings — to share'},
-{k:'pu',e:'🙏',n:'पूजन व स्वाध्याय',d:'पूजन, पाठ, णमोकार, यंत्र-मंत्र, व्रत-कथा-विधान, तीर्थंकर, स्वाध्याय पुस्तकालय',m:['पूजन, पाठ व सामग्री','पूजन, यंत्र व मंत्र','णमोकार व जैन संस्कार','जैन व्रत, कथा व विधान','तीर्थंकर, शलाका पुरुष व अनुयोग','स्वाध्याय पुस्तकालय'],c:['vjvkc','vjtac','vjpjc'],x:['Namokar and Jain Sanskar','Namokar & Jain Sanskar','Puja & Yantra','Puja, Yantra & Mantra','Swadhyay library','Swadhyay Library'],en:'Puja & Swadhyay',ed:'Puja, path, Bhaktamar, Namokar, yantra-mantra, vrat-katha, Tirthankar, library'},
+{k:'pu',e:'🙏',n:'पूजन व स्वाध्याय',d:'पूजन, पाठ, णमोकार, यंत्र-मंत्र, व्रत-कथा-विधान, तीर्थंकर, स्वाध्याय पुस्तकालय',m:['पूजन, पाठ व सामग्री','पूजन, यंत्र व मंत्र','णमोकार व जैन संस्कार','आज का त्याग एवं नियम','जैन व्रत, कथा व विधान','तीर्थंकर, शलाका पुरुष व अनुयोग','स्वाध्याय पुस्तकालय'],c:['vjvkc','vjtac','vjpjc'],x:['Daily Tyag & Niyam','Namokar and Jain Sanskar','Namokar & Jain Sanskar','Puja & Yantra','Puja, Yantra & Mantra','Swadhyay library','Swadhyay Library'],en:'Puja & Swadhyay',ed:'Puja, path, Bhaktamar, Namokar, yantra-mantra, vrat-katha, Tirthankar, library'},
 {k:'up',e:'🧰',n:'उपयोगी साधन',d:'चौघड़िया, जन्मदिन-याद, पर्व अलार्म, नियम चार्ट, निर्देशिका, मंदिर, बायोडाटा, गोचर, शुभ दिन',m:[],c:['vjuxa','vjuxb','vjuxc','vjuxd','vjuxe','vjuxf','vjuxg','vjuxh','vjuxi'],en:'Utility tools',ed:'Choghadiya, birthday reminders, parv alarms, niyam chart, directory, temples, biodata, gochar, auspicious days'},
 {k:'bh',e:'🔮',n:'भविष्यफल',d:'राशिफल, राशि-स्वभाव, मासिक व वार्षिक फल, लग्न से राशिफल',m:['दैनिक राशिफल','राशि-स्वभाव (12 राशियाँ)','मासिक · वार्षिक · संपूर्ण फल','राशिफल — लग्न से'],x:['Daily Horoscope','Daily Rashifal','Rashi Nature (12 signs)','Monthly · Yearly · Complete forecast','Monthly · Yearly · Full Forecast','Horoscope — by Lagna','Rashifal by Lagna'],en:'Predictions',ed:'Rashifal, rashi nature, monthly & yearly forecast, by lagna'},
 {k:'jy',e:'🪐',n:'ज्योतिष',d:'कुंडली, मिलान, लाल किताब, हस्तरेखा, अंक, रत्न, प्रश्न व अन्य सभी',m:['लाल किताब','सामुद्रिक व शकुन','हस्तरेखा','अंक ज्योतिष','वाहन-सुरक्षा','फलित ज्योतिष','रत्न ज्योतिष','स्वास्थ्य ज्योतिष','प्रश्न चूड़ामणि','स्वर-विज्ञान','समस्या व उपाय','भृगु · होरा · सामुद्रिक','जैन ज्योतिष'],x:['Lal Kitab','Samudrik and Shakun','Samudrik & Shakun','Palmistry','Numerology','Vehicle Safety','Phalit Jyotish','Gem astrology','Ratna Jyotish','Health Astrology','Prashna Chudamani','Swar Vigyan','Problems and Remedies','Problems & Remedies','Bhrigu · Hora · Samudrik','Jain Jyotish'],en:'Jyotish',ed:'Kundli, matching, Lal Kitab, palmistry, numerology, gems, prashna & more'},
