@@ -73,8 +73,8 @@ dinmaan='%d घं %d मि'%(dm//60,dm%60)
 nm=1440-dm;ratri='%d घं %d मि'%(nm//60,nm%60)
 _srm=int(sr[:2])*60+int(sr[3:]);_ssm=int(ss[:2])*60+int(ss[3:])
 _H=lambda m:'%02d:%02d'%(m//60%24,m%60)
-_bh=[('नवकारसी',_H(_srm+48),'सूर्योदय के 48 मि बाद'),('पोरसी',_H(_srm+dm//4),'दिनमान का ¼'),('साढ़ पोरसी',_H(_srm+dm*3//8),'दिनमान का ⅜'),('पुरिमड्ढ',_H(_srm+dm//2),'मध्याह्न'),('भोजन अंतिम समय',_H(_ssm-48),'सूर्यास्त से 48 मि पहले (चौविहार)')]
-bhj_html='<div class="r2"><div class="bx gdh" style="flex:1"><h3>🍽 भोजन संबंधी समय (जैन प्रत्याख्यान)</h3><div class="strip">'+''.join('<div class="sc4"><b>%s</b><span>%s</span><small style="display:block;font-size:14px;font-weight:600;color:#7a5a3a">%s</small></div>'%(k,t,n) for k,t,n in _bh)+'</div></div></div>'
+_bh=[('नवकारसी',_H(_srm+48),'नमस्कार-सहित · सूर्योदय के 48 मि बाद'),('पोरसी',_H(_srm+dm//4),'प्रहर · दिन का ¼ बीतने पर'),('साढ़ पोरसी',_H(_srm+dm*3//8),'डेढ़ प्रहर · दिन का ⅜ बीतने पर'),('पुरिमड्ढ',_H(_srm+dm//2),'पूर्वार्ध · आधा दिन बीतने पर'),('भोजन अंतिम समय',_H(_ssm-48),'सूर्यास्त से 48 मि पहले · फिर चौविहार (अन्न-जल त्याग)')]
+bhj_html='<div class="r2"><div class="bx gdh" style="flex:1"><h3>🍽 भोजन संबंधी समय (जैन प्रत्याख्यान)</h3><div class="strip">'+''.join('<div class="sc4"><b>%s</b><span>%s</span><small style="display:block;font-size:15px;font-weight:600;color:#7a5a3a;line-height:1.25;padding:0 4px">%s</small></div>'%(k,t,n) for k,t,n in _bh)+'</div></div></div>'
 
 sh_html=''.join('<div class="sc4"><b>%s</b><span>%s</span></div>'%(k,tr(k,shubh).replace(' – ','–')) for k in ['ब्रह्म मुहूर्त','अभिजित','विजय','गोधूलि'] if k in shubh)
 as_html=''.join('<div class="sc4"><b>%s</b><span>%s</span></div>'%(k,tr(k,ash).replace(' – ','–')) for k in ['राहुकाल','गुलिक','यमगंड','दुर्मुहूर्त','भद्रा'] if k in ash)
