@@ -34,7 +34,7 @@ HTML="""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 .ft{position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(#6a0f22,#4a0914);border-top:5px solid #b8862b;display:flex;align-items:center;justify-content:space-between;padding:0 34px;color:#ffe08a;font-weight:800;font-size:30px;line-height:1.35}
 .ft small{display:block;font-size:23px;color:#fff;font-weight:600}.ft .b{text-align:right}
 </style></head><body><div class="page">
-<div class="hd"><img src="%LOGO%"><div><h1>आहार संबंधी समय</h1><p>दिगंबर जैन परंपरा अनुसार</p></div></div>
+<div class="hd"><img src="%LOGO%"><div><h1>आहार पंचांग</h1><p>आहार संबंधी समय · दिगंबर जैन परंपरा अनुसार</p></div></div>
 <div class="dt">%DT%, %WD%</div><div class="sub">🙏 जय जिनेन्द्र · ग्वालियर</div>
 <div class="sun"><div>सूर्योदय<b>%SR%</b></div><div>सूर्यास्त<b>%SS%</b></div><div>दिनमान<b>%DM%</b></div></div>
 %R%
