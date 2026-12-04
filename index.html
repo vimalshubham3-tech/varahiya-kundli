@@ -154,7 +154,7 @@ th{color:var(--maroon);font-weight:600;background:#faf4e8}
 tr.cur td{background:#fdf1d2;font-weight:600}
 .ul{margin:6px 0;padding-left:20px;font-size:14px}.ul li{margin:4px 0}
 .pl{border-top:1px solid var(--line);padding:8px 0}.pl b{color:var(--maroon);font-size:14px}.pl p{margin:3px 0 0;font-size:14px}
-@media(min-width:520px){.charts{grid-template-columns:1fr 1fr}}
+@media(min-width:520px){.charts{grid-template-columns:1fr 1fr}}.charts.pr2{grid-template-columns:1fr 1fr!important;gap:8px}.charts.pr2 h3{font-size:14px;margin:6px 0 2px}.charts.pr2 .kmeta{font-size:11px;margin:0 0 3px}.pu2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pu2 .pl{margin:0}.upy{font-size:12.5px;line-height:1.45;background:#fff8e6;border-left:3px solid #c9972b;border-radius:6px;padding:6px 8px;margin:6px 0}
 
 .nowp{background:#fdf6e3;border-radius:8px;padding-left:8px}
 .toc-l a{color:var(--maroon);text-decoration:none;white-space:nowrap;font-size:13px}.toc-l{line-height:2}
@@ -1132,10 +1132,8 @@ function vargaR(r,deg,n){
 const VARGA=[[2,'होरा (D2)','धन/संपत्ति'],[3,'द्रेष्काण (D3)','भाई-बहन, साहस'],[4,'चतुर्थांश (D4)','भाग्य, स्थायी संपत्ति'],[7,'सप्तांश (D7)','संतान'],[10,'दशमांश (D10)','कर्म, करियर'],[12,'द्वादशांश (D12)','माता-पिता'],[16,'षोडशांश (D16)','वाहन, सुख'],[20,'विंशांश (D20)','उपासना, साधना'],[24,'चतुर्विंशांश (D24)','विद्या'],[27,'सप्तविंशांश (D27)','बल, सामर्थ्य'],[30,'त्रिंशांश (D30)','अरिष्ट, कष्ट'],[40,'खवेदांश (D40)','मातृपक्ष के शुभाशुभ'],[45,'अक्षवेदांश (D45)','पितृपक्ष के शुभाशुभ'],[60,'षष्ट्यंश (D60)','सूक्ष्म कर्मफल']];
 function varChartsHTML(K){
   const {P,asc,ascR}=K, ad=asc%30;
-  let h='<div class="charts">';
+  let h='<div class="charts pr2">';
   const mk=(title,sub,aR,items)=>'<div><h3>'+esc(title)+'</h3><p class="kmeta">'+esc(sub)+'</p>'+chartAny(aR,items)+'</div>';
-  h+=mk('चंद्र कुंडली','चंद्र को लग्न मानकर',P[1].r,P.map(p=>({r:p.r,txt:plS(p.i)})));
-  h+=mk('सूर्य कुंडली','सूर्य को लग्न मानकर',P[0].r,P.map(p=>({r:p.r,txt:plS(p.i)})));
   VARGA.forEach(([n,nm,sb])=>{const a=vargaR(ascR,ad,n);h+=mk(nm,sb,a,P.map(p=>({r:vargaR(p.r,p.deg,n),txt:plS(p.i)})));});
   return h+'</div><p class="kmeta">D9 ऊपर दिखाया गया है। D30, D40, D45, D60 जैसे सूक्ष्म वर्ग जन्म-समय की मिनट-भर की त्रुटि से बदल सकते हैं; इन्हें केवल सहायक संकेत मानें।</p>';
 }
@@ -1171,9 +1169,9 @@ function drawKundli(){
   const moon=P[1], dl=DL[Math.floor(moon.lon/(360/27))%9];
   h+='<div class="pills"><span>'+esc(t('lagna'))+': <b>'+esc(rashiN(ascR))+'</b></span><span>'+esc(t('moonR'))+': <b>'+esc(rashiN(moon.r))+'</b></span><span>'+esc(t('nakS'))+': <b>'+esc(nakN(moon.n))+' ('+moon.pd+')</b></span></div>';
   // चार्ट
-  const d1=chartAny(ascR,P.map(p=>({r:p.r,txt:plS(p.i)+(p.retro&&p.i<7?'(*)':'')}))), d9=chartAny(K.nvAsc,P.map(p=>({r:p.nv,txt:plS(p.i)})));
-  h+=csBar()+'<div class="charts"><div><h3>'+esc(t('kLagna'))+'</h3>'+d1+'</div><div><h3>'+esc(t('kNav'))+'</h3>'+d9+'</div></div><p class="kmeta">(*) '+(lang==='hi'?'वक्री':'Retrograde')+'</p>';
-  h+='<h3>सभी कुंडली चार्ट</h3><details><summary class="sm">चंद्र, सूर्य व 14 वर्ग कुंडलियाँ खोलें</summary>'+varChartsHTML(K)+'</details>';
+  const d1=chartAny(ascR,P.map(p=>({r:p.r,txt:plS(p.i)+(p.retro&&p.i<7?'(*)':'')}))), d9=chartAny(K.nvAsc,P.map(p=>({r:p.nv,txt:plS(p.i)}))), dC=chartAny(P[1].r,P.map(p=>({r:p.r,txt:plS(p.i)}))), dS=chartAny(P[0].r,P.map(p=>({r:p.r,txt:plS(p.i)})));
+  h+=csBar()+'<div class="charts pr2"><div><h3>'+esc(t('kLagna'))+'</h3>'+d1+'</div><div><h3>चंद्र कुंडली</h3><p class="kmeta">चंद्र को लग्न मानकर</p>'+dC+'</div><div><h3>'+esc(t('kNav'))+'</h3>'+d9+'</div><div><h3>सूर्य कुंडली</h3><p class="kmeta">सूर्य को लग्न मानकर</p>'+dS+'</div></div><p class="kmeta">(*) '+(lang==='hi'?'वक्री':'Retrograde')+'</p>';
+  h+='<h3>अन्य वर्ग कुंडलियाँ</h3><details><summary class="sm">14 वर्ग कुंडलियाँ (जोड़ियों में) खोलें</summary>'+varChartsHTML(K)+'</details>';
   // तालिका
   h+='<h3>'+esc(t('kTable'))+'</h3><div class="tw"><table><thead><tr><th>'+esc(t('kPl'))+'</th><th>'+esc(t('kRa'))+'</th><th>'+esc(t('kDeg'))+'</th><th>'+esc(t('kNk'))+'</th><th>'+esc(t('kBh'))+'</th><th>'+esc(t('kNv'))+'</th></tr></thead><tbody>';
   h+='<tr><td>'+esc(t('lagna'))+'</td><td>'+esc(rashiN(ascR))+'</td><td>'+degS(asc%30)+'</td><td>'+esc(nakN(nakOf(asc)))+' ('+padaOf(asc)+')</td><td>1</td><td>'+esc(rashiN(K.nvAsc))+'</td></tr>';
@@ -1199,7 +1197,7 @@ function drawKundli(){
   h+=panchangBirthHTML(K,txt)+namkaranHTML(K,txt)+marriageHTML(K,cur,sub,txt)+santanHTML(K,cur,sub,txt)+careerHTML(K,txt)+lifeHTML(K,txt);
   h+='<h3>'+esc(t('kTrans'))+'</h3><div class="mg"><p>'+esc(t('kSat'))+': <b>'+esc(rashiN(K.satR))+'</b></p><p>'+esc(t(sadeSatiKey(K)))+'</p></div>';
   txt.push(t(sadeSatiKey(K)));
-  h+=transitHTML(K,txt)+(()=>{try{return sadeSatiHTML(K,txt);}catch(e){return '';}})()+gocharCalHTML(K,txt)+ashtakHTML(K,txt)+shadbalaHTML(K,txt)+ishtaHTML(K,txt)+yuddhaHTML(K,txt)+chalitHTML(K,txt)+upagrahaHTML(K,txt)+jaiminiHTML(K,txt)+avasthaHTML(K,txt)+kpHTML(K,txt)+areasHTML(K,cur,sub,txt)+doshaHTML(K,txt)+sadeSatiLifeHTML(K,txt)+dashaPlusHTML(K,cur,sub,txt)+ashtottariHTML(K,txt)+charaDashaHTML(K,txt)+varshaHTML(K,txt)+muddaSahamHTML(K,txt)+numerologyHTML(K,txt)+lalKitabHTML(K,txt)+lalSleepHTML(K,txt)+remedyHTML(K,cur,sub,txt)+ratnaJainHTML(K,cur,sub,txt);
+  h+=transitHTML(K,txt)+(()=>{try{return sadeSatiHTML(K,txt);}catch(e){return '';}})()+gocharCalHTML(K,txt)+ashtakHTML(K,txt)+shadbalaHTML(K,txt)+ishtaHTML(K,txt)+yuddhaHTML(K,txt)+chalitHTML(K,txt)+upagrahaHTML(K,txt)+jaiminiHTML(K,txt)+avasthaHTML(K,txt)+kpHTML(K,txt)+areasHTML(K,cur,sub,txt)+doshaHTML(K,txt)+sadeSatiLifeHTML(K,txt)+dashaPlusHTML(K,cur,sub,txt)+dashaUpayHTML(K,cur,sub,txt)+ashtottariHTML(K,txt)+charaDashaHTML(K,txt)+varshaHTML(K,txt)+muddaSahamHTML(K,txt)+numerologyHTML(K,txt)+lalKitabHTML(K,txt)+lalSleepHTML(K,txt)+remedyHTML(K,cur,sub,txt)+ratnaJainHTML(K,cur,sub,txt);
   h+='<p class="disc">'+esc(t('kDis'))+'</p><button class="copy" type="button">'+esc(t('kCopy'))+'</button> <button class="copy" type="button" id="prn">प्रिंट / PDF सहेजें</button></div>';
   box.innerHTML=h; try{addTOC(box);}catch(e){}
   const pb=$('prn'); if(pb) pb.onclick=()=>window.print();
@@ -1766,6 +1764,47 @@ function dashaPlusHTML(K,cur,sub,txt){
   h+='</tbody></table></div><p class="kmeta">अष्टोत्तरी व जैमिनि चर दशा में परंपराओं के बीच नियम-भेद अधिक हैं, इसलिए इस संस्करण में शामिल नहीं की गईं; पक्की जानकारी के लिए अनुभवी ज्योतिषी से मिलाएँ।</p>';
   return h;
 }
+
+/* ===== फल व उपाय: लग्न/चंद्र/नक्षत्र + विंशोत्तरी (महा-अंतर-प्रत्यंतर) + योगिनी, समय-अंतराल व उपाय सहित ===== */
+const UPY=[['रविवार','गेहूँ, गुड़, ताँबा','पिता व गुरुजनों का सम्मान; प्रातः सूर्योदय पर जल-अर्घ्य व शांत बैठना'],['सोमवार','चावल, दूध, सफ़ेद वस्त्र','माता की सेवा; मन शांत रखने हेतु सामायिक/ध्यान'],['मंगलवार','मसूर, गुड़, लाल वस्त्र','भाई-मित्रों से सौहार्द; क्रोध-संयम; सेवा-कार्य'],['बुधवार','हरी मूँग, हरे वस्त्र, पुस्तकें','पक्षियों को दाना; शास्त्र-स्वाध्याय; सत्य व मधुर वाणी'],['गुरुवार','चना-दाल, पीले वस्त्र, शास्त्र-दान','साधु-आचार्य दर्शन व वैयावृत्य; गुरुजनों का आदर'],['शुक्रवार','दूध-चावल, मिश्री, सफ़ेद वस्त्र','घर की स्त्रियों का सम्मान; स्वच्छता व संयमित भोग-वृत्ति'],['शनिवार','तिल, उड़द, काला कंबल/जूते','सेवकों-श्रमिकों से न्यायपूर्ण व्यवहार; रात्रि-भोजन त्याग; परिश्रम'],['शनिवार/बुधवार','जौ, सरसों का तेल, कंबल','भूखों को भोजन; छल-झूठ से बचाव; णमोकार जाप'],['मंगलवार','कंबल, तिल; कुत्तों/पक्षियों को रोटी','ध्यान व णमोकार जाप; ईर्ष्या-त्याग; एकांत-साधना']];
+const YG_T={'मंगला':'सुख, मंगल कार्य, मान व उन्नति के संकेत।','पिंगला':'संघर्ष, तेज़ स्वभाव/अहं व स्वास्थ्य-मान की सावधानी।','धान्या':'धन-धान्य, विद्या, सम्मान व शुभ फल।','भ्रामरी':'भाग-दौड़, यात्रा, भूमि-संपत्ति या विवाद के संकेत।','भद्रिका':'व्यापार, बुद्धि-बल व लाभ के संकेत।','उल्का':'परिश्रम, बाधा व देरी; धैर्य व सेवा से लाभ।','सिद्धा':'कार्य-सिद्धि, सुख, कला व पारिवारिक सुख।','संकटा':'संकट, भ्रम व अचानक बदलाव; संयम व जप से राहत।'};
+function upyShort(i){const u=UPY[i];return u[0]+' · दान: '+u[1]+' · स्मरण: '+JAIN_T[i].split(' (')[0].split(';')[0];}
+function dashaUpayHTML(K,cur,sub,txt){try{
+  const {P,ascR}=K, now=K.nowMs, moon=P[1]; if(!K.SB) K.SB=shadbala(K);
+  const hm=i=>((P[i].r-moon.r+12)%12)+1;
+  let h='<h3>फलादेश — लग्न, चंद्र व नक्षत्र से</h3><div class="pu2">';
+  const ll=LORD[ascR];
+  h+='<div class="pl"><b>लग्न कुंडली से</b><p>'+esc(LAGNA_T[ascR])+' लग्नेश '+esc(PL_H[ll])+' '+ordH(P[ll].h)+' भाव ('+esc(HT[P[ll].h-1])+') में है — जीवन की दिशा इसी क्षेत्र से जुड़ी रहती है।</p></div>';
+  const ml=LORD[moon.r];
+  h+='<div class="pl"><b>चंद्र कुंडली से</b><p>चंद्र '+esc(RASHI_H[moon.r])+' राशि में, लग्न से '+ordH(moon.h)+' भाव ('+esc(HT[moon.h-1])+') में है — मन व भावनाएँ इसी क्षेत्र में सक्रिय रहती हैं। राशि-स्वामी '+esc(PL_H[ml])+' चंद्र से '+ordH(hm(ml))+' भाव में है।</p></div>';
+  h+='<div class="pl"><b>नक्षत्र से</b><p>'+esc(NAK_H[moon.n])+' नक्षत्र (चरण '+moon.pd+'), स्वामी '+esc(PL_H[DL[moon.n%9]])+': '+esc(NAK_T[moon.n])+'</p></div>';
+  h+='</div><h4>चंद्र से ग्रहों के भाव (चंद्र कुंडली)</h4><div class="tw"><table><thead><tr><th>ग्रह</th><th>चंद्र से भाव</th><th>क्षेत्र</th></tr></thead><tbody>';
+  P.forEach(p=>{if(p.i===1)return;h+='<tr><td>'+esc(PL_H[p.i])+'</td><td>'+hm(p.i)+'</td><td>'+esc(HT[hm(p.i)-1])+'</td></tr>';});
+  h+='</tbody></table></div>';
+  txt.push('लग्न: '+LAGNA_T[ascR]);
+  // विंशोत्तरी
+  h+='<h3>विंशोत्तरी दशा — फल व उपाय (समय-अंतराल सहित)</h3><p class="kmeta">नीचे हर महादशा खोलकर उसकी अंतर्दशाएँ, संकेत व उपाय देखें। चल रही दशा खुली है।</p>';
+  K.dasha.forEach(m=>{const on=m===cur, sc=planetScore(K,m.lord);
+    h+='<details'+(on?' open':'')+'><summary class="sm"><b>'+esc(PL_H[m.lord])+' महादशा</b> · '+fmD(m.start)+' – '+fmD(m.end)+' · '+rate4(sc)+(on?' ← अभी':'')+'</summary>';
+    h+='<div class="par"><p>'+esc(DASHA_T[m.lord])+'</p><p class="kmeta">'+esc(PL_H[m.lord])+' जन्म-कुंडली में '+ordH(P[m.lord].h)+' भाव ('+esc(HT[P[m.lord].h-1])+') में, '+esc(RASHI_H[P[m.lord].r])+' राशि में है।</p>';
+    h+='<div class="upy"><b>उपाय:</b> वार — '+UPY[m.lord][0]+' · दान — '+UPY[m.lord][1]+' · आचरण — '+UPY[m.lord][2]+' · तीर्थंकर-स्मरण — '+esc(JAIN_T[m.lord])+'।</div>';
+    h+='<div class="tw"><table><thead><tr><th>अंतर्दशा</th><th>अवधि</th><th>संकेत</th></tr></thead><tbody>';
+    m.subs.forEach(x=>{const cs=x===sub;h+='<tr'+(cs?' class="cur"':'')+'><td>'+esc(PL_H[x.lord])+(cs?' ←':'')+'</td><td>'+fmD(x.start)+' – '+fmD(x.end)+'</td><td>'+rate4(planetScore(K,x.lord)*0.7+sc*0.3)+'</td></tr><tr><td colspan="3" style="font-size:11.5px;text-align:left;color:#7a5a20;white-space:normal">उपाय: '+esc(upyShort(x.lord))+'</td></tr>';});
+    h+='</tbody></table></div></div></details>';});
+  const prat=subList(sub.lord,sub.start,sub.end);
+  h+='<h4>चल रही अंतर्दशा ('+esc(PL_H[cur.lord])+'/'+esc(PL_H[sub.lord])+') के प्रत्यंतर</h4><div class="tw"><table><thead><tr><th>प्रत्यंतर</th><th>अवधि</th><th>संकेत</th></tr></thead><tbody>';
+  prat.forEach(x=>{const c2=now>=x.start&&now<x.end;h+='<tr'+(c2?' class="cur"':'')+'><td>'+esc(PL_H[x.lord])+(c2?' ←':'')+'</td><td>'+fmD(x.start)+' – '+fmD(x.end)+'</td><td>'+rate4(planetScore(K,x.lord)*0.6+planetScore(K,sub.lord)*0.4)+'</td></tr><tr><td colspan="3" style="font-size:11.5px;text-align:left;color:#7a5a20;white-space:normal">उपाय: '+esc(upyShort(x.lord))+'</td></tr>';});
+  h+='</tbody></table></div>';
+  // योगिनी
+  const Y=[['मंगला',1,1],['पिंगला',0,2],['धान्या',4,3],['भ्रामरी',2,4],['भद्रिका',3,5],['उल्का',6,6],['सिद्धा',5,7],['संकटा',7,8]];
+  const nk=moon.n+1, i0=(((nk+3)%8)||8)-1, frac=(moon.lon%(360/27))/(360/27);
+  let s0=K.I.birthMs-frac*Y[i0][2]*YMS; const yl=[]; for(let c=0;c<24;c++){const y=Y[(i0+c)%8],d=y[2]*YMS;yl.push({y,start:s0,end:s0+d});s0+=d;}
+  const ym=yl.find(x=>now>=x.start&&now<x.end)||yl[yl.length-1];
+  h+='<h3>योगिनी दशा — फल व उपाय</h3><div class="tw"><table><thead><tr><th>योगिनी (ग्रह)</th><th>अवधि</th><th>फल-संकेत</th><th>उपाय</th></tr></thead><tbody>';
+  yl.filter(x=>x.end>K.I.birthMs).forEach(x=>{const c2=x===ym;h+='<tr'+(c2?' class="cur"':'')+'><td>'+x.y[0]+' ('+esc(PL_H[x.y[1]])+')'+(c2?' ←':'')+'</td><td>'+fmD(x.start)+' – '+fmD(x.end)+'</td><td style="font-size:11.5px;text-align:left">'+esc(YG_T[x.y[0]])+'</td><td style="font-size:11.5px;text-align:left">'+esc(UPY[x.y[1]][0])+' · '+esc(JAIN_T[x.y[1]].split(' (')[0].split(';')[0])+'</td></tr>';});
+  h+='</tbody></table></div><p class="kmeta">नोट: ग्रह निमित्त-मात्र हैं; जैन दृष्टि में सुख-दुख अपने कर्म का फल है। ये उपाय श्रद्धा, परंपरा व सद्-आचरण के लिए हैं, किसी फल की गारंटी नहीं। संकेत ग्रह-बल पर आधारित परंपरागत अनुमान है।</p>';
+  txt.push('चल रही दशा: '+PL_H[cur.lord]+'/'+PL_H[sub.lord]+'; उपाय: '+upyShort(cur.lord));
+  return h;}catch(e){return '';}}
 function P0(K){return K.P[1];}
 function subList2(ym,Y){const out=[]; let a=ym.start, tot=ym.end-ym.start, idx=Y.indexOf(ym.y); for(let j=0;j<8;j++){const y=Y[(idx+j)%8], d=tot*y[2]/36; out.push({n:y[0],start:a,end:a+d}); a+=d;} return out;}
 
