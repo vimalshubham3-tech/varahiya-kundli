@@ -7,15 +7,14 @@ d=json.load(open('data.json',encoding='utf-8'))
 sr,ss=d['sr'],d['ss'];wd=d['wd'];dt='%02d/%02d/%d'%(int(d['dd']),int(d['mm']),int(d['yy']))
 a=int(sr[:2])*60+int(sr[3:]);b=int(ss[:2])*60+int(ss[3:]);dm=b-a
 H=lambda m:'%02d:%02d'%(m//60%24,m%60)
-rows=[('🌅','श्रावक भोजन आरंभ',H(a+48),'सूर्योदय के 2 घड़ी (48 मि) बाद'),
-('🙏','मुनि आहार काल आरंभ',H(a+72),'सूर्योदय के 3 घड़ी (72 मि) बाद'),
+rows=[('🙏','मुनि आहार काल आरंभ',H(a+72),'सूर्योदय के 3 घड़ी (72 मि) बाद'),
 ('☀','मध्याह्न',H(a+dm//2),'आधा दिन · दोपहर की सामायिक वेला'),
 ('🕉','मुनि आहार काल अंत',H(b-72),'सूर्यास्त के 3 घड़ी (72 मि) पहले तक'),
-('🌇','श्रावक भोजन अंतिम समय',H(b-48),'सूर्यास्त के 2 घड़ी (48 मि) पहले · फिर रात्रि-भोजन त्याग')]
+('🌇','श्रावक · रात्रि-भोजन त्याग',H(b),'सूर्यास्त के बाद अन्न-जल का त्याग')]
 R=''.join('<div class="r"><div class="ic">%s</div><div class="tx"><b>%s</b><span>%s</span></div><div class="tm">%s</div></div>'%x for x in [(r[0],r[1],r[3],r[2]) for r in rows])
 HTML="""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0;padding:0}body{width:1080px;font-family:'Noto Sans Devanagari','Mukta',sans-serif;background:#fff6dc}
-.page{width:1080px;height:1230px;position:relative;background:linear-gradient(#fff9ea,#ffeec0);border:14px solid #7a1228;outline:4px solid #c99a3a;outline-offset:-26px}
+.page{width:1080px;height:1180px;position:relative;background:linear-gradient(#fff9ea,#ffeec0);border:14px solid #7a1228;outline:4px solid #c99a3a;outline-offset:-26px}
 .hd{background:linear-gradient(#7d1228,#4f0816);color:#ffe08a;text-align:center;padding:26px 20px 22px;border-bottom:6px solid #c99a3a;display:flex;align-items:center;gap:26px;justify-content:center}
 .hd img{width:128px;height:128px;border-radius:26px;background:#fff6dd;border:4px solid #e6bb55}
 .hd h1{font-size:60px;font-weight:800;line-height:1.1}.hd p{font-size:28px;color:#fff;margin-top:6px;font-weight:600}
@@ -39,6 +38,6 @@ HTML="""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 for k,v in {'%LOGO%':LOGO,'%DT%':dt,'%WD%':wd,'%SR%':sr,'%SS%':ss,'%DM%':'%d घं %d मि'%(dm//60,dm%60),'%R%':R}.items(): HTML=HTML.replace(k,v)
 open(HERE+'/aahar.html','w',encoding='utf-8').write(HTML)
 with sync_playwright() as p:
-    br=p.chromium.launch();pg=br.new_page(viewport={'width':1080,'height':1230});pg.goto(pathlib.Path(HERE+'/aahar.html').as_uri());pg.wait_for_timeout(800)
-    pg.screenshot(path=HERE+'/aahar.png',clip={'x':0,'y':0,'width':1080,'height':1230});br.close()
+    br=p.chromium.launch();pg=br.new_page(viewport={'width':1080,'height':1180});pg.goto(pathlib.Path(HERE+'/aahar.html').as_uri());pg.wait_for_timeout(800)
+    pg.screenshot(path=HERE+'/aahar.png',clip={'x':0,'y':0,'width':1080,'height':1180});br.close()
 print('ok aahar')
