@@ -33,7 +33,7 @@ label{font-size:13px;font-weight:700;color:#6b4a1d;display:block;margin-top:6px}
 </style></head><body>
 <header>🙏 निःशुल्क ज्योतिष सेवा — कार्यालय <a href="vjadmin-k7x2.html">← मास्टर एडमिन</a></header>
 <main>
-<div class="tb"><button class="on" data-t="cl">👥 ग्राहक</button><button data-t="tl">🔮 औज़ार</button><button data-t="cn">📋 परामर्श</button><button data-t="sl">🙏 उपाय पर्ची</button><button data-t="ms">📣 संदेश</button></div>
+<div class="tb"><button class="on" data-t="cl">👥 ग्राहक</button><button data-t="tl">🔮 औज़ार</button><button data-t="cn">📋 परामर्श</button><button data-t="sl">🙏 उपाय पर्ची</button><button data-t="ms">📣 संदेश</button><button data-t="pd">💰 सशुल्क</button></div>
 
 <section id="cl">
 <div class="c"><div class="st"><div><b id="n1">0</b>कुल</div><div><b id="n2">0</b>आज फ़ॉलो-अप</div><div><b id="n3">0</b>लंबित</div></div></div>
@@ -80,6 +80,14 @@ label{font-size:13px;font-weight:700;color:#6b4a1d;display:block;margin-top:6px}
 <div id="slipwrap"></div>
 </section>
 
+<section id="pd" style="display:none">
+<div class="c"><h3>⚙️ UPI व सेवा के दर</h3><div class="m">UPI-ID और दर आप स्वयं भरें; ये इसी फ़ोन में सहेजे जाते हैं।</div>
+<input id="pd_u" placeholder="आपकी UPI ID (जैसे नाम@bank)"><input id="pd_p" placeholder="UPI पर दिखने वाला नाम">
+<div id="pd_r"></div><button id="pd_ra">+ सेवा जोड़ें</button><button class="g" id="pd_sv">सहेजें</button></div>
+<div class="c"><h3>➕ नया ऑर्डर</h3><select id="pd_c"></select><input id="pd_n" placeholder="या नाम सीधे लिखें"><input id="pd_m" placeholder="मोबाइल (WhatsApp हेतु)" inputmode="numeric">
+<select id="pd_s"></select><input id="pd_a" placeholder="राशि ₹" inputmode="numeric"><button class="g" id="pd_add">ऑर्डर जोड़ें</button></div>
+<div class="c"><h3>📒 ऑर्डर रजिस्टर</h3><div id="pd_t" class="m"></div><div id="pd_l"></div></div>
+</section>
 <section id="ms" style="display:none">
 <div class="c"><h3>📣 सेवा की सूचना (शेयर करने हेतु)</h3><div class="m">संदेश बदल भी सकते हैं।</div><textarea id="mt" rows="9"></textarea>
 <button class="g" id="mw">WhatsApp पर भेजें</button><button id="mc">कॉपी करें</button></div>
@@ -114,7 +122,7 @@ $('ovb').onclick=function(){$('ovbar').classList.remove('show');eng().classList.
 $('tools').innerHTML=TOOLS.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');
 $('tools').onclick=function(e){var b=e.target.closest('button');if(b)openApp(b.getAttribute('data-t'),b.textContent)};
 /* --- टैब --- */
-document.querySelector('.tb').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(document.querySelectorAll('.tb button'),function(x){x.classList.toggle('on',x===b)});['cl','tl','cn','sl','ms'].forEach(function(s){$(s).style.display=s===b.getAttribute('data-t')?'block':'none'})};
+document.querySelector('.tb').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(document.querySelectorAll('.tb button'),function(x){x.classList.toggle('on',x===b)});['cl','tl','cn','sl','ms','pd'].forEach(function(s){$(s).style.display=s===b.getAttribute('data-t')?'block':'none'})};
 /* --- ग्राहक --- */
 function R(){var L=ld(),q=($('q').value||'').toLowerCase(),t=td();
  $('n1').textContent=L.length;$('n2').textContent=L.filter(function(c){return c.fu&&c.fu<=t&&c.st!=='पूरा'}).length;$('n3').textContent=L.filter(function(c){return c.st!=='पूरा'}).length;
@@ -131,7 +139,7 @@ $('ex').onclick=function(){var b=new Blob([JSON.stringify(ld(),null,1)],{type:'a
 $('im').onclick=function(){$('imf').click()};
 $('imf').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;if(confirm(d.length+' रिकॉर्ड वापस लाएँ? (मौजूदा रिकॉर्ड बदल जाएगा)')){sv(d);R();mkS()}}catch(e){alert('फ़ाइल सही नहीं है')}};r.readAsText(f)};
 /* --- उपाय पर्ची --- */
-function mkS(){cSel();cFU();mSel();var L=ld();$('s_c').innerHTML='<option value="">— ग्राहक चुनें —</option>'+L.map(function(c,i){return '<option value="'+i+'">'+E(c.n)+'</option>'}).join('');
+function mkS(){pSel();cSel();cFU();mSel();var L=ld();$('s_c').innerHTML='<option value="">— ग्राहक चुनें —</option>'+L.map(function(c,i){return '<option value="'+i+'">'+E(c.n)+'</option>'}).join('');
  if(ready&&!$('s_g').innerHTML)$('s_g').innerHTML=UP.map(function(u,i){return '<label class="ck"><input type="checkbox" value="'+i+'"> '+E(PL[i])+' ('+E(u[0])+')</label>'}).join('')}
 $('s_b').onclick=function(){if(!ready){alert('इंजन लोड हो रहा है');return}var L=ld(),ci=$('s_c').value,nm=$('s_n').value.trim()||(ci!==''?L[ci].n:''),sel=[].slice.call(document.querySelectorAll('#s_g input:checked')).map(function(x){return +x.value});
  if(!nm||!sel.length){alert('नाम और कम से कम एक ग्रह चुनें');return}
@@ -228,5 +236,39 @@ $('m_go').onclick=function(){var gi=$('m_g').value,bi=$('m_b').value,m=$('m_msg'
   var rec={g:g.n,b:b.n,d:td(),sc:(tx[0]||'')+'/36',html:h},H=mLd();H.push(rec);try{localStorage.setItem(MK,JSON.stringify(H.slice(-30)))}catch(e){}
   m.textContent='✅ मिलान तैयार';mRender(rec);mHist()}catch(e){m.textContent='मिलान नहीं निकल सका।'}};
 $('m_hist').onclick=function(e){var b=e.target.closest('button');if(!b)return;var H=mLd();if(b.getAttribute('data-mv')!==null)mRender(H[+b.getAttribute('data-mv')]);if(b.getAttribute('data-md')!==null&&confirm('यह मिलान हटाएँ?')){H.splice(+b.getAttribute('data-md'),1);localStorage.setItem(MK,JSON.stringify(H));mHist()}};
+
+/* सशुल्क सेवा: दर, UPI, ऑर्डर-रजिस्टर */
+var PK='vj_seva_pay';
+function pL(){try{var o=JSON.parse(localStorage.getItem(PK));if(o&&o.rates)return o}catch(e){}return {upi:'',pn:'',rates:[['पूरी कुंडली रिपोर्ट (PDF)',0],['कुंडली मिलान रिपोर्ट',0],['वार्षिक फलादेश / भविष्य-पत्र',0],['व्यक्तिगत मुहूर्त',0],['वास्तु परामर्श रिपोर्ट',0]],orders:[]}}
+function pS(o){try{localStorage.setItem(PK,JSON.stringify(o))}catch(e){alert('सहेजना विफल')}}
+function pT(){var n=new Date(Date.now()+19800000);return n.toISOString().slice(0,10)}
+function pFd(k){var a=String(k||'').split('-');return a.length===3?a[2]+'/'+a[1]+'/'+a[0]:''}
+function pRates(){var o=pL();$('pd_u').value=o.upi||'';$('pd_p').value=o.pn||'';
+ $('pd_r').innerHTML=o.rates.map(function(r,i){return '<div style="display:flex;gap:6px"><input data-i="'+i+'" data-k="n" value="'+E(r[0])+'" style="flex:3"><input data-i="'+i+'" data-k="a" value="'+(r[1]||'')+'" placeholder="₹" inputmode="numeric" style="flex:1"><button data-del="'+i+'" class="r">✕</button></div>'}).join('');}
+function pRd(){var o=pL();o.upi=$('pd_u').value.trim();o.pn=$('pd_p').value.trim();var R=[];[].forEach.call(document.querySelectorAll('#pd_r input'),function(x){var i=+x.getAttribute('data-i');R[i]=R[i]||['',0];if(x.getAttribute('data-k')==='n')R[i][0]=x.value.trim();else R[i][1]=Number(x.value.replace(/\D/g,''))||0});o.rates=R.filter(function(r){return r&&r[0]});return o}
+$('pd_ra').onclick=function(){var o=pRd();o.rates.push(['नई सेवा',0]);pS(o);pRates();pSel()};
+$('pd_sv').onclick=function(){pS(pRd());pRates();pSel();alert('सहेज लिया')};
+$('pd_r').onclick=function(e){var b=e.target.closest('button[data-del]');if(!b)return;var o=pRd();o.rates.splice(+b.getAttribute('data-del'),1);pS(o);pRates();pSel()};
+function pSel(){var o=pL(),L=ld();$('pd_c').innerHTML='<option value="">— ग्राहक चुनें —</option>'+L.map(function(c,i){return '<option value="'+i+'">'+E(c.n)+'</option>'}).join('');
+ $('pd_s').innerHTML=o.rates.map(function(r,i){return '<option value="'+i+'">'+E(r[0])+(r[1]?' — ₹'+r[1]:'')+'</option>'}).join('');pAmt()}
+function pAmt(){var o=pL(),r=o.rates[+$('pd_s').value];if(r&&r[1])$('pd_a').value=r[1]}
+$('pd_s').onchange=pAmt;
+$('pd_c').onchange=function(){var L=ld(),c=L[$('pd_c').value];if(c){$('pd_n').value=c.n||'';$('pd_m').value=c.m||''}};
+$('pd_add').onclick=function(){var o=pL(),r=o.rates[+$('pd_s').value],n=$('pd_n').value.trim(),a=Number($('pd_a').value.replace(/\D/g,''))||0;
+ if(!n||!r){alert('नाम व सेवा चुनें');return}if(!a){alert('राशि भरें');return}
+ o.orders.unshift({d:pT(),n:n,m:$('pd_m').value.replace(/\D/g,''),s:r[0],a:a,p:0});pS(o);$('pd_n').value='';$('pd_m').value='';$('pd_c').value='';pList()};
+function pWa(m,tx){m=(m||'').replace(/\D/g,'');window.open('https://wa.me/'+(m?(m.length===10?'91'+m:m):'')+'?text='+encodeURIComponent(tx),'_blank')}
+function pList(){var o=pL(),mo=pT().slice(0,7),got=0,due=0,gm=0;
+ o.orders.forEach(function(x){if(x.p){got+=x.a;if((x.pd||x.d).slice(0,7)===mo)gm+=x.a}else due+=x.a});
+ $('pd_t').innerHTML='कुल प्राप्त: <b>₹'+got+'</b> · इस माह प्राप्त: <b>₹'+gm+'</b> · बाकी: <b>₹'+due+'</b> · ऑर्डर: '+o.orders.length;
+ $('pd_l').innerHTML=o.orders.length?o.orders.map(function(x,i){return '<div class="cl'+(x.p?'':' fu')+'"><b>'+E(x.n)+'</b><span class="bd">'+(x.p?'✅ मिला':'⏳ बाकी')+'</span><div class="m">'+E(x.s)+' · ₹'+x.a+' · '+pFd(x.d)+(x.p?' · मिला '+pFd(x.pd):'')+'</div><div>'+(x.p?'<button data-a="rc" data-i="'+i+'">🧾 रसीद भेजें</button>':'<button class="g" data-a="rq" data-i="'+i+'">💬 भुगतान माँगें</button><button data-a="ok" data-i="'+i+'">✅ भुगतान मिला</button>')+'<button class="r" data-a="dl" data-i="'+i+'">हटाएँ</button></div></div>'}).join(''):'<div class="m">अभी कोई ऑर्डर नहीं।</div>'}
+$('pd_l').onclick=function(e){var b=e.target.closest('button[data-a]');if(!b)return;var o=pL(),i=+b.getAttribute('data-i'),x=o.orders[i],a=b.getAttribute('data-a');if(!x)return;
+ if(a==='ok'){x.p=1;x.pd=pT();pS(o);pList()}
+ else if(a==='dl'){if(confirm('यह ऑर्डर हटाएँ?')){o.orders.splice(i,1);pS(o);pList()}}
+ else if(a==='rq'){if(!o.upi){alert('पहले ऊपर अपनी UPI ID भरकर सहेजें');return}
+  var link='upi://pay?pa='+encodeURIComponent(o.upi)+'&pn='+encodeURIComponent(o.pn||'')+'&am='+x.a+'&cu=INR&tn='+encodeURIComponent(x.s);
+  pWa(x.m,'जय जिनेन्द्र '+x.n+' जी 🙏\n\nआपकी "'+x.s+'" तैयार करने हेतु सेवा-शुल्क: ₹'+x.a+'\n\nUPI ID: '+o.upi+(o.pn?' ('+o.pn+')':'')+'\nसीधे भुगतान (मोबाइल पर): '+link+'\n\nभुगतान के बाद स्क्रीनशॉट भेज दीजिए। भुगतान की पुष्टि होते ही रिपोर्ट भेज दी जाएगी।\n— विमल कुमार जैन, अधिवक्ता')}
+ else if(a==='rc'){pWa(x.m,'जय जिनेन्द्र '+x.n+' जी 🙏\n\n🧾 भुगतान रसीद\nसेवा: '+x.s+'\nराशि: ₹'+x.a+'\nप्राप्ति की तारीख़: '+pFd(x.pd)+'\n\nधन्यवाद। आपकी रिपोर्ट शीघ्र भेजी जा रही है।\n— विमल कुमार जैन, अधिवक्ता')}};
+pRates();pSel();pList();
 mSel();mHist();cSel();cFU();R();loadEng();
 </script></body></html>
