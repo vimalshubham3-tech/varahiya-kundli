@@ -10231,12 +10231,20 @@ function build(){try{var o=D.getElementById('bl_res');if(!o||o.querySelector('.v
   if(c.classList.contains('vjah')){cur=grp(c.textContent.trim());}
   else if(c.classList.contains('disc')){c.setAttribute('data-sg','*');return}
   c.setAttribute('data-sg',cur);have[cur]=1;});
- var bar=D.createElement('div');bar.className='vjsub';bar.style.cssText='display:flex;gap:6px;overflow-x:auto;padding:6px 0 8px;position:sticky;top:0;background:#fffaf0;z-index:5';
- GR.forEach(function(g){if(!have[g[0]])return;var b=D.createElement('button');b.type='button';b.setAttribute('data-g',g[0]);b.textContent=g[1];b.style.cssText='flex:0 0 auto;font:inherit;font-weight:800;font-size:14px;padding:8px 12px;border-radius:18px;border:1.5px solid #c9a15a;background:#fffdf7;color:#6b1d2a;white-space:nowrap';bar.appendChild(b)});
+ var W=D.createElement('div');W.className='vjsub';W.style.cssText='display:flex;align-items:center;gap:4px;position:sticky;top:0;background:#fffaf0;z-index:5;padding:6px 0 8px';
+ var bar=D.createElement('div');bar.style.cssText='display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0';
+ var dd=D.createElement('div');dd.style.cssText='display:none;position:absolute;right:0;top:100%;background:#fffdf7;border:1.5px solid #c9a15a;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.2);min-width:190px;padding:4px;z-index:9';
+ var dots=D.createElement('button');dots.type='button';dots.textContent='⋮';dots.setAttribute('aria-label','सभी उप-मेनू');dots.style.cssText='flex:0 0 auto;font:inherit;font-weight:900;font-size:22px;line-height:1;width:38px;height:38px;border-radius:50%;border:1.5px solid #c9a15a;background:#fffdf7;color:#6b1d2a';
+ GR.forEach(function(g){if(!have[g[0]])return;var b=D.createElement('button');b.type='button';b.setAttribute('data-g',g[0]);b.textContent=g[1];b.style.cssText='flex:0 0 auto;font:inherit;font-weight:800;font-size:14px;padding:8px 12px;border-radius:18px;border:1.5px solid #c9a15a;background:#fffdf7;color:#6b1d2a;white-space:nowrap';bar.appendChild(b);var m=D.createElement('button');m.type='button';m.setAttribute('data-g',g[0]);m.textContent=g[1];m.style.cssText='display:block;width:100%;text-align:left;font:inherit;font-weight:700;font-size:15px;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:#6b1d2a';dd.appendChild(m)});
+ W.appendChild(bar);W.appendChild(dots);W.appendChild(dd);
  function show(g){[].forEach.call(bar.children,function(b){var on=b.getAttribute('data-g')===g;b.style.background=on?'#6b1d2a':'#fffdf7';b.style.color=on?'#fff':'#6b1d2a'});
-  [].forEach.call(o.children,function(c){if(c===bar)return;var s=c.getAttribute('data-sg');c.style.display=(g==='all'||s==='*'||s===g)?'':'none'})}
- bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;show(b.getAttribute('data-g'));var r=bar.getBoundingClientRect();if(r.top<0||r.top>200){try{bar.scrollIntoView({block:'start',behavior:'smooth'})}catch(x){}}});
- var first=ch.filter(function(c){return c.getAttribute('data-sg')==='*'})[0];o.insertBefore(bar,first&&first.nextSibling||o.firstChild);show('kd');
+  [].forEach.call(dd.children,function(b){var on=b.getAttribute('data-g')===g;b.style.background=on?'#f3e3c3':'transparent'});
+  [].forEach.call(o.children,function(c){if(c===W)return;var s=c.getAttribute('data-sg');c.style.display=(g==='all'||s==='*'||s===g)?'':'none'})}
+ function pick(e){var b=e.target.closest('button[data-g]');if(!b)return;dd.style.display='none';show(b.getAttribute('data-g'));var r=W.getBoundingClientRect();if(r.top<0||r.top>200){try{W.scrollIntoView({block:'start',behavior:'smooth'})}catch(x){}}}
+ bar.addEventListener('click',pick);dd.addEventListener('click',pick);
+ dots.addEventListener('click',function(e){e.stopPropagation();dd.style.display=dd.style.display==='none'?'block':'none'});
+ D.addEventListener('click',function(e){if(!W.contains(e.target))dd.style.display='none'});
+ var first=ch.filter(function(c){return c.getAttribute('data-sg')==='*'})[0];o.insertBefore(W,first&&first.nextSibling||o.firstChild);show('kd');
 }catch(e){console.error('blsub',e)}}
 try{new MutationObserver(function(){build()}).observe(D.body,{childList:true,subtree:true});}catch(e){}
 })();
