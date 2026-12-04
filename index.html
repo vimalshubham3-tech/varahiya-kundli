@@ -11214,11 +11214,12 @@ function fix(){var r=document.getElementById('pn_res');if(!r)return;var sg=docum
  var q=r.querySelector('.vjpb2');
  if(!q){q=document.createElement('div');q.className='vjpb2';q.innerHTML='<button type="button">🌅 आज का पंचांग <span class="vjar">▸</span></button>';q.addEventListener('click',function(){var tt=r.querySelector('.vjapb');if(!tt)return;var h=!tt.classList.contains('vjopen');tt.classList.toggle('vjopen',h);q.querySelector('.vjar').textContent=h?'▾':'▸';});}
  var card=r.querySelector(':scope>.vjtdc'),bx=card&&card.querySelector(':scope>.vjtsm');
- if(bx){var pq=q.previousElementSibling;if(q.parentNode!==card||(pq!==bx&&!(pq&&pq.classList.contains('vjbl'))))card.insertBefore(q,bx.nextSibling);
-  var body=card.querySelector(':scope>.vjapb');if(!body){body=document.createElement('div');body.className='vjapb';card.insertBefore(body,q.nextSibling);}
-  else if(body.previousElementSibling!==q)card.insertBefore(body,q.nextSibling);
+ if(bx){if(q.parentNode!==card||card.firstElementChild!==q)card.insertBefore(q,card.firstElementChild);
+  var bl=r.querySelector('.vjbl');if(bl&&(bl.parentNode!==card||bl.previousElementSibling!==bx))card.insertBefore(bl,bx.nextSibling);
+  var an=(bl&&bl.parentNode===card)?bl:bx;
+  var body=card.querySelector(':scope>.vjapb');if(!body){body=document.createElement('div');body.className='vjapb';card.insertBefore(body,an.nextSibling);}
+  else if(body.previousElementSibling!==an)card.insertBefore(body,an.nextSibling);
   var hd=card.querySelector('.vjhd'),rc=r.querySelector(':scope>.res-card')||body.querySelector('.res-card');
-  var bl=r.querySelector('.vjbl');if(bl&&(bl.parentNode!==card||bl.nextElementSibling!==q))card.insertBefore(bl,q);
    if(hd&&hd.parentNode!==body)body.appendChild(hd);
   if(t.parentNode!==body)body.appendChild(t);
   if(rc&&rc.parentNode!==body)body.appendChild(rc);}}
