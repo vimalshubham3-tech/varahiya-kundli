@@ -45,8 +45,8 @@ label{font-size:13px;font-weight:700;color:#6b4a1d;display:block;margin-top:6px}
 <input id="q" placeholder="🔍 खोजें — नाम / मोबाइल / समस्या">
 <div id="list"></div>
 <div class="c"><h3>💾 बैकअप</h3><div class="m">सारा रिकॉर्ड केवल इसी फ़ोन के ब्राउज़र में रहता है — बैकअप ज़रूर लें। ब्राउज़र का डेटा साफ़ होने पर रिकॉर्ड मिट सकता है।</div><button id="ex">⬇️ बैकअप डाउनलोड</button><button id="im">⬆️ बैकअप से वापस लाएँ</button><input type="file" id="imf" accept=".json" style="display:none"></div>
+<div class="c"><h3>💾 बैकअप (ग्राहक, परामर्श, मिलान, ऑर्डर)</h3><div class="m" id="bk_m"></div><button class="g" id="bk_d">बैकअप डाउनलोड करें</button><button id="bk_r">बैकअप वापस डालें</button><input type="file" id="bk_f" accept=".json,application/json" style="display:none"></div>
 </section>
-
 <section id="tl" style="display:none">
 <div class="c"><h3>🔮 ऐप के औज़ार — सीधे यहीं</h3><div class="m">ऐप खोले बिना, इसी पेज पर। कुंडली खुलने के बाद ऊपर "कुंडली PDF / प्रिंट" से PDF बना सकते हैं।</div><div class="m" id="eng_st">इंजन लोड हो रहा है…</div>
 <div id="tools"></div></div>
@@ -271,5 +271,18 @@ $('pd_l').onclick=function(e){var b=e.target.closest('button[data-a]');if(!b)ret
   pWa(x.m,'जय जिनेन्द्र '+x.n+' जी 🙏\n\nआपकी "'+x.s+'" तैयार करने हेतु सेवा-शुल्क: ₹'+x.a+'\n\nUPI ID: '+o.upi+(o.pn?' ('+o.pn+')':'')+'\nसीधे भुगतान (मोबाइल पर): '+link+'\n\nभुगतान के बाद स्क्रीनशॉट भेज दीजिए। भुगतान की पुष्टि होते ही रिपोर्ट भेज दी जाएगी।\n— विमल कुमार जैन, अधिवक्ता')}
  else if(a==='rc'){pWa(x.m,'जय जिनेन्द्र '+x.n+' जी 🙏\n\n🧾 भुगतान रसीद\nसेवा: '+x.s+'\nराशि: ₹'+x.a+'\nप्राप्ति की तारीख़: '+pFd(x.pd)+'\n\nधन्यवाद। आपकी रिपोर्ट शीघ्र भेजी जा रही है।\n— विमल कुमार जैन, अधिवक्ता')}};
 pRates();pSel();pList();
+
+/* बैकअप / वापसी */
+function bkKeys(){var k=[];for(var i=0;i<localStorage.length;i++){var n=localStorage.key(i);if(/^vj_seva/.test(n)&&n!=='vj_seva_bk')k.push(n)}return k}
+function bkNote(){var t='';try{t=localStorage.getItem('vj_seva_bk')||''}catch(e){}$('bk_m').textContent=(t?'आख़िरी बैकअप: '+t:'अभी तक बैकअप नहीं लिया।')+' डेटा इसी फ़ोन के ब्राउज़र में रहता है; हर कुछ दिन में बैकअप लेकर फ़ाइल सुरक्षित रखें।'}
+$('bk_d').onclick=function(){var o={app:'vj_seva',ver:1,at:new Date().toISOString(),data:{}};bkKeys().forEach(function(k){o.data[k]=localStorage.getItem(k)});
+ var n=new Date(Date.now()+19800000),st=n.toISOString().slice(0,10),a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='seva_backup_'+st+'.json';document.body.appendChild(a);a.click();a.remove();
+ try{localStorage.setItem('vj_seva_bk',st+' '+n.toISOString().slice(11,16))}catch(e){}bkNote()};
+$('bk_r').onclick=function(){$('bk_f').click()};
+$('bk_f').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o.app!=='vj_seva'||!o.data)throw 0;var ks=Object.keys(o.data).filter(function(k){return /^vj_seva/.test(k)&&k!=='vj_seva_bk'});if(!ks.length)throw 0;
+  if(!confirm('इस फ़ाइल का डेटा ('+ks.length+' भाग) वापस डालें? इस फ़ोन का मौजूदा ग्राहक/ऑर्डर-डेटा इससे बदल जाएगा।'))return;
+  ks.forEach(function(k){localStorage.setItem(k,o.data[k])});alert('बैकअप वापस आ गया। पेज फिर खुलेगा।');location.reload()}catch(e){alert('यह सही बैकअप-फ़ाइल नहीं है')}};r.readAsText(f)};
+bkNote();
 mSel();mHist();cSel();cFU();R();loadEng();
 </script></body></html>
