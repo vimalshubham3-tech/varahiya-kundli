@@ -32,7 +32,7 @@ with sync_playwright() as p:
     d['ex2']=pg.evaluate("""([y,m,dd])=>{const c=CITIES[CITIES.findIndex(c=>c[1]==='Gwalior')],pd=panchangDay(y,m,dd,c[2],c[3],5.5),wd=pd.wd,r=pd.sun.rise;
       const seg=f=>SEGS(pd,f).filter(x=>x.v).map(x=>[x.a<=r+0.01?-1:x.a,Math.min(x.b,r+24)]);
       const GM=[0,8,9,17,18,26],PK=set=>seg(q=>([0,2,6].indexOf(wd)>=0&&[2,7,12].indexOf(((q.t-1)%15)+1)>=0&&set.indexOf(q.nak)>=0)?1:0);
-      return {gm:seg(q=>GM.indexOf(q.nak)>=0?1:0),dp:PK([4,13,22]),tp:PK([2,6,11,15,20,24])}}""",[Y,M,D])
+      return {jn:window.vjJanma(y,m,dd),gm:seg(q=>GM.indexOf(q.nak)>=0?1:0),dp:PK([4,13,22]),tp:PK([2,6,11,15,20,24])}}""",[Y,M,D])
     json.dump(d,open('data.json','w'),ensure_ascii=False)
     # आने वाले 200 दिनों के पर्व/व्रत/कल्याणक (एडमिन-पेज के कार्ड के लिए)
     try:
@@ -70,7 +70,7 @@ def tm(s):
 mo={'आश्लेषा':'सिंह'}
 moon_line='%s में %s बजे तक'%(g['चंद्र'],tm(nak))+((', फिर '+mo[nak['v']]+' में') if nak['v'] in mo else '')
 _early=(M<=4 and d['lm'][0]>=8);_after=(M>=10 and d['lm'][0]>=7)
-VS=Y+56 if _early else Y+57;SH=Y-79 if _early else Y-78;VN=Y+527 if _after else Y+526;VJ=VN+72
+VS=Y+56 if _early else Y+57;SH=Y-79 if _early else Y-78;VN=Y+527 if _after else Y+526;VJ=d.get('ex2',{}).get('jn',VN+72)
 bh=rows['भद्रा']
 mt=re.findall(r'(\d+:\d+)\s*(AM|PM)',bh)
 bh_end=hm(' '.join(mt[1])) if len(mt)>1 else ''
