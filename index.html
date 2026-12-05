@@ -3229,7 +3229,7 @@ function vivahTiming(K,male,A){
     // दोहरा गोचर: गुरु व शनि दोनों सप्तम/सप्तमेश-राशि को प्रभावित करें
     const months=[]; let lastKey='';
     for(let ms=Math.max(s.start,lo); ms<Math.min(s.end,hi); ms+=30.4*86400000){
-      const T=allPlanets(ms/86400000+2440587.5), jr=T[4].r, sr=T[6].r;
+      const T=allPlanets(ms/86400000+2440587.5), jr=rashiOf(T[4].lon), sr=rashiOf(T[6].lon);
       const jok=tgt.some(t=>[0,4,6,8].includes((t-jr+12)%12)), sok=tgt.some(t=>[0,2,6,9].includes((t-sr+12)%12));
       if(jok&&sok){const d=new Date(ms+19800000), k=d.getUTCFullYear()+'-'+d.getUTCMonth(); if(k!==lastKey){months.push(VD_MON[d.getUTCMonth()]+' '+d.getUTCFullYear());lastKey=k;}}
     }
@@ -3250,6 +3250,127 @@ function vivahNameHTML(K,male,A){
   h+='<p>सप्तम भाव ('+RASHI_H[A.r7]+') की राशि के अक्षर: <b>'+VA_RASHI[A.r7].join(' · ')+'</b></p>';
   h+='<p>सप्तमेश की राशि ('+RASHI_H[P[l7].r]+') के अक्षर: '+VA_RASHI[P[l7].r].join(' · ')+'</p>';
   h+='<p class="kmeta">कैसे पढ़ें: जीवनसाथी के नाम का पहला अक्षर या ससुराल के गाँव/शहर/कुल-नाम का पहला अक्षर इनमें से मिलना शुभ संकेत माना जाता है; पहले "मुख्य अक्षर" देखें, फिर बाकी। यह परंपरागत ज्योतिषीय संकेत है, पक्का नियम नहीं — नाम न मिलने पर भी रिश्ता अशुभ नहीं होता। असली निर्णय कुंडली-मिलान व पारिवारिक जाँच से करें।</p></div>';
+  return h;
+}
+
+/* विवाह — विस्तृत विश्लेषण (सप्तम भाव, कारक, नवांश, मांगलिक, उपपद, आयु-संकेत, आगामी माहवार समय) */
+function vivahMore(K,male,A,T){
+  const P=K.P, now=K.nowMs, l7=A.l7, kar=A.kar, r7=A.r7, asc=K.ascR;
+  const hh=i=>P[i].h, dg=(a,b)=>{let d=Math.abs(a-b)%360;return d>180?360-d:d;};
+  const COMB={2:17,3:13,4:11,5:9,6:15};
+  const comb=i=>COMB[i]&&dg(P[i].lon,P[0].lon)<=(P[i].retro?COMB[i]-2:COMB[i]);
+  const ASP={0:[7],1:[7],2:[4,7,8],3:[7],4:[5,7,9],5:[7],6:[3,7,10]};
+  const aspects=(i,th)=>i<=6&&ASP[i].indexOf(((th-P[i].h+12)%12)+1)>=0;
+  const BEN=[3,4,5], MAL=[0,2,6,7,8];
+  const state=i=>{const a=[]; const st=strengthTxt(i,P[i].r); if(st)a.push(st); if(P[i].retro&&i<=6&&i>1)a.push('वक्री'); if(comb(i))a.push('अस्त (सूर्य के अति निकट)'); if(P[i].r===P[i].nv&&i<=6)a.push('वर्गोत्तम'); return a.join(', ')||'सामान्य';};
+  const names=a=>a.map(i=>PL_H[i]).join(', ')||'—';
+  const num=s=>'<span class="vm-n">'+s+'</span>';
+  let h='<div class="res-card"><h3>सप्तम भाव — विस्तृत विश्लेषण</h3>';
+  // सप्तम भाव पर प्रभाव
+  const occ=[0,1,2,3,4,5,6,7,8].filter(i=>hh(i)===7);
+  const asp7=[0,1,2,3,4,5,6].filter(i=>hh(i)!==7&&aspects(i,7));
+  const lordSame=[0,1,2,3,4,5,6,7,8].filter(i=>i!==l7&&P[i].r===P[l7].r);
+  const lordAsp=[0,1,2,3,4,5,6].filter(i=>i!==l7&&P[i].h!==P[l7].h&&aspects(i,P[l7].h));
+  const benAll=a=>a.filter(i=>BEN.indexOf(i)>=0), malAll=a=>a.filter(i=>MAL.indexOf(i)>=0);
+  h+='<div class="tw"><table><tbody>'+
+   '<tr><td>सप्तम भाव की राशि</td><td>'+RASHI_H[r7]+' (स्वामी '+PL_H[l7]+')</td></tr>'+
+   '<tr><td>सप्तमेश '+PL_H[l7]+'</td><td>'+ordH(hh(l7))+' भाव · '+RASHI_H[P[l7].r]+' · '+P[l7].deg.toFixed(1)+'° · '+NAK_H[P[l7].n]+' नक्षत्र — <b>'+state(l7)+'</b></td></tr>'+
+   '<tr><td>सप्तम में बैठे ग्रह</td><td>'+names(occ)+'</td></tr>'+
+   '<tr><td>सप्तम पर दृष्टि</td><td>शुभ: '+names(benAll(asp7))+' · पाप: '+names(malAll(asp7))+'</td></tr>'+
+   '<tr><td>सप्तमेश के साथ (एक राशि में)</td><td>'+names(lordSame)+'</td></tr>'+
+   '<tr><td>सप्तमेश पर दृष्टि</td><td>शुभ: '+names(benAll(lordAsp))+' · पाप: '+names(malAll(lordAsp))+'</td></tr>'+
+   '</tbody></table></div>';
+  // निष्कर्ष
+  const good=[], bad=[];
+  if(benAll(occ.concat(asp7)).length) good.push('सप्तम भाव पर शुभ ग्रहों ('+names(benAll(occ.concat(asp7)))+') का प्रभाव');
+  if(benAll(lordSame.concat(lordAsp)).length) good.push('सप्तमेश पर शुभ ग्रहों का प्रभाव');
+  if([1,4,7,10,5,9,2,11].indexOf(hh(l7))>=0) good.push('सप्तमेश '+ordH(hh(l7))+' भाव में (शुभ स्थान)');
+  if(strengthTxt(l7,P[l7].r).indexOf('बलवान')>=0) good.push('सप्तमेश बलवान है');
+  if(malAll(occ.concat(asp7)).length) bad.push('सप्तम भाव पर पाप ग्रहों ('+names(malAll(occ.concat(asp7)))+') का प्रभाव');
+  if(malAll(lordSame.concat(lordAsp)).length) bad.push('सप्तमेश पर पाप ग्रहों ('+names(malAll(lordSame.concat(lordAsp)))+') का प्रभाव');
+  if([6,8,12].indexOf(hh(l7))>=0) bad.push('सप्तमेश '+ordH(hh(l7))+' भाव में (कठिन स्थान)');
+  if(strengthTxt(l7,P[l7].r).indexOf('नीच')>=0) bad.push('सप्तमेश नीच राशि में');
+  if(comb(l7)) bad.push('सप्तमेश अस्त');
+  h+='<p><b>अनुकूल संकेत:</b> '+(good.length?good.join('; '):'कोई विशेष नहीं मिला')+'।</p><p><b>सावधानी के संकेत:</b> '+(bad.length?bad.join('; '):'कोई विशेष नहीं मिला')+'।</p>';
+  // जीवनसाथी का स्वभाव
+  const SW=['तेज, स्पष्टवादी, सक्रिय और पहल करने वाला','शांत, सौंदर्य व सुख-सुविधा पसंद करने वाला, स्थिर स्वभाव का','बातचीत में कुशल, पढ़ा-लिखा, चंचल व जिज्ञासु','भावुक, घर-परिवार से जुड़ा व देखभाल करने वाला','प्रभावशाली, स्वाभिमानी और उदार','व्यवस्थित, व्यावहारिक, हर बात परखने वाला','संतुलित, सुसंस्कृत और मिलनसार','गंभीर, भावनाओं में गहरा और दृढ़ इच्छा वाला','खुले विचारों वाला, धार्मिक/दार्शनिक रुचि का और स्वतंत्रता-प्रिय','मेहनती, गंभीर और परंपरा को मानने वाला','मिलनसार, अलग सोच वाला और मानवीय दृष्टि का','कोमल, दयालु और धर्म-श्रद्धा वाला'];
+  h+='<p><b>जीवनसाथी का संभावित स्वभाव</b> (सप्तम राशि '+RASHI_H[r7]+' से, परंपरागत संकेत): '+SW[r7]+'।</p></div>';
+  // कारक ग्रह
+  const kc=P[kar];
+  h+='<div class="res-card"><h3>विवाह-कारक '+PL_H[kar]+' ('+(male?'वर के लिए':'वधू के लिए')+') की स्थिति</h3><div class="tw"><table><tbody>'+
+   '<tr><td>स्थान</td><td>'+ordH(kc.h)+' भाव · '+RASHI_H[kc.r]+' · '+kc.deg.toFixed(1)+'° · '+NAK_H[kc.n]+'</td></tr>'+
+   '<tr><td>बल</td><td><b>'+state(kar)+'</b></td></tr>'+
+   '<tr><td>नवांश में</td><td>'+RASHI_H[kc.nv]+(strengthTxt(kar,kc.nv)?' — '+strengthTxt(kar,kc.nv):'')+'</td></tr>'+
+   '<tr><td>साथ बैठे ग्रह</td><td>'+names([0,1,2,3,4,5,6,7,8].filter(i=>i!==kar&&P[i].r===kc.r))+'</td></tr>'+
+   '<tr><td>दृष्टि डालने वाले पाप ग्रह</td><td>'+names(malAll([0,2,6].filter(i=>P[i].h!==kc.h&&aspects(i,kc.h))))+'</td></tr>'+
+   '</tbody></table></div>';
+  const kb=[]; if([6,8,12].indexOf(kc.h)>=0)kb.push(ordH(kc.h)+' भाव में'); if(comb(kar))kb.push('अस्त'); if(strengthTxt(kar,kc.r).indexOf('नीच')>=0)kb.push('नीच'); if(P[6].r===kc.r||P[2].r===kc.r||P[7].r===kc.r)kb.push('पाप ग्रह के साथ');
+  h+='<p>'+(kb.length?'<b>ध्यान दें:</b> कारक ग्रह '+kb.join(', ')+' है — दांपत्य-सुख/विवाह-समय में थोड़ी रुकावट या अतिरिक्त प्रयास का संकेत।':'<b>कारक ग्रह पर कोई प्रमुख दोष नहीं मिला</b> — दांपत्य-सुख के लिए अनुकूल संकेत।')+'</p></div>';
+  // नवांश
+  const nA=K.nvAsc, n7=(nA+6)%12, n7l=LORD[n7], nh=r=>((r-nA+12)%12)+1;
+  h+='<div class="res-card"><h3>नवांश (D9) से जाँच — विवाह व दांपत्य की गहराई</h3><div class="tw"><table><tbody>'+
+   '<tr><td>नवांश लग्न</td><td>'+RASHI_H[nA]+'</td></tr>'+
+   '<tr><td>नवांश का सप्तम भाव</td><td>'+RASHI_H[n7]+' (स्वामी '+PL_H[n7l]+')</td></tr>'+
+   '<tr><td>नवांश में '+PL_H[n7l]+'</td><td>'+ordH(nh(P[n7l].nv))+' भाव · '+RASHI_H[P[n7l].nv]+(n7l<=6&&strengthTxt(n7l,P[n7l].nv)?' — '+strengthTxt(n7l,P[n7l].nv):'')+'</td></tr>'+
+   '<tr><td>नवांश में '+PL_H[kar]+' (कारक)</td><td>'+ordH(nh(kc.nv))+' भाव · '+RASHI_H[kc.nv]+'</td></tr>'+
+   '<tr><td>नवांश सप्तम में ग्रह</td><td>'+names([0,1,2,3,4,5,6,7,8].filter(i=>nh(P[i].nv)===7))+'</td></tr>'+
+   '<tr><td>सप्तमेश '+PL_H[l7]+' नवांश में</td><td>'+RASHI_H[P[l7].nv]+(P[l7].nv===P[l7].r?' — वर्गोत्तम (विवाह-फल को बल)':'')+(strengthTxt(l7,P[l7].nv)?' — '+strengthTxt(l7,P[l7].nv):'')+'</td></tr>'+
+   '</tbody></table></div><p class="kmeta">नवांश में सप्तमेश/कारक के बल से दांपत्य-सुख की स्थिरता देखी जाती है; मुख्य कुंडली में कमी होने पर भी नवांश बलवान हो तो फल सुधरता है।</p></div>';
+  // मांगलिक
+  const MGH=[1,2,4,7,8,12], mh=(from)=>((P[2].r-from+12)%12)+1;
+  const mL=MGH.indexOf(mh(asc))>=0, mM=MGH.indexOf(mh(P[1].r))>=0, mV=MGH.indexOf(mh(P[5].r))>=0;
+  const mhx=[];
+  if([0,7,9].indexOf(P[2].r)>=0) mhx.push('मंगल स्वराशि/उच्च राशि में ('+RASHI_H[P[2].r]+')');
+  if(P[4].r===P[2].r||aspects(4,P[2].h)) mhx.push('गुरु की युति/दृष्टि मंगल पर');
+  h+='<div class="res-card"><h3>मांगलिक जाँच</h3><p>लग्न से मंगल '+ordH(mh(asc))+' भाव — <b>'+(mL?'मांगलिक':'नहीं')+'</b> · चंद्र से '+ordH(mh(P[1].r))+' भाव — <b>'+(mM?'मांगलिक':'नहीं')+'</b> · शुक्र से '+ordH(mh(P[5].r))+' भाव — <b>'+(mV?'मांगलिक':'नहीं')+'</b></p>';
+  const cnt=(mL?1:0)+(mM?1:0)+(mV?1:0);
+  h+='<p>'+(cnt===0?'तीनों आधार पर मंगल दोष नहीं बनता।':cnt===3?'तीनों आधार पर दोष बनता है — प्रबल मांगलिक योग माना जाता है।':cnt===2?'दो आधार पर दोष बनता है — मध्यम से प्रबल।':'केवल एक आधार पर दोष बनता है — हल्का/आंशिक माना जाता है।')+(mhx.length&&cnt>0?' दोष-शमन के संकेत: '+mhx.join('; ')+'।':'')+(cnt>0?' नियम: वर-वधू दोनों मांगलिक हों या एक में परिहार हो तो प्रभाव शांत माना जाता है; पंडित जी से परिहार जँचवाएँ।':'')+'</p></div>';
+  // उपपद लग्न
+  const r12=(asc+11)%12, l12=LORD[r12];
+  let step=((P[l12].r-r12+12)%12), ul=(P[l12].r+step)%12;
+  if(ul===r12||ul===(r12+6)%12) ul=(ul+9)%12;
+  const ul2=(ul+1)%12, ul7=(ul+6)%12;
+  h+='<div class="res-card"><h3>उपपद लग्न (जैमिनी) — जीवनसाथी का संकेत-बिंदु</h3><p>उपपद: <b>'+RASHI_H[ul]+'</b> · उपपद से द्वितीय: '+RASHI_H[ul2]+' (स्वामी '+PL_H[LORD[ul2]]+') · उपपद से सप्तम: '+RASHI_H[ul7]+'।</p><p class="kmeta">'+(P[LORD[ul2]].h===ul2?'':'')+'जैमिनी पद्धति में उपपद से विवाह की स्थिरता, और उपपद-द्वितीय भाव से दांपत्य की टिकाऊ अवधि देखी जाती है। यह सहायक संकेत है, मुख्य निर्णय सप्तम भाव/दशा से करें।</p></div>';
+  // आयु-संकेत
+  let sc=0; const up=[], dn=[];
+  const satOn=(x)=>P[6].r===x||aspects(6,x===r7?7:P[l7].h);
+  if(aspects(6,7)||hh(6)===7){sc-=2;dn.push('शनि का सप्तम भाव पर प्रभाव');}
+  if(P[6].r===P[l7].r||aspects(6,P[l7].h)){sc-=1;dn.push('शनि का सप्तमेश पर प्रभाव');}
+  if(P[6].r===P[5].r||aspects(6,P[5].h)&&male){sc-=1;dn.push('शनि का शुक्र पर प्रभाव');}
+  if([6,8,12].indexOf(hh(l7))>=0){sc-=2;dn.push('सप्तमेश दुःस्थान में');}
+  if(hh(2)===7||hh(7)===7){sc-=1;dn.push('सप्तम में मंगल/राहु');}
+  if(comb(l7)||strengthTxt(l7,P[l7].r).indexOf('नीच')>=0){sc-=1;dn.push('सप्तमेश कमज़ोर');}
+  if(aspects(4,7)||hh(4)===7){sc+=2;up.push('गुरु का सप्तम भाव पर प्रभाव');}
+  if(aspects(4,P[l7].h)||P[4].r===P[l7].r){sc+=1;up.push('गुरु का सप्तमेश पर प्रभाव');}
+  if([1,2,4,5,7,9,10,11].indexOf(hh(l7))>=0&&[6,8,12].indexOf(hh(l7))<0){sc+=1;up.push('सप्तमेश शुभ स्थान में');}
+  if(strengthTxt(kar,kc.r).indexOf('बलवान')>=0){sc+=1;up.push('कारक '+PL_H[kar]+' बलवान');}
+  if(hh(5)===7||aspects(5,7)){sc+=1;up.push('शुक्र का सप्तम पर प्रभाव');}
+  const band=sc>=3?'अपेक्षाकृत शीघ्र (लगभग 20–25 वर्ष की आयु)':sc>=1?'सामान्य समय पर (लगभग 24–28 वर्ष)':sc>=-1?'थोड़े विलंब से (लगभग 27–31 वर्ष)':'विलंब का संकेत (लगभग 29 वर्ष के बाद)';
+  h+='<div class="res-card"><h3>विवाह-आयु का संकेत</h3><p style="font-size:1.1em"><b>'+band+'</b></p>'+(up.length?'<p>शीघ्रता के पक्ष में: '+up.join('; ')+'।</p>':'')+(dn.length?'<p>विलंब के पक्ष में: '+dn.join('; ')+'।</p>':'')+'<p class="kmeta">यह परंपरागत नियमों (सप्तम/सप्तमेश/कारक पर गुरु-शनि-मंगल का प्रभाव) से निकला मोटा अनुमान है; वास्तविक समय दशा-गोचर तालिका से देखें।</p></div>';
+  // आगामी माहवार समय (5 वर्ष)
+  const tgt=[r7,P[l7].r], strong=[], med=[]; let lastK='';
+  const MN=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+  for(let ms=now, k=0;k<60;k++, ms+=30.4375*86400000){
+    const Tt=allPlanets(ms/86400000+2440587.5), jr=rashiOf(Tt[4].lon), sr=rashiOf(Tt[6].lon);
+    const jok=tgt.some(t=>[0,4,6,8].indexOf((t-jr+12)%12)>=0), sok=tgt.some(t=>[0,2,6,9].indexOf((t-sr+12)%12)>=0);
+    const m=K.dasha.find(x=>ms>=x.start&&ms<x.end), sb=m&&m.subs.find(x=>ms>=x.start&&ms<x.end);
+    const dok=m&&sb&&((T.w[m.lord]||0)+(T.w[sb.lord]||0))>=3;
+    const d=new Date(ms+19800000), lab=MN[d.getUTCMonth()]+' '+d.getUTCFullYear();
+    if(jok&&sok&&dok) strong.push(lab); else if((jok&&sok)||(dok&&(jok||sok))) med.push(lab);
+  }
+  const grp=a=>{const o={};a.forEach(x=>{const y=x.split(' ')[1];(o[y]=o[y]||[]).push(x.split(' ')[0]);});return Object.keys(o).map(y=>'<b>'+y+':</b> '+o[y].join(', ')).join('<br>');};
+  const tn=allPlanets(now/86400000+2440587.5);
+  h+='<div class="res-card"><h3>आने वाले 5 वर्ष — माहवार विवाह-समय के संकेत</h3>'+
+   '<p>अभी गोचर: गुरु '+RASHI_H[rashiOf(tn[4].lon)]+' में, शनि '+RASHI_H[rashiOf(tn[6].lon)]+' में · सप्तम भाव '+RASHI_H[r7]+', सप्तमेश-राशि '+RASHI_H[P[l7].r]+'।</p>'+
+   '<p><b>प्रबल समय</b> (विवाह-कारक दशा + गुरु व शनि दोनों का गोचर-समर्थन):<br>'+(strong.length?grp(strong):'आने वाले 5 वर्ष में तीनों एक साथ नहीं मिले')+'</p>'+
+   '<p><b>मध्यम समय</b> (दो में से अनुकूलता):<br>'+(med.length?grp(med):'—')+'</p>'+
+   '<p class="kmeta">महीने का अनुमान मासिक अंतराल पर निकाला गया है (±1 माह का फ़र्क़ संभव)। ऊपर की दशा-तालिका के साथ मिलाकर देखें; विवाह-मुहूर्त अलग से शुभ तिथि देखकर तय होता है।</p></div>';
+  // सुझाव
+  const sug=[];
+  if(cnt>0) sug.push('मांगलिक संकेत: श्री वासुपूज्य भगवान का स्मरण/पूजन, क्रोध पर संयम, और मांगलिक जीवनसाथी से मिलान');
+  if(dn.length) sug.push('विलंब के संकेत: प्रतिदिन णमोकार मंत्र की माला, जिनदर्शन-पूजन, गुरु-वृद्धजन की सेवा; रिश्ते की बात लगातार जारी रखें');
+  sug.push('कुंडली-मिलान (36 गुण व मांगलिक) तथा परिवार की सहमति के बाद ही निर्णय लें');
+  h+='<div class="res-card"><h3>सुझाव</h3>'+sug.map(x=>'<p>• '+x+'।</p>').join('')+'</div>';
   return h;
 }
 function vivahHTML(K,male){
@@ -3277,6 +3398,7 @@ function vivahHTML(K,male){
     h+='<p class="kmeta">नियम: विवाह-कारक ग्रहों की महादशा/अंतर्दशा; उसमें जब गोचर में गुरु व शनि दोनों सप्तम भाव या सप्तमेश की राशि को देखें/वहाँ हों, तब विवाह का सबसे प्रबल समय माना जाता है। जिस खंड में ऐसे माह मिले वे पहले रखे गए हैं।</p>';
   }
   h+='</div>';
+  try{h+=vivahMore(K,male,A,T);}catch(e){h+='<div class="err">विस्तृत विश्लेषण में त्रुटि: '+esc(e.message)+'</div>';}
   h+='<div class="par"><b>सीमाएँ</b><p>• यह परंपरागत (पाराशरी) नियमों पर आधारित मोटा संकेत है, पक्की तिथि नहीं; जन्म-समय में कुछ मिनट का फ़र्क़ भी लग्न/दशा बदल सकता है।</p><p>• दिशा व दूरी का अनुमान भी संभाव्यता है; वास्तविक निर्णय परिवार की सहमति, आपसी समझ और कुंडली-मिलान से लें।</p><p>• मुहूर्त के लिए ऐप के मुहूर्त टैब व किसी विद्वान से परामर्श करें।</p></div>';
   return h;
 }
