@@ -29,6 +29,10 @@ with sync_playwright() as p:
     d=data(pg)
     d['rs']=pg.evaluate("([y,m,dd])=>{const c=CITIES[CITIES.findIndex(c=>c[1]==='Gwalior')];const pd=panchangDay(y,m,dd,c[2],c[3],5.5);return [pd.sun.rise,pd.sun.set]}",[Y,M,D])
     d['lm']=pg.evaluate("([y,m,dd])=>{const jd=toJD(y,m,dd,12,0,5.5);const l=lunarMonthOf(jd),p=panchangAt(jd);return [l.m,p.t<=15?1:0]}",[Y,M,D])
+    d['ex2']=pg.evaluate("""([y,m,dd])=>{const c=CITIES[CITIES.findIndex(c=>c[1]==='Gwalior')],pd=panchangDay(y,m,dd,c[2],c[3],5.5),wd=pd.wd,r=pd.sun.rise;
+      const seg=f=>SEGS(pd,f).filter(x=>x.v).map(x=>[x.a<=r+0.01?-1:x.a,Math.min(x.b,r+24)]);
+      const GM=[0,8,9,17,18,26],PK=set=>seg(q=>([0,2,6].indexOf(wd)>=0&&[2,7,12].indexOf(((q.t-1)%15)+1)>=0&&set.indexOf(q.nak)>=0)?1:0);
+      return {gm:seg(q=>GM.indexOf(q.nak)>=0?1:0),dp:PK([4,13,22]),tp:PK([2,6,11,15,20,24])}}""",[Y,M,D])
     json.dump(d,open('data.json','w'),ensure_ascii=False)
     # आने वाले 200 दिनों के पर्व/व्रत/कल्याणक (एडमिन-पेज के कार्ड के लिए)
     try:
@@ -242,7 +246,17 @@ else:
     _why='<div class="jk jk0"><b>🌸 कल्याणक :</b> आज किसी तीर्थंकर का कल्याणक नहीं है</div>'
 BAN='<div class="jwrap"><div class="jb"><div class="jl">🪔<br>जैन तिथि<br>दर्पण</div><div class="jm"><b>%s %s (%s)</b><span>सूर्योदय से %s%s</span></div><div class="jr">%s%s</div></div>%s<div class="jn"><b>📿 आज का नियम :</b> %s</div></div>'%(_w[0],_t0,_w[2] if len(_w)>2 else '',_ends,(' · फिर '+_nxt) if _nxt else '','<em>🌿 पंच-पर्व तिथि · हरी तिथि</em>' if _pp else '',('<em class="pq">🪔 '+PARVT_+'</em>' if PARVT_ and PARVT_!='आज कोई नहीं है।' else '')+('<em class="pq">🔱 हिंदू पर्व : '+HIND+'</em>' if HIND else ''),_why,_nm)
 PARVT=PARVT_
-inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🗓','माह/पक्ष',_mn.split()[0]+' · '+d['pk'].replace(' पक्ष','')),row('⬠','पंचक','आज नहीं है।'),row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','')+' है।'),row('💍','मुहूर्त',MUH)])
+def _fh(x):
+    h=int(x);mi=int(round((x-h)*60))
+    if mi==60:h+=1;mi=0
+    return '%02d:%02d'%(h%24,mi)+(' (अगले दिन)' if h>=24 else '')
+def _fs(L):
+    return ', '.join(('सूर्योदय से ' if a<0 else _fh(a)+' से ')+_fh(b)+' तक' for a,b in L)
+EX2=d.get('ex2',{'gm':[],'dp':[],'tp':[]})
+_gm=row('◎','गंडमूल','है — '+_fs(EX2['gm']) if EX2['gm'] else 'आज नहीं है।')
+_pk=rows['पंचक'];_pk=('आज पंचक नहीं है।' if 'नहीं' in _pk else _pk)
+_bh=('आज भद्रा नहीं है।' if 'नहीं' in rows['भद्रा'] else bh_txt)
+inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🗓','माह/पक्ष',_mn.split()[0]+' · '+d['pk'].replace(' पक्ष','')),row('⬠','पंचक',_pk),row('✋','भद्रा',_bh),_gm,row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','')+' है।'),row('💍','मुहूर्त',MUH)])
 def fv(name,v,s,nx):
     return '<div class="f"><b>%s :</b><span>%s %s बजे तक%s</span></div>'%(name,v,tm({'s':s}) if False else s,(', फिर '+nx) if nx else '')
 five_html=''.join([
@@ -392,6 +406,8 @@ if _wk in _SIDW:
     if _w0 in _nums: _txt.append('सूर्योदय से '+_ends+' · '+_hw+' + '+_cn+' तिथि ('+_t0.split()[-1]+')')
     if _w1 in _nums and len(_ts)>1: _txt.append(_ts[1][1].replace(' से ',' से ',1).strip()+' · '+_hw+' + '+_cn+' तिथि ('+_nxt.split()[-1]+')')
     if _txt: _sid='<div class="yg"><b>सिद्धि योग</b><span>'+'<br>'.join(_txt)+'</span></div>'
+for _nm2,_k2 in (('द्विपुष्कर योग','dp'),('त्रिपुष्कर योग','tp')):
+    if EX2[_k2]: _sid+='<div class="yg"><b>'+_nm2+'</b><span>'+_fs(EX2[_k2])+'</span></div>'
 yoglist=_sid+yoglist+yk_html
 PH=2055+(35 if _kal else 0)+(30 if len(_kal)>=3 else 0)
 _n=len(EX['ls']);_em=(-_n)%5
