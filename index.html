@@ -1379,7 +1379,8 @@ function XR(d){
    const dp=PK([4,13,22]),tp=PK([2,6,11,15,20,24]);
    if(dp.length)nv+=kv('द्विपुष्कर योग (विशेष — शुभ/अशुभ फल दुगुना)',f2(dp));
    if(tp.length)nv+=kv('त्रिपुष्कर योग (विशेष — शुभ/अशुभ फल तिगुना)',f2(tp));}catch(e){}
-  try{nv+=kv('नवग्रह राशि (सूर्योदय के समय)',d.pc.P.map((p,i)=>'<b>'+PL_H[i]+'</b> : '+RASHI_H[rashiOf(p.lon)]+(p.retro&&i<7?' (वक्री)':'')).join('<br>'));}catch(e){}
+  try{const rz=(i,h)=>rashiOf(at(h).P[i].lon),ch=i=>{if(i===1)return '';const r0=rz(i,r);if(rz(i,R2)===r0)return '';let lo=r,hi=R2;for(let k=0;k<22;k++){const q=(lo+hi)/2;if(rz(i,q)===r0)lo=q;else hi=q;}return ' <small>— '+tt(hi)+' को '+RASHI_H[rz(i,Math.min(hi+0.05,R2+0.5))]+' में प्रवेश</small>';};
+   nv+=kv('नवग्रह राशि (सूर्योदय के समय)',d.pc.P.map((p,i)=>'<b>'+PL_H[i]+'</b> : '+RASHI_H[rashiOf(p.lon)]+(p.retro&&i<7?' (वक्री)':'')+(()=>{try{return ch(i);}catch(e){return '';}})()).join('<br>'));}catch(e){}
   try{const mc=window.vjMcDay&&window.vjMcDay(y,mo,dd,['',0,d.ymd[3],d.ymd[4]]);
    if(mc)nv+=kv('आज के मुहूर्त (सूर्योदय के पंचांग से)',(mc.g.length?'<span style="color:#2e7d32"><b>अनुकूल:</b></span> '+mc.g.join(', '):'')+(mc.g.length&&mc.m.length?'<br>':'')+(mc.m.length?'<b>मिश्रित (सावधानी):</b> '+mc.m.join(', '):'')+(!mc.g.length&&!mc.m.length?'आज इन कार्यों (विवाह, गृह-प्रवेश, वाहन, व्यापार, यात्रा, विद्यारंभ, नामकरण, भूमि-पूजन) के लिए शुभ मुहूर्त नहीं है':'<br><small>शेष कार्यों के लिए आज अनुकूल नहीं</small>'));}catch(e){}
   try{const di=window.vjDayInfo&&window.vjDayInfo(y,mo,dd,d.ymd[3],d.ymd[4]);
