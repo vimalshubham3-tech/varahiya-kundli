@@ -5185,6 +5185,7 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
     var after=(mo>=10&&lm.m>=7);
     return {vs:early?y+56:y+57,sk:early?y-79:y-78,vn:after?y+527:y+526,jn:(early?y+56:y+57)+542-((lm.m===0&&pc.t<13)?1:0)};
   }
+  window.vjJnTxt=function(){try{var v=(document.getElementById('pn_date')||{}).value,p=v?v.split('-').map(Number):null;if(!p||p.length!==3||!p[0]){var t=new Date(Date.now()+19800000);p=[t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()];}return window.vjJanma(p[0],p[1],p[2])+' महावीर जन्म संवत्';}catch(e){return '';}};
   window.vjJanma=function(y,mo,dd){var j=toJD(y,mo,dd,12,0,5.5);return sam(y,mo,panchangAt(j),lunarMonthOf(j)).jn;};
   function fullPanchang(y,mo,dd,c){
     var pd=panchangDay(y,mo,dd,c[2],c[3],5.5),pc=pd.pc,sr=pd.sun.rise,jd=toJD(y,mo,dd,Math.floor(sr),Math.round((sr%1)*60),5.5);
@@ -5204,9 +5205,9 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
     +'<tr><td>चांद्र मास</td><td>'+E(MN[pm])+' (पूर्णिमांत)'+(lm.adhik?' · अधिक मास संभव':'')+' · अमांत: '+E(MN[lm.m])+'</td></tr>'
     +'<tr><td>पक्ष</td><td>'+(pc.t<=15?'शुक्ल':'कृष्ण')+'</td></tr>'
     +'<tr><td>ऋतु / अयन</td><td>'+ritu+' / '+ayan+'</td></tr>'
+    +'<tr><td>तीर्थंकर महावीर जन्म संवत्</td><td>'+sm.jn+'</td></tr>'
     +'<tr><td>विक्रम संवत् (चैत्रादि)</td><td>'+sm.vs+'</td></tr>'
     +'<tr><td>वीर निर्वाण संवत्</td><td>'+sm.vn+'</td></tr>'
-    +'<tr><td>तीर्थंकर महावीर जन्म संवत्</td><td>'+sm.jn+'</td></tr>'
     +'<tr><td>शक संवत्</td><td>'+sm.sk+'</td></tr>'
     +'<tr><td>राहुकाल</td><td>'+hmS(pd.rahu[0])+' – '+hmS(pd.rahu[1])+'</td></tr>'
     +'<tr><td>गुलिक काल</td><td>'+hmS(pd.gulika[0])+' – '+hmS(pd.gulika[1])+'</td></tr>'
@@ -5250,7 +5251,7 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
     var f=D2[0],l=D2[D2.length-1];
     var dl=days24(y,mo),pcf=panchangAt(toJD(y,mo,1,12,0,5.5)),lmf=lunarMonthOf(toJD(y,mo,1,12,0,5.5)),sm1=sam(y,mo,pcf,lmf),pcl=panchangAt(toJD(y,mo,dl,12,0,5.5)),lml=lunarMonthOf(toJD(y,mo,dl,12,0,5.5)),sm2=sam(y,mo,pcl,lml),jn=function(a,b){return a===b?a:a+'–'+b;},sm={vn:jn(sm1.vn,sm2.vn),vs:jn(sm1.vs,sm2.vs),sk:jn(sm1.sk,sm2.sk)};
     h+='<div class="res-card" id="jc_card"><h2 class="kh">जैन पंचांग — '+['','जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'][mo]+' '+y+' · '+E(c[0])+'</h2>'
-     +'<p class="kmeta">वीर निर्वाण सं. '+sm.vn+' · विक्रम सं. '+sm.vs+' · शक सं. '+sm.sk+' · '+E(MN[f.pm]+' '+(f.t<=15?'शुक्ल':'कृष्ण'))+' से '+E(MN[l.pm]+' '+(l.t<=15?'शुक्ल':'कृष्ण'))+' तक (पूर्णिमांत)</p>'
+     +'<p class="kmeta">महावीर जन्म सं. '+sm.jn+' · वीर निर्वाण सं. '+sm.vn+' · विक्रम सं. '+sm.vs+' · शक सं. '+sm.sk+' · '+E(MN[f.pm]+' '+(f.t<=15?'शुक्ल':'कृष्ण'))+' से '+E(MN[l.pm]+' '+(l.t<=15?'शुक्ल':'कृष्ण'))+' तक (पूर्णिमांत)</p>'
      +'<button class="go" id="jc_print" type="button">प्रिंट / PDF</button><div class="tw"><table class="jc"><thead><tr>'+VN.map(function(v){return '<th>'+v.slice(0,3)+'</th>';}).join('')+'</tr></thead><tbody><tr>';
     var col=f.wd,i;for(i=0;i<col;i++)h+='<td></td>';
     D2.forEach(function(x){
@@ -7066,7 +7067,7 @@ function extra(y,m){if(y!==2026)return '<p class="kmeta">आचार्य द�
  if(o.v&&o.v.length)h+=box('#ece9f7','#bcb5de','माह के प्रमुख व्रत / दिवस','#4a3d94',o.v.slice().sort(function(a,b){return a[0]-b[0];}).map(function(x){return p2(x[0])+' — '+esc(x[1]);}).join('<br>'));
  if(o.m&&o.m.length)h+='<details style="background:#fdeee6;border:1px solid #e3b9a3;border-radius:10px;padding:8px 10px;margin:6px 0"><summary style="cursor:pointer;color:#9a3d12;font-weight:700">माह के शुभ मुहूर्त (तारीख़ें)</summary>'+o.m.map(function(x){return '<div style="margin-top:5px"><b>'+esc(x[0])+'</b> — '+esc(x[1].split(',').join(', '))+'</div>';}).join('')+((o.n&&o.n.length)?'<div style="margin-top:6px">'+o.n.map(esc).join('<br>')+'</div>':'')+'<div class="kmeta" style="margin-top:6px">स्रोत: तीर्थंकर वर्धमान जैन पंचांग 2026 (इंदौर)। अंतिम निर्णय हेतु अपने पंचांग/गुरुजन से मिलान करें।</div></details>';
  return h;}
-function SAMV(y,m,c){try{var dl=new Date(Date.UTC(y,m,0)).getUTCDate(),sm=function(d_){var j=toJD(y,m,d_,12,0,5.5),pc=panchangAt(j),lm=lunarMonthOf(j),early=(m<=4&&lm.m>=8),after=(m>=10&&lm.m>=7);return {vs:early?y+56:y+57,sk:early?y-79:y-78,vn:after?y+527:y+526};},a=sm(1),b=sm(dl),jn=function(p,q){return p===q?p:p+'–'+q;};return '<p class="kmeta" style="font-weight:600">वीर निर्वाण सं. '+jn(a.vn,b.vn)+' · विक्रम सं. '+jn(a.vs,b.vs)+' · शक सं. '+jn(a.sk,b.sk)+'</p>';}catch(e){return '';}}
+function SAMV(y,m,c){try{var dl=new Date(Date.UTC(y,m,0)).getUTCDate(),sm=function(d_){var j=toJD(y,m,d_,12,0,5.5),pc=panchangAt(j),lm=lunarMonthOf(j),early=(m<=4&&lm.m>=8),after=(m>=10&&lm.m>=7);return {vs:early?y+56:y+57,sk:early?y-79:y-78,vn:after?y+527:y+526,jn:(early?y+56:y+57)+542-((lm.m===0&&pc.t<13)?1:0)};},a=sm(1),b=sm(dl),jn=function(p,q){return p===q?p:p+'–'+q;};return '<p class="kmeta" style="font-weight:600">महावीर जन्म सं. '+jn(a.jn,b.jn)+' · वीर निर्वाण सं. '+jn(a.vn,b.vn)+' · विक्रम सं. '+jn(a.vs,b.vs)+' · शक सं. '+jn(a.sk,b.sk)+'</p>';}catch(e){return '';}}
 function build(y,m,c){
  var TR='D';try{TR='D';}catch(e){}
  var dim=new Date(Date.UTC(y,m,0)).getUTCDate(),rows='',parv=[],seen={},kal=[],SM1=null;
@@ -11287,8 +11288,8 @@ function clean(){var c=document.querySelector('#pn_res .vjtdc');if(!c)return;
   var sm=c.querySelector('h4 small'),dt=sm?sm.textContent.split('·').map(function(x){return x.trim();}).reverse().join(' · '):'',tk=tl.cloneNode(true),ms=tk.querySelector('span'),mt=ms?ms.textContent.trim():'';
   var ex='';['.pv','.kl'].forEach(function(q){var e=tl.querySelector(q);if(e)ex+='<div class="vjex">'+e.innerHTML+'</div>';});
   var tb=tl.cloneNode(true);[].forEach.call(tb.querySelectorAll('span:first-child,.pp,.pv,.kl'),function(e){if(e.parentNode)e.parentNode.removeChild(e);});var tbh=tb.innerHTML.replace(/^(\s*<br>)+/,'').trim();
-  var Lq=c.querySelector('.vjhd .l'),mo=c.querySelector('.vjhd .mo'),vsx='',vnx='',sux='';if(Lq){[].forEach.call(Lq.querySelectorAll('span'),function(x){var tt=x.textContent.trim();if(x.classList.contains('vjvn'))vnx=tt;else if(x.classList.contains('vjsun'))sux=tt;else if(tt.indexOf('विक्रम')>=0)vsx=tt;});}
-  var plx=(PL.textContent||'').trim();var top='<div class="vjd0">'+((vsx||vnx)?'<div>'+[vsx,vnx].filter(Boolean).join(' · ')+'</div>':'')+(sux?'<div>'+sux+'</div>':'')+(plx?'<div>'+plx+'</div>':'')+'</div>';
+  var Lq=c.querySelector('.vjhd .l'),mo=c.querySelector('.vjhd .mo'),vsx='',vnx='',sux='',jnx=window.vjJnTxt?window.vjJnTxt():'';if(Lq){[].forEach.call(Lq.querySelectorAll('span'),function(x){var tt=x.textContent.trim();if(x.classList.contains('vjvn'))vnx=tt;else if(x.classList.contains('vjsun'))sux=tt;else if(tt.indexOf('विक्रम')>=0)vsx=tt;});}
+  var plx=(PL.textContent||'').trim();var top='<div class="vjd0">'+((jnx||vsx||vnx)?'<div>'+[jnx,vsx,vnx].filter(Boolean).join(' · ')+'</div>':'')+(sux?'<div>'+sux+'</div>':'')+(plx?'<div>'+plx+'</div>':'')+'</div>';
   var sh=top+'<div class="vjd1">'+(mo?mo.textContent.trim()+' ':'')+dt+'</div><div class="vjd2">'+mt+'</div><div class="vjd3">'+tbh+'</div>'+ex+h;
   var bx=c.querySelector(':scope>.vjtsm'),st=rr.querySelector(':scope>.vjtsm');if(st)st.parentNode.removeChild(st);
   if(!bx){bx=document.createElement('div');bx.className='vjtsm';var h4=c.querySelector(':scope>h4');c.insertBefore(bx,h4?h4.nextSibling:c.firstChild);}
@@ -11301,7 +11302,7 @@ function clean(){var c=document.querySelector('#pn_res .vjtdc');if(!c)return;
    late=/मार्गशीर्ष|मृगशिर|पौष|माघ|फाल्गुन/.test(mon)||(/कार्तिक/.test(mon)&&pk==='S')||(/चैत्र/.test(mon)&&pk==='K'),vn=vs+(late?470:469),
    t=Lh.querySelector('.vjvn');if(!t){t=document.createElement('span');t.className='vjvn';vsp.parentNode.insertBefore(t,vsp.nextSibling);}
    var tx2=vn+' वीर निर्वाण संवत्';if(t.textContent!==tx2)t.textContent=tx2;
-   var j=Lh.querySelector('.vjjn');if(!j){j=document.createElement('span');j.className=t.className+' vjjn';t.parentNode.insertBefore(j,t.nextSibling);}
+   var j=Lh.querySelector('.vjjn');if(!j){j=document.createElement('span');j.className='vjjn';vsp.parentNode.insertBefore(j,vsp);}
    var jv=vn+72;try{var pdv=(document.getElementById('pn_date')||{}).value,pp=pdv?pdv.split('-').map(Number):null;if(pp&&pp.length===3&&window.vjJanma)jv=window.vjJanma(pp[0],pp[1],pp[2]);}catch(e){}var tx3=jv+' महावीर जन्म संवत्';if(j.textContent!==tx3)j.textContent=tx3;}}catch(e){}
  try{var cell=[].filter.call(c.querySelectorAll('.vjch .c'),function(x){var sm=x.querySelector('small');return sm&&sm.textContent.indexOf('सूर्योदय')===0;})[0];
   if(cell){var pr=cell.querySelector('span').textContent.split('/').map(function(x){return x.trim();});cell.classList.add('vjhide');
@@ -11383,7 +11384,7 @@ init();})();
 #pn_res .vjtdc .vjhd .l span:nth-of-type(2){font-weight:700}
 </style>
 <style>
-#pn_res .vjtdc .vjhd .l .vjvn{display:block!important;font-weight:700;color:#6b1c28!important}
+#pn_res .vjtdc .vjhd .l .vjjn,#pn_res .vjtdc .vjhd .l .vjvn{display:block!important;font-weight:700;color:#6b1c28!important}
 </style>
 <style>
 #pn_res .vjtdc .vjch .c.vjhide{display:none!important}
