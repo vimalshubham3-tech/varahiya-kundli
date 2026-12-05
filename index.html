@@ -1368,6 +1368,22 @@ function XR(d){
   try{nv+='<tr><td>दैनिक नियम</td><td><details><summary>भोजन-काल, रात्रि-भोजन त्याग व सामायिक</summary><table class="vjbal"><tbody>'+JNH(d)+'</tbody></table></details></td></tr>';}catch(e){}
   const lg=LGD(y,mo,dd,d.ymd[3],d.ymd[4],r,R2);
   nv+='<tr><td>लग्न (सूर्योदय से अगले सूर्योदय तक)</td><td>'+lg.map(x=>'<b>'+RASHI_H[x.r]+'</b> '+tt(x.a)+' – '+tt(x.b)).join('<br>')+'</td></tr>';
+  try{const sR=d.pc.sunR,RT=['वसंत','ग्रीष्म','ग्रीष्म','वर्षा','वर्षा','शरद','शरद','हेमंत','हेमंत','शिशिर','शिशिर','वसंत'];
+   const jj=toJD(y,mo,dd,12,0,5.5),lm=lunarMonthOf(jj),early=(mo<=4&&lm.m>=8);
+   nv+=kv('शाके संवत्',(early?y-79:y-78));
+   nv+=kv('ऋतु · अयन · गोल',RT[sR]+' ऋतु · '+([9,10,11,0,1,2].indexOf(sR)>=0?'उत्तरायण':'दक्षिणायन')+' · '+(sR<=5?'उत्तरगोल':'दक्षिणगोल'));}catch(e){}
+  try{const f2=l=>l.map(x=>(x.a<=r+0.01&&x.b>=R2-0.02)?'अहोरात्र':(x.a<=r+0.01?'सूर्योदय से ':tt(x.a)+' से ')+tt(Math.min(x.b,R2))+' तक').join('<br>');
+   const GM=[0,8,9,17,18,26],gs=SEGS(d,q=>GM.indexOf(q.nak)>=0?1:0).filter(x=>x.v);
+   nv+=kv('गंडमूल',gs.length?'<span style="color:#b23"><b>है</b></span> — '+f2(gs):'नहीं है');
+   const PK=set=>SEGS(d,q=>([0,2,6].indexOf(wd)>=0&&[2,7,12].indexOf(((q.t-1)%15)+1)>=0&&set.indexOf(q.nak)>=0)?1:0).filter(x=>x.v);
+   const dp=PK([4,13,22]),tp=PK([2,6,11,15,20,24]);
+   if(dp.length)nv+=kv('द्विपुष्कर योग (विशेष — शुभ/अशुभ फल दुगुना)',f2(dp));
+   if(tp.length)nv+=kv('त्रिपुष्कर योग (विशेष — शुभ/अशुभ फल तिगुना)',f2(tp));}catch(e){}
+  try{nv+=kv('नवग्रह राशि (सूर्योदय के समय)',d.pc.P.map((p,i)=>'<b>'+PL_H[i]+'</b> : '+RASHI_H[rashiOf(p.lon)]+(p.retro&&i<7?' (वक्री)':'')).join('<br>'));}catch(e){}
+  try{const mc=window.vjMcDay&&window.vjMcDay(y,mo,dd,['',0,d.ymd[3],d.ymd[4]]);
+   if(mc)nv+=kv('आज के मुहूर्त (सूर्योदय के पंचांग से)',(mc.g.length?'<span style="color:#2e7d32"><b>अनुकूल:</b></span> '+mc.g.join(', '):'')+(mc.g.length&&mc.m.length?'<br>':'')+(mc.m.length?'<b>मिश्रित (सावधानी):</b> '+mc.m.join(', '):'')+(!mc.g.length&&!mc.m.length?'आज इन कार्यों (विवाह, गृह-प्रवेश, वाहन, व्यापार, यात्रा, विद्यारंभ, नामकरण, भूमि-पूजन) के लिए शुभ मुहूर्त नहीं है':'<br><small>शेष कार्यों के लिए आज अनुकूल नहीं</small>'));}catch(e){}
+  try{const di=window.vjDayInfo&&window.vjDayInfo(y,mo,dd,d.ymd[3],d.ymd[4]);
+   if(di){const L=(di.kal||[]).concat(di.parv||[]);nv+=kv('आज के विशेष',L.length?L.join('<br>'):'आज कोई विशेष पर्व नहीं है');}}catch(e){}
   const jd0=Date.UTC(y,mo-1,dd)/86400000+2440587.5;
   nv+=kv('कलि अहर्गण / जूलियन दिन',Math.round(jd0-588465.5)+' दिन / '+jd0);
   return h+'<tr><td>दुर्मुहूर्त (अशुभ)</td><td>'+dur+'</td></tr>'+(bh.length?'<tr><td>भद्रा (अशुभ)</td><td>'+bh.map(x=>tt(x.a)+' – '+tt(x.b)).join('<br>')+'</td></tr>':'')+nv;
@@ -4578,6 +4594,7 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
     var v=bad===0?'🟢 शुभ — सभी जाँच में अनुकूल':bad<=2?'🟡 मिश्रित — '+bad+' बिंदु प्रतिकूल; मुहूर्त-विद्वान से परामर्श लें':'🔴 अशुभ — '+bad+' बिंदु प्रतिकूल; अन्य दिन देखें';
     return '<div class="res-card"><h3>'+E(kar)+' — '+d.vara+', '+dd+'/'+mo+'/'+y+' ('+E(c[0])+')</h3><p><b>'+v+'</b></p><ul style="padding-left:18px;line-height:1.7">'+L.join('')+'</ul><p class="kmeta">राहुकाल '+hmS(d.rahu[0])+'–'+hmS(d.rahu[1])+' से बचें; अभिजित '+hmS(d.abhijit[0])+'–'+hmS(d.abhijit[1])+'। जाँच सूर्योदय के पंचांग पर है — दिन में नक्षत्र/तिथि बदल सकती है। अंतिम निर्णय हेतु पूरे दिन की लग्न-शुद्धि व कुंडली से मिलान ज़रूरी है।</p></div>';
   }
+  window.vjMcDay=function(y,mo,dd,c){var g=[],m=[];Object.keys(MC).forEach(function(k){var h=mcCheck(k,y,mo,dd,c);if(h.indexOf('🟢')>=0)g.push(k);else if(h.indexOf('🟡')>=0)m.push(k);});return {g:g,m:m};};
   function mcTable(){
     var h='<div class="tw"><table><thead><tr><th>कार्य</th><th>शुभ नक्षत्र</th><th>लग्न</th><th>टालें</th></tr></thead><tbody>';
     Object.keys(MC).forEach(function(k){var r=MC[k];h+='<tr><td><b>'+E(k)+'</b><br><small>'+E(r.mas)+'</small></td><td>'+E(NK(r.nak))+'</td><td>'+E(r.lag)+'</td><td>'+E(r.av)+'</td></tr>';});
