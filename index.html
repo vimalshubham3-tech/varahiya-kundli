@@ -5205,6 +5205,7 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
     +'<tr><td>ऋतु / अयन</td><td>'+ritu+' / '+ayan+'</td></tr>'
     +'<tr><td>विक्रम संवत् (चैत्रादि)</td><td>'+sm.vs+'</td></tr>'
     +'<tr><td>वीर निर्वाण संवत्</td><td>'+sm.vn+'</td></tr>'
+    +'<tr><td>तीर्थंकर महावीर जन्म संवत्</td><td>'+(sm.vn+72)+'</td></tr>'
     +'<tr><td>शक संवत्</td><td>'+sm.sk+'</td></tr>'
     +'<tr><td>राहुकाल</td><td>'+hmS(pd.rahu[0])+' – '+hmS(pd.rahu[1])+'</td></tr>'
     +'<tr><td>गुलिक काल</td><td>'+hmS(pd.gulika[0])+' – '+hmS(pd.gulika[1])+'</td></tr>'
@@ -11298,7 +11299,9 @@ function clean(){var c=document.querySelector('#pn_res .vjtdc');if(!c)return;
   if(vs&&bb&&vsp){var mon=bb.textContent.split(',').pop().trim(),pk=(sps[0].textContent.indexOf('शुक्ल')>=0)?'S':'K',
    late=/मार्गशीर्ष|मृगशिर|पौष|माघ|फाल्गुन/.test(mon)||(/कार्तिक/.test(mon)&&pk==='S')||(/चैत्र/.test(mon)&&pk==='K'),vn=vs+(late?470:469),
    t=Lh.querySelector('.vjvn');if(!t){t=document.createElement('span');t.className='vjvn';vsp.parentNode.insertBefore(t,vsp.nextSibling);}
-   var tx2=vn+' वीर निर्वाण संवत्';if(t.textContent!==tx2)t.textContent=tx2;}}catch(e){}
+   var tx2=vn+' वीर निर्वाण संवत्';if(t.textContent!==tx2)t.textContent=tx2;
+   var j=Lh.querySelector('.vjjn');if(!j){j=document.createElement('span');j.className=t.className+' vjjn';t.parentNode.insertBefore(j,t.nextSibling);}
+   var tx3=(vn+72)+' महावीर जन्म संवत्';if(j.textContent!==tx3)j.textContent=tx3;}}catch(e){}
  try{var cell=[].filter.call(c.querySelectorAll('.vjch .c'),function(x){var sm=x.querySelector('small');return sm&&sm.textContent.indexOf('सूर्योदय')===0;})[0];
   if(cell){var pr=cell.querySelector('span').textContent.split('/').map(function(x){return x.trim();});cell.classList.add('vjhide');
    var L2=c.querySelector('.vjhd .l'),su=L2&&L2.querySelector('.vjsun');if(L2){if(!su){su=document.createElement('span');su.className='vjsun';L2.appendChild(su);}
