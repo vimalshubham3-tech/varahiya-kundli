@@ -80,6 +80,8 @@ def rg(x): return x.replace('–',' से ').replace('-',' से ')
 def trange(s):
     a,b=re.split('[–-]',s);return a.strip(),b.strip()
 ab=trange(shubh['अभिजित']) if 'अभिजित' in shubh else ('','');rk=trange(ash['राहुकाल'])
+_UP={'रविवार':'दलिया/घी खाकर','सोमवार':'दर्पण में मुँह देखकर','मंगलवार':'गुड़ खाकर','बुधवार':'तिल या धनिया खाकर','गुरुवार':'जीरा या दही खाकर','शुक्रवार':'जौ खाकर','शनिवार':'अदरक खाकर'}
+def _dsu(w): return ' · उपाय: '+_UP.get(w,'')+' निकलें, णमोकार स्मरण करें' if w in _UP else ''
 wd=d['wd'];ds='%02d/%02d/%d, %s'%(D,M,Y,wd)
 def tr(k,dd):
     a,b=trange(dd[k]);return '%s – %s'%(a,b)
@@ -205,7 +207,7 @@ PHAL={'चर':'यात्रा व चल कार्य','लाभ':'ध�
 cho=''.join('<div class="cc"><b>%s</b><span>%s से<br>%s तक</span><em>%s</em></div>'%(x['n'],x['a'],x['b'],PHAL.get(x['n'],'')) for x in good)
 yoglist=''.join('<div class="yg"><b>%s</b><span>%s</span></div>'%(a,b.replace('सूर्योदय से ','सूर्योदय से ').replace('(अगले दिन)','(अगले दिन)')) for a,b in d['yg'])
 def row(ic,k,v): return '<div class="r"><i>%s</i><b>%s</b><span>%s</span></div>'%(ic,k,v)
-inf=''.join([row('⬠','पंचक',rows['पंचक'].replace('आज नहीं है','आज पंचक नहीं है।')),row('✋','भद्रा',bh_txt),row('🔥','अग्निवास','आज '+rows['अग्निवास'].replace('पर','में')+' रहेगा।' if 'आकाश' in rows['अग्निवास'] else rows['अग्निवास']),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','आज ')+' है।'),row('🪔','कल्याणक',rows['कल्याणक'])])
+inf=''.join([row('⬠','पंचक',rows['पंचक'].replace('आज नहीं है','आज पंचक नहीं है।')),row('✋','भद्रा',bh_txt),row('🔥','अग्निवास','आज '+rows['अग्निवास'].replace('पर','में')+' रहेगा।' if 'आकाश' in rows['अग्निवास'] else rows['अग्निवास']),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','आज ')+' है।'+_dsu(wd)),row('🪔','कल्याणक',rows['कल्याणक'])])
 yogs_gm=[a for a,b in d['yg']]
 ganda=row('◎','गंडमूल','दिन-रात है।') if len(d['yg'])>=2 else ''
 LORD={'सोमवार':'चंद्र','मंगलवार':'मंगल','बुधवार':'बुध','गुरुवार':'गुरु','शुक्रवार':'शुक्र','शनिवार':'शनि','रविवार':'सूर्य'}
@@ -263,7 +265,7 @@ _bhr=rows['भद्रा']
 if 'नहीं' in _bhr: _bh='आज भद्रा नहीं है।'
 elif 'अगले दिन' in _bhr and len(mt)>1: _bh='आज दिन में भद्रा नहीं · %s से अगले दिन %s तक'%(hm(' '.join(mt[0])),hm(' '.join(mt[1])))
 else: _bh=bh_txt
-inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🗓','माह/पक्ष',_mn.split()[0]+' · '+d['pk'].replace(' पक्ष','')),row('⬠','पंचक',_pk),row('✋','भद्रा',_bh),_gm,row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','')+' है।'),row('💍','मुहूर्त',MUH)])
+inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🗓','माह/पक्ष',_mn.split()[0]+' · '+d['pk'].replace(' पक्ष','')),row('⬠','पंचक',_pk),row('✋','भद्रा',_bh),_gm,row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','')+' है।'+_dsu(wd)),row('💍','मुहूर्त',MUH)])
 def fv(name,v,s,nx):
     return '<div class="f"><b>%s :</b><span>%s %s बजे तक%s</span></div>'%(name,v,tm({'s':s}) if False else s,(', फिर '+nx) if nx else '')
 five_html=''.join([
