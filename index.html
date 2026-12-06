@@ -1384,11 +1384,25 @@ function XR(d){
   try{const mc=window.vjMcDay&&window.vjMcDay(y,mo,dd,['',0,d.ymd[3],d.ymd[4]]);
    if(mc)nv+=kv('आज के मुहूर्त (सूर्योदय के पंचांग से)',(mc.g.length?'<span style="color:#2e7d32"><b>अनुकूल:</b></span> '+mc.g.join(', '):'')+(mc.g.length&&mc.m.length?'<br>':'')+(mc.m.length?'<b>मिश्रित (सावधानी):</b> '+mc.m.join(', '):'')+(!mc.g.length&&!mc.m.length?'आज इन कार्यों (विवाह, गृह-प्रवेश, वाहन, व्यापार, यात्रा, विद्यारंभ, नामकरण, भूमि-पूजन) के लिए शुभ मुहूर्त नहीं है':'<br><small>शेष कार्यों के लिए आज अनुकूल नहीं</small>'));}catch(e){}
   try{const di=window.vjDayInfo&&window.vjDayInfo(y,mo,dd,d.ymd[3],d.ymd[4]);
-   if(di){const L=(di.kal||[]).concat(di.parv||[]);nv+=kv('आज के विशेष',L.length?L.join('<br>'):'आज कोई विशेष पर्व नहीं है');}}catch(e){}
+   if(di){const L=(di.kal||[]).concat(di.parv||[]).concat(window.vjHinduVrat?window.vjHinduVrat(y,mo,dd,d.ymd[3],d.ymd[4]):[]);nv+=kv('आज के विशेष',L.length?L.join('<br>'):'आज कोई विशेष पर्व नहीं है');}}catch(e){}
   const jd0=Date.UTC(y,mo-1,dd)/86400000+2440587.5;
   nv+=kv('कलि अहर्गण / जूलियन दिन',Math.round(jd0-588465.5)+' दिन / '+jd0);
   return h+'<tr><td>दुर्मुहूर्त (अशुभ)</td><td>'+dur+'</td></tr>'+(bh.length?'<tr><td>भद्रा (अशुभ)</td><td>'+bh.map(x=>tt(x.a)+' – '+tt(x.b)).join('<br>')+'</td></tr>':'')+nv;
 }
+window.vjHinduVrat=function(y,mo,dd,lat,lon){
+  var out=[];
+  try{
+    var pd=panchangDay(y,mo,dd,lat,lon,5.5),wd=pd.wd,t0=pd.pc.t;
+    if(t0===11||t0===26) out.push((t0===11?'शुक्ल':'कृष्ण')+' पक्ष एकादशी व्रत');
+    var pr=function(Y,M,D){var q=panchangDay(Y,M,D,lat,lon,5.5);var jd=toJD(Y,M,D,Math.floor(q.sun.set+1.2),Math.round(((q.sun.set+1.2)%1)*60),5.5);var t=panchangAt(jd).t;return t===13||t===28;};
+    var nx=new Date(Date.UTC(y,mo-1,dd+1));
+    if(pr(y,mo,dd)&&!pr(nx.getUTCFullYear(),nx.getUTCMonth()+1,nx.getUTCDate())){
+      var nm={0:'रवि',1:'सोम',2:'भौम',6:'शनि'}[wd];
+      out.push((nm?nm+' ':'')+'प्रदोष व्रत');
+    }
+  }catch(e){}
+  return out;
+};
 function panchangDay(y,mo,dd,lat,lon,off){
   const wd=new Date(Date.UTC(y,mo-1,dd)).getUTCDay(), st_=sunTimes(y,mo,dd,lat,lon,off);
   const rh=st_.rise, dayLen=st_.set-st_.rise, part=dayLen/8, RKP=[8,2,7,5,6,4,3][wd]; // रविवार=8वाँ भाग...
@@ -8329,7 +8343,7 @@ function getData(){
   var dsh=nz((rl('दिशा शूल')[0]||'').split(' ')[0]);
   INFO={top:'सूर्य: '+ayan+', '+gol+' · ऋतु: '+(rtM[ssn]||'')+' ऋतु',rows:[['अयन',ayan+' · '+gol],['ऋतु',(rtM[ssn]||'')+' ऋतु'],['पंचक',pkt],['भद्रा',bd],['अग्निवास',agt],['दिशाशूल',dsh?('आज '+dsh+' दिशा में'):'']].filter(function(r){return r[1];})};
   INFO.rows.forEach(function(r){if(r[0]==='पंचक'&&r[1]==='आज पंचक नहीं है')r[1]='आज नहीं है';});
-  try{var _c=CITIES[+document.getElementById('pn_place').value],_di=window.vjDayInfo&&window.vjDayInfo(+d.yy,d.mm,+d.dd,_c[2],_c[3]);if(_di)INFO.rows.push(['कल्याणक',_di.kal.length?_di.kal.join('; '):'आज कोई कल्याणक नहीं']);}catch(e){}
+  try{var _c=CITIES[+document.getElementById('pn_place').value],_di=window.vjDayInfo&&window.vjDayInfo(+d.yy,d.mm,+d.dd,_c[2],_c[3]);if(_di)INFO.rows.push(['कल्याणक',_di.kal.length?_di.kal.join('; '):'आज कोई कल्याणक नहीं']);INFO.rows.push(['हिंदू व्रत',(window.vjHinduVrat(+d.yy,d.mm,+d.dd,_c[2],_c[3])||[]).join('; ')]);}catch(e){}
   var ghs=(gh||'').split(' · ').filter(Boolean);var mp={};ghs.forEach(function(z){var i=z.indexOf(' ');if(i>0)mp[z.slice(0,i)]=z.slice(i+1);});
   ['सूर्य','चंद्र','मंगल','बुध','गुरु','शुक्र','शनि','राहु','केतु'].forEach(function(k){if(mp[k])GR.push([k,mp[k]]);});
   try{var _sv=null;try{_sv=localStorage.getItem('vj_node');localStorage.setItem('vj_node','true');}catch(e){}

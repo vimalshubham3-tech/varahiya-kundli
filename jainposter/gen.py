@@ -230,6 +230,9 @@ _pp=(_c[3].split('🌿')[1].split('🌸')[0].replace(_td.get('parv',''),'').stri
 parv=_td.get('parv','') or ''
 PARVT_=parv
 HIND=''
+try:
+    HIND=(dict(d['info']['rows']).get('हिंदू व्रत','') or '').replace('; ',' · ')
+except Exception: HIND=''
 _w=_mn.split();_t0=_ts[0][0];_nxt=_ts[1][0] if len(_ts)>1 else ''
 _ends=_ts[0][1].replace('सूर्योदय से ','').strip()
 _kal=[x.strip() for x in _td.get('kal','').split(';') if x.strip()]
@@ -256,7 +259,10 @@ def _fs(L):
 EX2=d.get('ex2',{'gm':[],'dp':[],'tp':[]})
 _gm=row('◎','गंडमूल','है — '+_fs(EX2['gm']) if EX2['gm'] else 'आज नहीं है।')
 _pk=rows['पंचक'];_pk=('आज पंचक नहीं है।' if 'नहीं' in _pk else _pk)
-_bh=('आज भद्रा नहीं है।' if 'नहीं' in rows['भद्रा'] else bh_txt)
+_bhr=rows['भद्रा']
+if 'नहीं' in _bhr: _bh='आज भद्रा नहीं है।'
+elif 'अगले दिन' in _bhr and len(mt)>1: _bh='आज दिन में भद्रा नहीं · %s से अगले दिन %s तक'%(hm(' '.join(mt[0])),hm(' '.join(mt[1])))
+else: _bh=bh_txt
 inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🗓','माह/पक्ष',_mn.split()[0]+' · '+d['pk'].replace(' पक्ष','')),row('⬠','पंचक',_pk),row('✋','भद्रा',_bh),_gm,row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','')+' है।'),row('💍','मुहूर्त',MUH)])
 def fv(name,v,s,nx):
     return '<div class="f"><b>%s :</b><span>%s %s बजे तक%s</span></div>'%(name,v,tm({'s':s}) if False else s,(', फिर '+nx) if nx else '')
