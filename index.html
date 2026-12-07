@@ -1422,7 +1422,7 @@ function panchangDay(y,mo,dd,lat,lon,off){
   const rk0=rh+part*(RKP-1);
   const gl0=rh+part*([7,6,5,4,3,2,1][wd]-1), yg0=rh+part*([5,4,3,2,1,7,6][wd]-1);
   const jdR=toJD(y,mo,dd,Math.floor(rh),Math.round((rh%1)*60),off), pc=panchangAt(jdR);
-  return {wd,ymd:[y,mo,dd,lat,lon],vara:VARA_N[wd],sun:st_,rahu:[rk0,rk0+part],gulika:[gl0,gl0+part],yama:[yg0,yg0+part],abhijit:[st_.rise+(st_.set-st_.rise)*7/15,st_.rise+(st_.set-st_.rise)*8/15],pc};
+  return {wd,ymd:[y,mo,dd,lat,lon],vara:VARA_N[wd],sun:st_,rahu:[rk0,rk0+part],gulika:[gl0,gl0+part],yama:[yg0,yg0+part],abhijit:[(st_.rise+st_.set)/2-0.4,(st_.rise+st_.set)/2+0.4],pc};
 }
 /* v208: तिथि/नक्षत्र/योग/करण/राशि — कब से कब तक */
 function SEGS(d,f,upto){
