@@ -32,7 +32,9 @@ with sync_playwright() as p:
     d['ex2']=pg.evaluate("""([y,m,dd])=>{const c=CITIES[CITIES.findIndex(c=>c[1]==='Gwalior')],pd=panchangDay(y,m,dd,c[2],c[3],5.5),wd=pd.wd,r=pd.sun.rise;
       const seg=f=>SEGS(pd,f).filter(x=>x.v).map(x=>[x.a<=r+0.01?-1:x.a,Math.min(x.b,r+24)]);
       const GM=[0,8,9,17,18,26],PK=set=>seg(q=>([0,2,6].indexOf(wd)>=0&&[2,7,12].indexOf(((q.t-1)%15)+1)>=0&&set.indexOf(q.nak)>=0)?1:0);
-      return {jn:window.vjJanma(y,m,dd),gm:seg(q=>GM.indexOf(q.nak)>=0?1:0),dp:PK([4,13,22]),tp:PK([2,6,11,15,20,24])}}""",[Y,M,D])
+      const j0=toJD(y,m,dd,0,0,5.5),f=h=>rashiOf(allPlanets(j0+h/24)[1].lon),a0=f(r),b0=f(r+24);let cm=null;
+      if(a0!==b0){let lo=r,hi=r+24;for(let k=0;k<22;k++){const mid=(lo+hi)/2;if(f(mid)===a0)lo=mid;else hi=mid;}let hh=Math.floor(hi),mm=Math.round((hi-hh)*60);if(mm===60){hh++;mm=0;}cm=[('0'+(hh%24)).slice(-2)+':'+('0'+mm).slice(-2),b0];}
+      return {cm:cm,jn:window.vjJanma(y,m,dd),gm:seg(q=>GM.indexOf(q.nak)>=0?1:0),dp:PK([4,13,22]),tp:PK([2,6,11,15,20,24])}}""",[Y,M,D])
     json.dump(d,open('data.json','w'),ensure_ascii=False)
     # आने वाले 200 दिनों के पर्व/व्रत/कल्याणक (एडमिन-पेज के कार्ड के लिए)
     try:
@@ -60,8 +62,9 @@ def nxt(lst,name):
     return lst[(lst.index(name)+1)%len(lst)] if name in lst else ''
 tn=tithi['v'].split()[-1]
 t_next=nxt(T15,tn) or ''
-if tn=='चतुर्दशी': t_next='पूर्णिमा/अमावस्या'
-n_next=nxt(NK,nak['v']);y_next=nxt(YG,yog['v']);k_next=nxt(KR,kar['v'])
+if tn=='चतुर्दशी': t_next='अमावस्या' if 'कृष्ण' in tithi['v'] else 'पूर्णिमा'
+n_next=nxt(NK,nak['v']);y_next=nxt(YG,yog['v']);_kf={'शकुनि':'चतुष्पद','चतुष्पद':'नाग','नाग':'किंस्तुघ्न','किंस्तुघ्न':'बव'}
+k_next=_kf.get(kar['v']) or ('शकुनि' if (kar['v']=='विष्टि' and tn=='चतुर्दशी' and 'कृष्ण' in tithi['v']) else nxt(KR,kar['v']))
 def line(name,s,nx):
     t=to24(s['s']) if '(+1)' in s['s'] or True else ''
     return name,s['v'],t,nx
@@ -111,10 +114,9 @@ def _moon(Y,M,D,lon=78.1828,lat=26.2183):
     j=_swe.julday(Y,M,D,0.0)-5.5/24
     def ist(jd):
         y,m,d,h=_swe.revjul(jd);t=_dtm.datetime(y,m,d)+_dtm.timedelta(hours=h+5.5);return t
-    sr_=_swe.rise_trans(j,0,_swe.CALC_RISE,(lon,lat,213),1013.25,15)[1][0]
     out=[]
     for f in(_swe.CALC_RISE,_swe.CALC_SET):
-        t=ist(_swe.rise_trans(sr_,1,f,(lon,lat,213),1013.25,15)[1][0])+_dtm.timedelta(seconds=30)
+        t=ist(_swe.rise_trans(j,1,f,(lon,lat,213),1013.25,15)[1][0])+_dtm.timedelta(seconds=30)
         out.append((t.hour,t.minute,t.day!=D))
     return out
 (_mr,_ms)=_moon(Y,M,D)
@@ -207,7 +209,7 @@ PHAL={'चर':'यात्रा व चल कार्य','लाभ':'ध�
 cho=''.join('<div class="cc"><b>%s</b><span>%s से<br>%s तक</span><em>%s</em></div>'%(x['n'],x['a'],x['b'],PHAL.get(x['n'],'')) for x in good)
 yoglist=''.join('<div class="yg"><b>%s</b><span>%s</span></div>'%(a,b.replace('सूर्योदय से ','सूर्योदय से ').replace('(अगले दिन)','(अगले दिन)')) for a,b in d['yg'])
 def row(ic,k,v): return '<div class="r"><i>%s</i><b>%s</b><span>%s</span></div>'%(ic,k,v)
-inf=''.join([row('⬠','पंचक',rows['पंचक'].replace('आज नहीं है','आज पंचक नहीं है।')),row('✋','भद्रा',bh_txt),row('🔥','अग्निवास','आज '+rows['अग्निवास'].replace('पर','में')+' रहेगा।' if 'आकाश' in rows['अग्निवास'] else rows['अग्निवास']),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','आज ')+' है।'+_dsu(wd)),row('🪔','कल्याणक',rows['कल्याणक'])])
+inf=''.join([row('⬠','पंचक',rows['पंचक'].replace('आज नहीं है','आज पंचक नहीं है।')),row('✋','भद्रा',bh_txt),row('🔥','अग्निवास',('आज '+rows['अग्निवास'].replace('पर','में')+' रहेगा।' if 'आकाश' in rows['अग्निवास'] else rows['अग्निवास'])+' ('+tm(tithi)+' बजे तक)'),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','आज ')+' है।'+_dsu(wd)),row('🪔','कल्याणक',rows['कल्याणक'])])
 yogs_gm=[a for a,b in d['yg']]
 ganda=row('◎','गंडमूल','दिन-रात है।') if len(d['yg'])>=2 else ''
 LORD={'सोमवार':'चंद्र','मंगलवार':'मंगल','बुधवार':'बुध','गुरुवार':'गुरु','शुक्रवार':'शुक्र','शनिवार':'शनि','रविवार':'सूर्य'}
@@ -258,14 +260,14 @@ def _fh(x):
     return '%02d:%02d'%(h%24,mi)+(' (अगले दिन)' if h>=24 else '')
 def _fs(L):
     return ', '.join(('सूर्योदय से ' if a<0 else _fh(a)+' से ')+_fh(b)+' तक' for a,b in L)
-EX2=d.get('ex2',{'gm':[],'dp':[],'tp':[]})
+EX2=d.get('ex2',{'gm':[],'dp':[],'tp':[],'cm':None})
 _gm=row('◎','गंडमूल','है — '+_fs(EX2['gm']) if EX2['gm'] else 'आज नहीं है।')
 _pk=rows['पंचक'];_pk=('आज पंचक नहीं है।' if 'नहीं' in _pk else _pk)
 _bhr=rows['भद्रा']
 if 'नहीं' in _bhr: _bh='आज भद्रा नहीं है।'
 elif 'अगले दिन' in _bhr and len(mt)>1: _bh='आज दिन में भद्रा नहीं · %s से अगले दिन %s तक'%(hm(' '.join(mt[0])),hm(' '.join(mt[1])))
 else: _bh=bh_txt
-inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🗓','माह/पक्ष',_mn.split()[0]+' · '+d['pk'].replace(' पक्ष','')),row('⬠','पंचक',_pk),row('✋','भद्रा',_bh),_gm,row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','')+' है।'+_dsu(wd)),row('💍','मुहूर्त',MUH)])
+inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🗓','माह/पक्ष',_mn.split()[0]+' · '+d['pk'].replace(' पक्ष','')),row('⬠','पंचक',_pk),row('✋','भद्रा',_bh),_gm,row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')+' · '+tm(tithi)+' बजे तक'),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','')+' है।'+_dsu(wd)),row('💍','मुहूर्त',MUH)])
 def fv(name,v,s,nx):
     return '<div class="f"><b>%s :</b><span>%s %s बजे तक%s</span></div>'%(name,v,tm({'s':s}) if False else s,(', फिर '+nx) if nx else '')
 five_html=''.join([
@@ -276,7 +278,7 @@ yk_html=''.join(['<div class="f"><b>योग :</b><span>%s %s बजे तक,
  '<div class="f"><b>करण :</b><span>%s %s बजे तक, फिर %s</span></div>'%(kar['v'],tm(kar),k_next)])
 import re as _re
 _mt=_re.search(r'(\d\d:\d\d)',moon_line);_mr=[x for x in RAS if x in moon_line]
-grah_html=''.join('<div class="gc"><small>%s %s</small><b>%s</b>%s</div>'%(ic,n,('/'.join(_mr[:1]) if n=='चंद्र' else v),('<em>%s से %s</em>'%(_mt.group(1),_mr[1]) if n=='चंद्र' and _mt and len(_mr)>1 else '')) for ic,n,v in GR)
+grah_html=''.join('<div class="gc"><small>%s %s</small><b>%s</b>%s</div>'%(ic,n,('/'.join(_mr[:1]) if n=='चंद्र' else v),('<em>%s से %s</em>'%(EX2['cm'][0],RAS[EX2['cm'][1]]) if n=='चंद्र' and EX2.get('cm') else '')) for ic,n,v in GR)
 HTML='''<!doctype html><html lang="hi"><head><meta charset="utf-8"><style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Serif+Devanagari:wght@700;800&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
