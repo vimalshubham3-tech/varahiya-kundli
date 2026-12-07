@@ -5887,7 +5887,6 @@ window.vjUpsell=function(why){
 D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".vjupb");if(b)window.vjUpsell();});
 var br=D.querySelector(".brand");
 if(br){var b=D.createElement("button");b.type="button";b.className="pbtn";b.textContent="🙏 सहयोग";b.onclick=function(){window.vjUpsell();};br.appendChild(b);}
-if(br){var b2=D.createElement("button");b2.type="button";b2.className="pbtn";b2.textContent="📞 ज्योतिष परामर्श";b2.onclick=function(){window.open("landing_paramarsh.html","_blank");};br.appendChild(b2);}
 lockPanels();
 }catch(e){console.error("v75",e);}})();
 
@@ -8204,6 +8203,7 @@ function mk(){try{var g=D.querySelector('.vjg.vjtree'),sb=g&&g.querySelector('.v
 if(g&&sb&&!g.querySelector('.vjsupbtn')){var b=D.createElement('button');b.type='button';b.className='vjsupbtn';b.textContent=en()?'\uD83D\uDE4F Support / Contribute':'\uD83D\uDE4F सहयोग';b.addEventListener('click',function(e){e.stopPropagation();go();});g.insertBefore(b,sb.nextSibling);}
 var h=D.getElementById('vjhome'),hg=h&&h.querySelector('.hg');
 if(hg&&!hg.querySelector('.vjsupc')&&h.querySelector('.hb button')&&h.querySelector('.hb button').textContent.trim()==='\u2715'){var c=D.createElement('button');c.type='button';c.className='hc vjsupc';c.innerHTML='<div class="t"><i>\uD83D\uDE4F</i><span>'+(en()?'Support / Contribute':'सहयोग')+'</span></div><div class="d">'+(en()?'Help keep this app free for everyone':'इस निःशुल्क ऐप को चलाए रखने में सहयोग करें')+'</div>';c.addEventListener('click',go);hg.appendChild(c);}
+if(hg&&!hg.querySelector('.vjparc')&&h.querySelector('.hb button')&&h.querySelector('.hb button').textContent.trim()==='\u2715'){var pc=D.createElement('button');pc.type='button';pc.className='hc vjparc';pc.innerHTML='<div class="t"><i>\uD83D\uDCDE</i><span>'+(en()?'Jyotish Consultation':'ज्योतिष परामर्श')+'</span></div><div class="d">'+(en()?'Personal consultation (paid, optional)':'व्यक्तिगत परामर्श (वैकल्पिक, शुल्क सहित)')+'</div>';pc.addEventListener('click',function(){window.open('landing_paramarsh.html','_blank');});hg.appendChild(pc);}
 var sc=hg&&hg.querySelector('.vjsupc');if(sc&&hg.lastElementChild!==sc)hg.appendChild(sc);
 var sb2=g&&g.querySelector('.vjsupbtn'),tx=en()?'\uD83D\uDE4F Support / Contribute':'\uD83D\uDE4F सहयोग';if(sb2&&sb2.textContent!==tx)sb2.textContent=tx;}catch(x){}}
 new MutationObserver(mk).observe(D.body,{childList:true,subtree:true});
