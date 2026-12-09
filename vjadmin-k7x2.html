@@ -26,7 +26,9 @@ img{width:100%;border-radius:8px}
 <div><a class="d" href="./?v=live" target="_blank">🔆 लाइव पंचांग खोलें</a><a class="d" href="aaj.html" target="_blank">आज का पोस्टर पेज</a><a class="d" href="aahar.html" target="_blank">🍽 आहार समय पोस्टर</a><button id="gen">🔄 पोस्टर अभी नया बनाएँ</button></div>
 <div class="m" id="pm"></div></div>
 
-<div class="c"><h3>🔔 सूचना (नोटिफ़िकेशन) चालू उपयोगकर्ता</h3><div style="font-size:34px;font-weight:800;color:#7a1228" id="sbn">—</div><div class="m" id="sbt">गिनती रोज़ रात 9 बजे अपडेट होती है।</div></div>
+<div class="c"><h3>🔔 सूचना (नोटिफ़िकेशन) चालू उपयोगकर्ता</h3><div style="font-size:34px;font-weight:800;color:#7a1228" id="sbn">—</div><div class="m" id="sbt">गिनती रोज़ रात 9 बजे अपडेट होती है।</div><div style="margin-top:10px;border-top:1px solid #e3d3ad;padding-top:8px"><div class="m">अभी सबको सूचना भेजें (दबाने पर पूछेगा):</div>
+<button class="g" data-wf="daily-push.yml" data-n="जैन तिथि + राशिफल">📿 जैन तिथि + राशिफल</button><button class="g" data-wf="daily-personality-push.yml" data-n="आज की आदत (व्यक्तित्व-विकास)">🌟 आज की आदत</button><button class="g" data-wf="jain-poster.yml" data-n="नया पोस्टर बनाकर पोस्टर-सूचना">🖼️ पोस्टर + सूचना</button>
+<div class="m" id="wfm"></div></div></div>
 
 <div class="c"><h3>🧘 आज का सामायिक समय</h3><div class="m" id="smd"></div><select id="smc" style="width:100%;padding:8px;margin:6px 0;border:1px solid #d9c9a8;border-radius:8px;font:inherit"></select><div id="smr"></div><div id="smp"></div><div class="m" id="smn">समय सूर्योदय-सूर्यास्त से गणित द्वारा (±2-3 मिनट); अपने गुरु/संघ की विधि के अनुसार मिलाएँ।</div><button id="smw" style="margin-top:8px;padding:9px 14px;border:0;border-radius:8px;background:#25a244;color:#fff;font:inherit;font-weight:700">📤 WhatsApp पर भेजें</button></div>
 
@@ -98,6 +100,9 @@ $('sv').onclick=function(){if(!tok()){$('sm').textContent='पहले नी�
  .then(function(r){$('sm').textContent=r.ok?'✅ सहेज लिया। 1–2 मिनट में सबके फ़ोन पर लागू।':'❌ नहीं हुआ (टोकन/अनुमति जाँचें) — कोड '+r.status}).catch(function(){$('sm').textContent='❌ नेटवर्क समस्या।'})};
 $('gen').onclick=function(){if(!tok()){$('pm').textContent='पहले सेटिंग में GitHub टोकन रखें।';return}
  gh('/actions/workflows/jain-poster.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})}).then(function(r){$('pm').textContent=r.status===204?'✅ नया पोस्टर बनना शुरू। 3–4 मिनट बाद पेज फिर खोलें।':'❌ नहीं हुआ — कोड '+r.status})};
+Array.prototype.forEach.call(document.querySelectorAll('[data-wf]'),function(b){b.onclick=function(){if(!tok()){$('wfm').textContent='पहले सेटिंग में GitHub टोकन रखें।';return}
+ if(!confirm('सभी सूचना-चालू उपयोगकर्ताओं को "'+b.getAttribute('data-n')+'" अभी भेजें?'))return;
+ gh('/actions/workflows/'+b.getAttribute('data-wf')+'/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})}).then(function(r){$('wfm').textContent=r.status===204?'✅ शुरू हो गया — 1–5 मिनट में सूचना जाएगी।':'❌ नहीं हुआ — कोड '+r.status}).catch(function(){$('wfm').textContent='❌ नेटवर्क समस्या।'})}});
 boot();
 
 var CO={items:[]};
