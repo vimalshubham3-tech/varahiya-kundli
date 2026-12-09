@@ -43,7 +43,7 @@ jobs:
       - name: app notification (poster photo)
         run: |
           sleep 150
-          cd push && npm install --no-audit --no-fund && node send-poster.js && node send-gochar.js
+          cd push && npm install --no-audit --no-fund && node send-poster.js
         env:
           CLOUD_URL: ${{ secrets.CLOUD_URL }}
           PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
