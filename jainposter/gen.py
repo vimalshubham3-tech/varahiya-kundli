@@ -411,7 +411,7 @@ body{width:1080px;font-family:'Noto Sans Devanagari',sans-serif;color:#4a1020;ba
 %BHJ%
 <div class="dn"><div class="ch"><h3>दिन के शुभ चौघड़िया</h3><div class="ccs">%CHO%</div></div><div class="chn"><h3>रात्रि के चौघड़िया (सूर्यास्त से सूर्योदय)</h3><div class="ncs">%NCH%</div></div></div>
 <div class="t2"><div class="sec sL"><h3>👶 आज जन्मे बालक</h3><div class="bw">%BROWS%</div></div><div class="sec sR"><h3>🪙 लग्न व पाया (समय से शुरू)</h3><div class="pg">%PGRID%</div></div></div>
-<div class="ft"><div class="a">वरहिया हेल्प डेस्क<small>हर पल आपके साथ</small></div><div class="b">वरहिया जैन पंचांग<small>कुंडली · मिलान · मुहूर्त · वास्तु · जैन संस्कार</small></div></div>
+<div class="ft"><div class="a">वरहिया हेल्प डेस्क<small>हर पल आपके साथ</small><small>📞 संपर्क : 9977004518</small></div><div class="b">वरहिया जैन पंचांग<small>कुंडली · मिलान · मुहूर्त · वास्तु · जैन संस्कार</small><small>ऐप संस्करण : v%VER%</small></div></div>
 </div></body></html>'''
 parv=rows['कल्याणक'] if 'कोई' not in rows['कल्याणक'] else 'आज कोई नहीं है।'
 import datetime as _d3
@@ -435,6 +435,7 @@ _n=len(EX['ls']);_em=(-_n)%5
 pst2+='<div class="pn" style="grid-column:span %d">चंद्र भाव (लग्न से)<br>1/6/11 स्वर्ण · 2/5/9 रजत<br>3/7/10 ताम्र · 4/8/12 लौह</div>'%(_em if _em>=2 else 5)
 rep={'%BHJ%':bhj_html,'%BROWS%':bst2,'%PGRID%':pst2,'%PH%':str(PH),'%BAN%':BAN,'%BSTRIP%':bst,'%PSTRIP%':pst,'%GN8%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][8],EX['NADI'][8],EX['YONI'][8]),'%GN9%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][9],EX['NADI'][9],EX['YONI'][9]),'%MU%':mu_rows,'%MUO%':MU_OTHER,'%BROW%':brow,'%LROW%':lrow,'%SUN%':sun_html,'%SHUBH%':sh_html,'%AS%':as_html,'%DALL%':dch_all,'%NCH%':nch,'%LOGO%':LOGO,'%CITY%':'ग्वालियर','%VS%':str(VS),'%SH%':str(SH),'%VN%':str(VN),'%VJ%':str(VJ),'%DS%':ds,'%AY%':rows['अयन'].split(' · ')[0]+(',' if ' · ' in rows['अयन'] else ''),'%GL%':(rows['अयन'].split(' · ')+[''])[1],'%RT%':rows['ऋतु'],'%FIVE%':five_html,'%YOGS%':yoglist,'%INF%':inf,'%RK0%':rk[0],'%RK1%':rk[1],'%AB0%':ab[0],'%AB1%':ab[1],'%PARV%':PARVT,'%CHO%':cho,'%GRAH%':grah_html,'%WHEEL%':svgw}
 for k,v in rep.items(): HTML=HTML.replace(k,v)
+HTML=HTML.replace('%VER%',(re.search(r'name="vj-ver" content="(\d+)"',src) or [0,'502'])[1])
 import colorsys
 THEMES_J={'':None,'green':0.36,'blue':0.61,'pink':0.88}
 def recolor(h,tgt):
