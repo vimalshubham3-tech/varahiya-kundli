@@ -30,6 +30,12 @@ img{width:100%;border-radius:8px}
 <button class="g" data-wf="daily-push.yml" data-n="जैन तिथि + राशिफल">📿 जैन तिथि + राशिफल</button><button class="g" data-wf="daily-personality-push.yml" data-n="आज की आदत (व्यक्तित्व-विकास)">🌟 आज की आदत</button><button class="g" data-wf="jain-poster.yml" data-n="नया पोस्टर बनाकर पोस्टर-सूचना">🖼️ पोस्टर + सूचना</button>
 <div class="m" id="wfm"></div></div></div>
 
+<div class="c" id="gcard"><h3>🪐 ग्रह-गोचर समाचार</h3><div class="m">आने वाली ग्रह-चाल चुनें; समाचार, पोस्टर और सूचना तैयार होगी। (समय भारतीय; पंचांगों में कुछ घंटे आगे-पीछे मिल सकता है।)</div>
+<select id="gsel" style="width:100%;padding:8px;margin:6px 0;border:1px solid #d9c9a8;border-radius:8px;font:inherit"></select>
+<textarea id="gtx" rows="12" style="width:100%;box-sizing:border-box;font:inherit;padding:9px;border:1px solid #c9a15a;border-radius:8px"></textarea>
+<div><button class="g" id="gcp">📋 कॉपी</button><button class="g" id="gwa">📤 WhatsApp</button><button class="g" id="gpo">🖼️ पोस्टर बनाएँ</button><button class="g" id="gps">🔔 सूचना भेजें</button></div>
+<img id="gim" alt="" style="display:none;width:100%;margin-top:8px;border-radius:8px"><div id="gdl"></div><div class="m" id="gm"></div></div>
+
 <div class="c"><h3>🧘 आज का सामायिक समय</h3><div class="m" id="smd"></div><select id="smc" style="width:100%;padding:8px;margin:6px 0;border:1px solid #d9c9a8;border-radius:8px;font:inherit"></select><div id="smr"></div><div id="smp"></div><div class="m" id="smn">समय सूर्योदय-सूर्यास्त से गणित द्वारा (±2-3 मिनट); अपने गुरु/संघ की विधि के अनुसार मिलाएँ।</div><button id="smw" style="margin-top:8px;padding:9px 14px;border:0;border-radius:8px;background:#25a244;color:#fff;font:inherit;font-weight:700">📤 WhatsApp पर भेजें</button></div>
 
 <div class="c"><h3>📅 आज के पर्व व आगामी पर्व</h3><div id="pvt"></div><div id="pvn"></div><div id="pvc"></div><div class="m" id="pvm"></div></div>
@@ -103,6 +109,46 @@ $('gen').onclick=function(){if(!tok()){$('pm').textContent='पहले से�
 Array.prototype.forEach.call(document.querySelectorAll('[data-wf]'),function(b){b.onclick=function(){if(!tok()){$('wfm').textContent='पहले सेटिंग में GitHub टोकन रखें।';return}
  if(!confirm('सभी सूचना-चालू उपयोगकर्ताओं को "'+b.getAttribute('data-n')+'" अभी भेजें?'))return;
  gh('/actions/workflows/'+b.getAttribute('data-wf')+'/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})}).then(function(r){$('wfm').textContent=r.status===204?'✅ शुरू हो गया — 1–5 मिनट में सूचना जाएगी।':'❌ नहीं हुआ — कोड '+r.status}).catch(function(){$('wfm').textContent='❌ नेटवर्क समस्या।'})}});
+(function(){
+var RN=['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुंभ','मीन'],MN=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+var OK={'शनि':[3,6,11],'मंगल':[3,6,11],'गुरु':[2,5,7,9,11],'बुध':[2,4,6,8,10,11],'शुक्र':[1,2,3,4,5,8,9,11,12],'राहु-केतु':[3,6,10,11]};
+var KR={'शनि':'कर्म, नौकरी, न्याय व परिश्रम','गुरु':'शिक्षा, विवाह, संतान, धर्म व धन','मंगल':'साहस, भूमि, भवन व ऊर्जा','बुध':'वाणी, व्यापार व बुद्धि','शुक्र':'सुख, वाहन, संबंध व कला','राहु-केतु':'अचानक बदलाव, भ्रम व इच्छाएँ'};
+var NM={'शनि':'शनिदेव','गुरु':'देव गुरु बृहस्पति','मंगल':'मंगल','बुध':'बुध','शुक्र':'शुक्र','राहु-केतु':'राहु-केतु'};
+var EV=[],OD=['','पहला','दूसरा','तीसरा','चौथा','पाँचवाँ','छठा','सातवाँ','आठवाँ','नौवाँ','दसवाँ','ग्यारहवाँ','बारहवाँ'];
+function dtx(e){var a=e.d.split('/');return (+a[0])+' '+MN[+a[1]-1]+' '+a[2]}
+function tm(e){var h=+e.t.split(':')[0],m=e.t.split(':')[1],ap=h<4?'रात':h<12?'सुबह':h<16?'दोपहर':h<19?'शाम':'रात',h12=h%12||12;return ap+' '+h12+':'+m+' बजे'}
+function head(e){var n=NM[e.p]||e.p;if(e.k==='राशि-परिवर्तन')return n+(e.p==='राहु-केतु'?' का':'')+' '+dtx(e)+' को '+tm(e)+' '+(e.p==='राहु-केतु'?'राहु '+RN[e.r]+' व केतु '+RN[(e.r+6)%12]+' में प्रवेश करेंगे।':RN[e.r]+' राशि में प्रवेश करेंगे।');
+ return n+' '+dtx(e)+' को '+tm(e)+' '+RN[e.r]+' राशि ('+e.nk+' नक्षत्र) में '+e.k+' होंगे।'}
+function ttl(e){return '🪐 ग्रह-गोचर: '+e.p+' '+dtx(e)+(e.k==='राशि-परिवर्तन'?' को '+RN[e.r]+' में':' को '+e.k)}
+function eff(e){var ok=OK[e.p]||[],o=[];for(var r=0;r<12;r++){var hs=((e.r-r+12)%12)+1;o.push({r:r,h:hs,ok:ok.indexOf(hs)>=0})}return o}
+function txt(e){var l=[ttl(e),'',head(e),e.p+' के कारक विषय: '+KR[e.p]+'। इन विषयों में असर माना जाता है।','','12 राशियों पर सामान्य संकेत (अपनी चंद्र-राशि से ग्रह कौन-से भाव में आएगा):'];
+ eff(e).forEach(function(x){l.push('• '+RN[x.r]+': '+OD[x.h]+' भाव — '+(x.ok?'अनुकूल':'सामान्य / सावधानी'))});
+ l.push('','यह केवल गोचर का परंपरागत नियम है; पूरा फल कुंडली, दशा व अन्य ग्रहों पर निर्भर करता है। 🙏 वरहिया जैन पंचांग');return l.join('\n')}
+function cur(){return EV[$('gsel').value|0]}
+function show(){var e=cur();if(e)$('gtx').value=txt(e);$('gim').style.display='none';$('gdl').innerHTML=''}
+fetch('gochar.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){var t=new Date().toISOString().slice(0,10);EV=d.ev.filter(function(e){return e.iso>=t}).slice(0,25);
+ $('gsel').innerHTML=EV.map(function(e,i){return '<option value="'+i+'">'+e.d+' · '+e.p+' · '+(e.k==='राशि-परिवर्तन'?'→ '+RN[e.r]:e.k)+'</option>'}).join('');show()}).catch(function(){$('gm').textContent='❌ डेटा नहीं मिला (gochar.json)।'});
+$('gsel').onchange=show;
+$('gcp').onclick=function(){var v=$('gtx').value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){$('gm').textContent='✅ कॉपी हो गया।'}).catch(function(){$('gtx').select();document.execCommand('copy');$('gm').textContent='✅ कॉपी हो गया।'})};
+$('gwa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent($('gtx').value),'_blank')};
+$('gpo').onclick=function(){var e=cur();if(!e)return;var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d'),F='"Noto Sans Devanagari","Mukta",sans-serif';
+ var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#6b1c28');gr.addColorStop(1,'#3d0f18');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.fillStyle='#ffd978';g.textAlign='center';g.font='700 56px '+F;g.fillText('🪐 ग्रह-गोचर समाचार',W/2,100);
+ g.fillStyle='#fff3d0';g.font='700 76px '+F;g.fillText(e.p+' '+(e.k==='राशि-परिवर्तन'?'→ '+RN[e.r]:e.k),W/2,215);
+ g.font='500 40px '+F;g.fillStyle='#ffd978';g.fillText(dtx(e)+' · '+tm(e),W/2,285);
+ g.fillStyle='#fff3d0';g.font='400 32px '+F;g.fillText(e.k==='राशि-परिवर्तन'?(RN[e.r]+' राशि, '+e.nk+' नक्षत्र'):(RN[e.r]+' राशि, '+e.nk+' नक्षत्र में'),W/2,340);
+ var X=eff(e),cw=240,ch=185,gx=(W-4*cw-3*20)/2;
+ X.forEach(function(x,i){var cx=gx+(i%4)*(cw+20),cy=400+Math.floor(i/4)*(ch+20);g.fillStyle=x.ok?'#2e7d32':'#8a5a1a';g.beginPath();g.roundRect?g.roundRect(cx,cy,cw,ch,22):g.rect(cx,cy,cw,ch);g.fill();
+  g.fillStyle='#fff';g.font='700 44px '+F;g.fillText(RN[x.r],cx+cw/2,cy+66);g.font='400 30px '+F;g.fillText(OD[x.h]+' भाव',cx+cw/2,cy+112);g.font='700 30px '+F;g.fillText(x.ok?'अनुकूल':'सावधानी',cx+cw/2,cy+156)});
+ g.fillStyle='#ffd978';g.font='400 28px '+F;g.fillText('चंद्र-राशि से गोचर का परंपरागत नियम · पूरा फल कुंडली पर निर्भर',W/2,1210);
+ g.font='700 40px '+F;g.fillText('🙏 वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन',W/2,1290);
+ var u=c.toDataURL('image/png');$('gim').src=u;$('gim').style.display='block';
+ $('gdl').innerHTML='<a class="d" download="gochar.png" href="'+u+'">⬇️ डाउनलोड</a><button class="g" id="gsh">📤 साझा करें</button>';
+ $('gsh').onclick=function(){c.toBlob(function(b){var f=new File([b],'gochar.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:ttl(e)}).catch(function(){});else $('gm').textContent='इस फ़ोन में सीधा शेयर नहीं; डाउनलोड करके भेजें।'})}};
+$('gps').onclick=function(){var e=cur();if(!e)return;if(!tok()){$('gm').textContent='पहले सेटिंग में GitHub टोकन रखें।';return}
+ var body=head(e);if(!confirm('सभी सूचना-चालू उपयोगकर्ताओं को यह सूचना अभी भेजें?\n\n'+ttl(e)+'\n'+body))return;
+ gh('/actions/workflows/special-push.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main',inputs:{title:ttl(e),body:body,url:'./'}})}).then(function(r){$('gm').textContent=r.status===204?'✅ सूचना भेजना शुरू — 1–2 मिनट में पहुँचेगी।':'❌ नहीं हुआ — कोड '+r.status}).catch(function(){$('gm').textContent='❌ नेटवर्क समस्या।'})};
+})();
 boot();
 
 var CO={items:[]};
