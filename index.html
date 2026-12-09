@@ -618,7 +618,7 @@ function julianDay(y,m,d,hUT){
   const A=Math.floor(y/100),B=2-A+Math.floor(A/4);
   return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5+hUT/24;
 }
-function ayanamsa(jd){ return 23.85306+0.0139697*((jd-2451545)/365.25); }
+function ayanamsa(jd){ return 23.85706+0.0139697*((jd-2451545)/365.25); }
 const MOON_T=[
 [0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],
 [2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],
@@ -662,7 +662,7 @@ function helio(el,T){
 function marsSidereal(jd){
   const T=(jd-2451545)/36525,m=helio(EL.mars,T),e=helio(EL.earth,T);
   const lonJ2000=nrm(Math.atan2(m[1]-e[1],m[0]-e[0])/D2R);
-  return nrm(lonJ2000-23.85306); // J2000 सायन - J2000 अयनांश = निरयन
+  return nrm(lonJ2000-23.85706); // J2000 सायन - J2000 अयनांश = निरयन
 }
 function ascTropical(jd,lat,lon){
   const T=(jd-2451545)/36525;
@@ -696,13 +696,13 @@ function jsCorr(name,jd){
 }
 function geoLon(name,jd){
   const T=(jd-2451545)/36525,p=helio(EL[name],T),e=helio(EL.earth,T);
-  let l=nrm(Math.atan2(p[1]-e[1],p[0]-e[0])/D2R-23.85306);
+  let l=nrm(Math.atan2(p[1]-e[1],p[0]-e[0])/D2R-23.85706);
   if(name==='jupiter'||name==='saturn') l=nrm(l+jsCorr(name,jd)); /* गुरु-शनि: ephem से फिट सुधार (1900-2050) */
   return l;
 }
 function sunLon(jd){
   const T=(jd-2451545)/36525,e=helio(EL.earth,T);
-  return nrm(Math.atan2(-e[1],-e[0])/D2R-23.85306-0.0057); /* v172: प्रकाश-विपथन −20.5″ */
+  return nrm(Math.atan2(-e[1],-e[0])/D2R-23.85706-0.0057); /* v172: प्रकाश-विपथन −20.5″ */
 }
 function rahuLon(jd){
   const T=(jd-2451545)/36525;
@@ -2074,8 +2074,8 @@ function initPanchangTab2(){
 /* ===== v13: अष्टोत्तरी, जैमिनि (चर दशा, कारक, आरुढ़), लाल किताब, मुद्दा दशा, सहम, KP, अवस्था, साढ़े साती समयरेखा, षड्बल पूर्णता ===== */
 const kJD=K=>toJD(K.I.y,K.I.mo,K.I.dd,K.I.hh,K.I.mm,K.I.off);
 /* ---- षड्बल: सही चेष्टा बल, अब्द/मास बल, इष्ट-कष्ट ---- */
-function meanSunLon(jd){const T=(jd-2451545)/36525,e=EL.earth;return nrm(e[3]+e[9]*T+180-23.85306);}
-function meanHelio(i,jd){const T=(jd-2451545)/36525,nm=['','','mars','mercury','jupiter','venus','saturn'][i],e=EL[nm];return nrm(e[3]+e[9]*T-23.85306);}
+function meanSunLon(jd){const T=(jd-2451545)/36525,e=EL.earth;return nrm(e[3]+e[9]*T+180-23.85706);}
+function meanHelio(i,jd){const T=(jd-2451545)/36525,nm=['','','mars','mercury','jupiter','venus','saturn'][i],e=EL[nm];return nrm(e[3]+e[9]*T-23.85706);}
 function cheshtaB(i,trueLon,jd){
   let seeg,mad; if(i===3||i===5){seeg=meanHelio(i,jd);mad=meanSunLon(jd);} else {seeg=meanSunLon(jd);mad=meanHelio(i,jd);}
   // चेष्टा-देशांतर = (सत्य + मध्य)/2, वृत्त पर औसत
