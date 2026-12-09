@@ -26,6 +26,9 @@ img{width:100%;border-radius:8px}
 <div><a class="d" href="./?v=live" target="_blank">🔆 लाइव पंचांग खोलें</a><a class="d" href="aaj.html" target="_blank">आज का पोस्टर पेज</a><a class="d" href="aahar.html" target="_blank">🍽 आहार समय पोस्टर</a><button id="gen">🔄 पोस्टर अभी नया बनाएँ</button></div>
 <div class="m" id="pm"></div></div>
 
+<div class="c"><h3>🖼️ कल का जैन पोस्टर</h3><img id="pt" alt=""><div class="m" id="ptm"></div>
+<div><button class="g" id="twa">WhatsApp पर भेजें</button><a class="d" id="tdl" download="jain_panchang_kal.png">डाउनलोड</a></div></div>
+
 <div class="c"><h3>🔔 सूचना (नोटिफ़िकेशन) चालू उपयोगकर्ता</h3><div style="font-size:34px;font-weight:800;color:#7a1228" id="sbn">—</div><div class="m" id="sbt">गिनती रोज़ रात 9 बजे अपडेट होती है।</div><div style="margin-top:10px;border-top:1px solid #e3d3ad;padding-top:8px"><div class="m">अभी सबको सूचना भेजें (दबाने पर पूछेगा):</div>
 <button class="g" data-wf="daily-push.yml" data-n="जैन तिथि + राशिफल">📿 जैन तिथि + राशिफल</button><button class="g" data-wf="daily-personality-push.yml" data-n="आज की आदत (व्यक्तित्व-विकास)">🌟 आज की आदत</button><button class="g" data-wf="jain-poster.yml" data-n="नया पोस्टर बनाकर पोस्टर-सूचना">🖼️ पोस्टर + सूचना</button>
 <div class="m" id="wfm"></div></div></div>
@@ -79,11 +82,15 @@ $('np').onclick=function(){LS.removeItem('vjadm_h');sessionStorage.removeItem('v
 
 var n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),z=function(x){return('0'+x).slice(-2)};
 var base='daily/common/',u=base+'jain_panchang_'+n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate())+'.png';
+var tn=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000+86400000),tu='daily/common/jain_panchang_'+tn.getFullYear()+'-'+z(tn.getMonth()+1)+'-'+z(tn.getDate())+'.png';
+function initT(){var p=$('pt');p.onerror=function(){p.style.display='none';$('ptm').textContent='कल का पोस्टर अभी बना नहीं है। ऊपर "पोस्टर अभी नया बनाएँ" दबाने पर आज का बनेगा; कल का सुबह अपने समय पर बन जाएगा।'};p.src=tu+'?t='+Date.now();$('tdl').href=tu;
+ $('twa').onclick=function(){fetch(tu,{cache:'no-store'}).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'jain_panchang_kal.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('ptm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})}}
 function init(){var p=$('p');p.onerror=function(){p.onerror=null;u=base+'jain_panchang.png';p.src=u+'?t='+Date.now();$('dl').href=u};p.src=u+'?t='+Date.now();$('dl').href=u;
  $('wa').onclick=function(){fetch(u,{cache:'no-store'}).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'jain_panchang.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('pm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
- loadBL()}
+ initT();loadBL()}
 var ev=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;$('ins').style.display='inline-block'});
 $('ins').onclick=function(){if(ev){ev.prompt();ev=null}};
 
