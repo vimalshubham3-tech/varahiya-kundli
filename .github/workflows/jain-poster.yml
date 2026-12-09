@@ -37,3 +37,14 @@ jobs:
               curl -s -F chat_id="$id" -F photo=@daily/common/jain_panchang.png -F caption="$(cat jainposter/caption.txt)" "https://api.telegram.org/bot$TG_BOT_TOKEN/sendPhoto" | head -c 200; echo
             done
           fi
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: app notification (poster photo)
+        run: |
+          sleep 150
+          cd push && npm install --no-audit --no-fund && node send-poster.js
+        env:
+          CLOUD_URL: ${{ secrets.CLOUD_URL }}
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}

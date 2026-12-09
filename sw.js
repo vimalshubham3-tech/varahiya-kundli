@@ -19,7 +19,7 @@ self.addEventListener('fetch',function(e){
 });
 self.addEventListener('push',function(e){
   var d={};try{d=e.data?e.data.json():{};}catch(x){}
-  e.waitUntil(self.registration.showNotification(d.title||'🔆 आज का राशिफल',{body:d.body||'आज की चंद्र-राशि व 12 राशियों का फल देखें',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||'vj-daily',data:{url:d.url||'./?rf=1'}}));
+  e.waitUntil(self.registration.showNotification(d.title||'🔆 आज का राशिफल',{body:d.body||'आज की चंद्र-राशि व 12 राशियों का फल देखें',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||'vj-daily',image:d.image||undefined,data:{url:d.url||'./?rf=1'}}));
 });
 self.addEventListener('notificationclick',function(e){
   e.notification.close();var u=(e.notification.data&&e.notification.data.url)||'./';
