@@ -28,6 +28,7 @@ with sync_playwright() as p:
     pg=ctx.new_page();pg.goto(pathlib.Path(ROOT+'/index.html').as_uri(),wait_until='load');pg.wait_for_timeout(3500)
     d=data(pg)
     d['rs']=pg.evaluate("([y,m,dd])=>{const c=CITIES[CITIES.findIndex(c=>c[1]==='Gwalior')];const pd=panchangDay(y,m,dd,c[2],c[3],5.5);return [pd.sun.rise,pd.sun.set]}",[Y,M,D])
+    d['mrs']=pg.evaluate("([y,m,dd])=>{const c=CITIES[CITIES.findIndex(c=>c[1]==='Gwalior')];const r=window.__moonRS(y,m,dd,c[2],c[3]);return [r.rise,r.set]}",[Y,M,D])
     d['lm']=pg.evaluate("([y,m,dd])=>{const jd=toJD(y,m,dd,12,0,5.5);const l=lunarMonthOf(jd),p=panchangAt(jd);return [l.m,p.t<=15?1:0]}",[Y,M,D])
     d['ex2']=pg.evaluate("""([y,m,dd])=>{const c=CITIES[CITIES.findIndex(c=>c[1]==='Gwalior')],pd=panchangDay(y,m,dd,c[2],c[3],5.5),wd=pd.wd,r=pd.sun.rise;
       const seg=f=>SEGS(pd,f).filter(x=>x.v).map(x=>[x.a<=r+0.01?-1:x.a,Math.min(x.b,r+24)]);
@@ -120,6 +121,11 @@ def _moon(Y,M,D,lon=78.1828,lat=26.2183):
         out.append((t.hour,t.minute,t.day!=D))
     return out
 (_mr,_ms)=_moon(Y,M,D)
+def _app(h,fb):  # ड्रिक से मिलता ऐप का ही चंद्रोदय/अस्त (मिनट तक पूर्णांक)
+    if h is None: return fb
+    m=int(round(h*60));return (m//60%24,m%60,m>=1440)
+if d.get('mrs'):
+    _mr=_app(d['mrs'][0],_mr);_ms=_app(d['mrs'][1],_ms)
 def _ft(x):
     h,m,nx=x;ap='रात' if h<5 or h>=20 else ('सुबह' if h<12 else ('दोपहर' if h<16 else 'शाम'))
     return '%02d:%02d'%(h,m),ap+(' (अगली)' if nx else '')
