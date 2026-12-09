@@ -437,6 +437,10 @@ def recolor(h,tgt):
             r,g,b=colorsys.hsv_to_rgb(nh,ss,vv);return '#%02x%02x%02x'%(round(r*255),round(g*255),round(b*255))
         return m.group(0)
     return re.sub(r'#([0-9a-fA-F]{6})\b',f,h)
+def _kal(m):
+    h,mi=int(m[1]),int(m[2])
+    return m[0] if (h==24 and mi==0) else 'कल %02d:%02d'%(h-24,mi)
+HTML=re.sub(r'(?<![\d:.])(2[4-9]|3\d|4[0-7]):([0-5]\d)(?![\d:])',_kal,HTML)  # 24 घंटे से ऊपर (जैसे 32:46) → 'कल 08:46'
 with sync_playwright() as p:
     b=p.chromium.launch()
     for th,tgt in THEMES_J.items():
