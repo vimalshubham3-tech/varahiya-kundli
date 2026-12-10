@@ -1,7 +1,7 @@
 // आज का जैन पंचांग पोस्टर — सूचना में फ़ोटो सहित सभी सूचना-चालू उपयोगकर्ताओं को; टैप करने पर aaj.html खुलता है
 const webpush = require('web-push');
 const URL_ = process.env.CLOUD_URL, TOKEN = process.env.PUSH_TOKEN;
-const BASE = 'https://vimalshubham3-tech.github.io/varahiya-kundli/';
+const BASE = 'https://varahiyahelpdesk.in/';
 const ist = new Date(Date.now() + 5.5 * 3600 * 1000), ymd = ist.toISOString().slice(0, 10);
 webpush.setVapidDetails('mailto:vimalshubham3@gmail.com', process.env.VAPID_PUBLIC, process.env.VAPID_PRIVATE);
 (async () => {
