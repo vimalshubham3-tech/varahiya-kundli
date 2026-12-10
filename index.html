@@ -1393,7 +1393,13 @@ function XR(d){
   try{const rz=(i,h)=>rashiOf(at(h).P[i].lon),ch=i=>{if(i===1)return '';const r0=rz(i,r);if(rz(i,R2)===r0)return '';let lo=r,hi=R2;for(let k=0;k<22;k++){const q=(lo+hi)/2;if(rz(i,q)===r0)lo=q;else hi=q;}return ' <small>— '+tt(hi)+' को '+RASHI_H[rz(i,Math.min(hi+0.05,R2+0.5))]+' में प्रवेश</small>';};
    nv+=kv('नवग्रह राशि (सूर्योदय के समय)',d.pc.P.map((p,i)=>'<b>'+PL_H[i]+'</b> : '+RASHI_H[rashiOf(p.lon)]+(p.retro&&i<7?' (वक्री)':'')+(()=>{try{return ch(i);}catch(e){return '';}})()).join('<br>'));}catch(e){}
   try{const mc=window.vjMcDay&&window.vjMcDay(y,mo,dd,['',0,d.ymd[3],d.ymd[4]]);
-   if(mc)nv+=kv('आज के मुहूर्त (सूर्योदय के पंचांग से)',(mc.g.length?'<span style="color:#2e7d32"><b>अनुकूल:</b></span> '+mc.g.join(', '):'')+(mc.g.length&&mc.m.length?'<br>':'')+(mc.m.length?'<b>मिश्रित (सावधानी):</b> '+mc.m.join(', '):'')+(!mc.g.length&&!mc.m.length?'आज इन कार्यों (विवाह, गृह-प्रवेश, वाहन, व्यापार, यात्रा, विद्यारंभ, नामकरण, भूमि-पूजन) के लिए शुभ मुहूर्त नहीं है':'<br><small>शेष कार्यों के लिए आज अनुकूल नहीं</small>'));}catch(e){}
+   if(mc){const wy=k=>k+' <small style="color:#8a5a00">('+(mc.w[k]||[]).join(', ')+')</small>';let h='';
+    if(mc.g.length)h+='<span style="color:#2e7d32"><b>🟢 अनुकूल:</b></span> '+mc.g.join(', ');
+    if(mc.m.length)h+=(h?'<br>':'')+'<b>🟡 मिश्रित (सावधानी) — 1-2 बिंदु प्रतिकूल:</b><br>'+mc.m.map(wy).join('<br>');
+    if(mc.n.length)h+=(h?'<br>':'')+'<b>🔴 अनुकूल नहीं — 3 या अधिक बिंदु प्रतिकूल:</b><br>'+mc.n.map(wy).join('<br>');
+    if(!mc.g.length)h+='<br><small>आज किसी भी कार्य के लिए पूर्ण शुभ मुहूर्त नहीं है।</small>';
+    h+='<br><small>जाँच के 8 बिंदु: नक्षत्र, तिथि (रिक्ता/अमावस्या वर्जित), वार, भद्रा (विष्टि करण), पंचक, खरमास, गुरु-अस्त, शुक्र-अस्त — सब सूर्योदय के पंचांग पर। 🟢 = सब ठीक, 🟡 = 1-2 प्रतिकूल, 🔴 = 3+ प्रतिकूल। मुहूर्त-विद्वान से परामर्श लें।</small>';
+    nv+=kv('आज के मुहूर्त (सूर्योदय के पंचांग से)',h);}}catch(e){}
   try{const di=window.vjDayInfo&&window.vjDayInfo(y,mo,dd,d.ymd[3],d.ymd[4]);
    if(di){const L=(di.kal||[]).concat(di.parv||[]).concat(window.vjHinduVrat?window.vjHinduVrat(y,mo,dd,d.ymd[3],d.ymd[4]):[]);nv+=kv('आज के विशेष',L.length?L.join('<br>'):'आज कोई विशेष पर्व नहीं है');}}catch(e){}
   const jd0=Date.UTC(y,mo-1,dd)/86400000+2440587.5;
@@ -4788,22 +4794,22 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
   var DSHA={1:'पूर्व',6:'पूर्व',2:'उत्तर',3:'उत्तर',4:'दक्षिण',5:'पश्चिम',0:'पश्चिम'};
   function ang(a,b){var d=Math.abs(a-b)%360;return d>180?360-d:d;}
   function mcCheck(kar,y,mo,dd,c){
-    var R=MC[kar],d=panchangDay(y,mo,dd,c[2],c[3],5.5),pc=d.pc,L=[],ok=0,bad=0;
-    function add(g,t){L.push('<li>'+(g?'✅ ':'❌ ')+t+'</li>');if(g)ok++;else bad++;}
+    var R=MC[kar],d=panchangDay(y,mo,dd,c[2],c[3],5.5),pc=d.pc,L=[],ok=0,bad=0;window.__mcBad=[];
+    function add(g,t,sh){L.push('<li>'+(g?'✅ ':'❌ ')+t+'</li>');if(g)ok++;else{bad++;window.__mcBad.push(sh||'');}}
     var tt=((pc.t-1)%15)+1;
-    add(R.nak.indexOf(pc.nak)>=0,'नक्षत्र: <b>'+NAK_H[pc.nak]+'</b> (सूर्योदय पर) — शुभ नक्षत्र: '+NK(R.nak));
-    add(TG.indexOf(tt)>=0&&pc.t!==30,'तिथि: <b>'+pc.paksha+' '+pc.tn+'</b> — शुभ तिथियाँ: 2,3,5,7,10,11,13 (रिक्ता 4,9,14 व अमावस्या वर्जित)');
-    add(R.vara.indexOf(d.wd)>=0,'वार: <b>'+d.vara+'</b>'+(kar==='यात्रा'?' — दिशाशूल: '+DSHA[d.wd]+' दिशा में न जाएँ':' — शुभ वार: सोम, बुध, गुरु, शुक्र'));
-    add(pc.kn.indexOf('विष्टि')<0,'करण: <b>'+pc.kn+'</b>'+(pc.kn.indexOf('विष्टि')>=0?' — शुभ कार्य वर्जित':''));
-    add(!(pc.nak>=22&&pc.nak<=26),'पंचक (धनिष्ठा उत्तरार्ध–रेवती): '+(pc.nak>=22?'हाँ — '+NAK_H[pc.nak]:'नहीं'));
-    add(pc.sunR!==8&&pc.sunR!==11,'खरमास (सूर्य धनु/मीन में): '+(pc.sunR===8||pc.sunR===11?'हाँ — '+RASHI_H[pc.sunR]+' में सूर्य':'नहीं'));
+    add(R.nak.indexOf(pc.nak)>=0,'नक्षत्र: <b>'+NAK_H[pc.nak]+'</b> (सूर्योदय पर) — शुभ नक्षत्र: '+NK(R.nak),'नक्षत्र '+NAK_H[pc.nak]);
+    add(TG.indexOf(tt)>=0&&pc.t!==30,'तिथि: <b>'+pc.paksha+' '+pc.tn+'</b> — शुभ तिथियाँ: 2,3,5,7,10,11,13 (रिक्ता 4,9,14 व अमावस्या वर्जित)','तिथि '+pc.tn);
+    add(R.vara.indexOf(d.wd)>=0,'वार: <b>'+d.vara+'</b>'+(kar==='यात्रा'?' — दिशाशूल: '+DSHA[d.wd]+' दिशा में न जाएँ':' — शुभ वार: सोम, बुध, गुरु, शुक्र'),'वार '+d.vara);
+    add(pc.kn.indexOf('विष्टि')<0,'करण: <b>'+pc.kn+'</b>'+(pc.kn.indexOf('विष्टि')>=0?' — शुभ कार्य वर्जित':''),'भद्रा');
+    add(!(pc.nak>=22&&pc.nak<=26),'पंचक (धनिष्ठा उत्तरार्ध–रेवती): '+(pc.nak>=22?'हाँ — '+NAK_H[pc.nak]:'नहीं'),'पंचक');
+    add(pc.sunR!==8&&pc.sunR!==11,'खरमास (सूर्य धनु/मीन में): '+(pc.sunR===8||pc.sunR===11?'हाँ — '+RASHI_H[pc.sunR]+' में सूर्य':'नहीं'),'खरमास');
     try{var sl=pc.P[0].lon,gu=ang(pc.P[4].lon,sl),su=ang(pc.P[5].lon,sl);
-      add(gu>11,'गुरु अस्त: '+(gu>11?'नहीं':'हाँ (सूर्य से ~'+Math.round(gu)+'° — शुभ कार्य वर्जित)'));
-      add(su>10,'शुक्र अस्त: '+(su>10?'नहीं':'हाँ (सूर्य से ~'+Math.round(su)+'° — शुभ कार्य वर्जित)'));}catch(e){}
+      add(gu>11,'गुरु अस्त: '+(gu>11?'नहीं':'हाँ (सूर्य से ~'+Math.round(gu)+'° — शुभ कार्य वर्जित)'),'गुरु अस्त');
+      add(su>10,'शुक्र अस्त: '+(su>10?'नहीं':'हाँ (सूर्य से ~'+Math.round(su)+'° — शुभ कार्य वर्जित)'),'शुक्र अस्त');}catch(e){}
     var v=bad===0?'🟢 शुभ — सभी जाँच में अनुकूल':bad<=2?'🟡 मिश्रित — '+bad+' बिंदु प्रतिकूल; मुहूर्त-विद्वान से परामर्श लें':'🔴 अशुभ — '+bad+' बिंदु प्रतिकूल; अन्य दिन देखें';
     return '<div class="res-card"><h3>'+E(kar)+' — '+d.vara+', '+dd+'/'+mo+'/'+y+' ('+E(c[0])+')</h3><p><b>'+v+'</b></p><ul style="padding-left:18px;line-height:1.7">'+L.join('')+'</ul><p class="kmeta">राहुकाल '+hmS(d.rahu[0])+'–'+hmS(d.rahu[1])+' से बचें; अभिजित '+hmS(d.abhijit[0])+'–'+hmS(d.abhijit[1])+'। जाँच सूर्योदय के पंचांग पर है — दिन में नक्षत्र/तिथि बदल सकती है। अंतिम निर्णय हेतु पूरे दिन की लग्न-शुद्धि व कुंडली से मिलान ज़रूरी है।</p></div>';
   }
-  window.vjMcDay=function(y,mo,dd,c){var g=[],m=[];Object.keys(MC).forEach(function(k){var h=mcCheck(k,y,mo,dd,c);if(h.indexOf('🟢')>=0)g.push(k);else if(h.indexOf('🟡')>=0)m.push(k);});return {g:g,m:m};};
+  window.vjMcDay=function(y,mo,dd,c){var g=[],m=[],n=[],w={};Object.keys(MC).forEach(function(k){var h=mcCheck(k,y,mo,dd,c);w[k]=(window.__mcBad||[]).slice();if(h.indexOf('🟢')>=0)g.push(k);else if(h.indexOf('🟡')>=0)m.push(k);else n.push(k);});return {g:g,m:m,n:n,w:w};};
   function mcTable(){
     var h='<div class="tw"><table><thead><tr><th>कार्य</th><th>शुभ नक्षत्र</th><th>लग्न</th><th>टालें</th></tr></thead><tbody>';
     Object.keys(MC).forEach(function(k){var r=MC[k];h+='<tr><td><b>'+E(k)+'</b><br><small>'+E(r.mas)+'</small></td><td>'+E(NK(r.nak))+'</td><td>'+E(r.lag)+'</td><td>'+E(r.av)+'</td></tr>';});
