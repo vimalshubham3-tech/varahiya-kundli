@@ -1393,13 +1393,23 @@ function XR(d){
   try{const rz=(i,h)=>rashiOf(at(h).P[i].lon),ch=i=>{if(i===1)return '';const r0=rz(i,r);if(rz(i,R2)===r0)return '';let lo=r,hi=R2;for(let k=0;k<22;k++){const q=(lo+hi)/2;if(rz(i,q)===r0)lo=q;else hi=q;}return ' <small>— '+tt(hi)+' को '+RASHI_H[rz(i,Math.min(hi+0.05,R2+0.5))]+' में प्रवेश</small>';};
    nv+=kv('नवग्रह राशि (सूर्योदय के समय)',d.pc.P.map((p,i)=>'<b>'+PL_H[i]+'</b> : '+RASHI_H[rashiOf(p.lon)]+(p.retro&&i<7?' (वक्री)':'')+(()=>{try{return ch(i);}catch(e){return '';}})()).join('<br>'));}catch(e){}
   try{const mw=window.vjMcWin&&window.vjMcWin(y,mo,dd,['',0,d.ymd[3],d.ymd[4]]);
-   if(mw){let h='';const ks=Object.keys(mw.res);
-    ks.forEach(k=>{const x=mw.res[k];let t;
-     if(x.win.length)t='<span style="color:#2e7d32">🟢 शुभ समय: <b>'+x.win.map(w=>tt(w[0])+' – '+tt(w[1])+(w.length>2?' ('+RASHI_H[w[2]]+' लग्न)':'')).join(', ')+'</b></span>'+(x.first.length?' <small style="color:#8a5a00">(सूर्योदय पर '+x.first.join(', ')+' प्रतिकूल था)</small>':'');
-     else t=(x.cutL?'<span style="color:#b23">🔴 तिथि-नक्षत्र ठीक होने पर भी शुभ लग्न इस समय में नहीं मिला</span>':x.cut?'<span style="color:#b23">🔴 शुभ नक्षत्र-तिथि वाला समय राहुकाल/गुलिक/यमगण्ड/दुर्मुहूर्त में पड़ रहा है</span>':'<span style="color:'+(x.best.length<=2?'#8a5a00':'#b23')+'">'+(x.best.length<=2?'🟡':'🔴')+' दिन में सबसे अच्छी स्थिति में भी: '+x.best.join(', ')+'</span>');
-     h+='<div style="margin:4px 0"><b>'+k+'</b> — '+t+'</div>';});
-    const ch=mw.segs.length>1?'<br><small>दिन में बदलाव: '+mw.segs.slice(1).map(sg=>tt(sg.a)).join(', ')+' पर तिथि/नक्षत्र/करण बदलता है; हर अवधि की अलग जाँच की गई है (सूर्योदय से सूर्यास्त तक)।</small>':'';
-    h+=ch+'<br><small>9 जाँच: नक्षत्र, तिथि (रिक्ता/अमावस्या वर्जित), वार, भद्रा, अशुभ योग (शूल, गण्ड आदि), पंचक, खरमास, गुरु-अस्त, शुक्र-अस्त। 🟢 = सब ठीक। शुभ समय में से राहुकाल, गुलिक, यमगण्ड व दुर्मुहूर्त घटा दिए गए हैं। विवाह, गृह-प्रवेश, व्यापार आरंभ व भूमि पूजन में शुभ लग्न भी लगाया गया है (विवाह में सप्तम-भाव/चंद्र की गहरी शुद्धि “विवाह मुहूर्त” में देखें); अन्य कार्यों में लग्न-शुद्धि नहीं लगाई; मुहूर्त-विद्वान से परामर्श लें।</small>';
+   if(mw){let h='<b>दिन की स्थिति (सूर्योदय से सूर्यास्त):</b>';
+    mw.segs.forEach(sg=>{h+='<div style="margin:3px 0">'+tt(sg.a)+' – '+tt(sg.b)+' : '+sg.q.paksha+' '+sg.q.tn+' · '+NAK_H[sg.q.nak]+' · '+sg.q.yg+' योग</div>';});
+    const ks=Object.keys(mw.res),ok=[],no={};
+    ks.forEach(k=>{const x=mw.res[k];
+     if(x.win.length){ok.push('<div style="margin:4px 0">✅ <b>'+k+'</b> — '+x.win.map(w=>tt(w[0])+' – '+tt(w[1])+(w.length>2?' ('+RASHI_H[w[2]]+' लग्न)':'')).join(', ')+'</div>');return;}
+     let why;
+     if(x.cutL)why='शुभ लग्न इस समय में नहीं मिला';
+     else if(x.cut)why='शुभ समय राहुकाल/गुलिक/यमगण्ड/दुर्मुहूर्त में पड़ता है';
+     else{const cat={};mw.segs.forEach(sg=>{mw.mcb(k,sg.q,mw.d.wd).forEach(r=>{const c=r.split(' ')[0],v=r.slice(c.length+1);(cat[c]=cat[c]||{n:0,v:[]}).n++;if(v&&cat[c].v.indexOf(v)<0)cat[c].v.push(v);});});
+      const ps=[];Object.keys(cat).forEach(c=>{if(cat[c].n===mw.segs.length)ps.push((c==='योग'?'अशुभ योग':c==='नक्षत्र'?'नक्षत्र':c==='तिथि'?'तिथि':c)+(cat[c].v.length?' ('+cat[c].v.join(' / ')+')':''));});
+      if(ps.length)why=ps.join(' + ')+' — पूरे दिन';else{const al=[];Object.keys(cat).forEach(c=>al.push((c==='योग'?'अशुभ योग':c)+(cat[c].v.length?' ('+cat[c].v.join(' / ')+')':'')));why='दिन के अलग-अलग हिस्सों में अलग कारण: '+al.join(', ');}}
+     (no[why]=no[why]||[]).push(k);});
+    if(ok.length)h+='<div style="margin-top:8px"><b>शुभ समय वाले कार्य:</b></div>'+ok.join('');
+    const wk=Object.keys(no);
+    if(wk.length){h+='<div style="margin-top:8px"><b>आज नहीं करें:</b></div>';wk.forEach(w=>{h+='<div style="margin:4px 0">❌ '+no[w].join(', ')+'<br><small>कारण: '+w+'</small></div>';});}
+    if(!ok.length)h+='<div style="margin-top:6px"><b>आज किसी भी कार्य के लिए शुभ मुहूर्त नहीं है।</b></div>';
+    h+='<br><small>जाँच: नक्षत्र, तिथि, वार, भद्रा, अशुभ योग, पंचक, खरमास, गुरु/शुक्र-अस्त; शुभ समय से राहुकाल, गुलिक, यमगण्ड, दुर्मुहूर्त घटाए गए हैं। विवाह, गृह-प्रवेश, व्यापार, भूमि पूजन में शुभ लग्न भी लगा है। मुहूर्त-विद्वान से परामर्श लें।</small>';
     nv+=kv('आज के मुहूर्त (तिथि-नक्षत्र परिवर्तन सहित)',h);}}catch(e){}
   try{const di=window.vjDayInfo&&window.vjDayInfo(y,mo,dd,d.ymd[3],d.ymd[4]);
    if(di){const L=(di.kal||[]).concat(di.parv||[]).concat(window.vjHinduVrat?window.vjHinduVrat(y,mo,dd,d.ymd[3],d.ymd[4]):[]);nv+=kv('आज के विशेष',L.length?L.join('<br>'):'आज कोई विशेष पर्व नहीं है');}}catch(e){}
@@ -4839,7 +4849,7 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
       var lgs=LGL[k],cutL=false;
       if(lgs&&w2.length){var w3=[];w2.forEach(function(z){lg.forEach(function(g){if(lgs.indexOf(g.r)<0)return;var a=Math.max(z[0],g.a),b=Math.min(z[1],g.b);if(b-a>0.03)w3.push([a,b,g.r]);});});cutL=w3.length===0;w2=w3;}
       var f=mcBadList(k,segs[0].q,wd);out[k]={win:w2,first:f,best:rs,cut:w.length>0&&w2.length===0&&!cutL,cutL:cutL,hasL:!!lgs};});
-    return {d:d,segs:segs,res:out};};
+    return {d:d,segs:segs,res:out,mcb:mcBadList};};
   window.vjMcDay=function(y,mo,dd,c){var g=[],m=[],n=[],w={};Object.keys(MC).forEach(function(k){var h=mcCheck(k,y,mo,dd,c);w[k]=(window.__mcBad||[]).slice();if(h.indexOf('🟢')>=0)g.push(k);else if(h.indexOf('🟡')>=0)m.push(k);else n.push(k);});return {g:g,m:m,n:n,w:w};};
   function mcTable(){
     var h='<div class="tw"><table><thead><tr><th>कार्य</th><th>शुभ नक्षत्र</th><th>लग्न</th><th>टालें</th></tr></thead><tbody>';
