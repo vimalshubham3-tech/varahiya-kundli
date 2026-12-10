@@ -1362,12 +1362,15 @@ function XR(d){
    if(ss.length)nv+='<tr><td>सर्वार्थ सिद्धि योग (शुभ)</td><td>'+fm(ss)+'</td></tr>';if(as.length)nv+='<tr><td>अमृत सिद्धि योग (शुभ)</td><td>'+fm(as)+'</td></tr>';}catch(e){}
   try{const JW={1:18,5:1,8:2,9:3,10:8},jw=SEGS(d,q=>{const tp=((q.t-1)%15)+1;return JW[tp]===q.nak?1:0}).filter(x=>x.v);
    if(jw.length)nv+='<tr><td>ज्वालामुखी योग (अशुभ)</td><td>'+jw.map(x=>tt(Math.max(x.a,r))+' – '+tt(Math.min(x.b,R2))).join('<br>')+'</td></tr>';}catch(e){}
-  try{const gy=(mo<4?y-1:y),GR=['सूर्य','चंद्र','मंगल','बुध','बृहस्पति','शुक्र','शनि'];let pr=null,ms=null;
-   for(let k=0;k<60&&!pr;k++){const dt=new Date(Date.UTC(gy,2,5+k)),Y=dt.getUTCFullYear(),M=dt.getUTCMonth()+1,D=dt.getUTCDate(),s0=sunTimes(Y,M,D,d.ymd[3],d.ymd[4],5.5),jr=toJD(Y,M,D,Math.floor(s0.rise),(s0.rise%1)*60,5.5);
-    if(panchangAt(jr).t===1||panchangAt(jr+0.25).t===1){const lm=lunarMonthOf(jr+0.25);if(lm.m===0&&!lm.adhik)pr=dt.getUTCDay();}}
-   for(let k=0;k<70&&ms===null;k++){const dt=new Date(Date.UTC(gy,2,25+k)),a=toJD(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate(),0,0,5.5),b=a+1;
-    if(Math.floor(sunLon(a)/30)===11&&Math.floor(sunLon(b)/30)===0)ms=dt.getUTCDay();}
-   if(pr!==null&&ms!==null)nv+='<tr><td>संवत् का राजा / मंत्री</td><td>'+GR[pr]+' / '+GR[ms]+'</td></tr>';}catch(e){console.error('RM',e);}
+  try{const gy=(mo<4?y-1:y),GR=['सूर्य','चंद्र','मंगल','बुध','बृहस्पति','शुक्र','शनि'];window.__mm=window.__mm||{};
+   if(!window.__mm[gy]){let pr=null;
+    for(let k=0;k<60&&pr===null;k++){const dt=new Date(Date.UTC(gy,2,5+k)),Y=dt.getUTCFullYear(),M=dt.getUTCMonth()+1,D=dt.getUTCDate(),s0=sunTimes(Y,M,D,d.ymd[3],d.ymd[4],5.5),jr=toJD(Y,M,D,Math.floor(s0.rise),(s0.rise%1)*60,5.5);
+     if(panchangAt(jr).t===1||panchangAt(jr+0.25).t===1){const lm=lunarMonthOf(jr+0.25);if(lm.m===0&&!lm.adhik)pr=dt.getUTCDay();}}
+    const ing=(tg,from)=>{let a=from;for(let k=0;k<400;k++){const b=a+1;if(((sunLon(b)-tg)%360+360)%360<180&&((sunLon(a)-tg)%360+360)%360>=180){let lo=a,hi=b;for(let i=0;i<30;i++){const m=(lo+hi)/2;if(((sunLon(m)-tg)%360+360)%360>=180)lo=m;else hi=m;}return hi;}a=b;}return null;};
+    const wdj=j=>j===null?null:new Date((j-2440587.5)*86400000+19800000).getUTCDay();
+    const j0=toJD(gy,3,25,0,0,5.5),mesh=ing(0,j0),karka=ing(90,mesh),simha=ing(120,karka),kanya=ing(150,simha),tula=ing(180,kanya),dhanu=ing(240,tula),makara=ing(270,dhanu),meena=ing(330,makara),ardra=ing(66.6667,mesh-40);
+    window.__mm[gy]=[['राजा',pr],['मंत्री',wdj(mesh)],['सेनाधिपति',wdj(simha)],['सस्याधिपति',wdj(karka)],['धान्याधिपति',wdj(dhanu)],['धनाधिपति',wdj(kanya)],['मेघाधिपति',wdj(ardra)],['रसाधिपति',wdj(tula)],['नीरसाधिपति',wdj(makara)],['फलाधिपति',wdj(meena)]];}
+   nv+='<tr><td>संवत् का मंत्री-मण्डल</td><td>'+window.__mm[gy].map(x=>x[0]+': <b>'+(x[1]===null?'—':GR[x[1]])+'</b>').join('<br>')+'</td></tr>';}catch(e){console.error('RM',e);}
   try{const gq=q=>((q.t-1)%15)%5,AMT={0:0,2:0,1:1,5:1,3:2,4:3,6:4},SDT={5:0,3:1,2:2,6:3,4:4};
    const tv=(mp,lab)=>{if(mp[wd]===undefined)return;const sg=SEGS(d,q=>gq(q)===mp[wd]?1:0).filter(x=>x.v);if(sg.length)nv+='<tr><td>'+lab+'</td><td>'+sg.map(x=>(x.a<=r+0.01&&x.b>=R2-0.02)?'अहोरात्र':tt(Math.max(x.a,r))+' – '+tt(Math.min(x.b,R2))).join('<br>')+'</td></tr>';};
    tv(AMT,'अमृत योग (वार-तिथि, शुभ)');tv(SDT,'सिद्ध योग (वार-तिथि, शुभ)');}catch(e){}
