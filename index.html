@@ -6985,6 +6985,143 @@ document.body.appendChild(f);
   applyLang();
 }catch(e){console&&console.error&&console.error("sp",e);}})();
 
+/* उपयोगिता: दो घटी मुहूर्त, श्राद्ध तिथि, मेरी तिथि */
+(function(){try{
+  var D=document;
+  function $(i){return D.getElementById(i);}
+  function E(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function p2(n){return (n<10?'0':'')+n;}
+  function hm(h){var t=Math.round(h*60),d=0;while(t>=1440){t-=1440;d=1;}while(t<0){t+=1440;}return p2(Math.floor(t/60))+':'+p2(t%60);}
+  function iso(y,m,d){return y+'-'+p2(m)+'-'+p2(d);}
+  function dmy(y,m,d){return p2(d)+'/'+p2(m)+'/'+y;}
+  var WD=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+  var TN=['प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी'];
+  function tName(t){return t===15?'पूर्णिमा':t===30?'अमावस्या':TN[(t-1)%15];}
+  function pk(t){return t<=15?'शुक्ल':'कृष्ण';}
+  var n0=istNow();
+  var pn=D.createElement('div');pn.id='pane-ut';pn.hidden=true;
+  var inp='style="width:100%;box-sizing:border-box"';
+  pn.innerHTML='<div class="panel"><h3>🧰 उपयोगिता</h3><p class="kmeta">दो घटी मुहूर्त, श्राद्ध तिथि और अपनी तिथि — तीनों एक जगह।</p>'
+  +'<div class="res-card"><h3 style="margin-top:0">⏱️ दो घटी मुहूर्त</h3><p class="kmeta" style="margin:4px 0">दिन को सूर्योदय से सूर्यास्त तक 15 बराबर भागों में और रात को सूर्यास्त से अगले सूर्योदय तक 15 भागों में बाँटा जाता है।</p>'
+  +'<label for="ut_c">शहर</label><select id="ut_c" '+inp+'>'+cityOpts()+'</select>'
+  +'<label for="ut_d" style="margin-top:8px;display:block">तारीख</label><input id="ut_d" type="date" '+inp+'>'
+  +'<div id="ut_o" style="margin-top:10px"></div></div>'
+  +'<div class="res-card" style="margin-top:12px"><h3 style="margin-top:0">🪔 श्राद्ध तिथि</h3><p class="kmeta" style="margin:4px 0">पितृपक्ष में किस तारीख को श्राद्ध करें — मृत्यु की तिथि चुनें।</p>'
+  +'<label for="ut_sy">वर्ष</label><select id="ut_sy" '+inp+'></select>'
+  +'<label for="ut_sp" style="margin-top:8px;display:block">पक्ष</label><select id="ut_sp" '+inp+'><option value="0">कृष्ण पक्ष</option><option value="1">शुक्ल पक्ष</option></select>'
+  +'<label for="ut_st" style="margin-top:8px;display:block">तिथि</label><select id="ut_st" '+inp+'></select>'
+  +'<div id="ut_so" style="margin-top:10px"></div></div>'
+  +'<div class="res-card" style="margin-top:12px"><h3 style="margin-top:0">📅 मेरी तिथि</h3><p class="kmeta" style="margin:4px 0">जन्म या पुण्य-तिथि की अंग्रेज़ी तारीख डालें; हिंदी पंचांग की तिथि और अगली बार किस तारीख को आएगी, यह दिखेगा।</p>'
+  +'<label for="ut_mn">नाम / अवसर</label><input id="ut_mn" type="text" placeholder="जैसे: पिताजी की पुण्य-तिथि" '+inp+'>'
+  +'<label for="ut_md" style="margin-top:8px;display:block">मूल तारीख</label><input id="ut_md" type="date" '+inp+'>'
+  +'<button type="button" class="go" id="ut_mg" style="font-size:15px;padding:12px;margin-top:10px">🔍 देखें</button>'
+  +'<div id="ut_mo" style="margin-top:10px"></div></div></div>';
+  var pd=D.getElementById('pane-sp')||D.getElementById('pane-ma');
+  pd.parentNode.insertBefore(pn,pd.nextSibling);
+  var b=D.createElement('button');b.type='button';b.className='tab';b.id='tab-ut';b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.setAttribute('data-i','tabUT');
+  var a=D.getElementById('tab-sp')||D.getElementById('tab-ma');a.parentNode.insertBefore(b,a.nextSibling);
+  I18N.hi.tabUT='उपयोगिता';I18N.en.tabUT='Utilities';
+
+  /* ---- दो घटी ---- */
+  var DN=['प्रातः','सङ्गव','मध्याह्न','अपराह्न','सायाह्न'],NN=['प्रदोष','प्रदोष','प्रदोष','रात्रि','रात्रि','रात्रि','रात्रि','रात्रि','रात्रि','रात्रि','रात्रि','रात्रि','रात्रि','अरुणोदय','अरुणोदय'];
+  $('ut_d').value=iso(n0.y,n0.mo,n0.dd);
+  function dg(){
+    var c=CITIES[+$('ut_c').value],v=$('ut_d').value.split('-');if(v.length<3)return;
+    var y=+v[0],mo=+v[1],dd=+v[2],lat=c[2],lon=c[3];
+    var s=sunTimes(y,mo,dd,lat,lon,5.5);
+    var dt=new Date(Date.UTC(y,mo-1,dd+1)),s2=sunTimes(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate(),lat,lon,5.5);
+    var rise=s.rise,set=s.set,nr=s2.rise+24;
+    var dl=(set-rise)/15,nl=(nr-set)/15;
+    var now=(n0.hh+n0.mm/60),isToday=(y===n0.y&&mo===n0.mo&&dd===n0.dd);
+    function row(st,en,nm,cur){return '<div style="display:flex;justify-content:space-between;padding:6px 8px;border-bottom:1px solid #eadfc9'+(cur?';background:#fff3cd;font-weight:700':'')+'"><span>'+nm+'</span><span>'+hm(st)+' – '+hm(en)+'</span></div>';}
+    var h='<p style="margin:4px 0">सूर्योदय <b>'+hm(rise)+'</b> · सूर्यास्त <b>'+hm(set)+'</b> · प्रत्येक दिन-भाग ≈ '+Math.round(dl*60)+' मिनट</p><h4 style="margin:10px 0 4px">☀️ दिन के 15 मुहूर्त</h4>';
+    for(var i=0;i<15;i++){var st=rise+dl*i,en=st+dl,cur=isToday&&now>=st&&now<en;h+=row(st,en,DN[Math.floor(i/3)]+' '+(i%3+1),cur);}
+    h+='<h4 style="margin:12px 0 4px">🌙 रात के 15 मुहूर्त</h4><p class="kmeta" style="margin:2px 0">प्रत्येक रात्रि-भाग ≈ '+Math.round(nl*60)+' मिनट</p>';
+    var cnt={};
+    for(var j=0;j<15;j++){var st2=set+nl*j,en2=st2+nl,nmj=NN[j];cnt[nmj]=(cnt[nmj]||0)+1;var cur2=isToday&&((now>=st2&&now<en2)||(now+24>=st2&&now+24<en2));h+=row(st2,en2,nmj+' '+cnt[nmj],cur2);}
+    h+='<p class="kmeta" style="margin:8px 0">समय स्थानीय सूर्योदय-सूर्यास्त से गणना किए गए हैं; ±1–2 मिनट का अंतर संभव है।</p>';
+    $('ut_o').innerHTML=h;
+  }
+  $('ut_c').onchange=dg;$('ut_d').onchange=dg;
+
+  /* ---- श्राद्ध तिथि ---- */
+  var sy=$('ut_sy'),yo='';for(var yy=n0.y;yy<=n0.y+8;yy++)yo+='<option value="'+yy+'">'+yy+'</option>';sy.innerHTML=yo;
+  function fillT(){var kr=$('ut_sp').value==='0',o='';for(var i=1;i<=15;i++){var t=kr?15+i:i;var nm=kr?(i===15?'अमावस्या (सर्वपितृ)':TN[i-1]):(i===15?'पूर्णिमा':TN[i-1]);o+='<option value="'+t+'">'+nm+'</option>';}$('ut_st').innerHTML=o;}
+  fillT();$('ut_sp').onchange=function(){fillT();};
+  function dayInfo(y,mo,dd){ // सूर्योदय और अपराह्न की तिथि
+    var s=sunTimes(y,mo,dd,26.22,78.18,5.5),L=s.set-s.rise;
+    var jdA=toJD(y,mo,dd,0,0,5.5)+ (s.rise+L*0.7)/24;
+    // toJD(y,mo,dd,hh,mm,off) में ऑफ़सेट घटता है; यहाँ सीधे घंटे जोड़कर निकालते हैं
+    var jdR=toJD(y,mo,dd,0,0,5.5)+s.rise/24,jdA2=toJD(y,mo,dd,0,0,5.5)+(s.rise+L*0.7)/24,jdA1=toJD(y,mo,dd,0,0,5.5)+(s.rise+L*0.6)/24,jdA3=toJD(y,mo,dd,0,0,5.5)+(s.rise+L*0.8)/24;
+    return {ur:panchangAt(jdR).t,a1:panchangAt(jdA1).t,a2:panchangAt(jdA2).t,a3:panchangAt(jdA3).t,rise:s.rise};
+  }
+  function shr(){
+    var Y=+sy.value,T=+$('ut_st').value;
+    // सर्वपितृ अमावस्या: भाद्रपद (अमान्त) की अमावस्या — 1 सितंबर से 31 अक्टूबर में खोजें
+    var amav=null,start=new Date(Date.UTC(Y,7,25));
+    for(var k=0;k<70&&!amav;k++){var d=new Date(start.getTime()+k*86400000),y=d.getUTCFullYear(),m=d.getUTCMonth()+1,dd=d.getUTCDate();
+      var i=dayInfo(y,m,dd);if(i.a2===30){var lm=lunarMonthOf(toJD(y,m,dd,12,0,5.5));if(!lm.adhik&&(lm.m===5||lm.m===6)){ /* भाद्रपद या आश्विन(अधिक वर्षों में सूचक) */ if(lm.m===5)amav={y:y,m:m,d:dd,t:d};}}}
+    if(!amav){$('ut_so').innerHTML='<p>इस वर्ष की गणना नहीं हो सकी।</p>';return;}
+    // पितृपक्ष: अमावस्या से पीछे 16 दिन में कृष्ण पक्ष की तिथियाँ
+    var found=[];
+    for(var q=-18;q<=1;q++){var d2=new Date(amav.t.getTime()+q*86400000),yy2=d2.getUTCFullYear(),mm2=d2.getUTCMonth()+1,dd2=d2.getUTCDate(),inf=dayInfo(yy2,mm2,dd2);
+      if(inf.a1===T||inf.a2===T||inf.a3===T)found.push({y:yy2,m:mm2,d:dd2,w:d2.getUTCDay(),ap:(inf.a2===T),ur:inf.ur});}
+    var h='';
+    var shuklaMode=T<=15;
+    if(shuklaMode){
+      // शुक्ल पक्ष की तिथि का श्राद्ध: वार्षिक तिथि (मृत्यु मास की) — पितृपक्ष में नहीं; यहाँ पूर्णिमा/शुक्ल के लिए पितृपक्ष की पूर्णिमा दिखाते हैं
+      if(T===15){var pur=null;for(var r=-19;r<=-14;r++){var d3=new Date(amav.t.getTime()+r*86400000),i3=dayInfo(d3.getUTCFullYear(),d3.getUTCMonth()+1,d3.getUTCDate());if(i3.a2===15){pur={y:d3.getUTCFullYear(),m:d3.getUTCMonth()+1,d:d3.getUTCDate(),w:d3.getUTCDay()};}}
+        if(pur)h+='<p style="margin:6px 0;font-size:17px">पूर्णिमा का श्राद्ध (पितृपक्ष आरंभ से पहले): <b>'+dmy(pur.y,pur.m,pur.d)+' ('+WD[pur.w]+')</b></p>';}
+      h+='<p style="margin:6px 0">शुक्ल पक्ष में देहांत होने पर भी पितृपक्ष में श्राद्ध प्रायः कृष्ण पक्ष की उसी तिथि पर किया जाता है। <b>कृष्ण पक्ष</b> चुनकर तिथि देखें; अपने कुल की परंपरा पंडित जी से पूछ लें।</p>';
+      if(T!==15){$('ut_so').innerHTML=h;return;}
+    }
+    if(!shuklaMode||T===15){
+      var tt=T;
+      if(T===15&&shuklaMode){h+='';}
+    }
+    if(!shuklaMode){
+      if(!found.length){h+='<p style="margin:6px 0">इस वर्ष पितृपक्ष में अपराह्न के समय यह तिथि नहीं मिली (तिथि क्षय)। निकटवर्ती तिथि के दिन ही श्राद्ध की परंपरा है; पंडित जी से पुष्टि करें।</p>';}
+      else{var f=found[0];h+='<p style="margin:6px 0;font-size:17px">श्राद्ध की तारीख: <b>'+dmy(f.y,f.m,f.d)+' ('+WD[f.w]+')</b></p><p style="margin:4px 0">'+(T===30?'सर्वपितृ अमावस्या':'पितृपक्ष · कृष्ण '+tName(T))+'</p>';
+        if(found.length>1)h+='<p style="margin:4px 0">यह तिथि दो दिन अपराह्न में आ रही है; दूसरा दिन: '+dmy(found[1].y,found[1].m,found[1].d)+' ('+WD[found[1].w]+'). सामान्यतः पहला दिन लिया जाता है।</p>';}
+    }
+    var s0=new Date(amav.t.getTime()-15*86400000);
+    h+='<p class="kmeta" style="margin:8px 0">सर्वपितृ अमावस्या: '+dmy(amav.y,amav.m,amav.d)+'. श्राद्ध अपराह्न काल (दिन का लगभग 60%–80% भाग) की तिथि से तय होता है। स्थानीय पंचांग व पंडित जी की सलाह अंतिम मानें। गणना: ग्वालियर के सूर्योदय पर आधारित।</p>';
+    $('ut_so').innerHTML=h;
+  }
+  $('ut_sy').onchange=shr;$('ut_st').onchange=shr;$('ut_sp').addEventListener('change',shr);
+
+  /* ---- मेरी तिथि ---- */
+  var KEY='vj_meri_tithi';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')||{};}catch(e){return {};}}
+  var sv=load();if(sv.n)$('ut_mn').value=sv.n;if(sv.d)$('ut_md').value=sv.d;
+  function mt(){
+    var v=$('ut_md').value.split('-');if(v.length<3){$('ut_mo').innerHTML='<p>तारीख चुनें।</p>';return;}
+    try{localStorage.setItem(KEY,JSON.stringify({n:$('ut_mn').value,d:$('ut_md').value}));}catch(e){}
+    var y=+v[0],mo=+v[1],dd=+v[2];
+    function sr(y,mo,dd){var s=sunTimes(y,mo,dd,26.22,78.18,5.5);return toJD(y,mo,dd,0,0,5.5)+s.rise/24;}
+    var jd=sr(y,mo,dd),pc=panchangAt(jd),lm=lunarMonthOf(jd);
+    var T=pc.t,M=lm.m;
+    var h='<p style="margin:6px 0;font-size:17px"><b>'+E($('ut_mn').value||'आपकी तिथि')+'</b></p><p style="margin:4px 0">'+dmy(y,mo,dd)+' ('+WD[new Date(Date.UTC(y,mo-1,dd)).getUTCDay()]+') · हिंदी मास: <b>'+LM[M]+(lm.adhik?' (अधिक)':'')+'</b> · <b>'+pk(T)+' पक्ष '+tName(T)+'</b></p><p style="margin:4px 0">नक्षत्र: '+NAK_H[pc.nak]+'</p>';
+    // अगले आगमन
+    var out=[],td=new Date(Date.UTC(n0.y,n0.mo-1,n0.dd));
+    for(var k=0;k<1100&&out.length<3;k++){var d=new Date(td.getTime()+k*86400000),Y=d.getUTCFullYear(),Mo=d.getUTCMonth()+1,Dd=d.getUTCDate();
+      var j=sr(Y,Mo,Dd);var p=panchangAt(j);
+      if(p.t===T){var l=lunarMonthOf(j);if(!l.adhik&&l.m===M){var last=out[out.length-1];if(!last||(d-last.d)>20*86400000)out.push({d:d,Y:Y,Mo:Mo,Dd:Dd});}}}
+    h+='<p style="margin:8px 0 2px"><b>आगामी तारीखें</b> (उसी हिंदी मास व तिथि पर)</p>';
+    if(!out.length)h+='<p>अगले तीन वर्षों में नहीं मिली।</p>';
+    out.forEach(function(o){var dl=Math.round((o.d-td)/86400000);h+='<div style="display:flex;justify-content:space-between;padding:6px 8px;border-bottom:1px solid #eadfc9"><span>'+dmy(o.Y,o.Mo,o.Dd)+' ('+WD[o.d.getUTCDay()]+')</span><span>'+(dl===0?'आज':dl+' दिन बाद')+'</span></div>';});
+    h+='<p class="kmeta" style="margin:8px 0">तिथि सूर्योदय (ग्वालियर) के समय की ली गई है। जन्म का सही समय तिथि बदल सकता है। पुण्य-तिथि में परंपरा अनुसार अपराह्न की तिथि लें तो पंडित जी से पूछ लें।</p>';
+    $('ut_mo').innerHTML=h;
+  }
+  $('ut_mg').onclick=mt;
+  if(sv.d)mt();
+
+  var o=setMode;
+  setMode=function(m){o(m);pn.hidden=m!=='ut';b.setAttribute('aria-selected',m==='ut');if(m==='ut'){dg();shr();}};
+  b.addEventListener('click',function(){setMode('ut');try{b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}catch(e){}});
+  applyLang();
+}catch(e){console&&console.error&&console.error("ut",e);}})();
+
 /* व्यक्तित्व विकास — विस्तार: चार स्वभाव (परीक्षण), प्रेरणा, लक्ष्य, पुस्तक-सूची */
 (function(){try{
   var D=document,pn=D.getElementById('pane-pd');if(!pn)return;var pl=pn.querySelector('.panel');if(!pl)return;
@@ -7363,7 +7500,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();
 }catch(e){console.error('dd',e);}})();
 /* v236: टैब छोटे समूहों में */
 (function(){try{
-  var G=[['🗓️ पंचांग व मुहूर्त',['tab-p','tab-h','tab-t','tab-m']],
+  var G=[['🗓️ पंचांग व मुहूर्त',['tab-p','tab-h','tab-t','tab-m','tab-ut']],
          ['🔮 कुंडली व ज्योतिष',['tab-k','tab-f','tab-a','tab-q','tab-r','tab-g','tab-d','tab-o','tab-pd','tab-lk','tab-sm','tab-hr']],
          ['💍 विवाह व मिलान',['tab-n','tab-b','tab-vl','tab-x']],
          ['🏠 वास्तु',['tab-v','tab-u']],
