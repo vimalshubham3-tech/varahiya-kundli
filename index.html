@@ -6918,6 +6918,71 @@ document.body.appendChild(f);
   applyLang();
 }catch(e){console&&console.error&&console.error("bs",e);}})();
 
+/* जैन क्विज़ — प्रश्नोत्तरी */
+(function(){try{
+  var D=document,KEY='vj_qz_best';
+  var Q=[
+  ['जैन धर्म के प्रथम तीर्थंकर कौन हैं?',['ऋषभदेव (आदिनाथ)','अजितनाथ','नेमिनाथ','महावीर स्वामी'],0,'वर्तमान चौबीसी के प्रथम तीर्थंकर ऋषभदेव (आदिनाथ) हैं।'],
+  ['वर्तमान चौबीसी के अंतिम (24वें) तीर्थंकर कौन हैं?',['पार्श्वनाथ','महावीर स्वामी','शांतिनाथ','चंद्रप्रभु'],1,'भगवान महावीर स्वामी 24वें तीर्थंकर हैं।'],
+  ['भगवान महावीर का लांछन (चिह्न) क्या है?',['हाथी','बैल','सिंह','सर्प'],2,'महावीर स्वामी का लांछन सिंह है।'],
+  ['भगवान पार्श्वनाथ का लांछन क्या है?',['सर्प','सिंह','कमल','हिरण'],0,'पार्श्वनाथ का लांछन सर्प है।'],
+  ['भगवान ऋषभदेव का लांछन क्या है?',['घोड़ा','बैल (वृषभ)','हाथी','मगर'],1,'ऋषभदेव का लांछन बैल (वृषभ) है।'],
+  ['णमोकार मंत्र में कुल कितने पद हैं?',['3','5','7','9'],1,'णमोकार मंत्र में पाँच पद हैं — अरिहंत, सिद्ध, आचार्य, उपाध्याय और साधु को नमस्कार।'],
+  ['इनमें से कौन पंच परमेष्ठी में नहीं है?',['अरिहंत','सिद्ध','आचार्य','गृहस्थ'],3,'पंच परमेष्ठी हैं — अरिहंत, सिद्ध, आचार्य, उपाध्याय और साधु।'],
+  ['रत्नत्रय में कौन शामिल नहीं है?',['सम्यग्दर्शन','सम्यग्ज्ञान','सम्यक्चारित्र','सम्यक्धन'],3,'रत्नत्रय है — सम्यग्दर्शन, सम्यग्ज्ञान और सम्यक्चारित्र।'],
+  ['"अचौर्य" महाव्रत का अर्थ क्या है?',['झूठ न बोलना','चोरी न करना','हिंसा न करना','संग्रह न करना'],1,'अचौर्य का अर्थ है बिना दी हुई वस्तु न लेना, यानी चोरी न करना।'],
+  ['"अपरिग्रह" का अर्थ क्या है?',['अधिक संग्रह व ममता न रखना','रात में भोजन न करना','मौन रहना','यात्रा न करना'],0,'अपरिग्रह यानी आवश्यकता से अधिक वस्तुओं का संग्रह और उनसे ममता न रखना।'],
+  ['"अनेकांतवाद" का मूल भाव क्या है?',['केवल एक ही दृष्टि सही है','वस्तु को अनेक दृष्टिकोणों से देखना','पूजा के अनेक नियम','अनेक देवताओं की मान्यता'],1,'अनेकांत में वस्तु को अनेक दृष्टिकोणों से समझा जाता है।'],
+  ['जैन धर्म के दो प्रमुख संप्रदाय कौन-से हैं?',['वैष्णव व शैव','दिगंबर व श्वेतांबर','हीनयान व महायान','सुन्नी व शिया'],1,'जैन धर्म के दो प्रमुख संप्रदाय दिगंबर और श्वेतांबर हैं।'],
+  ['दसलक्षण पर्व कितने दिन मनाया जाता है?',['5','8','10','16'],2,'दसलक्षण पर्व दस दिन का होता है और दस धर्मों की आराधना की जाती है।'],
+  ['क्षमावाणी पर आपस में क्षमा माँगते समय क्या कहा जाता है?',['जय श्री राम','मिच्छामि दुक्कडं / उत्तम क्षमा','शुभ प्रभात','धन्यवाद'],1,'क्षमा माँगते समय "मिच्छामि दुक्कडं" या "उत्तम क्षमा" कहा जाता है।'],
+  ['गोमटेश्वर बाहुबली की विशाल प्रतिमा कहाँ है?',['श्रवणबेलगोला (कर्नाटक)','पावापुरी (बिहार)','पालीताणा (गुजरात)','गिरनार (गुजरात)'],0,'गोमटेश्वर बाहुबली की प्रतिमा कर्नाटक के श्रवणबेलगोला में है।'],
+  ['भगवान महावीर का निर्वाण-स्थल कौन-सा माना जाता है?',['पावापुरी','गिरनार','चंपापुरी','अष्टापद'],0,'महावीर स्वामी का निर्वाण पावापुरी (बिहार) में माना जाता है।'],
+  ['तीर्थराज सम्मेद शिखरजी किस राज्य में है?',['राजस्थान','मध्य प्रदेश','झारखंड','गुजरात'],2,'सम्मेद शिखरजी झारखंड में है।'],
+  ['भगवान महावीर की माता का नाम क्या था?',['मरुदेवी','त्रिशला','वामा देवी','सुनंदा'],1,'महावीर स्वामी की माता त्रिशला थीं।'],
+  ['भगवान महावीर के पिता का नाम क्या था?',['नाभिराय','अश्वसेन','सिद्धार्थ','दृढ़रथ'],2,'महावीर स्वामी के पिता राजा सिद्धार्थ थे।'],
+  ['महावीर जन्म कल्याणक किस तिथि को मनाया जाता है?',['चैत्र शुक्ल त्रयोदशी','भाद्रपद शुक्ल पंचमी','कार्तिक कृष्ण अमावस्या','वैशाख शुक्ल तृतीया'],0,'महावीर जयंती चैत्र शुक्ल त्रयोदशी को मनाई जाती है।'],
+  ['भक्तामर स्तोत्र के रचयिता कौन हैं?',['आचार्य मानतुंग','आचार्य कुंदकुंद','आचार्य उमास्वामी','आचार्य समंतभद्र'],0,'भक्तामर स्तोत्र की रचना आचार्य मानतुंग ने की।'],
+  ['"तत्त्वार्थसूत्र" के रचयिता कौन हैं?',['आचार्य कुंदकुंद','आचार्य उमास्वामी (उमास्वाति)','आचार्य मानतुंग','आचार्य भद्रबाहु'],1,'तत्त्वार्थसूत्र आचार्य उमास्वामी (उमास्वाति) की रचना है।'],
+  ['"समयसार" ग्रंथ के रचयिता कौन हैं?',['आचार्य कुंदकुंद','आचार्य मानतुंग','आचार्य जिनसेन','आचार्य हेमचंद्र'],0,'समयसार आचार्य कुंदकुंद की प्रसिद्ध रचना है।'],
+  ['इनमें से सात तत्त्वों में कौन शामिल है?',['निर्जरा','पूजा','तीर्थ','कथा'],0,'सात तत्त्व हैं — जीव, अजीव, आस्रव, बंध, संवर, निर्जरा और मोक्ष।'],
+  ['संसार की चार गतियाँ कौन-सी हैं?',['देव, मनुष्य, तिर्यंच, नरक','देव, मनुष्य, पशु, सिद्ध','देव, दानव, मनुष्य, पशु','मनुष्य, पशु, पक्षी, कीट'],0,'चार गतियाँ हैं — देव, मनुष्य, तिर्यंच और नरक।'],
+  ['रात्रि-भोजन त्याग का मुख्य कारण क्या माना जाता है?',['सूक्ष्म जीवों की हिंसा से बचना','केवल समय की बचत','मौसम','परंपरा के लिए परंपरा'],0,'रात में सूक्ष्म जीवों की हिंसा की संभावना अधिक होती है, इसलिए अहिंसा के पालन में रात्रि-भोजन का त्याग किया जाता है।'],
+  ['"जिन" शब्द का अर्थ क्या है?',['जिसने राग-द्वेष रूपी शत्रुओं को जीत लिया','जो धन का स्वामी है','जो राजा है','जो वन में रहता है'],0,'"जिन" वे हैं जिन्होंने राग-द्वेष आदि कर्म-शत्रुओं को जीत लिया; इन्हीं के अनुयायी "जैन" कहलाते हैं।'],
+  ['भगवान ऋषभदेव का निर्वाण-स्थल कौन-सा माना जाता है?',['अष्टापद (कैलाश)','पावापुरी','गिरनार','सम्मेद शिखर'],0,'ऋषभदेव का निर्वाण अष्टापद (कैलाश) पर माना जाता है।'],
+  ['तीर्थंकर के पंच कल्याणकों में कौन शामिल है?',['केवलज्ञान कल्याणक','राज्याभिषेक कल्याणक','विवाह कल्याणक','यात्रा कल्याणक'],0,'पंच कल्याणक हैं — गर्भ, जन्म, तप (दीक्षा), केवलज्ञान और निर्वाण।']
+  ];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  var pn=D.createElement('div');pn.id='pane-qz';pn.hidden=true;
+  pn.innerHTML='<div class="panel"><h3>❓ जैन क्विज़ — प्रश्नोत्तरी</h3><p class="kmeta">जैन धर्म के 10 प्रश्न — हर बार नए क्रम में। सही उत्तर चुनते ही संक्षिप्त व्याख्या दिखेगी।</p><div id="qz_b" class="res-card"></div></div>';
+  var pd=D.getElementById('pane-ni')||D.getElementById('pane-pd')||D.getElementById('pane-t');
+  pd.parentNode.insertBefore(pn,pd.nextSibling);
+  var b=D.createElement('button');b.type='button';b.className='tab';b.id='tab-qz';b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.setAttribute('data-i','tabQZ');
+  var a=D.getElementById('tab-ni')||D.getElementById('tab-pd');a.parentNode.insertBefore(b,a.nextSibling);
+  I18N.hi.tabQZ='जैन क्विज़';I18N.en.tabQZ='Jain Quiz';
+  var S=null;
+  function best(){try{return +localStorage.getItem(KEY)||0;}catch(e){return 0;}}
+  function shuffle(x){x=x.slice();for(var i=x.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=x[i];x[i]=x[j];x[j]=t;}return x;}
+  function start(){var idx=shuffle(Q.map(function(_,i){return i;})).slice(0,10);S={q:idx.map(function(i){var q=Q[i],o=shuffle(q[1].map(function(t,k){return{t:t,c:k===q[2]};}));return{t:q[0],o:o,e:q[3]};}),i:0,s:0,d:false};draw();}
+  function draw(){var box=D.getElementById('qz_b');if(!box)return;
+    if(!S){box.innerHTML='<p style="margin:4px 0">अपना जैन-ज्ञान परखिए।</p>'+(best()?'<p class="kmeta">आपका सर्वश्रेष्ठ स्कोर: '+best()+'/10</p>':'')+'<button type="button" class="go" id="qz_st" style="font-size:15px;padding:12px;margin-top:8px">▶ क्विज़ शुरू करें</button>';D.getElementById('qz_st').onclick=start;return;}
+    if(S.i>=S.q.length){try{if(S.s>best())localStorage.setItem(KEY,String(S.s));}catch(e){}
+      var m=S.s>=9?'अति उत्तम! 🙏':S.s>=7?'बहुत अच्छा!':S.s>=5?'अच्छा प्रयास — स्वाध्याय जारी रखें।':'और स्वाध्याय से बेहतर होगा।';
+      box.innerHTML='<h3 style="margin-top:0">आपका स्कोर: '+S.s+'/10</h3><p>'+m+'</p><p class="kmeta">सर्वश्रेष्ठ: '+best()+'/10</p><button type="button" class="go" id="qz_st" style="font-size:15px;padding:12px;margin-top:8px">🔁 फिर से खेलें</button>';D.getElementById('qz_st').onclick=start;return;}
+    var q=S.q[S.i];
+    box.innerHTML='<p class="kmeta" style="margin:0 0 6px">प्रश्न '+(S.i+1)+' / 10 · स्कोर '+S.s+'</p><p style="font-size:17px;font-weight:700;margin:6px 0 10px">'+esc(q.t)+'</p>'
+     +q.o.map(function(o,k){return '<button type="button" class="qzo" data-k="'+k+'" style="display:block;width:100%;text-align:left;font:inherit;padding:11px 12px;margin:6px 0;border:1.5px solid #c9a15a;border-radius:10px;background:#fff;color:inherit;cursor:pointer">'+esc(o.t)+'</button>';}).join('')
+     +'<div id="qz_x"></div>';
+    [].forEach.call(box.querySelectorAll('.qzo'),function(bt){bt.onclick=function(){if(S.d)return;S.d=true;var k=+bt.getAttribute('data-k'),ok=q.o[k].c;if(ok)S.s++;
+      [].forEach.call(box.querySelectorAll('.qzo'),function(x,j){x.disabled=true;if(q.o[j].c){x.style.background='#d9f2dc';x.style.borderColor='#2e7d32';}else if(j===k){x.style.background='#fde0e0';x.style.borderColor='#c62828';}});
+      D.getElementById('qz_x').innerHTML='<p style="margin:8px 0"><b>'+(ok?'✅ सही उत्तर!':'❌ सही उत्तर ऊपर हरे रंग में है।')+'</b> '+esc(q.e)+'</p><button type="button" class="go" id="qz_nx" style="font-size:15px;padding:10px;margin-top:6px">'+(S.i+1>=S.q.length?'परिणाम देखें':'अगला प्रश्न →')+'</button>';
+      D.getElementById('qz_nx').onclick=function(){S.i++;S.d=false;draw();};};});}
+  var o=setMode;
+  setMode=function(m){o(m);pn.hidden=m!=='qz';b.setAttribute('aria-selected',m==='qz');if(m==='qz'&&!S)draw();};
+  b.addEventListener('click',function(){setMode('qz');try{b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}catch(e){}});
+  applyLang();
+}catch(e){console&&console.error&&console.error("qz",e);}})();
+
 /* भोज्य पदार्थों की मर्यादा — दिनांक अंकित करें */
 (function(){try{
   var D=document,KEY='vj_mry_v1';
@@ -7560,7 +7625,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();
          ['🔮 कुंडली व ज्योतिष',['tab-k','tab-f','tab-a','tab-q','tab-r','tab-g','tab-d','tab-o','tab-pd','tab-lk','tab-sm','tab-hr']],
          ['💍 विवाह व मिलान',['tab-n','tab-b','tab-vl','tab-x']],
          ['🏠 वास्तु',['tab-v','tab-u']],
-         ['🙏 जैन धर्म',['tab-j','tab-y','tab-w','tab-ni','tab-ma','tab-sp','tab-z','tab-l']]];
+         ['🙏 जैन धर्म',['tab-j','tab-y','tab-w','tab-ni','tab-qz','tab-ma','tab-sp','tab-z','tab-l']]];
   var of={},ord={};G.forEach(function(g,i){g[1].forEach(function(id,k){of[id]=i;ord[id]=k;});});
   var st=document.createElement('style');
   st.textContent='.vjg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.vjg button{font:inherit;font-size:14px;font-weight:700;color:#6b1d2a;background:#fff;border:1.5px solid #c9a15a;border-radius:12px;padding:9px 12px;cursor:pointer}.vjg button[aria-pressed=true]{background:#6b1d2a;color:#fff;border-color:#6b1d2a}@media print{.vjg{display:none!important}}';
@@ -8135,6 +8200,7 @@ var MAIN=[
 ['🕯️','पूजन, यंत्र व मंत्र','Pujan, Yantra & Mantra','जैन पूजन, यंत्र व मंत्र-साधना','Jain pujan, yantra & mantra sadhana',['G4','tab-z']],
 ['📚','स्वाध्याय पुस्तकालय','Swadhyay Library','जैन ग्रंथ व स्वाध्याय-सामग्री','Jain texts & study material',['G4','tab-l']],
 
+['❓','जैन क्विज़ (प्रश्नोत्तरी)','Jain Quiz','जैन धर्म के 10 प्रश्न — हर बार नए क्रम में, उत्तर के साथ संक्षिप्त व्याख्या','10 questions on Jainism, shuffled each time, with a short explanation',['G4','tab-qz']],
 ['📋','सभी टैब की सूची','All tabs list','पूरे ऐप के सभी टैब सूची रूप में','Every tab of the app as a list','DRAWER']
 ];
 var SUB=[
@@ -11129,7 +11195,7 @@ all();setTimeout(all,500);setTimeout(all,1500);setTimeout(toast,2500);window.vjU
 /* मेनू समूह: भविष्यफल · ज्योतिष · वास्तु (एक-एक कार्ड, भीतर सभी टैब) */
 (function(){var D=document;
 var G=[{k:'ps',e:'🖼️',n:'पोस्टर',d:'आज के पोस्टर, पंचांग चित्र, शुभकामना, आहार समय — शेयर के लिए',m:['आज के पोस्टर','पंचांग चित्र · रंग/थीम','शुभकामना पोस्टर','आहार समय पोस्टर'],c:['vjdpc','vjposc','vjgpc','vjahc'],en:'Posters',ed:'Today\'s posters, panchang picture, greeting, meal timings — to share'},
-{k:'pu',e:'🙏',n:'पूजन व स्वाध्याय',d:'पूजन, पाठ, णमोकार, यंत्र-मंत्र, व्रत-कथा-विधान, तीर्थंकर, स्वाध्याय पुस्तकालय',m:['पूजन, पाठ व सामग्री','पूजन, यंत्र व मंत्र','णमोकार व जैन संस्कार','जैन व्रत, कथा व विधान','तीर्थंकर, शलाका पुरुष व अनुयोग','स्वाध्याय पुस्तकालय'],c:['vjvkc','vjtac','vjpjc'],x:['Namokar and Jain Sanskar','Namokar & Jain Sanskar','Puja & Yantra','Puja, Yantra & Mantra','Swadhyay library','Swadhyay Library'],en:'Puja & Swadhyay',ed:'Puja, path, Bhaktamar, Namokar, yantra-mantra, vrat-katha, Tirthankar, library'},
+{k:'pu',e:'🙏',n:'पूजन व स्वाध्याय',d:'पूजन, पाठ, णमोकार, यंत्र-मंत्र, व्रत-कथा-विधान, तीर्थंकर, स्वाध्याय पुस्तकालय',m:['जैन क्विज़ (प्रश्नोत्तरी)','पूजन, पाठ व सामग्री','पूजन, यंत्र व मंत्र','णमोकार व जैन संस्कार','जैन व्रत, कथा व विधान','तीर्थंकर, शलाका पुरुष व अनुयोग','स्वाध्याय पुस्तकालय'],c:['vjvkc','vjtac','vjpjc'],x:['Namokar and Jain Sanskar','Namokar & Jain Sanskar','Puja & Yantra','Puja, Yantra & Mantra','Swadhyay library','Swadhyay Library'],en:'Puja & Swadhyay',ed:'Puja, path, Bhaktamar, Namokar, yantra-mantra, vrat-katha, Tirthankar, library'},
 {k:'up',e:'🧰',n:'उपयोगी साधन',d:'चौघड़िया, जन्मदिन-याद, पर्व अलार्म, नियम चार्ट, निर्देशिका, मंदिर, बायोडाटा, गोचर, शुभ दिन',m:[],c:['vjuxa','vjuxb','vjuxc','vjuxd','vjuxe','vjuxf','vjuxg','vjuxh','vjuxi'],en:'Utility tools',ed:'Choghadiya, birthday reminders, parv alarms, niyam chart, directory, temples, biodata, gochar, auspicious days'},
 {k:'bh',e:'🔮',n:'भविष्यफल',d:'राशिफल, राशि-स्वभाव, मासिक व वार्षिक फल, लग्न से राशिफल',m:['दैनिक राशिफल','राशि-स्वभाव (12 राशियाँ)','मासिक · वार्षिक · संपूर्ण फल','राशिफल — लग्न से'],x:['Daily Horoscope','Daily Rashifal','Rashi Nature (12 signs)','Monthly · Yearly · Complete forecast','Monthly · Yearly · Full Forecast','Horoscope — by Lagna','Rashifal by Lagna'],en:'Predictions',ed:'Rashifal, rashi nature, monthly & yearly forecast, by lagna'},
 {k:'jy',e:'🪐',n:'ज्योतिष',d:'कुंडली, मिलान, लाल किताब, हस्तरेखा, अंक, रत्न, प्रश्न व अन्य सभी',m:['लाल किताब','सामुद्रिक व शकुन','हस्तरेखा','अंक ज्योतिष','वाहन-सुरक्षा','फलित ज्योतिष','रत्न ज्योतिष','स्वास्थ्य ज्योतिष','प्रश्न चूड़ामणि','स्वर-विज्ञान','समस्या व उपाय','भृगु · होरा · सामुद्रिक','जैन ज्योतिष'],x:['Lal Kitab','Samudrik and Shakun','Samudrik & Shakun','Palmistry','Numerology','Vehicle Safety','Phalit Jyotish','Gem astrology','Ratna Jyotish','Health Astrology','Prashna Chudamani','Swar Vigyan','Problems and Remedies','Problems & Remedies','Bhrigu · Hora · Samudrik','Jain Jyotish'],en:'Jyotish',ed:'Kundli, matching, Lal Kitab, palmistry, numerology, gems, prashna & more'},
