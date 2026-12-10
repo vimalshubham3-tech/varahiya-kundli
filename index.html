@@ -1395,11 +1395,11 @@ function XR(d){
   try{const mw=window.vjMcWin&&window.vjMcWin(y,mo,dd,['',0,d.ymd[3],d.ymd[4]]);
    if(mw){let h='';const ks=Object.keys(mw.res);
     ks.forEach(k=>{const x=mw.res[k];let t;
-     if(x.win.length)t='<span style="color:#2e7d32">🟢 शुभ समय: <b>'+x.win.map(w=>tt(w[0])+' – '+tt(w[1])).join(', ')+'</b></span>'+(x.first.length?' <small style="color:#8a5a00">(सूर्योदय पर '+x.first.join(', ')+' प्रतिकूल था)</small>':'');
-     else t=(x.cut?'<span style="color:#b23">🔴 शुभ नक्षत्र-तिथि वाला समय राहुकाल/गुलिक/यमगण्ड/दुर्मुहूर्त में पड़ रहा है</span>':'<span style="color:'+(x.best.length<=2?'#8a5a00':'#b23')+'">'+(x.best.length<=2?'🟡':'🔴')+' दिन में सबसे अच्छी स्थिति में भी: '+x.best.join(', ')+'</span>');
+     if(x.win.length)t='<span style="color:#2e7d32">🟢 शुभ समय: <b>'+x.win.map(w=>tt(w[0])+' – '+tt(w[1])+(w.length>2?' ('+RASHI_H[w[2]]+' लग्न)':'')).join(', ')+'</b></span>'+(x.first.length?' <small style="color:#8a5a00">(सूर्योदय पर '+x.first.join(', ')+' प्रतिकूल था)</small>':'');
+     else t=(x.cutL?'<span style="color:#b23">🔴 तिथि-नक्षत्र ठीक होने पर भी शुभ लग्न इस समय में नहीं मिला</span>':x.cut?'<span style="color:#b23">🔴 शुभ नक्षत्र-तिथि वाला समय राहुकाल/गुलिक/यमगण्ड/दुर्मुहूर्त में पड़ रहा है</span>':'<span style="color:'+(x.best.length<=2?'#8a5a00':'#b23')+'">'+(x.best.length<=2?'🟡':'🔴')+' दिन में सबसे अच्छी स्थिति में भी: '+x.best.join(', ')+'</span>');
      h+='<div style="margin:4px 0"><b>'+k+'</b> — '+t+'</div>';});
     const ch=mw.segs.length>1?'<br><small>दिन में बदलाव: '+mw.segs.slice(1).map(sg=>tt(sg.a)).join(', ')+' पर तिथि/नक्षत्र/करण बदलता है; हर अवधि की अलग जाँच की गई है (सूर्योदय से सूर्यास्त तक)।</small>':'';
-    h+=ch+'<br><small>8 जाँच: नक्षत्र, तिथि (रिक्ता/अमावस्या वर्जित), वार, भद्रा, पंचक, खरमास, गुरु-अस्त, शुक्र-अस्त। 🟢 = सब ठीक। शुभ समय में से राहुकाल, गुलिक, यमगण्ड व दुर्मुहूर्त घटा दिए गए हैं; लग्न-शुद्धि अलग से देखें; मुहूर्त-विद्वान से परामर्श लें।</small>';
+    h+=ch+'<br><small>8 जाँच: नक्षत्र, तिथि (रिक्ता/अमावस्या वर्जित), वार, भद्रा, पंचक, खरमास, गुरु-अस्त, शुक्र-अस्त। 🟢 = सब ठीक। शुभ समय में से राहुकाल, गुलिक, यमगण्ड व दुर्मुहूर्त घटा दिए गए हैं। विवाह, गृह-प्रवेश, व्यापार आरंभ व भूमि पूजन में शुभ लग्न भी लगाया गया है (विवाह में सप्तम-भाव/चंद्र की गहरी शुद्धि “विवाह मुहूर्त” में देखें); अन्य कार्यों में लग्न-शुद्धि नहीं लगाई; मुहूर्त-विद्वान से परामर्श लें।</small>';
     nv+=kv('आज के मुहूर्त (तिथि-नक्षत्र परिवर्तन सहित)',h);}}catch(e){}
   try{const di=window.vjDayInfo&&window.vjDayInfo(y,mo,dd,d.ymd[3],d.ymd[4]);
    if(di){const L=(di.kal||[]).concat(di.parv||[]).concat(window.vjHinduVrat?window.vjHinduVrat(y,mo,dd,d.ymd[3],d.ymd[4]):[]);nv+=kv('आज के विशेष',L.length?L.join('<br>'):'आज कोई विशेष पर्व नहीं है');}}catch(e){}
@@ -4829,11 +4829,15 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
     var segs=[];for(var i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1],q=at(a+(b-a)/2);segs.push({a:a,b:b,q:q});}
     var blk=[d.rahu,d.gulika,d.yama].filter(Boolean).map(function(x){return [x[0],x[1]];}),mm=(s-r)/15;
     try{(DURM[wd]||[]).forEach(function(k2){blk.push([r+mm*(k2-1),r+mm*k2]);});}catch(e){}
+    var LGL={'विवाह':[1,2,5,6,8,11],'गृह-प्रवेश':[1,2,4,5,7,8,10,11],'व्यापार आरंभ':[1,2,4,5,7,8,10,11],'भूमि पूजन / नींव':[1,4,7,10]},lg=[];
+    try{lg=LGD(y,mo,dd,c[2],c[3],r,s);}catch(e){}
     var out={};Object.keys(MC).forEach(function(k){var w=[],bestBad=99,rs=[];
       segs.forEach(function(sg){var B=mcBadList(k,sg.q,wd);if(B.length<bestBad){bestBad=B.length;rs=B;}
         if(!B.length){if(w.length&&Math.abs(w[w.length-1][1]-sg.a)<0.001)w[w.length-1][1]=sg.b;else w.push([sg.a,sg.b]);}});
       var w2=[];w.forEach(function(x){var cur=[[x[0],x[1]]];blk.forEach(function(bk){var nx=[];cur.forEach(function(z){if(bk[1]<=z[0]||bk[0]>=z[1])nx.push(z);else{if(bk[0]>z[0])nx.push([z[0],bk[0]]);if(bk[1]<z[1])nx.push([bk[1],z[1]]);}});cur=nx;});cur.forEach(function(z){if(z[1]-z[0]>0.05)w2.push(z);});});
-      var f=mcBadList(k,segs[0].q,wd);out[k]={win:w2,first:f,best:rs,cut:w.length>0&&w2.length===0};});
+      var lgs=LGL[k],cutL=false;
+      if(lgs&&w2.length){var w3=[];w2.forEach(function(z){lg.forEach(function(g){if(lgs.indexOf(g.r)<0)return;var a=Math.max(z[0],g.a),b=Math.min(z[1],g.b);if(b-a>0.03)w3.push([a,b,g.r]);});});cutL=w3.length===0;w2=w3;}
+      var f=mcBadList(k,segs[0].q,wd);out[k]={win:w2,first:f,best:rs,cut:w.length>0&&w2.length===0&&!cutL,cutL:cutL,hasL:!!lgs};});
     return {d:d,segs:segs,res:out};};
   window.vjMcDay=function(y,mo,dd,c){var g=[],m=[],n=[],w={};Object.keys(MC).forEach(function(k){var h=mcCheck(k,y,mo,dd,c);w[k]=(window.__mcBad||[]).slice();if(h.indexOf('🟢')>=0)g.push(k);else if(h.indexOf('🟡')>=0)m.push(k);else n.push(k);});return {g:g,m:m,n:n,w:w};};
   function mcTable(){
