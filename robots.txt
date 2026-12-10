@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /vjadmin-k7x2.html
+
+Sitemap: https://vimalshubham3-tech.github.io/varahiya-kundli/sitemap.xml
