@@ -1393,24 +1393,22 @@ function XR(d){
   try{const rz=(i,h)=>rashiOf(at(h).P[i].lon),ch=i=>{if(i===1)return '';const r0=rz(i,r);if(rz(i,R2)===r0)return '';let lo=r,hi=R2;for(let k=0;k<22;k++){const q=(lo+hi)/2;if(rz(i,q)===r0)lo=q;else hi=q;}return ' <small>— '+tt(hi)+' को '+RASHI_H[rz(i,Math.min(hi+0.05,R2+0.5))]+' में प्रवेश</small>';};
    nv+=kv('नवग्रह राशि (सूर्योदय के समय)',d.pc.P.map((p,i)=>'<b>'+PL_H[i]+'</b> : '+RASHI_H[rashiOf(p.lon)]+(p.retro&&i<7?' (वक्री)':'')+(()=>{try{return ch(i);}catch(e){return '';}})()).join('<br>'));}catch(e){}
   try{const mw=window.vjMcWin&&window.vjMcWin(y,mo,dd,['',0,d.ymd[3],d.ymd[4]]);
-   if(mw){let h='<b>दिन की स्थिति (सूर्योदय से सूर्यास्त):</b>';
-    mw.segs.forEach(sg=>{h+='<div style="margin:3px 0">'+tt(sg.a)+' – '+tt(sg.b)+' : '+sg.q.paksha+' '+sg.q.tn+' · '+NAK_H[sg.q.nak]+' · '+sg.q.yg+' योग</div>';});
-    const ks=Object.keys(mw.res),ok=[],no={};
+   if(mw){const ks=Object.keys(mw.res),ok=[],no=[],det={};
+    let tl='';mw.segs.forEach(sg=>{tl+='<div style="margin:3px 0">'+tt(sg.a)+' – '+tt(sg.b)+' : '+sg.q.paksha+' '+sg.q.tn+' · '+NAK_H[sg.q.nak]+' · '+sg.q.yg+' योग</div>';});
     ks.forEach(k=>{const x=mw.res[k];
-     if(x.win.length){ok.push('<div style="margin:4px 0">✅ <b>'+k+'</b> — '+x.win.map(w=>tt(w[0])+' – '+tt(w[1])+(w.length>2?' ('+RASHI_H[w[2]]+' लग्न)':'')).join(', ')+'</div>');return;}
+     if(x.win.length){ok.push('<div style="margin:5px 0;font-size:16px">✅ <b>'+k+' करें</b> — '+x.win.map(w=>tt(w[0])+' – '+tt(w[1])).join(', ')+'</div>');return;}
      let why;
-     if(x.cutL)why='शुभ लग्न इस समय में नहीं मिला';
-     else if(x.cut)why='शुभ समय राहुकाल/गुलिक/यमगण्ड/दुर्मुहूर्त में पड़ता है';
+     if(x.cutL)why='शुभ लग्न नहीं मिला';
+     else if(x.cut)why='शुभ समय राहुकाल/दुर्मुहूर्त आदि में';
      else{const cat={};mw.segs.forEach(sg=>{mw.mcb(k,sg.q,mw.d.wd).forEach(r=>{const c=r.split(' ')[0],v=r.slice(c.length+1);(cat[c]=cat[c]||{n:0,v:[]}).n++;if(v&&cat[c].v.indexOf(v)<0)cat[c].v.push(v);});});
-      const ps=[];Object.keys(cat).forEach(c=>{if(cat[c].n===mw.segs.length)ps.push((c==='योग'?'अशुभ योग':c==='नक्षत्र'?'नक्षत्र':c==='तिथि'?'तिथि':c)+(cat[c].v.length?' ('+cat[c].v.join(' / ')+')':''));});
-      if(ps.length)why=ps.join(' + ')+' — पूरे दिन';else{const al=[];Object.keys(cat).forEach(c=>al.push((c==='योग'?'अशुभ योग':c)+(cat[c].v.length?' ('+cat[c].v.join(' / ')+')':'')));why='दिन के अलग-अलग हिस्सों में अलग कारण: '+al.join(', ');}}
-     (no[why]=no[why]||[]).push(k);});
-    if(ok.length)h+='<div style="margin-top:8px"><b>शुभ समय वाले कार्य:</b></div>'+ok.join('');
-    const wk=Object.keys(no);
-    if(wk.length){h+='<div style="margin-top:8px"><b>आज नहीं करें:</b></div>';wk.forEach(w=>{h+='<div style="margin:4px 0">❌ '+no[w].join(', ')+'<br><small>कारण: '+w+'</small></div>';});}
-    if(!ok.length)h+='<div style="margin-top:6px"><b>आज किसी भी कार्य के लिए शुभ मुहूर्त नहीं है।</b></div>';
-    h+='<br><small>जाँच: नक्षत्र, तिथि, वार, भद्रा, अशुभ योग, पंचक, खरमास, गुरु/शुक्र-अस्त; शुभ समय से राहुकाल, गुलिक, यमगण्ड, दुर्मुहूर्त घटाए गए हैं। विवाह, गृह-प्रवेश, व्यापार, भूमि पूजन में शुभ लग्न भी लगा है। मुहूर्त-विद्वान से परामर्श लें।</small>';
-    nv+=kv('आज के मुहूर्त (तिथि-नक्षत्र परिवर्तन सहित)',h);}}catch(e){}
+      why=Object.keys(cat).map(c=>(c==='योग'?'अशुभ योग':c)+(cat[c].v.length?' ('+cat[c].v.join('/')+')':'')).join(', ');}
+     no.push(k);det[k]=why;});
+    let h='';
+    if(ok.length)h+=ok.join('');
+    else h+='<div style="font-size:17px"><b>❌ आज कोई भी शुभ कार्य न करें</b></div>';
+    if(no.length&&ok.length)h+='<div style="margin:6px 0">❌ <b>न करें:</b> '+no.join(', ')+'</div>';
+    h+='<details style="margin-top:8px"><summary style="cursor:pointer;color:#7a1f2b"><b>कारण देखें</b></summary><div style="margin-top:6px">'+tl+no.map(k=>'<div style="margin:4px 0"><b>'+k+'</b> : '+det[k]+'</div>').join('')+'<small>जाँच: नक्षत्र, तिथि, वार, भद्रा, अशुभ योग, पंचक, खरमास, गुरु/शुक्र-अस्त; राहुकाल, गुलिक, यमगण्ड, दुर्मुहूर्त घटाए गए; विवाह, गृह-प्रवेश, व्यापार, भूमि पूजन में शुभ लग्न भी। मुहूर्त-विद्वान से परामर्श लें।</small></div></details>';
+    nv+=kv('आज के मुहूर्त — करें या न करें',h);}}catch(e){}
   try{const di=window.vjDayInfo&&window.vjDayInfo(y,mo,dd,d.ymd[3],d.ymd[4]);
    if(di){const L=(di.kal||[]).concat(di.parv||[]).concat(window.vjHinduVrat?window.vjHinduVrat(y,mo,dd,d.ymd[3],d.ymd[4]):[]);nv+=kv('आज के विशेष',L.length?L.join('<br>'):'आज कोई विशेष पर्व नहीं है');}}catch(e){}
   const jd0=Date.UTC(y,mo-1,dd)/86400000+2440587.5;
