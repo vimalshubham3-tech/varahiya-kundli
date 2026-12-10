@@ -1,0 +1,60 @@
+name: sync-mirror
+
+# Keeps the custom-domain copy (varahiyahelpdesk.in) in sync with this repo.
+# This repo serves the old address (github.io); the mirror repo serves the new domain.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: [daily-posters, jain-poster, daily-rashifal-push, daily-personality-push, gochar-push, samayik-reminder, special-occasion-push, count-subscribers]
+    types: [completed]
+
+concurrency:
+  group: sync-mirror
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+      MIRROR_REPO: vimalshubham3-tech/varahiya-kundli-web
+      NEW_DOMAIN: varahiyahelpdesk.in
+    steps:
+      - name: Skip if mirror token missing
+        if: env.MIRROR_TOKEN == ''
+        run: echo "MIRROR_TOKEN not set - nothing to do"
+
+      - uses: actions/checkout@v4
+        if: env.MIRROR_TOKEN != ''
+        with:
+          ref: main
+
+      - name: Build mirror copy
+        if: env.MIRROR_TOKEN != ''
+        run: |
+          mkdir -p /tmp/site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='push' --exclude='node_modules' --exclude='CNAME' ./ /tmp/site/
+          cd /tmp/site
+          grep -rIl 'vimalshubham3-tech.github.io/varahiya-kundli' . \
+            | xargs -r sed -i \
+                -e "s#https://vimalshubham3-tech.github.io/varahiya-kundli/#https://${NEW_DOMAIN}/#g" \
+                -e "s#https%3A//vimalshubham3-tech.github.io/varahiya-kundli/#https%3A//${NEW_DOMAIN}/#g" \
+                -e "s#https://vimalshubham3-tech.github.io/varahiya-kundli#https://${NEW_DOMAIN}#g"
+          echo "${NEW_DOMAIN}" > CNAME
+          touch .nojekyll
+
+      - name: Push to mirror repo
+        if: env.MIRROR_TOKEN != ''
+        run: |
+          cd /tmp/site
+          git init -q -b main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "mirror of ${GITHUB_SHA::7}"
+          git remote add origin "https://x-access-token:${MIRROR_TOKEN}@github.com/${MIRROR_REPO}.git"
+          git push -f origin main
