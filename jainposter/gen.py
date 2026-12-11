@@ -315,7 +315,12 @@ _t2_end=_tend(_t1+12,_jd0)
 _tn_next=int(_t1//12)+1   # next tithi number (1..30)
 _wdn={'रविवार':1,'सोमवार':2,'मंगलवार':3,'बुधवार':4,'गुरुवार':5,'शुक्रवार':6,'शनिवार':7}.get(wd,1)
 _av_next=['पृथ्वी','आकाश','पाताल','पृथ्वी'][(_tn_next+_wdn+1)%4] if False else {0:'पृथ्वी',3:'पृथ्वी',1:'आकाश',2:'पाताल'}[(_tn_next+_wdn+1)%4]
-inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🗓','माह/पक्ष',_mn.split()[0]+' · '+d['pk'].replace(' पक्ष','')),row('⬠','पंचक',_pk),row('✋','भद्रा',_bh),_gm,row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')+' · '+tm(tithi)+' बजे तक'+((', फिर '+_av_next+' में '+_hh(_t2_end)+' बजे तक') if _tend(_t1,_jd0)<24 else '')),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','')+' है।'+_dsu(wd)),row('💍','मुहूर्त',MUH)])
+_SJ={'रविवार':'स्थिर','सोमवार':'चर','मंगलवार':'उग्र','बुधवार':'सम','गुरुवार':'लघु','शुक्रवार':'मृदु','शनिवार':'तीक्ष्ण'}
+_SJK={'बुधवार':' · वाणिज्य हेतु प्रशस्त','गुरुवार':' · विद्यारंभ हेतु प्रशस्त','शनिवार':' · शल्यक्रिया हेतु उत्तम'}
+_fm=lambda m:'%02d:%02d'%(m//60%24,m%60)
+_mid=(_ssm+(_srm+1440))//2
+_KAL=row('🕰','दिन के काल','उषा '+_fm(_srm-96)+'–'+_fm(_srm)+' · प्रातः '+_fm(_srm)+'–'+_fm(_srm+72)+' · सायं '+_fm(_ssm-72)+'–'+_fm(_ssm)+' · प्रदोष '+_fm(_ssm)+'–'+_fm(_ssm+144)+' · निशीथ '+_fm(_mid-24)+'–'+_fm(_mid+24))
+inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🔖','वार संज्ञा',_SJ.get(wd,'')+' संज्ञक'+_SJK.get(wd,'')),row('🗓','माह/पक्ष',_mn.split()[0]+' · '+d['pk'].replace(' पक्ष','')),row('⬠','पंचक',_pk),row('✋','भद्रा',_bh),_gm,row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')+' · '+tm(tithi)+' बजे तक'+((', फिर '+_av_next+' में '+_hh(_t2_end)+' बजे तक') if _tend(_t1,_jd0)<24 else '')),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','')+' है।'+_dsu(wd)),row('💍','मुहूर्त',MUH)])
 def fv(name,v,s,nx):
     return '<div class="f"><b>%s :</b><span>%s %s बजे तक%s</span></div>'%(name,v,tm({'s':s}) if False else s,(', फिर '+nx) if nx else '')
 
@@ -468,7 +473,9 @@ if _wk in _SIDW:
     if _txt: _sid='<div class="yg"><b>सिद्धि योग</b><span>'+'<br>'.join(_txt)+'</span></div>'
 for _nm2,_k2 in (('द्विपुष्कर योग','dp'),('त्रिपुष्कर योग','tp')):
     if EX2[_k2]: _sid+='<div class="yg"><b>'+_nm2+'</b><span>'+_fs(EX2[_k2])+'</span></div>'
-yoglist=_sid+yoglist+yk_html
+_kl=[('उषा काल',_srm-96,_srm),('प्रातः काल',_srm,_srm+72),('सायं काल',_ssm-72,_ssm),('प्रदोष काल',_ssm,_ssm+144),('निशीथ काल',_mid-24,_mid+24)]
+_kal_html='<div class="f" style="display:block"><b>🕰 दिन के काल :</b>'+''.join('<div style="display:flex;justify-content:space-between;font-size:22px;padding:2px 0"><span>%s</span><span>%s–%s</span></div>'%(n,_fm(a),_fm(b)) for n,a,b in _kl)+'</div>'
+yoglist=_sid+yoglist+yk_html+_kal_html
 PH=2055+(35 if _kal else 0)+(30 if len(_kal)>=3 else 0)
 _n=len(EX['ls']);_em=(-_n)%5
 pst2+='<div class="pn" style="grid-column:span %d">चंद्र भाव (लग्न से)<br>1/6/11 स्वर्ण · 2/5/9 रजत<br>3/7/10 ताम्र · 4/8/12 लौह</div>'%(_em if _em>=2 else 5)
