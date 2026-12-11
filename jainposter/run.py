@@ -13,5 +13,5 @@ shutil.copy(HERE+'/poster.png',out+'/jain_panchang_'+d+'.png')
 import glob
 old=sorted(glob.glob(out+'/jain_panchang_20*.png'))[:-7]
 for f in old: os.remove(f)
-open(HERE+'/caption.txt','w',encoding='utf-8').write('🪔 वरहिया जैन पंचांग · %s/%s/%s · ग्वालियर\n\nकुंडली, मिलान, मुहूर्त: tinyurl.com/varahiya-jyotish-darshan'%(a[2].zfill(2),a[1].zfill(2),a[0]))
+open(HERE+'/caption.txt','w',encoding='utf-8').write('🪔 वरहिया जैन पंचांग · %s/%s/%s · ग्वालियर\n\n👶 आज जन्मे बालक का भविष्यफल, पाया, गण-नाड़ी-योनि: https://varahiyahelpdesk.in/?bl=1&blt=sv\n\nकुंडली, मिलान, मुहूर्त: tinyurl.com/varahiya-jyotish-darshan'%(a[2].zfill(2),a[1].zfill(2),a[0]))
 print('ok',a)
