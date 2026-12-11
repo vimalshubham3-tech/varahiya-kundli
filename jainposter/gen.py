@@ -335,7 +335,6 @@ def fv(name,v,s,nx):
     return '<div class="f"><b>%s :</b><span>%s %s बजे तक%s</span></div>'%(name,v,tm({'s':s}) if False else s,(', फिर '+nx) if nx else '')
 
 five_html=''.join([
- '<div class="f"><b>नक्षत्र :</b><span>%s %s बजे तक, फिर %s</span></div>'%(nak['v'],tm(nak),n_next),
 ])
 yk_html=''.join(['<div class="f"><b>योग :</b><span>%s %s बजे तक, फिर %s</span></div>'%(yog['v'],tm(yog),y_next),
  '<div class="f"><b>करण :</b><span>%s %s बजे तक, फिर %s</span></div>'%(kar['v'],tm(kar),k_next+(' '+_kar2_end+' बजे तक' if _tend(_e1,_jd0)<24 else ''))])
@@ -456,7 +455,7 @@ body{width:1080px;font-family:'Noto Sans Devanagari',sans-serif;color:#4a1020;ba
 %BAN%
 <div class="gr"><div class="gt"><h2>सूर्योदय समय ग्रह राशि विचार</h2><div class="strip gs">%GRAH%</div></div></div>
 <div class="cols">
-<div class="box c1"><h2 style="font-size:26px;white-space:nowrap">आज का नक्षत्र व सूर्य-चंद्र</h2>%SUN%%FIVE%</div>
+<div class="box c1"><h2 style="font-size:26px;white-space:nowrap">आज का सूर्य-चंद्र व होरा</h2>%SUN%%FIVE%</div>
 <div class="box c2" style="display:flex;flex-direction:column"><h2 style="font-size:26px;white-space:nowrap">आज के योग व करण</h2>%YOGS%</div>
 <div class="box c3"><h2>अन्य महत्वपूर्ण जानकारी</h2>%INF%</div></div>
 
@@ -549,6 +548,9 @@ _sv=_sv.replace('width="330" height="330"','width="280" height="280"')
 _pre='<div class="jwrap">'
 assert BAN.startswith(_pre)
 _inner=BAN[len(_pre):-6]
+_nk='<span style="display:block;font-size:24px;font-weight:700;margin-top:2px">नक्षत्र : %s %s बजे तक, फिर %s</span>'%(nak['v'],tm(nak),n_next)
+assert _inner.count('</span></div>')>=1
+_inner=_inner.replace('</span></div>','</span>'+_nk+'</div>',1)
 BAN='<style>.jwrap .jm b{font-size:33px!important}.jwrap .jb{flex-wrap:wrap}.jwrap .jr{width:100%;padding:0 14px 8px}.jwrap .jl{font-size:23px!important;padding:12px 14px!important}.jwrap .jm{flex:1}</style><div class="jwrap" style="display:flex;align-items:stretch"><div style="flex:0 0 292px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffaf0;border-right:2px solid #c99a3a;padding:6px 6px 4px"><div style="font-size:19px;font-weight:700;color:#7a1f2b;margin-bottom:2px">🔮 गोचर कुंडली · सूर्योदय</div>'+_sv+'<div style="font-size:17px;color:#7a1f2b;font-weight:700">लग्न : '+_RA[_lg]+'</div></div><div style="flex:1;min-width:0">'+_inner+'</div></div>'
 rep={'%BHJ%':bhj_html,'%BROWS%':bst2,'%PGRID%':pst2,'%PH%':str(PH),'%BAN%':BAN,'%BSTRIP%':bst,'%PSTRIP%':pst,'%GN8%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][8],EX['NADI'][8],EX['YONI'][8]),'%GN9%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][9],EX['NADI'][9],EX['YONI'][9]),'%MU%':mu_rows,'%MUO%':MU_OTHER,'%BROW%':brow,'%LROW%':lrow,'%SUN%':sun_html,'%SHUBH%':sh_html,'%AS%':as_html,'%DALL%':dch_all,'%NCH%':nch,'%LOGO%':LOGO,'%CITY%':'ग्वालियर','%VS%':str(VS),'%SH%':str(SH),'%VN%':str(VN),'%VJ%':str(VJ),'%DS%':ds,'%AY%':rows['अयन'].split(' · ')[0]+(',' if ' · ' in rows['अयन'] else ''),'%GL%':(rows['अयन'].split(' · ')+[''])[1],'%RT%':rows['ऋतु'],'%FIVE%':five_html,'%YOGS%':yoglist,'%INF%':inf,'%RK0%':rk[0],'%RK1%':rk[1],'%AB0%':ab[0],'%AB1%':ab[1],'%PARV%':PARVT,'%CHO%':cho,'%GRAH%':grah_html,'%WHEEL%':svgw}
 for k,v in rep.items(): HTML=HTML.replace(k,v)
