@@ -203,7 +203,7 @@ _rsn=[]
 for x in EX['ms']:
     if RAS[x['r']] not in _rsn:_rsn.append(RAS[x['r']])
 bst2+='<div class="br" style="display:block;background:#fff3cf;font-size:19px;font-weight:800;color:#8a1630;text-align:center;line-height:1.35">✍ आज के नामाक्षर : '+' · '.join(_sy)+'</div>'
-bst2+='<div class="br" style="display:block;font-size:17px;font-weight:700;color:#3a1520;line-height:1.35">जन्म राशि : '+' / '.join(_rsn)+'<br>'+'<br>'.join(_gl)+'</div>'
+bst2+='<div class="br" style="display:block;font-size:17px;font-weight:700;color:#3a1520;line-height:1.35">'+'<br>'.join(_gl)+'</div>'
 pst='';pst2=''
 for x in EX['ls']:
     pn=paya(x['h']);pst+='<div class="sc3"><small>%s</small><b>%s</b><u style="background:%s">%s</u></div>'%(H(x['a']),RAS[x['l']],PCOL[pn],pn)
@@ -546,7 +546,7 @@ _sv=_sv.replace('width="330" height="330"','width="280" height="280"')
 _pre='<div class="jwrap">'
 assert BAN.startswith(_pre)
 _inner=BAN[len(_pre):-6]
-BAN='<style>.jwrap .jm b{font-size:33px!important}.jwrap .jb{flex-wrap:wrap}.jwrap .jr{width:100%;padding:0 14px 8px}.jwrap .jl{font-size:23px!important;padding:12px 14px!important}.jwrap .jm{flex:1}</style><div class="jwrap" style="display:flex;align-items:stretch"><div style="flex:0 0 292px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffaf0;border-right:2px solid #c99a3a;padding:6px 6px 4px"><div style="font-size:19px;font-weight:700;color:#7a1f2b;margin-bottom:2px">🔮 गोचर कुंडली · सूर्योदय</div>'+_sv+'<div style="font-size:17px;color:#7a1f2b;font-weight:700">लग्न '+_RA[_lg]+' · चंद्र '+dict(d['grah'])['चंद्र']+'</div></div><div style="flex:1;min-width:0">'+_inner+'</div></div>'
+BAN='<style>.jwrap .jm b{font-size:33px!important}.jwrap .jb{flex-wrap:wrap}.jwrap .jr{width:100%;padding:0 14px 8px}.jwrap .jl{font-size:23px!important;padding:12px 14px!important}.jwrap .jm{flex:1}</style><div class="jwrap" style="display:flex;align-items:stretch"><div style="flex:0 0 292px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffaf0;border-right:2px solid #c99a3a;padding:6px 6px 4px"><div style="font-size:19px;font-weight:700;color:#7a1f2b;margin-bottom:2px">🔮 गोचर कुंडली · सूर्योदय</div>'+_sv+'<div style="font-size:17px;color:#7a1f2b;font-weight:700">लग्न : '+_RA[_lg]+'</div></div><div style="flex:1;min-width:0">'+_inner+'</div></div>'
 rep={'%BHJ%':bhj_html,'%BROWS%':bst2,'%PGRID%':pst2,'%PH%':str(PH),'%BAN%':BAN,'%BSTRIP%':bst,'%PSTRIP%':pst,'%GN8%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][8],EX['NADI'][8],EX['YONI'][8]),'%GN9%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][9],EX['NADI'][9],EX['YONI'][9]),'%MU%':mu_rows,'%MUO%':MU_OTHER,'%BROW%':brow,'%LROW%':lrow,'%SUN%':sun_html,'%SHUBH%':sh_html,'%AS%':as_html,'%DALL%':dch_all,'%NCH%':nch,'%LOGO%':LOGO,'%CITY%':'ग्वालियर','%VS%':str(VS),'%SH%':str(SH),'%VN%':str(VN),'%VJ%':str(VJ),'%DS%':ds,'%AY%':rows['अयन'].split(' · ')[0]+(',' if ' · ' in rows['अयन'] else ''),'%GL%':(rows['अयन'].split(' · ')+[''])[1],'%RT%':rows['ऋतु'],'%FIVE%':five_html,'%YOGS%':yoglist,'%INF%':inf,'%RK0%':rk[0],'%RK1%':rk[1],'%AB0%':ab[0],'%AB1%':ab[1],'%PARV%':PARVT,'%CHO%':cho,'%GRAH%':grah_html,'%WHEEL%':svgw}
 for k,v in rep.items(): HTML=HTML.replace(k,v)
 HTML=HTML.replace('%VER%',(re.search(r'name="vj-ver" content="(\d+)"',src) or [0,'502'])[1])
