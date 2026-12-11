@@ -12,7 +12,7 @@ H='''<!doctype html><html lang="hi"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1350px;font-family:'Noto Sans Devanagari',sans-serif;color:#4a1020;background:radial-gradient(circle at 50% 30%,#fff8e0,#f8e6b6);position:relative;overflow:hidden}
 .h{height:200px;display:flex;background:#6a0f22;border-bottom:5px solid #b8862b;align-items:center;padding:0 30px;gap:26px}
 .h img{width:150px;height:150px;border-radius:30px;background:#fff6dd;border:4px solid #e6bb55;padding:10px;object-fit:contain}
-.h div{flex:1;text-align:center;color:#ffe08a}.h .n{font-family:'Noto Serif Devanagari',serif;font-size:50px;font-weight:800;line-height:1.2}.h .d{font-size:42px;color:#fff;font-weight:700;margin-top:6px}
+.h div{flex:1;text-align:center;color:#ffe08a}.h .n{font-family:'Noto Serif Devanagari',serif;font-size:40px;font-weight:800;line-height:1.2}.h .d{font-size:42px;color:#fff;font-weight:700;margin-top:6px}
 .sub{text-align:center;font-size:32px;font-weight:700;padding:12px;background:#f3d98b;border-bottom:3px solid #b8862b}
 .w{padding:18px 30px;display:flex;flex-direction:column;gap:12px}
 .r{background:#fffaf0;border:3px solid #c9972b;border-radius:20px;padding:14px 24px;display:flex;align-items:center;gap:22px;min-height:100px}
@@ -23,7 +23,7 @@ small{display:block;font-size:27px;font-weight:600;color:#7a4a2a}
 .ch{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}.ch i{font-style:normal;font-size:36px;font-weight:800;color:#1f6b1f;background:#fff;border:2px solid #3a8f3a;border-radius:14px;padding:4px 2px;text-align:center}.ch small{font-size:21px;color:#4a1020}
 .ft{position:absolute;left:0;right:0;bottom:0;height:100px;background:linear-gradient(#6a0f22,#4a0914);border-top:5px solid #b8862b;display:flex;align-items:center;justify-content:space-between;padding:0 34px;color:#ffe08a;font-weight:800;font-size:30px;line-height:1.3}.ft small{font-size:23px;color:#fff}.ft div:last-child{text-align:right}
 </style></head><body>
-<div class="h"><img src="%LOGO%"><div><div class="n">वरहिया जैन पंचांग · सार</div><div class="d">%DS%</div></div></div>
+<div class="h"><img src="%LOGO%"><div><div class="n">वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन</div><div class="d">%DS%</div></div></div>
 <div class="sub">☀ सूर्योदय %SR% &nbsp;·&nbsp; सूर्यास्त %SS% &nbsp;·&nbsp; ग्वालियर</div>
 <div class="w">%BODY%</div>
 <div class="ft"><div>वरहिया हेल्प डेस्क<small>जय जिनेन्द्र</small></div><div>संपर्क : 9977004518<small>पूरा पंचांग : varahiyahelpdesk.in</small></div></div>
