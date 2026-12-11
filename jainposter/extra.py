@@ -36,7 +36,7 @@ for(const name of Object.keys(MUX)){const R=MUX[name],F=R.f||[];
     if(pc.kn.includes('विष्टि'))bad=true;if(BADYG.includes(YOGA_N.indexOf(pc.yg)))bad=true;
     if(YAMG[wd]===pc.nak||MRTY[wd]===pc.nak)bad=true;if(R.pan&&(pc.moonR===10||pc.moonR===11))bad=true;
     ok.push(bad?0:1);}}
-  const w=[];let s=-1;ok.forEach((v,i)=>{if(v&&s<0)s=i;if((!v||i===ok.length-1)&&s>=0){w.push([s*5,(v?i+1:i)*5]);s=-1;}});
+  const w=[];let s=-1;ok.forEach((v,i)=>{if(v&&s<0)s=i;if((!v||i===ok.length-1)&&s>=0){w.push([s,(v?i+1:i)]);s=-1;}});
   out[name]={bad:dayBad,w:w};}
 return {ms:ms,ls:ls,mu:out,wd:wd,RASHI:RASHI_H,NAKH:NAK_H,MOOL:vjNKD.MOOL,GANA:vjNKD.GANA,NADI:vjNKD.NADI,YONI:vjNKD.YONI,LORD:vjNKD.LORD}}"""
 with sync_playwright() as p:

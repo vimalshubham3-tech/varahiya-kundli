@@ -142,7 +142,7 @@ def sn(m):
     return m
 _ash=[(a,b,k) for k,v in ash.items() if k in('राहुकाल','गुलिक','यमगंड') for a,b in [trange(v)]]
 def mins(t):return int(t[:2])*60+int(t[3:])
-MU_SHOW=[('विवाह','विवाह'),('सगाई / वाग्दान','सगाई / वाग्दान'),('गृह-प्रवेश','गृह-प्रवेश'),('सोना-चाँदी / आभूषण ख़रीद','सोना-चाँदी / आभूषण ख़रीद'),('वाहन ख़रीद','वाहन ख़रीद'),('दुकान / कार्यालय उद्घाटन','दुकान / कार्यालय उद्घाटन'),('नामकरण','नामकरण'),('अन्नप्राशन','अन्नप्राशन'),('मुंडन (चूड़ाकर्म)','मुंडन (चूड़ाकर्म)'),('कर्णवेध','कर्णवेध'),('उपनयन (जनेऊ)','उपनयन (जनेऊ)'),('भूमि-पूजन / शिलान्यास','भूमि-पूजन / शिलान्यास'),('देव-प्रतिष्ठा / मूर्ति स्थापना','देव-प्रतिष्ठा / मूर्ति स्थापना')]
+MU_SHOW=[('विवाह','विवाह'),('सगाई / वाग्दान','सगाई / वाग्दान'),('गृह-प्रवेश','गृह-प्रवेश'),('सोना-चाँदी / आभूषण ख़रीद','सोना-चाँदी / आभूषण ख़रीद'),('वाहन ख़रीद','वाहन ख़रीद'),('दुकान / कार्यालय उद्घाटन','दुकान / कार्यालय उद्घाटन'),('नामकरण','नामकरण'),('अन्नप्राशन','अन्नप्राशन'),('मुंडन (चूड़ाकर्म)','मुंडन (चूड़ाकर्म)'),('कर्णवेध','कर्णवेध'),('उपनयन (जनेऊ)','उपनयन (जनेऊ)'),('भूमि-पूजन / शिलान्यास','भूमि-पूजन / शिलान्यास'),('देव-प्रतिष्ठा / मूर्ति स्थापना','देव-प्रतिष्ठा / मूर्ति स्थापना'),('भूमि / संपत्ति ख़रीद-रजिस्ट्री','संपत्ति ख़रीद-रजिस्ट्री')]
 mu_rows='';nol=[]
 for key,label in MU_SHOW:
     e=EX['mu'][key];ws=[(sn(a),sn(b)) for a,b in e['w'] if b-a>=15]
@@ -223,7 +223,7 @@ _av=[];_wn=''
 for key,label in MU_SHOW:
     e=EX['mu'][key];ws=[(sn(a),sn(b)) for a,b in e['w'] if b-a>=15]
     if ws:
-        _av.append(label.split(' /')[0]);_wn=H(ws[0][0])+'–'+H(ws[0][1])
+        _av.append(label.split(' /')[0]);_wn=H(ws[0][0])+'–'+('24:00' if ws[0][1]>=1440 else H(ws[0][1]))
         for x0,x1,kn in _ash:
             A,B=mins(x0),mins(x1)
             if A<ws[0][1] and B>ws[0][0] and A>ws[0][0]: _nt=' ('+H(A)+' से '+kn+')'
@@ -277,15 +277,35 @@ _bhr=rows['भद्रा']
 if 'नहीं' in _bhr: _bh='आज भद्रा नहीं है।'
 elif 'अगले दिन' in _bhr and len(mt)>1: _bh='आज दिन में भद्रा नहीं · %s से अगले दिन %s तक'%(hm(' '.join(mt[0])),hm(' '.join(mt[1])))
 else: _bh=bh_txt
-inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🗓','माह/पक्ष',_mn.split()[0]+' · '+d['pk'].replace(' पक्ष','')),row('⬠','पंचक',_pk),row('✋','भद्रा',_bh),_gm,row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')+' · '+tm(tithi)+' बजे तक'),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','')+' है।'+_dsu(wd)),row('💍','मुहूर्त',MUH)])
+import swisseph as _swe
+def _elong(j): return (_swe.calc_ut(j,1)[0][0]-_swe.calc_ut(j,0)[0][0])%360
+def _tend(deg,jd0):
+    a=jd0;b=jd0+3
+    for _ in range(50):
+        m=(a+b)/2
+        if ((_elong(m)-deg+180)%360-180)<0:a=m
+        else:b=m
+    return (m-jd0)*24
+_jd0=_swe.julday(Y,M,D,0)-5.5/24
+_h=int(sr[:2])+int(sr[3:])/60 if False else 6.9
+_e1=(int(_elong(_jd0+_h/24)//6)+1)*6
+def _hh(h): return '%02d:%02d'%(int(h*60)//60,int(h*60)%60)
+_kar2_end=_hh(_tend(_e1+6,_jd0))
+_t1=(int(_elong(_jd0+_h/24)//12)+1)*12
+_t2_end=_tend(_t1+12,_jd0)
+_tn_next=int(_t1//12)+1   # next tithi number (1..30)
+_wdn={'रविवार':1,'सोमवार':2,'मंगलवार':3,'बुधवार':4,'गुरुवार':5,'शुक्रवार':6,'शनिवार':7}.get(wd,1)
+_av_next=['पृथ्वी','आकाश','पाताल','पृथ्वी'][(_tn_next+_wdn+1)%4] if False else {0:'पृथ्वी',3:'पृथ्वी',1:'आकाश',2:'पाताल'}[(_tn_next+_wdn+1)%4]
+inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🗓','माह/पक्ष',_mn.split()[0]+' · '+d['pk'].replace(' पक्ष','')),row('⬠','पंचक',_pk),row('✋','भद्रा',_bh),_gm,row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')+' · '+tm(tithi)+' बजे तक'+((', फिर '+_av_next+' में '+_hh(_t2_end)+' बजे तक') if _tend(_t1,_jd0)<24 else '')),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','')+' है।'+_dsu(wd)),row('💍','मुहूर्त',MUH)])
 def fv(name,v,s,nx):
     return '<div class="f"><b>%s :</b><span>%s %s बजे तक%s</span></div>'%(name,v,tm({'s':s}) if False else s,(', फिर '+nx) if nx else '')
+
 five_html=''.join([
  '<div class="f"><b>तिथि :</b><span>%s %s बजे तक, फिर %s</span></div>'%(tithi['v'],tm(tithi),t_next),
  '<div class="f"><b>नक्षत्र :</b><span>%s %s बजे तक, फिर %s</span></div>'%(nak['v'],tm(nak),n_next),
 ])
 yk_html=''.join(['<div class="f"><b>योग :</b><span>%s %s बजे तक, फिर %s</span></div>'%(yog['v'],tm(yog),y_next),
- '<div class="f"><b>करण :</b><span>%s %s बजे तक, फिर %s</span></div>'%(kar['v'],tm(kar),k_next)])
+ '<div class="f"><b>करण :</b><span>%s %s बजे तक, फिर %s</span></div>'%(kar['v'],tm(kar),k_next+(' '+_kar2_end+' बजे तक' if _tend(_e1,_jd0)<24 else ''))])
 import re as _re
 _mt=_re.search(r'(\d\d:\d\d)',moon_line);_mr=[x for x in RAS if x in moon_line]
 grah_html=''.join('<div class="gc"><small>%s %s</small><b>%s</b>%s</div>'%(ic,n,('/'.join(_mr[:1]) if n=='चंद्र' else v),('<em>%s से %s</em>'%(EX2['cm'][0],RAS[EX2['cm'][1]]) if n=='चंद्र' and EX2.get('cm') else '')) for ic,n,v in GR)
