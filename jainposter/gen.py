@@ -489,10 +489,10 @@ _kal_html='<div class="f" style="display:block"><b>🕰 दिन के का�
 # --- होरा (पृष्ठ 7), रवियोग (पृष्ठ ~ रवियोग), चन्द्र वास व यात्रा नक्षत्र (पृष्ठ 224)
 _HO=['सूर्य','शुक्र','बुध','चंद्र','शनि','गुरु','मंगल']
 _h0=_HO.index(LORD.get(wd,'सूर्य'))
-_hr=''.join('<div style="display:flex;justify-content:space-between;font-size:18px;white-space:nowrap;padding:1px 4px;gap:4px;%s"><span>%s</span><span>%s</span></div>'%('background:rgba(255,200,0,.42)' if _srm+60*i<_ssm else '',_HO[(_h0+i)%7],_fm(_srm+60*i)+'–'+_fm(_srm+60*i+60)) for i in range(24))
-_hora_html='<div class="f" style="display:block"><b>⏳ होरा (सूर्योदय से · पीली = दिन) :</b><div style="display:grid;grid-template-columns:1fr 1fr;column-gap:10px">'+'<div>'+_hr.split('</div><div')[0]+'</div>'+'</div></div>'
+_hr=''.join('<div style="display:flex;justify-content:space-between;font-size:18px;white-space:nowrap;padding:1px 4px;gap:4px;%s"><span>%s</span><span>%s</span></div>'%('background:rgba(255,200,0,.42)' if _srm+60*i<_ssm else '',_HO[(_h0+i)%7],_fm(_srm+60*i)+'–'+_fm(_srm+60*i+60)) for i in range(24) if _srm+60*i<_ssm)
+_hora_html='<div class="f" style="display:block"><b>⏳ दिन की होरा (सूर्योदय से) :</b><div style="display:grid;grid-template-columns:1fr 1fr;column-gap:10px">'+'<div>'+_hr.split('</div><div')[0]+'</div>'+'</div></div>'
 _rows=[x for x in _hr.replace('</div><div','</div>\n<div').split('\n')]
-_hora_html='<div class="f" style="display:block"><b>⏳ होरा (सूर्योदय से · पीली = दिन) :</b><div style="display:grid;grid-template-columns:1fr 1fr;column-gap:10px"><div>'+''.join(_rows[:12])+'</div><div>'+''.join(_rows[12:])+'</div></div></div>'
+_hora_html='<div class="f" style="display:block"><b>⏳ दिन की होरा (सूर्योदय से) :</b><div style="display:grid;grid-template-columns:1fr 1fr;column-gap:10px"><div>'+''.join(_rows[:6])+'</div><div>'+''.join(_rows[6:])+'</div></div></div>'
 _NKH=EX['NAKH'];_RA=EX['RASHI'];_sn=EX['sn']
 _rv=[(x['a'],x['b']) for x in EX['ms'] if (x['n']-_sn+27)%27+1 in (4,6,9,10,13,20)]
 _mg=[]
@@ -515,11 +515,15 @@ for x in EX['ms']:
     if _ns and _ns[-1][0]==x['n']:continue
     _ns.append([x['n'],x['a']])
 _yn=' · '.join(_NKH[n]+' ('+_gr(n)+')'+('' if i==0 else ' '+_fm(a_)+' से') for i,(n,a_) in enumerate(_ns))
-_yt_html=('<div class="f" style="display:block;font-size:22px"><b>🌙 रवि योग :</b> '+_rvt+'</div>'
+_yt_html0=('<div class="f" style="display:block;font-size:22px"><b>🌙 रवि योग :</b> '+_rvt+'</div>'
  '<div class="f" style="display:block;font-size:22px"><b>🧭 चन्द्र वास :</b> '+_cv+'<br><small style="font-size:19px">यात्रा में चंद्र फल (चल-दिशा): '+_fal+'</small></div>'
  '<div class="f" style="display:block;font-size:22px"><b>🚩 यात्रा नक्षत्र :</b> '+_yn+'</div>')
+_yt_rv='<div class="f" style="display:block;font-size:22px"><b>🌙 रवि योग :</b> '+_rvt+'</div>'
+_yt_yn='<div class="f" style="display:block;font-size:22px"><b>🚩 यात्रा नक्षत्र :</b> '+_yn+'</div>'
+_yt_cv='<div class="f" style="display:block;font-size:22px"><b>🧭 चन्द्र वास :</b> '+_cv+'<br><small style="font-size:19px">यात्रा में चंद्र फल (चल-दिशा): '+_fal+'</small></div>'
+_yt_html=_yt_cv
 yoglist=_sid+yoglist+yk_html+_kal_html+_yt_html
-five_html=five_html+_hora_html
+five_html=five_html+_hora_html+_yt_rv+_yt_yn
 PH=2055+(35 if _kal else 0)+(30 if len(_kal)>=3 else 0)
 _n=len(EX['ls']);_em=(-_n)%5
 pst2+='<div class="pn" style="grid-column:span %d">चंद्र भाव (लग्न से)<br>1/6/11 स्वर्ण · 2/5/9 रजत<br>3/7/10 ताम्र · 4/8/12 लौह</div>'%(_em if _em>=2 else 5)
