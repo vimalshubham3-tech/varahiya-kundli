@@ -38,7 +38,7 @@ for(const name of Object.keys(MUX)){const R=MUX[name],F=R.f||[];
     ok.push(bad?0:1);}}
   const w=[];let s=-1;ok.forEach((v,i)=>{if(v&&s<0)s=i;if((!v||i===ok.length-1)&&s>=0){w.push([s,(v?i+1:i)]);s=-1;}});
   out[name]={bad:dayBad,w:w};}
-return {ms:ms,ls:ls,mu:out,wd:wd,RASHI:RASHI_H,NAKH:NAK_H,MOOL:vjNKD.MOOL,GANA:vjNKD.GANA,NADI:vjNKD.NADI,YONI:vjNKD.YONI,LORD:vjNKD.LORD}}"""
+return {sn:Math.floor(P12[0].lon/NK),ms:ms,ls:ls,mu:out,wd:wd,RASHI:RASHI_H,NAKH:NAK_H,MOOL:vjNKD.MOOL,GANA:vjNKD.GANA,NADI:vjNKD.NADI,YONI:vjNKD.YONI,LORD:vjNKD.LORD}}"""
 with sync_playwright() as p:
     b=p.chromium.launch();ctx=b.new_context(viewport={'width':390,'height':844},locale='hi-IN',service_workers='block')
     ctx.add_init_script("localStorage.setItem('vj_reg_v1',JSON.stringify({name:'x',mobile:'9977004518',done:1}));")
