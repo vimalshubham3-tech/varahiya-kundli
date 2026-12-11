@@ -452,7 +452,6 @@ body{width:1080px;font-family:'Noto Sans Devanagari',sans-serif;color:#4a1020;ba
 
 <div class="r2"><div class="bx gdh"><h3>✦ शुभ समय ✦</h3><div class="strip">%SHUBH%</div></div>
 <div class="bx bdh"><h3>⚠ अशुभ समय ⚠</h3><div class="strip">%AS%</div></div></div>
-%KUN%
 %BHJ%
 <div class="dn"><div class="ch"><h3>दिन के शुभ चौघड़िया</h3><div class="ccs">%CHO%</div></div><div class="chn"><h3>रात्रि के चौघड़िया (सूर्यास्त से सूर्योदय)</h3><div class="ncs">%NCH%</div></div></div>
 <div class="t2"><div class="sec sL"><h3>👶 आज जन्मे बालक</h3><div class="bw">%BROWS%</div></div><div class="sec sR"><h3>🪙 लग्न व पाया (समय से शुरू)</h3><div class="pg">%PGRID%</div></div></div>
@@ -532,9 +531,12 @@ for h_ in range(12):
     for i_,t_ in enumerate(items):
         _sv+='<text x="%d" y="%d" font-size="16" font-weight="700" fill="#7a1f2b" text-anchor="middle">%s</text>'%(cx+((i_%2)*30-15 if len(items)>1 else 0),cy+4+(i_//2)*18,t_)
 _sv+='</svg>'
-_kt=''.join('<div style="display:flex;justify-content:space-between;font-size:22px;padding:3px 10px;border-bottom:1px dotted #d9b86a"><b>%s</b><span>%s · भाव %d</span></div>'%(n_,r_,h_) for n_,r_,h_ in _tb)
-_kun='<div class="r2"><div class="bx"><h3 style="margin:0;background:linear-gradient(#7a1f2b,#4a0f1a);color:#fff3cf;text-align:center;font-size:26px;padding:6px">🔮 आज की गोचर कुंडली · सूर्योदय %s · ग्वालियर</h3><div style="display:flex;align-items:center;gap:14px;padding:10px 14px"><div>%s</div><div style="flex:1"><div style="font-size:23px;font-weight:700;padding:3px 10px">लग्न : %s · चंद्र राशि : %s</div>%s</div></div></div></div>'%(sr,_sv,_RA[_lg],dict(d['grah'])['चंद्र'],_kt)
-rep={'%KUN%':_kun,'%BHJ%':bhj_html,'%BROWS%':bst2,'%PGRID%':pst2,'%PH%':str(PH),'%BAN%':BAN,'%BSTRIP%':bst,'%PSTRIP%':pst,'%GN8%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][8],EX['NADI'][8],EX['YONI'][8]),'%GN9%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][9],EX['NADI'][9],EX['YONI'][9]),'%MU%':mu_rows,'%MUO%':MU_OTHER,'%BROW%':brow,'%LROW%':lrow,'%SUN%':sun_html,'%SHUBH%':sh_html,'%AS%':as_html,'%DALL%':dch_all,'%NCH%':nch,'%LOGO%':LOGO,'%CITY%':'ग्वालियर','%VS%':str(VS),'%SH%':str(SH),'%VN%':str(VN),'%VJ%':str(VJ),'%DS%':ds,'%AY%':rows['अयन'].split(' · ')[0]+(',' if ' · ' in rows['अयन'] else ''),'%GL%':(rows['अयन'].split(' · ')+[''])[1],'%RT%':rows['ऋतु'],'%FIVE%':five_html,'%YOGS%':yoglist,'%INF%':inf,'%RK0%':rk[0],'%RK1%':rk[1],'%AB0%':ab[0],'%AB1%':ab[1],'%PARV%':PARVT,'%CHO%':cho,'%GRAH%':grah_html,'%WHEEL%':svgw}
+_sv=_sv.replace('width="330" height="330"','width="280" height="280"')
+_pre='<div class="jwrap">'
+assert BAN.startswith(_pre)
+_inner=BAN[len(_pre):-6]
+BAN='<style>.jwrap .jm b{font-size:33px!important}.jwrap .jb{flex-wrap:wrap}.jwrap .jr{width:100%;padding:0 14px 8px}.jwrap .jl{font-size:23px!important;padding:12px 14px!important}.jwrap .jm{flex:1}</style><div class="jwrap" style="display:flex;align-items:stretch"><div style="flex:1;min-width:0">'+_inner+'</div><div style="flex:0 0 292px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffaf0;border-left:2px solid #c99a3a;padding:6px 6px 4px"><div style="font-size:19px;font-weight:700;color:#7a1f2b;margin-bottom:2px">🔮 गोचर कुंडली · सूर्योदय</div>'+_sv+'<div style="font-size:17px;color:#7a1f2b;font-weight:700">लग्न '+_RA[_lg]+' · चंद्र '+dict(d['grah'])['चंद्र']+'</div></div></div>'
+rep={'%BHJ%':bhj_html,'%BROWS%':bst2,'%PGRID%':pst2,'%PH%':str(PH),'%BAN%':BAN,'%BSTRIP%':bst,'%PSTRIP%':pst,'%GN8%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][8],EX['NADI'][8],EX['YONI'][8]),'%GN9%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][9],EX['NADI'][9],EX['YONI'][9]),'%MU%':mu_rows,'%MUO%':MU_OTHER,'%BROW%':brow,'%LROW%':lrow,'%SUN%':sun_html,'%SHUBH%':sh_html,'%AS%':as_html,'%DALL%':dch_all,'%NCH%':nch,'%LOGO%':LOGO,'%CITY%':'ग्वालियर','%VS%':str(VS),'%SH%':str(SH),'%VN%':str(VN),'%VJ%':str(VJ),'%DS%':ds,'%AY%':rows['अयन'].split(' · ')[0]+(',' if ' · ' in rows['अयन'] else ''),'%GL%':(rows['अयन'].split(' · ')+[''])[1],'%RT%':rows['ऋतु'],'%FIVE%':five_html,'%YOGS%':yoglist,'%INF%':inf,'%RK0%':rk[0],'%RK1%':rk[1],'%AB0%':ab[0],'%AB1%':ab[1],'%PARV%':PARVT,'%CHO%':cho,'%GRAH%':grah_html,'%WHEEL%':svgw}
 for k,v in rep.items(): HTML=HTML.replace(k,v)
 HTML=HTML.replace('%VER%',(re.search(r'name="vj-ver" content="(\d+)"',src) or [0,'502'])[1])
 import colorsys,subprocess
