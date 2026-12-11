@@ -287,7 +287,10 @@ _why=''
 if _kal:
     _why='<div class="jk"><b>🌸 आज कल्याणक :</b> '+' &nbsp;|&nbsp; '.join(_kal)+'<br><span>क्यों : परंपरा में यह कल्याणक '+_w[0]+' '+_t0+' को माना जाता है (दिगंबर परंपरा, उदया तिथि)</span></div>'
 else:
-    _why='<div class="jk jk0"><b>🌸 कल्याणक :</b> आज किसी तीर्थंकर का कल्याणक नहीं है</div>'
+    if (PARVT_ and PARVT_!='आज कोई नहीं है।') or HIND:
+        _why='<div class="jk jk0"><b>🌸 कल्याणक :</b> आज किसी तीर्थंकर का कल्याणक नहीं है</div>'
+    else:
+        _why='<div class="jk jk0"><b>🌸 कल्याणक व पर्व :</b> आज कोई कल्याणक या पर्व/त्यौहार नहीं है</div>'
 BAN='<div class="jwrap"><div class="jb"><div class="jl">🪔<br>जैन तिथि<br>दर्पण</div><div class="jm"><b>%s %s (%s)</b><span>सूर्योदय से %s%s</span></div><div class="jr">%s%s</div></div>%s<div class="jn"><b>📿 आज का नियम :</b> %s</div></div>'%(_w[0],_t0,_w[2] if len(_w)>2 else '',_ends,(' · फिर '+_nxt) if _nxt else '','<em>🌿 पंच-पर्व तिथि · हरी तिथि</em>' if _pp else '',('<em class="pq">🪔 '+PARVT_+'</em>' if PARVT_ and PARVT_!='आज कोई नहीं है।' else '')+('<em class="pq">🔱 हिंदू पर्व : '+HIND+'</em>' if HIND else ''),_why,_nm)
 PARVT=PARVT_
 RASA={'रविवार':'नमक (खारे पदार्थ)','सोमवार':'हरे फल व सब्ज़ियाँ','मंगलवार':'मीठा','बुधवार':'घी','गुरुवार':'दूध व उससे बने पदार्थ','शुक्रवार':'दही (खट्टे पदार्थ)','शनिवार':'तेल (तेल में बने पदार्थ)'}
@@ -331,7 +334,18 @@ _SJK={'बुधवार':' · वाणिज्य हेतु प्रश�
 _fm=lambda m:'%02d:%02d'%(m//60%24,m%60)
 _mid=(_ssm+(_srm+1440))//2
 _KAL=row('🕰','दिन के काल','उषा '+_fm(_srm-96)+'–'+_fm(_srm)+' · प्रातः '+_fm(_srm)+'–'+_fm(_srm+72)+' · सायं '+_fm(_ssm-72)+'–'+_fm(_ssm)+' · प्रदोष '+_fm(_ssm)+'–'+_fm(_ssm+144)+' · निशीथ '+_fm(_mid-24)+'–'+_fm(_mid+24))
-inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🔖','वार संज्ञा',_SJ.get(wd,'')+' संज्ञक'+_SJK.get(wd,'')),row('⬠','पंचक',_pk),row('✋','भद्रा',_bh),_gm,row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')+' · '+tm(tithi)+' बजे तक'+((', फिर '+_av_next+' में '+_hh(_t2_end)+' बजे तक') if _tend(_t1,_jd0)<24 else '')),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','').replace(' दिशा में','').replace(' में है','')+_dsu(wd).replace('णमोकार स्मरण करें','णमोकार स्मरण')),row('💍','मुहूर्त',MUH)])
+_TNM={'प्रतिपदा':1,'द्वितीया':2,'तृतीया':3,'चतुर्थी':4,'पंचमी':5,'षष्ठी':6,'सप्तमी':7,'अष्टमी':8,'नवमी':9,'दशमी':10,'एकादशी':11,'द्वादशी':12,'त्रयोदशी':13,'चतुर्दशी':14,'पूर्णिमा':15,'अमावस्या':15}
+_MYT={'रविवार':[1,6,11],'सोमवार':[2,7,12],'बुधवार':[3,8,13],'गुरुवार':[4,9,14],'शुक्रवार':[2,7,12],'शनिवार':[5,10,15]}
+_mrt=''
+if wd in _MYT:
+    _e0=mins(tm(tithi));_win=[]
+    _n0=_TNM.get(tithi['v'].split()[-1]);_n1=_TNM.get(_nxt) if _nxt else None
+    if _n0 in _MYT[wd]:_win.append((_srm,_e0,tithi['v'].split()[-1]))
+    if _n1 and _n1 in _MYT[wd]:_win.append((_e0,1440+_srm,_nxt))
+    _fx=lambda m:('कल ' if m>=1440 else '')+_fm(m)
+    _tx=' · '.join(('%s–%s'%(_fx(a_),_fx(b_) if b_<1440+_srm else 'कल सूर्योदय तक'))+' ('+wd[:-3]+' × '+n_+')' for a_,b_,n_ in _win) if _win else 'आज नहीं है।'
+    _mrt=row('☠','मृत्यु योग',_tx)
+inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🔖','वार संज्ञा',_SJ.get(wd,'')+' संज्ञक'+_SJK.get(wd,'')),row('⬠','पंचक',_pk),row('✋','भद्रा',_bh),_gm,_mrt,row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')+' · '+tm(tithi)+' बजे तक'+((', फिर '+_av_next+' में '+_hh(_t2_end)+' बजे तक') if _tend(_t1,_jd0)<24 else '')),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','').replace(' दिशा में','').replace(' में है','')+_dsu(wd).replace('णमोकार स्मरण करें','णमोकार स्मरण')),row('💍','मुहूर्त',MUH)])
 def fv(name,v,s,nx):
     return '<div class="f"><b>%s :</b><span>%s %s बजे तक%s</span></div>'%(name,v,tm({'s':s}) if False else s,(', फिर '+nx) if nx else '')
 
