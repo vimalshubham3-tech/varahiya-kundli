@@ -450,12 +450,12 @@ body{width:1080px;font-family:'Noto Sans Devanagari',sans-serif;color:#4a1020;ba
 <div class="tt"><div class="n">वरहिया जैन पंचांग</div><div class="s">संपूर्ण तिथि, पर्व, मुहूर्त</div><div class="s2">दैनिक पंचांग · %CITY%</div></div>
 <div class="sc"><svg viewBox="0 0 300 215" width="300" height="215" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a1a3a"/><stop offset=".38" stop-color="#d9534f"/><stop offset=".68" stop-color="#ff9e4a"/><stop offset="1" stop-color="#ffe08a"/></linearGradient><radialGradient id="sn" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffdf0"/><stop offset=".6" stop-color="#ffe9a0"/><stop offset="1" stop-color="#ffc94d"/></radialGradient><radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffd36a" stop-opacity="0"/></radialGradient><clipPath id="cp"><rect x="0" y="0" width="300" height="165"/></clipPath></defs><rect width="300" height="215" fill="url(#sk)"/><g clip-path="url(#cp)"><circle cx="150" cy="140" r="105" fill="url(#gl)"/><g stroke="#ffe9a0" stroke-opacity=".38" stroke-width="5"><line x1="150" y1="150" x2="406.1" y2="104.9"/><line x1="150" y1="150" x2="383.7" y2="36.0"/><line x1="150" y1="150" x2="343.2" y2="-24.0"/><line x1="150" y1="150" x2="287.8" y2="-70.5"/><line x1="150" y1="150" x2="221.7" y2="-99.9"/><line x1="150" y1="150" x2="150.0" y2="-110.0"/><line x1="150" y1="150" x2="78.3" y2="-99.9"/><line x1="150" y1="150" x2="12.2" y2="-70.5"/><line x1="150" y1="150" x2="-43.2" y2="-24.0"/><line x1="150" y1="150" x2="-83.7" y2="36.0"/><line x1="150" y1="150" x2="-106.1" y2="104.9"/></g><circle cx="150" cy="140" r="47" fill="url(#sn)"/></g><path d="M0 165 L0 150 Q40 128 78 150 Q108 134 140 152 Q176 126 214 150 Q250 132 300 150 L300 215 L0 215Z" fill="#5c1f45"/><path d="M0 182 Q50 162 100 180 Q160 160 220 182 Q265 168 300 178 L300 215 L0 215Z" fill="#3e1233"/><path d="M0 200 H300 V215 H0Z" fill="#2c0b24"/><g fill="none" stroke="#4a1020" stroke-width="2.4" stroke-linecap="round"><path d="M28 40 q6 -7 12 0 q6 -7 12 0"/><path d="M70 22 q5 -6 10 0 q5 -6 10 0"/><path d="M226 48 q6 -7 12 0 q6 -7 12 0"/></g></svg></div></div>
 <div class="row1"><div class="sam">महावीर जन्म संवत् - %VJ%<br>श्री विक्रमसंवत् - %VS%<br>शाके - %SH%<br>श्री वीरनिर्वाण संवत् - %VN%</div>
-<div class="mid"><div class="date">दिनांक : %DS%</div><div class="wish">|| आप का दिन मंगलमय हो ||</div><div class="ms">🙏 णमो अरिहंताणं · णमो सिद्धाणं<br>णमो आयरियाणं · णमो उवज्झायाणं<br>णमो लोए सव्वसाहूणं</div></div>
+<div class="mid"><div class="date">दिनांक : %DS%</div><div class="wish">|| आप का दिन मंगलमय हो ||</div><div class="ms">🙏 णमो अरिहंताणं · णमो सिद्धाणं<br>णमो आयरियाणं · णमो उवज्झायाणं<br>णमो लोए सव्वसाहूणं</div>%SUN%</div>
 <div class="ayn"><div class="ar"><span>☀ सूर्य :</span><span>%AY%<br>%GL%</span></div><div class="ar"><span>❄ ऋतु :</span><span>%RT%</span></div></div></div>
 %BAN%
 <div class="gr"><div class="gt"><h2>सूर्योदय समय ग्रह राशि विचार</h2><div class="strip gs">%GRAH%</div></div></div>
 <div class="cols">
-<div class="box c1"><h2 style="font-size:26px;white-space:nowrap">आज का सूर्य-चंद्र व होरा</h2>%SUN%%FIVE%</div>
+<div class="box c1"><h2 style="font-size:26px;white-space:nowrap">होरा व दिन के काल</h2>%FIVE%</div>
 <div class="box c2" style="display:flex;flex-direction:column"><h2 style="font-size:26px;white-space:nowrap">आज के योग व करण</h2>%YOGS%</div>
 <div class="box c3"><h2>अन्य महत्वपूर्ण जानकारी</h2>%INF%</div></div>
 
@@ -520,8 +520,8 @@ _yt_rv='<div class="f" style="display:block;font-size:22px"><b>🌙 रवि �
 _yt_yn='<div class="f" style="display:block;font-size:22px"><b>🚩 यात्रा नक्षत्र :</b> '+_yn+'</div>'
 _yt_cv='<div class="f" style="display:block;font-size:22px"><b>🧭 चन्द्र वास :</b> '+_cv+'<br><small style="font-size:19px">यात्रा में चंद्र फल (चल-दिशा): '+_fal+'</small></div>'
 _yt_html=_yt_cv
-yoglist=_sid+yoglist+yk_html+_kal_html+_yt_html
-five_html=five_html+_hora_html+_yt_rv+_yt_yn
+yoglist=_sid+yoglist+yk_html+_yt_rv+_yt_html+_yt_yn
+five_html=five_html+_hora_html+_kal_html
 PH=2055+(35 if _kal else 0)+(30 if len(_kal)>=3 else 0)
 _n=len(EX['ls']);_em=(-_n)%5
 pst2+='<div class="pn" style="grid-column:span %d">चंद्र भाव (लग्न से)<br>1/6/11 स्वर्ण · 2/5/9 रजत<br>3/7/10 ताम्र · 4/8/12 लौह</div>'%(_em if _em>=2 else 5)
@@ -552,6 +552,8 @@ _nk='<span style="display:block;font-size:24px;font-weight:700;margin-top:2px">�
 assert _inner.count('</span></div>')>=1
 _inner=_inner.replace('</span></div>','</span>'+_nk+'</div>',1)
 BAN='<style>.jwrap .jm b{font-size:33px!important}.jwrap .jb{flex-wrap:wrap}.jwrap .jr{width:100%;padding:0 14px 8px}.jwrap .jl{font-size:23px!important;padding:12px 14px!important}.jwrap .jm{flex:1}</style><div class="jwrap" style="display:flex;align-items:stretch"><div style="flex:0 0 292px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffaf0;border-right:2px solid #c99a3a;padding:6px 6px 4px"><div style="font-size:19px;font-weight:700;color:#7a1f2b;margin-bottom:2px">🔮 गोचर कुंडली · सूर्योदय</div>'+_sv+'<div style="font-size:17px;color:#7a1f2b;font-weight:700">लग्न : '+_RA[_lg]+'</div></div><div style="flex:1;min-width:0">'+_inner+'</div></div>'
+def _mr_(l,v): return '<div style="display:flex;justify-content:space-between;gap:6px"><span>%s</span><b>%s</b></div>'%(l,v)
+_sunmini='<div style="margin-top:8px;padding-top:6px;border-top:2px dotted #c99a3a;font-size:19px;font-weight:700;line-height:1.45">'+_mr_('🌅 सूर्योदय',sr)+_mr_('🌇 सूर्यास्त',ss)+_mr_('दिनमान',dinmaan)+_mr_('रात्रिमान',ratri)+_mr_('🌙 चंद्रोदय',_a)+_mr_('चंद्रास्त',_c2)+'</div>'
 rep={'%BHJ%':bhj_html,'%BROWS%':bst2,'%PGRID%':pst2,'%PH%':str(PH),'%BAN%':BAN,'%BSTRIP%':bst,'%PSTRIP%':pst,'%GN8%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][8],EX['NADI'][8],EX['YONI'][8]),'%GN9%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][9],EX['NADI'][9],EX['YONI'][9]),'%MU%':mu_rows,'%MUO%':MU_OTHER,'%BROW%':brow,'%LROW%':lrow,'%SUN%':sun_html,'%SHUBH%':sh_html,'%AS%':as_html,'%DALL%':dch_all,'%NCH%':nch,'%LOGO%':LOGO,'%CITY%':'ग्वालियर','%VS%':str(VS),'%SH%':str(SH),'%VN%':str(VN),'%VJ%':str(VJ),'%DS%':ds,'%AY%':rows['अयन'].split(' · ')[0]+(',' if ' · ' in rows['अयन'] else ''),'%GL%':(rows['अयन'].split(' · ')+[''])[1],'%RT%':rows['ऋतु'],'%FIVE%':five_html,'%YOGS%':yoglist,'%INF%':inf,'%RK0%':rk[0],'%RK1%':rk[1],'%AB0%':ab[0],'%AB1%':ab[1],'%PARV%':PARVT,'%CHO%':cho,'%GRAH%':grah_html,'%WHEEL%':svgw}
 for k,v in rep.items(): HTML=HTML.replace(k,v)
 HTML=HTML.replace('%VER%',(re.search(r'name="vj-ver" content="(\d+)"',src) or [0,'502'])[1])
