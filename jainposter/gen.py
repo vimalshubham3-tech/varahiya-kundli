@@ -436,26 +436,44 @@ pst2+='<div class="pn" style="grid-column:span %d">चंद्र भाव (�
 rep={'%BHJ%':bhj_html,'%BROWS%':bst2,'%PGRID%':pst2,'%PH%':str(PH),'%BAN%':BAN,'%BSTRIP%':bst,'%PSTRIP%':pst,'%GN8%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][8],EX['NADI'][8],EX['YONI'][8]),'%GN9%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][9],EX['NADI'][9],EX['YONI'][9]),'%MU%':mu_rows,'%MUO%':MU_OTHER,'%BROW%':brow,'%LROW%':lrow,'%SUN%':sun_html,'%SHUBH%':sh_html,'%AS%':as_html,'%DALL%':dch_all,'%NCH%':nch,'%LOGO%':LOGO,'%CITY%':'ग्वालियर','%VS%':str(VS),'%SH%':str(SH),'%VN%':str(VN),'%VJ%':str(VJ),'%DS%':ds,'%AY%':rows['अयन'].split(' · ')[0]+(',' if ' · ' in rows['अयन'] else ''),'%GL%':(rows['अयन'].split(' · ')+[''])[1],'%RT%':rows['ऋतु'],'%FIVE%':five_html,'%YOGS%':yoglist,'%INF%':inf,'%RK0%':rk[0],'%RK1%':rk[1],'%AB0%':ab[0],'%AB1%':ab[1],'%PARV%':PARVT,'%CHO%':cho,'%GRAH%':grah_html,'%WHEEL%':svgw}
 for k,v in rep.items(): HTML=HTML.replace(k,v)
 HTML=HTML.replace('%VER%',(re.search(r'name="vj-ver" content="(\d+)"',src) or [0,'502'])[1])
-import colorsys
-THEMES_J={'':None,'green':0.36,'blue':0.61,'pink':0.88}
-def recolor(h,tgt):
-    if tgt is None: return h
-    def f(m):
-        x=m.group(1);r,g,b=[int(x[i:i+2],16)/255 for i in (0,2,4)]
-        hh,ss,vv=colorsys.rgb_to_hsv(r,g,b)
-        if (hh<0.055 or hh>0.9) and ss>0.35:
-            d=((hh+0.5)%1)-0.5;nh=(tgt+d)%1
-            r,g,b=colorsys.hsv_to_rgb(nh,ss,vv);return '#%02x%02x%02x'%(round(r*255),round(g*255),round(b*255))
-        return m.group(0)
-    return re.sub(r'#([0-9a-fA-F]{6})\b',f,h)
+import colorsys,subprocess
+THEMES_J=['','green','blue','white','pink','dark']
+def _load_TH():
+    a=src.index('var TH={');b=src.index('};\nvar ORDER',a)+1
+    r=subprocess.run(['node','-e','var TH='+src[a+7:b].replace('var TH=','')+';console.log(JSON.stringify(TH))'],capture_output=True,text=True)
+    return json.loads(r.stdout)
+def theme_css(t):
+    g=lambda c:'linear-gradient(%s,%s)'%(c[0],c[1])
+    R=[]
+    R.append("body{background:%s;color:%s}"%(t['bg'][1],t['cv']))
+    R.append(".page{background:%s!important;box-shadow:inset 0 0 0 7px %s}"%(g(t['bg']),t['frame']))
+    R.append(".hdr{background:%s;border-bottom-color:%s}.lg{background:%s}.tt{background:%s;border-color:%s}.tt .n{color:%s;text-shadow:none}.tt .s{color:%s}.tt .s2{color:%s;border-color:%s;background:%s}"%(t['bg'][0],t['frame'],g(t['bg']),g(t['bg']),t['frame'],t['fp'],t['fn'],t['fp'],t['frame'],t['bg'][1]))
+    R.append(".ft{background:%s;border-top-color:%s}.ft .a,.ft .b{color:%s}.ft .a small,.ft .b small{color:%s}"%(g(t['bg']),t['frame'],t['fp'],t['fn']))
+    R.append(".sam,.ayn{background:%s;border-color:%s;color:%s}"%(t['hb'][0],t['hbBd'],t['hbTx']))
+    R.append(".date{background:%s;color:%s;border-color:%s}.wish,.ms{color:%s}"%(g(t['dt']),t['dtNum'],t['frame'],t['fp']))
+    R.append(".box,.mini,.ch,.gt,.bx,.chn,.sec,.ar+.ar{background:%s;border-color:%s}.ar+.ar{background:none}"%(t['card'],t['cbd']))
+    R.append(".box h2,.mini h3,.ch h3,.gt h2,.chn h3,.sec h3{background:%s;color:%s}"%(g(t['dt']),t['dtNum']))
+    R.append(".f b,.yg b,.r b,.tr b,.g b,.sy,.l2,.sc3 b,.sc4 b,.sc2 i,.gc b,.br i,.pc b,.lp b,.cc em{color:%s}"%t['ttl'])
+    R.append(".f span,.yg span,.r span,.tr span,.g span,.mini p,.cc span,.sc2 b,.gc em,.br b,.lp span,.bt td,.sc4 span,.mu span{color:%s}"%t['cv'])
+    R.append(".sc2 small,.sc3 small,.gc small,.br small,.pc small,.bt td small,.leg{color:%s}"%t['cs'])
+    R.append(".f,.yg,.r,.tr,.g,.mu,.lp,.br{border-bottom-color:%s}.br{border-top-color:%s}"%(t['cbd'],t['cbd']))
+    R.append(".sc2,.sc3,.sc4,.gc,.pc,.pn,.cc,.sunrow,.sunrow div,.bt th,.bt td,.mo2{border-color:%s!important}"%t['cbd'])
+    R.append(".sunrow,.sec .nt,.cc b,.bt th,.pn,.cc em{background:%s;color:%s}.sunrow small,.sunrow b{color:%s}"%(t['sv'][0],t['sv'][2],t['sv'][2]))
+    R.append(".nc.gd{background:%s;color:%s}.nc.bd{background:%s;color:%s}.nc.nt{background:%s;color:%s}.nc{border-left-color:%s}"%(t['cg'][0],t['cg'][1],t['cb'][0],t['cb'][1],t['cn'][0],t['cn'][1],t['card']))
+    R.append(".jl{background:%s!important;color:%s!important}.jm b,.jn b{color:%s!important}.jk b{color:%s}"%(g(t['dt']),t['dtNum'],t['ttl'],t['ttl']))
+    return '\n'.join(R)
+def recolor(h,th):
+    if not th: return h
+    return h.replace('</style>',theme_css(TH_ALL[th])+'\n</style>',1)
+TH_ALL=_load_TH()
 def _kal(m):
     h,mi=int(m[1]),int(m[2])
     return m[0] if (h==24 and mi==0) else 'कल %02d:%02d'%(h-24,mi)
 HTML=re.sub(r'(?<![\d:.])(2[4-9]|3\d|4[0-7]):([0-5]\d)(?![\d:])',_kal,HTML)  # 24 घंटे से ऊपर (जैसे 32:46) → 'कल 08:46'
 with sync_playwright() as p:
     b=p.chromium.launch()
-    for th,tgt in THEMES_J.items():
-        H2=recolor(HTML,tgt);fn='poster' if not th else 'poster_'+th
+    for th in THEMES_J:
+        H2=recolor(HTML,th);fn='poster' if not th else 'poster_'+th
         open(HERE+'/'+fn+'.html','w',encoding='utf-8').write(H2)
         pg=b.new_page(viewport={'width':1080,'height':3200});pg.goto(pathlib.Path(HERE+'/'+fn+'.html').as_uri());pg.wait_for_timeout(2055)
         HH=pg.evaluate("()=>{const g=document.querySelector('.ft').previousElementSibling.getBoundingClientRect().bottom+window.scrollY;const H=Math.ceil(g+26+128);document.querySelector('.page').style.height=H+'px';return H}")

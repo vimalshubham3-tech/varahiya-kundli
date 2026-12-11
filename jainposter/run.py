@@ -7,7 +7,7 @@ for f in ('extra.py','gen.py','aahar.py'):
     if r.returncode: print(r.stdout[-800:],r.stderr[-1500:]);sys.exit(1)
 out=ROOT+'/daily/common';os.makedirs(out,exist_ok=True)
 shutil.copy(HERE+'/poster.png',out+'/jain_panchang.png');shutil.copy(HERE+'/aahar.png',out+'/jain_aahar.png')
-for th in ('green','blue','pink'): shutil.copy(HERE+'/poster_%s.png'%th,out+'/jain_panchang_%s.png'%th)
+for th in ('green','blue','white','pink','dark'): shutil.copy(HERE+'/poster_%s.png'%th,out+'/jain_panchang_%s.png'%th)
 d='%04d-%02d-%02d'%tuple(int(x) for x in a)
 shutil.copy(HERE+'/poster.png',out+'/jain_panchang_'+d+'.png')
 import glob
