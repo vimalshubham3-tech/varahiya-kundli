@@ -220,13 +220,32 @@ yogs_gm=[a for a,b in d['yg']]
 ganda=row('◎','गंडमूल','दिन-रात है।') if len(d['yg'])>=2 else ''
 LORD={'सोमवार':'चंद्र','मंगलवार':'मंगल','बुधवार':'बुध','गुरुवार':'गुरु','शुक्रवार':'शुक्र','शनिवार':'शनि','रविवार':'सूर्य'}
 _av=[];_wn=''
+_blk=[]
+for _k,_v in ash.items():
+    if _k in('राहुकाल','गुलिक','यमगंड','दुर्मुहूर्त'):
+        try:
+            _a,_b=trange(_v);_blk.append((mins(_a),mins(_b)))
+        except Exception: pass
+def _free(w0,w1):
+    cur=[(max(w0,mins(sr)),min(w1,mins(ss)))]
+    for b0,b1 in _blk:
+        nx=[]
+        for z0,z1 in cur:
+            if b1<=z0 or b0>=z1: nx.append((z0,z1))
+            else:
+                if b0>z0: nx.append((z0,b0))
+                if b1<z1: nx.append((b1,z1))
+        cur=nx
+    return [z for z in cur if z[1]-z[0]>=15]
+_wins=[]
 for key,label in MU_SHOW:
-    e=EX['mu'][key];ws=[(sn(a),sn(b)) for a,b in e['w'] if b-a>=15]
-    if ws:
-        _av.append(label.split(' /')[0]);_wn=H(ws[0][0])+'–'+('24:00' if ws[0][1]>=1440 else H(ws[0][1]))
-        for x0,x1,kn in _ash:
-            A,B=mins(x0),mins(x1)
-            if A<ws[0][1] and B>ws[0][0] and A>ws[0][0]: _nt=' ('+H(A)+' से '+kn+')'
+    e=EX['mu'][key];fr=[]
+    for a0,b0 in e['w']:
+        fr+=_free(sn(a0),sn(b0))
+    if fr:
+        _av.append(label.split(' /')[0]);_wins.append(fr)
+if _wins:
+    _wn=', '.join(H(x0)+'–'+H(x1) for x0,x1 in _wins[0][:3])
 MUH=(' व '.join(_av)+' '+_wn+''+'; अन्य नहीं।') if _av else 'आज कोई मुहूर्त नहीं।'
 import subprocess as _sp,json as _j
 _tdp=_sp.run([sys.executable,HERE+'/td.py',str(Y),str(M),str(D)],capture_output=True,text=True).stdout
