@@ -24,6 +24,7 @@ img{width:100%;border-radius:8px}
 
 <div class="c"><h3>🖼️ आज का जैन पोस्टर</h3><img id="p" alt="">
 <div><button class="g" id="wa">WhatsApp पर भेजें</button><a class="d" id="dl" download="jain_panchang.png">डाउनलोड</a><button id="ins" class="g" style="display:none">📲 ऐप इंस्टॉल</button></div>
+<div><button class="g" id="pwa">📄 PDF (बालक-लिंक वाली) WhatsApp पर भेजें</button><a class="d" id="pdl" href="daily/common/jain_panchang.pdf" download="jain_panchang.pdf">PDF डाउनलोड</a></div>
 <div><a class="d" href="./?v=live" target="_blank">🔆 लाइव पंचांग खोलें</a><a class="d" href="aaj.html" target="_blank">आज का पोस्टर पेज</a><a class="d" href="aahar.html" target="_blank">🍽 आहार समय पोस्टर</a><button id="gen">🔄 पोस्टर अभी नया बनाएँ</button></div>
 <div class="m" id="pm"></div></div>
 
@@ -88,6 +89,8 @@ function initT(){var p=$('pt');p.onerror=function(){p.style.display='none';$('pt
  $('twa').onclick=function(){fetch(tu,{cache:'no-store'}).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'jain_panchang_kal.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('ptm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})}}
 function init(){var p=$('p');p.onerror=function(){p.onerror=null;u=base+'jain_panchang.png';p.src=u+'?t='+Date.now();$('dl').href=u};p.src=u+'?t='+Date.now();$('dl').href=u;
+ $('pwa').onclick=function(){fetch('daily/common/jain_panchang.pdf',{cache:'no-store'}).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'jain_panchang.pdf',{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('pm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — PDF डाउनलोड दबाकर WhatsApp में भेजें।'})};
  $('wa').onclick=function(){fetch(u,{cache:'no-store'}).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'jain_panchang.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('pm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
