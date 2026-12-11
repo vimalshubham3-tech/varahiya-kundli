@@ -452,6 +452,7 @@ body{width:1080px;font-family:'Noto Sans Devanagari',sans-serif;color:#4a1020;ba
 
 <div class="r2"><div class="bx gdh"><h3>✦ शुभ समय ✦</h3><div class="strip">%SHUBH%</div></div>
 <div class="bx bdh"><h3>⚠ अशुभ समय ⚠</h3><div class="strip">%AS%</div></div></div>
+%KUN%
 %BHJ%
 <div class="dn"><div class="ch"><h3>दिन के शुभ चौघड़िया</h3><div class="ccs">%CHO%</div></div><div class="chn"><h3>रात्रि के चौघड़िया (सूर्यास्त से सूर्योदय)</h3><div class="ncs">%NCH%</div></div></div>
 <div class="t2"><div class="sec sL"><h3>👶 आज जन्मे बालक</h3><div class="bw">%BROWS%</div></div><div class="sec sR"><h3>🪙 लग्न व पाया (समय से शुरू)</h3><div class="pg">%PGRID%</div></div></div>
@@ -512,7 +513,28 @@ five_html=five_html+_hora_html
 PH=2055+(35 if _kal else 0)+(30 if len(_kal)>=3 else 0)
 _n=len(EX['ls']);_em=(-_n)%5
 pst2+='<div class="pn" style="grid-column:span %d">चंद्र भाव (लग्न से)<br>1/6/11 स्वर्ण · 2/5/9 रजत<br>3/7/10 ताम्र · 4/8/12 लौह</div>'%(_em if _em>=2 else 5)
-rep={'%BHJ%':bhj_html,'%BROWS%':bst2,'%PGRID%':pst2,'%PH%':str(PH),'%BAN%':BAN,'%BSTRIP%':bst,'%PSTRIP%':pst,'%GN8%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][8],EX['NADI'][8],EX['YONI'][8]),'%GN9%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][9],EX['NADI'][9],EX['YONI'][9]),'%MU%':mu_rows,'%MUO%':MU_OTHER,'%BROW%':brow,'%LROW%':lrow,'%SUN%':sun_html,'%SHUBH%':sh_html,'%AS%':as_html,'%DALL%':dch_all,'%NCH%':nch,'%LOGO%':LOGO,'%CITY%':'ग्वालियर','%VS%':str(VS),'%SH%':str(SH),'%VN%':str(VN),'%VJ%':str(VJ),'%DS%':ds,'%AY%':rows['अयन'].split(' · ')[0]+(',' if ' · ' in rows['अयन'] else ''),'%GL%':(rows['अयन'].split(' · ')+[''])[1],'%RT%':rows['ऋतु'],'%FIVE%':five_html,'%YOGS%':yoglist,'%INF%':inf,'%RK0%':rk[0],'%RK1%':rk[1],'%AB0%':ab[0],'%AB1%':ab[1],'%PARV%':PARVT,'%CHO%':cho,'%GRAH%':grah_html,'%WHEEL%':svgw}
+# --- गोचर कुंडली (उत्तर भारतीय) सूर्योदय समय
+_lg=[x for x in EX['ls'] if x['a']<=_srm<=x['b']][0]['l']
+_HP=[[(75,75),(150,0),(225,75),(150,150)],[(0,0),(150,0),(75,75)],[(0,0),(0,150),(75,75)],[(0,150),(75,75),(150,150),(75,225)],[(0,150),(0,300),(75,225)],[(0,300),(150,300),(75,225)],[(75,225),(150,150),(225,225),(150,300)],[(150,300),(300,300),(225,225)],[(300,300),(300,150),(225,225)],[(300,150),(225,225),(150,150),(225,75)],[(300,150),(300,0),(225,75)],[(300,0),(150,0),(225,75)]]
+_HC=[(150,70),(75,28),(28,75),(75,150),(28,225),(75,272),(150,230),(225,272),(272,225),(225,150),(272,75),(225,28)]
+_AB={'सूर्य':'सू','चंद्र':'चं','मंगल':'मं','बुध':'बु','गुरु':'गु','शुक्र':'शु','शनि':'श','राहु':'रा','केतु':'के'}
+_pl={h:[] for h in range(12)}
+_tb=[]
+for n_,r_ in d['grah']:
+    if n_ in _AB:
+        ri=_RA.index(r_);hh_=(ri-_lg)%12;_pl[hh_].append(_AB[n_]);_tb.append((n_,r_,hh_+1))
+_sv='<svg viewBox="-4 -4 308 308" width="330" height="330" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="300" fill="#fffdf5"/>'
+for h_ in range(12):
+    _sv+='<polygon points="%s" fill="%s" stroke="#7a1f2b" stroke-width="2.2"/>'%(' '.join('%d,%d'%p for p in _HP[h_]),'#fff1cf' if h_==0 else 'none')
+    cx,cy=_HC[h_];rn=(_lg+h_)%12+1
+    _sv+='<text x="%d" y="%d" font-size="13" fill="#9a6b1a" text-anchor="middle">%d</text>'%(cx,cy-(14 if _pl[h_] else -4),rn)
+    items=_pl[h_];
+    for i_,t_ in enumerate(items):
+        _sv+='<text x="%d" y="%d" font-size="16" font-weight="700" fill="#7a1f2b" text-anchor="middle">%s</text>'%(cx+((i_%2)*30-15 if len(items)>1 else 0),cy+4+(i_//2)*18,t_)
+_sv+='</svg>'
+_kt=''.join('<div style="display:flex;justify-content:space-between;font-size:22px;padding:3px 10px;border-bottom:1px dotted #d9b86a"><b style="color:#7a1f2b">%s</b><span>%s · भाव %d</span></div>'%(n_,r_,h_) for n_,r_,h_ in _tb)
+_kun='<div class="r2"><div class="bx"><h3 style="margin:0;background:linear-gradient(#7a1f2b,#4a0f1a);color:#fff3cf;text-align:center;font-size:26px;padding:6px">🔮 आज की गोचर कुंडली · सूर्योदय %s · ग्वालियर</h3><div style="display:flex;align-items:center;gap:14px;padding:10px 14px"><div>%s</div><div style="flex:1"><div style="font-size:23px;font-weight:700;color:#7a1f2b;padding:3px 10px">लग्न : %s · चंद्र राशि : %s</div>%s</div></div></div></div>'%(sr,_sv,_RA[_lg],dict(d['grah'])['चंद्र'],_kt)
+rep={'%KUN%':_kun,'%BHJ%':bhj_html,'%BROWS%':bst2,'%PGRID%':pst2,'%PH%':str(PH),'%BAN%':BAN,'%BSTRIP%':bst,'%PSTRIP%':pst,'%GN8%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][8],EX['NADI'][8],EX['YONI'][8]),'%GN9%':'गण %s · नाड़ी %s · योनि %s'%(EX['GANA'][9],EX['NADI'][9],EX['YONI'][9]),'%MU%':mu_rows,'%MUO%':MU_OTHER,'%BROW%':brow,'%LROW%':lrow,'%SUN%':sun_html,'%SHUBH%':sh_html,'%AS%':as_html,'%DALL%':dch_all,'%NCH%':nch,'%LOGO%':LOGO,'%CITY%':'ग्वालियर','%VS%':str(VS),'%SH%':str(SH),'%VN%':str(VN),'%VJ%':str(VJ),'%DS%':ds,'%AY%':rows['अयन'].split(' · ')[0]+(',' if ' · ' in rows['अयन'] else ''),'%GL%':(rows['अयन'].split(' · ')+[''])[1],'%RT%':rows['ऋतु'],'%FIVE%':five_html,'%YOGS%':yoglist,'%INF%':inf,'%RK0%':rk[0],'%RK1%':rk[1],'%AB0%':ab[0],'%AB1%':ab[1],'%PARV%':PARVT,'%CHO%':cho,'%GRAH%':grah_html,'%WHEEL%':svgw}
 for k,v in rep.items(): HTML=HTML.replace(k,v)
 HTML=HTML.replace('%VER%',(re.search(r'name="vj-ver" content="(\d+)"',src) or [0,'502'])[1])
 import colorsys,subprocess
