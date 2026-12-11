@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y fonts-noto-core fonts-noto-ui-core
-      - run: pip install playwright pyswisseph pillow && python -m playwright install --with-deps chromium
+      - run: pip install playwright pyswisseph pillow reportlab && python -m playwright install --with-deps chromium
       - run: python jainposter/run.py
       - run: python push/gochar_gen.py
       - name: commit
@@ -36,6 +36,7 @@ jobs:
           if [ -n "$TG_BOT_TOKEN" ] && [ -n "$TG_CHAT_IDS" ]; then
             for id in $(echo "$TG_CHAT_IDS" | tr ',' ' '); do
               curl -s -F chat_id="$id" -F photo=@daily/common/jain_panchang.png -F caption="$(cat jainposter/caption.txt)" "https://api.telegram.org/bot$TG_BOT_TOKEN/sendPhoto" | head -c 200; echo
+              [ -f daily/common/jain_panchang.pdf ] && curl -s -F chat_id="$id" -F document=@daily/common/jain_panchang.pdf -F caption="👶 इस PDF में नीचे आज जन्मे बालक / पाया वाले बॉक्स पर टैप करें — भविष्यफल सीधे खुलेगा" "https://api.telegram.org/bot$TG_BOT_TOKEN/sendDocument" | head -c 200; echo
             done
           fi
       - uses: actions/setup-node@v4
