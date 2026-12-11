@@ -241,7 +241,7 @@ select:focus,input:focus{border-color:#b98a1c!important;box-shadow:0 0 0 3px rgb
 .vjg button{padding:7px 10px!important;font-size:13px!important}
 .vjnav button{padding:6px 10px!important;font-size:13px!important}
 </style>
-</head>
+<style>.vjfinp{display:none!important}body.vjfin .vjfinp{display:block!important}</style></head>
 <body>
 <div id="vjsp" style="position:fixed;inset:0;z-index:2147483647;background:#7E1810;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .25s;color:#ffd978;font-family:sans-serif;text-align:center"><img src="icon-192.png" width="96" height="96" alt="" style="border-radius:20px"><div style="margin-top:14px;font-size:19px;font-weight:700">वरहिया जैन पंचांग</div></div>
 <script>(function(){var s=document.getElementById('vjsp'),t0=Date.now(),last=t0,cnt=0,done=0;function off(){if(done)return;done=1;s.style.opacity=0;setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},300);}setTimeout(off,5000);function chk(){if(done)return;var g=document.querySelector('#vjhome .hg:not([data-sub])');if(g){var c=g.children.length;if(c!==cnt){cnt=c;last=Date.now();}if(c>=38&&Date.now()-last>600)return off();}else if(Date.now()-t0>3000)return off();setTimeout(chk,100);}chk();})();</script>
@@ -419,7 +419,7 @@ select:focus,input:focus{border-color:#b98a1c!important;box-shadow:0 0 0 3px rgb
   <div id="ch_res"></div>
   <div class="panel"><h3>दैनिक राशिफल (चंद्र राशि से)</h3><label for="rf_rashi">अपनी चंद्र राशि</label><select id="rf_rashi"></select><button class="go" id="rf_go" type="button">राशिफल देखें</button></div>
   <div id="rf_res"></div>
-  <div class="panel"><h3>शुभ मुहूर्त खोजक</h3><label for="mu_purpose">कार्य</label><select id="mu_purpose"></select><label for="mu_start">शुरुआत की तारीख़</label><input id="mu_start" type="date"><label for="mu_days">अवधि</label><select id="mu_days"><option value="30">30 दिन</option><option value="60" selected>60 दिन</option><option value="120">120 दिन</option></select><button class="go" id="mu_go" type="button">शुभ तिथियाँ खोजें</button></div>
+  <div class="panel vjfinp"><h3>शुभ मुहूर्त खोजक</h3><label for="mu_purpose">कार्य</label><select id="mu_purpose"></select><label for="mu_start">शुरुआत की तारीख़</label><input id="mu_start" type="date"><label for="mu_days">अवधि</label><select id="mu_days"><option value="30">30 दिन</option><option value="60" selected>60 दिन</option><option value="120">120 दिन</option></select><button class="go" id="mu_go" type="button">शुभ तिथियाँ खोजें</button></div>
   <div id="mu_res"></div>
 </div>
 <div id="pane-k">
@@ -8297,8 +8297,6 @@ var MAIN=[
 ['📿','भक्तामर स्तोत्र दिव्य शक्ति','Bhaktamar Stotra Divya Shakti','भक्तामर स्तोत्र — पाठ, अर्थ, साधना, यंत्र व वास्तु-समाधान','Bhaktamar Stotra — text, meaning, sadhana, yantra & vastu remedies',['G4','tab-y']],
 ['🙏','णमोकार व जैन संस्कार','Namokar & Jain Sanskar','णमोकार मंत्र व जैन संस्कार-विधियाँ','Namokar mantra & Jain sanskar vidhis',['G4','tab-w']],
 ['🌿','आज का त्याग एवं नियम','Daily Tyag & Niyam','रोज़ के चार नियम — आहार, जीवदया, वाणी व साधना; WhatsApp पर भेजें','Four daily niyams — food, compassion, speech & sadhana; share on WhatsApp',['G4','tab-ni']],
-['📜','भद्रबाहु संहिता','Bhadrabahu Samhita','जैन निमित्त-शास्त्र के चुने सूत्र — अंग, शकुन, उत्पात, ग्रहचार, स्वप्न','Selected Jain nimitta-shastra sutras — body signs, omens, utpat, graha, dreams',['G4','tab-bs']],
-['📖','कर्म सिद्धांत','Karma Siddhant','आठ कर्म, बंध के कारण व 148 उत्तर-प्रकृतियाँ — सरल हिंदी में','Eight karmas, causes of bondage & 148 sub-types',['G4','tab-km']],
 ['🌾','भोज्य पदार्थों की मर्यादा','Food Maryada','आटा, दूध, दही, मिठाई, पके भोजन आदि की तारीख अंकित करें; अंतिम समय व शेष समय','Record date/time; last-use time & time left for flour, milk, curd, sweets, cooked food',['G4','tab-ma']],
 ['🕊️','सूतक-पातक समाधान','Sutak-Patak','जन्म/मृत्यु/गर्भपात पर तारीख से अवधि, शुद्धि-दिन व विशेष स्थितियाँ','Sutak/patak period from date, purification day & special cases',['G4','tab-sp']],
 ['🕯️','पूजन, यंत्र व मंत्र','Pujan, Yantra & Mantra','जैन पूजन, यंत्र व मंत्र-साधना','Jain pujan, yantra & mantra sadhana',['G4','tab-z']],
@@ -8339,7 +8337,8 @@ function openRows(idx){closeHome();ensurePane();setTimeout(function(){var b=$('p
    if(k++<12)setTimeout(ap,300);})();})();},150);}
 function openTdx(){closeHome();ensurePane();setTimeout(function(){var r=$('pn_res'),b=$('pn_all');if(!(r&&r.querySelector('.vjtdc'))){try{b&&b.click();}catch(e){}}D.body.classList.add('vjtdo');setTimeout(function(){try{var c=$('pn_ctl')||$('pn_res');c.scrollIntoView({block:'start'});}catch(e){}},400);},150);}
 D.addEventListener('click',function(e){var t=e.target;if(e.isTrusted&&t&&t.closest&&t.closest('.tabs,.vjg,#vj_menu')){D.body.classList.remove('vjtdo');D.documentElement.classList.remove('vjbl-direct');}},true);
-function openFinder(){closeHome();ensurePane();setTimeout(function(){var h=[].slice.call(D.querySelectorAll('#pane-p h3')).find(function(x){return /शुभ मुहूर्त खोजक|Muhurta Finder|Auspicious Muhurta/i.test(x.textContent);});if(h){if(!h.classList.contains('open'))h.click();try{h.scrollIntoView({block:'start'});}catch(e){}}},150);}
+function openFinder(){closeHome();D.body.classList.add('vjfin');goTab(0,'tab-p');setTimeout(function(){window.vjSec&&window.vjSec('tab-p','शुभ मुहूर्त खोजक');},400);}
+D.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.tab,.vjsecbar button,.vjg > button');if(t)D.body.classList.remove('vjfin');},true);
 function openRashi(){closeHome();ensurePane();setTimeout(function(){var h=[].slice.call(D.querySelectorAll('#pane-p h3')).find(function(x){return /दैनिक राशिफल|Daily Rashifal/i.test(x.textContent);});if(h){var pn=h.closest('.panel')||h.parentNode;if(!h.classList.contains('open'))h.click();try{h.scrollIntoView({block:'start'});}catch(e){}}},150);}
 function card(c,onclick){var b=D.createElement('button');b.type='button';b.className='hc';var en=L();b.innerHTML='<div class="t"><i>'+c[0]+'</i><span>'+(en?c[2]:c[1])+'</span></div><div class="d">'+(en?c[4]:c[3])+'</div>';b.addEventListener('click',onclick);return b;}
 function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';
@@ -11149,7 +11148,7 @@ function mk(m,d,ci,nm){try{D.body.classList.remove('vjnjo');D.body.classList.rem
 function open(){var o=build();txt(o);D.body.classList.add('vjnjo');o.scrollTop=0}
 window.vjNashta=open;
 function add(){var g=D.querySelector('#vjhome .hg:not([data-sub])');if(!g)return;var b=g.querySelector('.vjnjc');
- if(!b){b=D.createElement('button');b.type='button';b.className='hc vjnjc';b.addEventListener('click',open);g.appendChild(b);}
+ if(!b){return;}
  var k=en()?'en':'hi';if(b.getAttribute('data-l')!==k){b.setAttribute('data-l',k);b.innerHTML=k==='en'?'<div class="t"><i>🧭</i><span>Lost Birth-Time Kundli</span></div><div class="d">Birth time unknown? See all lagna windows of the day and build the Kundli (Nashta Jataka)</div>':'<div class="t"><i>🧭</i><span>नष्ट जातक कुंडली</span></div><div class="d">जन्म-समय याद नहीं? उस दिन के सभी लग्न-काल देखें व कुंडली बनाएँ</div>';}}
 function all(){try{add();}catch(e){}}
 try{new MutationObserver(all).observe(D.body,{childList:true,subtree:true});}catch(e){}
