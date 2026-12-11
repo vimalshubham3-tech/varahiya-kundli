@@ -330,12 +330,11 @@ _SJK={'बुधवार':' · वाणिज्य हेतु प्रश�
 _fm=lambda m:'%02d:%02d'%(m//60%24,m%60)
 _mid=(_ssm+(_srm+1440))//2
 _KAL=row('🕰','दिन के काल','उषा '+_fm(_srm-96)+'–'+_fm(_srm)+' · प्रातः '+_fm(_srm)+'–'+_fm(_srm+72)+' · सायं '+_fm(_ssm-72)+'–'+_fm(_ssm)+' · प्रदोष '+_fm(_ssm)+'–'+_fm(_ssm+144)+' · निशीथ '+_fm(_mid-24)+'–'+_fm(_mid+24))
-inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🔖','वार संज्ञा',_SJ.get(wd,'')+' संज्ञक'+_SJK.get(wd,'')),row('🗓','माह/पक्ष',_mn.split()[0]+' · '+d['pk'].replace(' पक्ष','')),row('⬠','पंचक',_pk),row('✋','भद्रा',_bh),_gm,row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')+' · '+tm(tithi)+' बजे तक'+((', फिर '+_av_next+' में '+_hh(_t2_end)+' बजे तक') if _tend(_t1,_jd0)<24 else '')),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','').replace(' दिशा में','').replace(' में है','')+_dsu(wd).replace('णमोकार स्मरण करें','णमोकार स्मरण')),row('💍','मुहूर्त',MUH)])
+inf=''.join([row('📅','वार',wd+' (स्वामी: '+LORD.get(wd,'')+')'),row('🔖','वार संज्ञा',_SJ.get(wd,'')+' संज्ञक'+_SJK.get(wd,'')),row('⬠','पंचक',_pk),row('✋','भद्रा',_bh),_gm,row('🔥','अग्निवास',rows['अग्निवास'].replace(' पर',' में')+' · '+tm(tithi)+' बजे तक'+((', फिर '+_av_next+' में '+_hh(_t2_end)+' बजे तक') if _tend(_t1,_jd0)<24 else '')),row('➤','दिशाशूल',rows['दिशाशूल'].replace('आज ','').replace(' दिशा में','').replace(' में है','')+_dsu(wd).replace('णमोकार स्मरण करें','णमोकार स्मरण')),row('💍','मुहूर्त',MUH)])
 def fv(name,v,s,nx):
     return '<div class="f"><b>%s :</b><span>%s %s बजे तक%s</span></div>'%(name,v,tm({'s':s}) if False else s,(', फिर '+nx) if nx else '')
 
 five_html=''.join([
- '<div class="f"><b>तिथि :</b><span>%s %s बजे तक, फिर %s</span></div>'%(tithi['v'],tm(tithi),t_next),
  '<div class="f"><b>नक्षत्र :</b><span>%s %s बजे तक, फिर %s</span></div>'%(nak['v'],tm(nak),n_next),
 ])
 yk_html=''.join(['<div class="f"><b>योग :</b><span>%s %s बजे तक, फिर %s</span></div>'%(yog['v'],tm(yog),y_next),
@@ -457,7 +456,7 @@ body{width:1080px;font-family:'Noto Sans Devanagari',sans-serif;color:#4a1020;ba
 %BAN%
 <div class="gr"><div class="gt"><h2>सूर्योदय समय ग्रह राशि विचार</h2><div class="strip gs">%GRAH%</div></div></div>
 <div class="cols">
-<div class="box c1"><h2 style="font-size:26px;white-space:nowrap">आज की तिथि व नक्षत्र</h2>%SUN%%FIVE%</div>
+<div class="box c1"><h2 style="font-size:26px;white-space:nowrap">आज का नक्षत्र व सूर्य-चंद्र</h2>%SUN%%FIVE%</div>
 <div class="box c2" style="display:flex;flex-direction:column"><h2 style="font-size:26px;white-space:nowrap">आज के योग व करण</h2>%YOGS%</div>
 <div class="box c3"><h2>अन्य महत्वपूर्ण जानकारी</h2>%INF%</div></div>
 
