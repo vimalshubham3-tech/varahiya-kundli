@@ -504,10 +504,13 @@ _kal_html='<div class="f" style="display:block"><b>🕰 दिन के का�
 # --- होरा (पृष्ठ 7), रवियोग (पृष्ठ ~ रवियोग), चन्द्र वास व यात्रा नक्षत्र (पृष्ठ 224)
 _HO=['सूर्य','शुक्र','बुध','चंद्र','शनि','गुरु','मंगल']
 _h0=_HO.index(LORD.get(wd,'सूर्य'))
-_hr=''.join('<div style="display:flex;justify-content:space-between;font-size:18px;white-space:nowrap;padding:1px 4px;gap:4px;%s"><span>%s</span><span>%s</span></div>'%('background:rgba(255,200,0,.42)' if _srm+60*i<_ssm else '',_HO[(_h0+i)%7],_fm(_srm+60*i)+'–'+_fm(_srm+60*i+60)) for i in range(24) if _srm+60*i<_ssm)
-_hora_html='<div class="f" style="display:block"><b>⏳ दिन की होरा (सूर्योदय से) :</b><div style="display:grid;grid-template-columns:1fr 1fr;column-gap:10px">'+'<div>'+_hr.split('</div><div')[0]+'</div>'+'</div></div>'
-_rows=[x for x in _hr.replace('</div><div','</div>\n<div').split('\n')]
-_hora_html='<div class="f" style="display:block"><b>⏳ दिन की होरा (सूर्योदय से) :</b><div style="display:grid;grid-template-columns:1fr 1fr;column-gap:10px"><div>'+''.join(_rows[:6])+'</div><div>'+''.join(_rows[6:])+'</div></div></div>'
+_hdm=(_ssm-_srm)/12.0;_hnm=(1440-(_ssm-_srm))/12.0
+def _hrow(i,s,e):
+    return '<div style="display:flex;justify-content:space-between;font-size:18px;white-space:nowrap;padding:1px 4px;gap:4px;%s"><span>%s</span><span>%s</span></div>'%('background:rgba(255,200,0,.42)' if i<12 else 'background:rgba(60,40,120,.16)',_HO[(_h0+i)%7],_fm(int(round(s)))+'–'+_fm(int(round(e))))
+_rd=[_hrow(i,_srm+_hdm*i,_srm+_hdm*(i+1)) for i in range(12)]
+_rn=[_hrow(12+i,_ssm+_hnm*i,_ssm+_hnm*(i+1)) for i in range(12)]
+_g2=lambda r:'<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:10px"><div>'+''.join(r[:6])+'</div><div>'+''.join(r[6:])+'</div></div>'
+_hora_html='<div class="f" style="display:block"><b>⏳ दिन की होरा (सूर्योदय से) :</b>'+_g2(_rd)+'<b style="display:block;margin-top:4px">🌙 रात की होरा (सूर्यास्त से) :</b>'+_g2(_rn)+'</div>'
 _NKH=EX['NAKH'];_RA=EX['RASHI'];_sn=EX['sn']
 _rv=[(x['a'],x['b']) for x in EX['ms'] if (x['n']-_sn+27)%27+1 in (4,6,9,10,13,20)]
 _mg=[]
