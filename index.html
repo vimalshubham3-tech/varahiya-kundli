@@ -12299,8 +12299,14 @@ var n=0,iv=setInterval(function(){mk();if(++n>40)clearInterval(iv);},500);mk();}
     if(D.getElementById('km_stotra'))return;
     var h='<details id="km_stotra" class="res-card" style="padding:0"><summary class="kh" style="cursor:pointer;padding:12px 14px;font-weight:800;color:#7a1a2c">📿 कल्याण मंदिर स्तोत्र — पाठ व सरल भावार्थ (44 श्लोक)</summary><div style="padding:0 14px 12px">'+
     '<p class="kmeta">रचना: आचार्य कुमुदचन्द्र (श्री पार्श्वनाथ स्तोत्र)। छंद: वसंततिलका (अंतिम श्लोक आर्या)। 1–2 व 3–4 श्लोक आदि कई श्लोक आपस में जुड़े वाक्य हैं।</p>'+
-    '<p class="kmeta"><b>ध्यान दें:</b> यह पाठ स्कैन की हुई पुस्तक (पं. कमलकुमार शास्त्री \'कुमुद\', खुरई) के धुँधले अक्षरों व अन्य प्रतियों से मिलाकर तैयार किया है; भावार्थ संक्षिप्त है और हमारा अपना लिखा है। पाठ से पहले अपनी परंपरा की प्रामाणिक मुद्रित प्रति से अवश्य मिलान कर लें।</p>';
-    DATA.forEach(function(x,i){h+='<div style="border-top:1.5px solid #e2c985;padding:8px 0"><b style="color:#7a1a2c">श्लोक '+(i+1)+'</b><div style="white-space:pre-line;font-weight:700;line-height:1.55;margin:4px 0">'+esc(x[0])+' ॥'+(i+1)+'॥</div><div style="color:#4a3a20;line-height:1.5"><b>भावार्थ:</b> '+esc(x[1])+'</div></div>';});
+    '<p class="kmeta"><b>ध्यान दें:</b> यह पाठ स्कैन की हुई पुस्तक (पं. कमलकुमार शास्त्री \'कुमुद\', खुरई) के धुँधले अक्षरों व अन्य प्रतियों से मिलाकर तैयार किया है; भावार्थ संक्षिप्त है और हमारा अपना लिखा है। पाठ से पहले अपनी परंपरा की प्रामाणिक मुद्रित प्रति से अवश्य मिलान कर लें।</p><p class="kmeta">यंत्र, ऋद्धि-मंत्र व साधना-विधि के बटन उसी पुस्तक के संबंधित पृष्ठ पर खुलते हैं (पृष्ठ की संख्या पुस्तक की PDF की है; कुछ फ़ोन के PDF व्यूअर में सीधे पृष्ठ नहीं खुलता, तब पुस्तक खोलकर वही पृष्ठ-संख्या देखें)। मंत्र-साधना गुरु या योग्य विद्वान के मार्गदर्शन में ही करें।</p>';
+    var BK='https://archive.org/download/in.ernet.dli.2015.427027/2015.427027.KalyanMandirStoratAC942_text.pdf#page=';
+    function vp(n){return n<=5?146:n<=10?147:n<=16?148:n<=22?149:n<=26?150:0;}
+    var lk='display:inline-block;margin:4px 6px 0 0;padding:6px 10px;border:1.5px solid #c9972b;border-radius:10px;background:#fff6dc;color:#7a1a2c;font-weight:700;font-size:14px;text-decoration:none';
+    DATA.forEach(function(x,i){var n=i+1,yp=n<=2?103:101+n,v=vp(n);
+      h+='<div style="border-top:1.5px solid #e2c985;padding:8px 0"><b style="color:#7a1a2c">श्लोक '+n+'</b><div style="white-space:pre-line;font-weight:700;line-height:1.55;margin:4px 0">'+esc(x[0])+' ॥'+n+'॥</div><div style="color:#4a3a20;line-height:1.5"><b>भावार्थ:</b> '+esc(x[1])+'</div>'+
+      '<a style="'+lk+'" href="'+BK+yp+'" target="_blank" rel="noopener">🔯 यंत्र, ऋद्धि-मंत्र, गुण व फल (पुस्तक पृ.)</a>'+
+      (v?'<a style="'+lk+'" href="'+BK+v+'" target="_blank" rel="noopener">🪔 साधना-विधि (पुस्तक पृ.)</a>':'<span class="kmeta" style="display:inline-block;margin-top:4px">इस श्लोक की अलग साधना-विधि पुस्तक में नहीं मिली।</span>')+'</div>';});
     h+='</div></details>';
     var c=[].slice.call(pn.querySelectorAll('.res-card')).find(function(e){return /कल्याण मंदिर स्तोत्र/.test(e.textContent);});
     var w=D.createElement('div');w.innerHTML=h;
