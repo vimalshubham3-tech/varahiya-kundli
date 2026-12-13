@@ -8308,8 +8308,7 @@ var MAIN=[
 ['📚','स्वाध्याय पुस्तकालय','Swadhyay Library','जैन ग्रंथ व स्वाध्याय-सामग्री','Jain texts & study material',['G4','tab-l']],
 
 ['❓','जैन क्विज़ (प्रश्नोत्तरी)','Jain Quiz','जैन धर्म के 10 प्रश्न — हर बार नए क्रम में, उत्तर के साथ संक्षिप्त व्याख्या','10 questions on Jainism, shuffled each time, with a short explanation',['G4','tab-qz']],
-['📚','ज्योतिष विषय-सूची','Jyotish Topic Index','ज्योतिष-मुहूर्त ग्रंथ के 534 विषय — खोजें और संबंधित टैब खोलें','534 topics from a Jyotish-Muhurta text — search and open the related tab',['G1','tab-ix']],
-['📋','सभी टैब की सूची','All tabs list','पूरे ऐप के सभी टैब सूची रूप में','Every tab of the app as a list','DRAWER']
+['📚','ज्योतिष विषय-सूची','Jyotish Topic Index','ज्योतिष-मुहूर्त ग्रंथ के 534 विषय — खोजें और संबंधित टैब खोलें','534 topics from a Jyotish-Muhurta text — search and open the related tab',['G1','tab-ix']]
 ];
 var SUB=[
 ['🪔','चौघड़िया','Choghadiya','दिन व रात के सभी चौघड़िया — शुभ/अशुभ रंग सहित','All day & night choghadiyas with good/bad colours',[28,29]],
@@ -8626,6 +8625,14 @@ var sb2=g&&g.querySelector('.vjsupbtn'),tx=en()?'\uD83D\uDE4F Support / Contribu
 new MutationObserver(mk).observe(D.body,{childList:true,subtree:true});
 var L=D.getElementById('lang');if(L)L.addEventListener('click',function(){setTimeout(function(){var c=D.querySelector('#vjhome .vjsupc');if(c)c.remove();mk();},200);});
 mk();})();
+</script>
+<script>
+/* सभी टैब की सूची — बटन अब सेटिंग के भीतर */
+(function(){var D=document;function en(){return D.documentElement.lang==='en';}
+function mk(){try{var bar=D.getElementById('vj_tools');if(!bar)return;var b=bar.querySelector('.vjalltabs');var tx=en()?'\uD83D\uDCCB All tabs list':'\uD83D\uDCCB सभी टैब की सूची';
+if(!b){b=D.createElement('button');b.type='button';b.className='pbtn vjalltabs';b.addEventListener('click',function(e){e.stopPropagation();D.body.classList.remove('vjst');D.body.classList.add('vjdr');var sb=D.querySelector('.vjsetbtn');if(sb)sb.textContent=en()?'\u2699\uFE0F Settings':'\u2699\uFE0F सेटिंग';});bar.insertBefore(b,bar.firstChild);}
+if(b.textContent!==tx)b.textContent=tx;}catch(x){}}
+new MutationObserver(mk).observe(D.body,{childList:true,subtree:true});mk();})();
 </script>
 <style id="vj314css">/* v314: सहयोग व ज्योतिष परामर्श अभी हटाया (वापस लाने के लिए इस नियम को हटाएँ) */
 .vjsupc,.vjparc,.vjsupbtn,#vj_tools>.vjsup{display:none!important}</style>
