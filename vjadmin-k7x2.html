@@ -41,6 +41,47 @@ $('cpwa').onclick=function(){fetch(u,{cache:'no-store'}).then(function(r){return
 if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('cpm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};})();
 </script>
 
+<div class="c" id="jpcard"><h3>🛕 वरहिया जैन पंचांग मॉड्यूल — सेटिंग</h3><div class="m">ऐप के "वरहिया जैन पंचांग" मॉड्यूल व कॉम्पैक्ट पोस्टर की सेटिंग। "सहेजें" दबाने पर 1–2 मिनट में ऐप में दिखेगी। मेन्यू में क्रम नीचे "मेन्यू क्रम" से बदलें।</div>
+<label><input type="checkbox" id="jp_on" checked> मॉड्यूल चालू</label>
+<input id="jp_t" placeholder="शीर्षक (वरहिया जैन पंचांग)"><input id="jp_s" placeholder="उपशीर्षक">
+<input id="jp_f" placeholder="फुटर (वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन)"><input id="jp_w" placeholder="वेबसाइट (varahiyahelpdesk.in)">
+<select id="jp_th"><option value="">पोस्टर रंग-थीम: अपने-आप (उपयोगकर्ता की)</option><option value="saffron">केसरिया</option><option value="green">हल्का हरा</option><option value="blue">राजसी नीला</option><option value="white">सफ़ेद सादा</option><option value="pink">कमल गुलाबी</option><option value="dark">गहरा रात्रि</option></select>
+<div class="m">भोजन-काल: सूर्योदय के कितने मिनट बाद से सूर्यास्त के कितने मिनट पहले तक · सामायिक की अवधि (मिनट)</div>
+<input id="jp_b" type="number" min="0" max="180" placeholder="भोजन-काल मिनट (48)"><input id="jp_sm" type="number" min="0" max="180" placeholder="सामायिक अवधि मिनट (48)">
+<textarea id="jp_n" rows="2" placeholder="पंचांग में हर दिन की विशेष सूचना (खाली = नहीं)"></textarea>
+<h3 style="font-size:15px">जैन पर्व / विशेष धार्मिक तिथि (हर वर्ष, तिथि से)</h3>
+<div class="m">मास (पूर्णिमांत नाम) + पक्ष + तिथि + नाम। जैसे: कार्तिक · कृष्ण · 15 · दीपावली</div>
+<select id="jp_pm"><option value="0">चैत्र</option><option value="1">वैशाख</option><option value="2">ज्येष्ठ</option><option value="3">आषाढ़</option><option value="4">श्रावण</option><option value="5">भाद्रपद</option><option value="6">आश्विन</option><option value="7">कार्तिक</option><option value="8">मार्गशीर्ष</option><option value="9">पौष</option><option value="10">माघ</option><option value="11">फाल्गुन</option></select>
+<select id="jp_pp"><option value="S">शुक्ल</option><option value="K">कृष्ण</option></select><input id="jp_pt" type="number" min="1" max="15" placeholder="तिथि 1–15 (अमावस्या = कृष्ण 15)"><input id="jp_pn" placeholder="पर्व का नाम">
+<button class="g" id="jp_pa">+ पर्व जोड़ें</button><div id="jp_pl"></div>
+<h3 style="font-size:15px">किसी एक तारीख की विशेष प्रविष्टि</h3>
+<input id="jp_dd" type="date"><input id="jp_dx" placeholder="आज के विशेष में दिखने वाला पाठ (जैसे: मंदिर में विशेष पूजन)"><input id="jp_dn" placeholder="सूचना-पाठ (पोस्टर की 'सूचना' पंक्ति; खाली भी चलेगा)">
+<button class="g" id="jp_da">+ तारीख जोड़ें</button><div id="jp_dl"></div>
+<button class="g" id="jp_sv">💾 सहेजें</button><div class="m" id="jp_m"></div></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},tokn=function(){try{return localStorage.getItem('vjadm_t')||localStorage.getItem('vj_gh_tok')||''}catch(e){return ''}},jgh=function(path,opt){opt=opt||{};opt.headers={Authorization:'Bearer '+tokn(),Accept:'application/vnd.github+json'};return fetch('https://api.github.com/repos/vimalshubham3-tech/varahiya-kundli'+path,opt)},MN=['चैत्र','वैशाख','ज्येष्ठ','आषाढ़','श्रावण','भाद्रपद','आश्विन','कार्तिक','मार्गशीर्ष','पौष','माघ','फाल्गुन'],C={enabled:true,parv:[],dates:[]};
+function E(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fill(){$('jp_on').checked=C.enabled!==false;$('jp_t').value=C.title||'';$('jp_s').value=C.subtitle||'';$('jp_f').value=C.footer||'';$('jp_w').value=C.site||'';$('jp_th').value=C.theme||'';$('jp_b').value=C.bhojanMin||'';$('jp_sm').value=C.samayikMin||'';$('jp_n').value=C.notice||'';lists();}
+function lists(){$('jp_pl').innerHTML=(C.parv.length?'':'<div class="m">अभी कोई अपना पर्व नहीं जुड़ा।</div>')+C.parv.map(function(p,i){return '<div class="u"><b>'+E(MN[p.m])+' '+(p.paksha==='K'?'कृष्ण':'शुक्ल')+' '+p.tithi+' — '+E(p.name)+'</b><button class="r" data-p="'+i+'">हटाएँ</button></div>'}).join('');
+ $('jp_dl').innerHTML=(C.dates.length?'':'<div class="m">अभी कोई तारीख नहीं जुड़ी।</div>')+C.dates.map(function(p,i){return '<div class="u"><b>'+E(p.date)+' — '+E(p.text||'')+(p.note?' · सूचना: '+E(p.note):'')+'</b><button class="r" data-d="'+i+'">हटाएँ</button></div>'}).join('');
+ [].forEach.call($('jp_pl').querySelectorAll('button'),function(b){b.onclick=function(){C.parv.splice(+b.dataset.p,1);lists();$('jp_m').textContent='बदलाव हुआ — "सहेजें" दबाएँ।'}});
+ [].forEach.call($('jp_dl').querySelectorAll('button'),function(b){b.onclick=function(){C.dates.splice(+b.dataset.d,1);lists();$('jp_m').textContent='बदलाव हुआ — "सहेजें" दबाएँ।'}});}
+fetch('jainpanchang_config.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){C=Object.assign({enabled:true,parv:[],dates:[]},j);C.parv=C.parv||[];C.dates=C.dates||[];fill()}).catch(fill);
+$('jp_pa').onclick=function(){var n=$('jp_pn').value.trim(),t=+$('jp_pt').value;if(!n||!(t>=1&&t<=15)){$('jp_m').textContent='पर्व का नाम और तिथि (1–15) भरें।';return}
+ C.parv.push({m:+$('jp_pm').value,paksha:$('jp_pp').value,tithi:t,name:n});$('jp_pn').value='';$('jp_pt').value='';lists();$('jp_m').textContent='जुड़ गया — "सहेजें" दबाएँ।'};
+$('jp_da').onclick=function(){var d=$('jp_dd').value,x=$('jp_dx').value.trim(),n=$('jp_dn').value.trim();if(!d||(!x&&!n)){$('jp_m').textContent='तारीख चुनें और पाठ या सूचना भरें।';return}
+ var o={date:d};if(x)o.text=x;if(n)o.note=n;C.dates.push(o);$('jp_dx').value='';$('jp_dn').value='';lists();$('jp_m').textContent='जुड़ गया — "सहेजें" दबाएँ।'};
+$('jp_sv').onclick=function(){ var out={enabled:$('jp_on').checked,title:$('jp_t').value.trim(),subtitle:$('jp_s').value.trim(),footer:$('jp_f').value.trim(),site:$('jp_w').value.trim(),theme:$('jp_th').value,bhojanMin:+$('jp_b').value||0,samayikMin:+$('jp_sm').value||0,notice:$('jp_n').value.trim(),parv:C.parv,dates:C.dates};
+ for(var k in out){if(out[k]===''||out[k]===0)delete out[k]}
+ if(!tokn()){$('jp_m').textContent='पहले नीचे सेटिंग में GitHub टोकन रखें।';return}
+ $('jp_m').textContent='सहेज रहा हूँ…';
+ jgh('/contents/jainpanchang_config.json').then(function(r){return r.ok?r.json():{}}).then(function(f){
+  var b64=btoa(unescape(encodeURIComponent(JSON.stringify(out,null,1)))),body={message:'admin: jain panchang config',content:b64,branch:'main'};if(f&&f.sha)body.sha=f.sha;
+  return jgh('/contents/jainpanchang_config.json',{method:'PUT',body:JSON.stringify(body)})})
+ .then(function(r){$('jp_m').textContent=r.ok?'✅ सहेज लिया। 1–2 मिनट में ऐप में दिखेगा।':'❌ नहीं हुआ (टोकन/अनुमति जाँचें) — कोड '+r.status}).catch(function(){$('jp_m').textContent='❌ नेटवर्क समस्या।'})};
+})();
+</script>
+
 <div class="c"><h3>🖼️ कल का जैन पोस्टर</h3><img id="pt" alt=""><div class="m" id="ptm"></div>
 <div><button class="g" id="twa">WhatsApp पर भेजें</button><a class="d" id="tdl" download="jain_panchang_kal.png">डाउनलोड</a></div></div>
 
@@ -300,7 +341,7 @@ jr();
 })();
 
 (function(){
-var DEF=[['आज का पंचांग','🌅 आज का पंचांग'],['दैनिक मुहूर्त','🕰️ दैनिक मुहूर्त'],['जैन तिथि दर्पण','🪔 जैन तिथि दर्पण'],['वरहिया जैन तिथि दर्पण','🪔 वरहिया जैन तिथि दर्पण'],['मासिक पंचांग','📜 मासिक पंचांग'],['वार्षिक पंचांग','📆 वार्षिक पंचांग'],['.vjgrp[data-k="up"]','🧰 उपयोगी साधन'],['.vjgrp[data-k="pu"]','🙏 पूजन व स्वाध्याय'],['भोज्य पदार्थों की मर्यादा','🌾 भोज्य पदार्थों की मर्यादा'],['सूतक-पातक समाधान','🕊️ सूतक-पातक समाधान'],['आज का त्याग एवं नियम','🌿 आज का त्याग एवं नियम'],['भद्रबाहु संहिता','📜 भद्रबाहु संहिता'],['भक्तामर स्तोत्र दिव्य शक्ति','📿 भक्तामर स्तोत्र दिव्य शक्ति'],['जन्म कुंडली','🔮 जन्म कुंडली'],['कुंडली मिलान','💍 कुंडली मिलान'],['.vjnjc','🧭 नष्ट जातक कुंडली'],['.vjgrp[data-k="bh"]','🔮 भविष्यफल'],['.vjblc','👶 आज जन्मे बालक का भविष्यफल'],['.vjgrp[data-k="jy"]','🪐 ज्योतिष'],['.vjgrp[data-k="vs"]','🏠 वास्तु'],['व्यक्तित्व विकास','🌱 व्यक्तित्व विकास'],['.vjgrp[data-k="ps"]','🖼️ पोस्टर'],['सभी टैब की सूची','📋 सभी टैब की सूची']];
+var DEF=[['आज का पंचांग','🌅 आज का पंचांग'],['वरहिया जैन पंचांग','🛕 वरहिया जैन पंचांग'],['दैनिक मुहूर्त','🕰️ दैनिक मुहूर्त'],['जैन तिथि दर्पण','🪔 जैन तिथि दर्पण'],['वरहिया जैन तिथि दर्पण','🪔 वरहिया जैन तिथि दर्पण'],['मासिक पंचांग','📜 मासिक पंचांग'],['वार्षिक पंचांग','📆 वार्षिक पंचांग'],['.vjgrp[data-k="up"]','🧰 उपयोगी साधन'],['.vjgrp[data-k="pu"]','🙏 पूजन व स्वाध्याय'],['भोज्य पदार्थों की मर्यादा','🌾 भोज्य पदार्थों की मर्यादा'],['सूतक-पातक समाधान','🕊️ सूतक-पातक समाधान'],['आज का त्याग एवं नियम','🌿 आज का त्याग एवं नियम'],['भद्रबाहु संहिता','📜 भद्रबाहु संहिता'],['भक्तामर स्तोत्र दिव्य शक्ति','📿 भक्तामर स्तोत्र दिव्य शक्ति'],['जन्म कुंडली','🔮 जन्म कुंडली'],['कुंडली मिलान','💍 कुंडली मिलान'],['.vjnjc','🧭 नष्ट जातक कुंडली'],['.vjgrp[data-k="bh"]','🔮 भविष्यफल'],['.vjblc','👶 आज जन्मे बालक का भविष्यफल'],['.vjgrp[data-k="jy"]','🪐 ज्योतिष'],['.vjgrp[data-k="vs"]','🏠 वास्तु'],['व्यक्तित्व विकास','🌱 व्यक्तित्व विकास'],['.vjgrp[data-k="ps"]','🖼️ पोस्टर'],['सभी टैब की सूची','📋 सभी टैब की सूची']];
 var LB={};DEF.forEach(function(d){LB[d[0]]=d[1]});
 var REPO='vimalshubham3-tech/varahiya-kundli',FILE='menu_order.json',cur=[];
 function $(i){return document.getElementById(i)}
