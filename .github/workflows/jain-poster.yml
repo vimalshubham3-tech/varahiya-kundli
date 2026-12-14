@@ -20,6 +20,7 @@ jobs:
       - run: pip install playwright pyswisseph pillow reportlab && python -m playwright install --with-deps chromium
       - run: python jainposter/run.py
       - run: python push/gochar_gen.py
+      - run: python push/compact_poster.py
       - name: commit
         run: |
           git config user.name "daily-posters"

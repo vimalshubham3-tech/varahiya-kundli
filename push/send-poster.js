@@ -7,7 +7,7 @@ webpush.setVapidDetails('mailto:vimalshubham3@gmail.com', process.env.VAPID_PUBL
 (async () => {
   const subs = await (await fetch(URL_ + '?push=' + encodeURIComponent(TOKEN))).json();
   console.log('subscribers:', subs.length);
-  const msg = JSON.stringify({ title: '🙏 आज का जैन पंचांग', body: 'आज का पोस्टर देखें और WhatsApp पर भेजें', tag: 'vj-poster', image: BASE + 'daily/common/jain_panchang_' + ymd + '.png', url: BASE + 'aaj.html' });
+  const msg = JSON.stringify({ title: '🙏 आज का जैन पंचांग', body: 'आज का पोस्टर देखें और WhatsApp पर भेजें', tag: 'vj-poster', image: BASE + 'daily/common/compact_panchang_' + ymd + '.png', url: BASE + 'aaj.html' });
   let ok = 0, dead = 0;
   for (const x of subs) {
     try { await webpush.sendNotification(x, msg, { TTL: 43200 }); ok++; }
