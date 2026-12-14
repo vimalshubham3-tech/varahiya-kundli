@@ -1416,6 +1416,13 @@ function XR(d){
     nv+=kv('आज के मुहूर्त — करें या न करें',h);}}catch(e){}
   try{const di=window.vjDayInfo&&window.vjDayInfo(y,mo,dd,d.ymd[3],d.ymd[4]);
    if(di){const L=(di.kal||[]).concat(di.parv||[]).concat(window.vjHinduVrat?window.vjHinduVrat(y,mo,dd,d.ymd[3],d.ymd[4]):[]);nv+=kv('आज के विशेष',L.length?L.join('<br>'):'आज कोई विशेष पर्व नहीं है');}}catch(e){}
+  try{const hf=window.vjHinduFest?window.vjHinduFest(y,mo,dd,d.ymd[3],d.ymd[4]):[];nv+=kv('हिंदू त्योहार',hf.length?hf.join('<br>'):'आज कोई हिंदू त्योहार नहीं है');}catch(e){}
+  try{const tn=d.pc.t,b=((tn-1)%15)+1,gr=[[1,6,11],[2,7,12],[3,8,13],[4,9,14],[5,10,15]],gn=['नन्दा','भद्रा','जया (विजया)','रिक्ता','पूर्णा'],gi=gr.findIndex(a=>a.indexOf(b)>=0);
+   if(gi>=0){let tx='<b>'+gn[gi]+' तिथि</b> (उदय तिथि) — वराहमिहिर: इस वर्ग की तिथि में किए कार्य उसके नाम के अनुरूप फल देते हैं';
+    if(gi===3)tx+='<br>रिक्ता में नए शुभ कार्य का आरंभ टालने की परंपरा है';
+    if(b===11)tx+='<br>एकादशी: लहसुन-प्याज व तामसिक भोजन वर्जित माना गया है';
+    if(tn===30)tx+='<br>अमावस्या: प्याज-लहसुन वर्जित माना गया है; पितरों के निमित्त दान-पुण्य';
+    nv+=kv('आज की तिथि का नियम',tx);}}catch(e){}
   const jd0=Date.UTC(y,mo-1,dd)/86400000+2440587.5;
   nv+=kv('कलि अहर्गण / जूलियन दिन',Math.round(jd0-588465.5)+' दिन / '+jd0);
   return h+'<tr><td>दुर्मुहूर्त (अशुभ)</td><td>'+dur+'</td></tr>'+(bh.length?'<tr><td>भद्रा (अशुभ)</td><td>'+bh.map(x=>tt(x.a)+' – '+tt(x.b)).join('<br>')+'</td></tr>':'')+nv;
@@ -1506,7 +1513,6 @@ window.vjHinduVrat=function(y,mo,dd,lat,lon){
       out.push((nm?nm+' ':'')+'प्रदोष व्रत');
     }
   }catch(e){}
-  try{out=(window.vjHinduFest?window.vjHinduFest(y,mo,dd,lat,lon):[]).concat(out);}catch(e){}
   return out;
 };
 function panchangDay(y,mo,dd,lat,lon,off){
@@ -9121,7 +9127,7 @@ function get(){
   X.abh=rng(row('अभिजित')[0]||''),X.vij=rng(row('विजय')[0]||''),X.god=rng(row('गोधूलि')[0]||''),X.brh=rng(row('ब्रह्म')[0]||''),X.amk=rng(row('अमृत काल')[0]||'');
   X.dur=row('दुर्मुहूर्त').map(rng),X.var=rng(row('वर्ज्य')[0]||'');
   X.amt=row('अमृत योग (तिथि-वार)').map(rng).join(', ');X.anand=seg(row('आनन्दादि'));
-  X.spec=nz((row('आज के विशेष')[0]||''));X.up=row('आगामी 7 दिन के पर्व');
+  X.spec=nz((row('आज के विशेष')[0]||''));X.fest=nz((row('हिंदू त्योहार')[0]||''));X.tn=(row('आज की तिथि का नियम')[0]||'').replace(/\s*—\s*वराहमिहिर.*$/,'').replace(/\(उदय तिथि\)/,'');X.up=row('आगामी 7 दिन के पर्व');
   X.bhoj=rng(row('भोजन-काल')[0]||'');X.sam=[['प्रातः सामायिक','प्रातः सामायिक'],['मध्याह्न सामायिक','मध्याह्न'],['सायं सामायिक','सायं'],['रात्रि (मध्यरात्रि) सामायिक','मध्यरात्रि']].map(function(a){var v=row(a[0])[0];return v?a[1]+' '+cl(v).replace(/\s*[–-]\s*/,'–'):'';}).filter(Boolean);
   return X;}
 function good(L){return L.filter(function(x){return x.t==='g';}).map(function(x){return x.n+' '+x.a+'–'+x.b;}).join(' · ');}
@@ -9139,8 +9145,10 @@ function build(X){
   B.var={t:'दुर्मुहूर्त · वर्ज्य',k:'b',items:X.dur.map(function(v){return {k:'दुर्मुहूर्त',v:v};}).concat(X.var?[{k:'वर्ज्य',v:X.var}]:[])};
   var yi=(d.yg||[]).map(function(y){return {k:y[0],v:y[1]};});if(X.amt)yi.push({k:'अमृत योग (तिथि-वार)',v:X.amt});if(X.amk)yi.push({k:'अमृत काल',v:X.amk});
   B.yg={t:'शुभ योग',k:'g',items:yi.length?yi:['आज कोई विशेष शुभ योग नहीं']};
-  var pi=[];if(X.spec&&!/कोई विशेष पर्व नहीं/.test(X.spec))pi.push({k:'आज',v:X.spec});else pi.push('आज कोई विशेष पर्व नहीं');
+  var pi=[];if(X.spec&&!/कोई विशेष पर्व नहीं/.test(X.spec))pi.push({k:'आज',v:X.spec});else if(!(X.fest&&!/कोई हिंदू त्योहार नहीं/.test(X.fest)))pi.push('आज कोई विशेष पर्व नहीं');
   try{(d.info&&d.info.rows||[]).forEach(function(r){if((r[0]==='कल्याणक'||r[0]==='हिंदू व्रत')&&r[1]&&!/कोई कल्याणक/.test(r[1]))pi.push({k:r[0],v:r[1]});});}catch(e){}
+  if(X.fest&&!/कोई हिंदू त्योहार नहीं/.test(X.fest))pi.push({k:'हिंदू त्योहार',v:X.fest});
+  if(X.tn)pi.push({k:'तिथि नियम',v:X.tn});
   X.up.slice(0,3).forEach(function(u,i){pi.push(i?u:{k:'आगामी',v:u});});
   B.pv={t:'पर्व · त्योहार · कल्याणक',k:'n',items:pi};
   B.ch={t:'दिन की शुभ चौघड़िया',k:'n',items:[{k:'दिन',v:good(d.dch)},{k:'रात',v:good(d.nch)}]};
