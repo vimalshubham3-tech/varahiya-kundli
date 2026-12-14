@@ -1309,7 +1309,7 @@ function PNR(d){
 }
 var _vjUpcC={};
 function vjUpc(d){try{var k=d.ymd.join('-');if(_vjUpcC[k])return _vjUpcC[k];var out=[],base=Date.UTC(d.ymd[0],d.ymd[1]-1,d.ymd[2]);
- for(var i=1;i<=7;i++){var t=new Date(base+i*86400000),r=window.vjDayInfo(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate(),d.ymd[3],d.ymd[4]),ev=r.parv.concat(r.kal);if(r.vrat&&!ev.length)ev=['पंच-पर्व तिथि · '+r.tithi];if(ev.length)out.push('<b>'+t.getUTCDate()+'/'+(t.getUTCMonth()+1)+'</b> — '+ev.join('; '));}
+ for(var i=1;i<=7;i++){var t=new Date(base+i*86400000),r=window.vjDayInfo(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate(),d.ymd[3],d.ymd[4]),ev=(window.vjHinduFest?window.vjHinduFest(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate(),d.ymd[3],d.ymd[4]):[]).concat(r.parv,r.kal);if(r.vrat&&!ev.length)ev=['पंच-पर्व तिथि · '+r.tithi];if(ev.length)out.push('<b>'+t.getUTCDate()+'/'+(t.getUTCMonth()+1)+'</b> — '+ev.join('; '));}
  return _vjUpcC[k]=out.length?out.join('<br>'):'अगले 7 दिन कोई विशेष पर्व नहीं';}catch(e){return '—';}}
 function vjJapKey(){var n=new Date(Date.now()+19800000);return n.toISOString().slice(0,10);}
 function vjJapGet(){try{return JSON.parse(localStorage.getItem('vj_jap')||'{}')}catch(e){return {}}}
@@ -1420,6 +1420,67 @@ function XR(d){
   nv+=kv('कलि अहर्गण / जूलियन दिन',Math.round(jd0-588465.5)+' दिन / '+jd0);
   return h+'<tr><td>दुर्मुहूर्त (अशुभ)</td><td>'+dur+'</td></tr>'+(bh.length?'<tr><td>भद्रा (अशुभ)</td><td>'+bh.map(x=>tt(x.a)+' – '+tt(x.b)).join('<br>')+'</td></tr>':'')+nv;
 }
+/* हिंदू त्योहार — पूर्णिमांत मास, तिथि का निर्धारण-क्षण: u=सूर्योदय m=मध्याह्न p=प्रदोष n=निशीथ c=चंद्रोदय */
+(function(){
+  var F=[ // [मास(0=चैत्र..11=फाल्गुन), पक्ष S/K, तिथि, क्षण, नाम]
+   [0,'S',1,'u','हिंदू नव वर्ष (विक्रम संवत् आरंभ) · चैत्र नवरात्रि आरंभ · घटस्थापना'],[0,'S',3,'u','गणगौर'],[0,'S',8,'u','दुर्गा अष्टमी (चैत्र)'],[0,'S',9,'m','श्रीरामनवमी'],[0,'S',15,'u','हनुमान जयंती'],
+   [0,'K',5,'u','रंग पंचमी'],[0,'K',8,'u','शीतला अष्टमी'],
+   [1,'S',3,'u','अक्षय तृतीया'],[1,'S',15,'u','बुद्ध पूर्णिमा'],
+   [2,'K',15,'u','वट सावित्री व्रत (अमावस्या)'],[2,'S',10,'u','गंगा दशहरा'],[2,'S',11,'u','निर्जला एकादशी'],
+   [3,'S',2,'u','जगन्नाथ रथयात्रा'],[3,'S',15,'u','गुरु पूर्णिमा (व्यास पूजा)'],
+   [4,'S',3,'u','हरियाली तीज'],[4,'S',5,'u','नाग पंचमी'],[4,'S',15,'u','रक्षाबंधन'],
+   [5,'K',3,'u','कजरी तीज'],[5,'K',8,'n','श्रीकृष्ण जन्माष्टमी'],[5,'S',3,'u','हरतालिका तीज'],[5,'S',4,'m','गणेश चतुर्थी'],[5,'S',8,'u','राधाष्टमी'],[5,'S',14,'u','अनंत चतुर्दशी'],[5,'S',15,'u','पितृ पक्ष आरंभ (पूर्णिमा श्राद्ध)'],
+   [6,'K',15,'u','सर्वपितृ अमावस्या'],[6,'S',1,'u','शारदीय नवरात्रि आरंभ · घटस्थापना'],[6,'S',8,'u','दुर्गा अष्टमी (महाष्टमी)'],[6,'S',9,'m','महानवमी'],[6,'S',10,'m','विजयादशमी (दशहरा)'],[6,'S',15,'n','शरद पूर्णिमा (कोजागरी)'],
+   [7,'K',4,'c','करवा चौथ'],[7,'K',8,'p','अहोई अष्टमी'],[7,'K',13,'p','धनतेरस'],[7,'K',14,'u','नरक चतुर्दशी (छोटी दीपावली)'],[7,'K',15,'p','दीपावली (लक्ष्मी पूजन)'],[7,'S',1,'u','गोवर्धन पूजा · अन्नकूट'],[7,'S',2,'u','भाई दूज'],[7,'S',6,'p','छठ पूजा (संध्या अर्घ्य)'],[7,'S',8,'u','गोपाष्टमी'],[7,'S',9,'u','अक्षय नवमी'],[7,'S',11,'u','देवउठनी एकादशी'],[7,'S',15,'p','कार्तिक पूर्णिमा · देव दीपावली'],
+   [8,'K',8,'n','कालभैरव जयंती'],[8,'S',5,'m','विवाह पंचमी (श्रीरामजानकी विवाहोत्सव)'],[8,'S',11,'u','मोक्षदा एकादशी · गीता जयंती'],[8,'S',15,'p','दत्तात्रेय जयंती'],
+   [9,'S',11,'u','पौष पुत्रदा एकादशी'],
+   [10,'K',4,'c','सकट चौथ'],[10,'K',15,'u','मौनी अमावस्या'],[10,'S',5,'m','वसंत पंचमी (सरस्वती पूजा)'],[10,'S',7,'u','रथ सप्तमी'],[10,'S',15,'u','माघ पूर्णिमा'],
+   [11,'K',14,'n','महाशिवरात्रि'],[11,'S',11,'u','आमलकी एकादशी'],[11,'S',15,'p','होलिका दहन']
+  ];
+  var NAV=[[0,'चैत्र'],[6,'शारदीय']];
+  var IX={};F.forEach(function(f){var t=f[1]==='S'?f[2]:15+f[2];(IX[t]=IX[t]||[]).push({m:f[0],t:t,r:f[3],n:f[4]});});
+  var nt=function(t,k){return ((t-1+k+60)%30)+1;};
+  var cache={};
+  function ref(y,mo,dd,lat,lon,r){
+    var key=[y,mo,dd,lat,lon,r].join('|');if(cache[key]!==undefined)return cache[key];
+    var res=null;
+    try{
+      var pd=panchangDay(y,mo,dd,lat,lon,5.5),j0=toJD(y,mo,dd,0,0,5.5),h;
+      if(r==='u')h=pd.sun.rise+0.05;
+      else if(r==='m')h=(pd.sun.rise+pd.sun.set)/2;
+      else if(r==='p')h=pd.sun.set+0.6;
+      else if(r==='n')h=pd.sun.set+(24-(pd.sun.set-pd.sun.rise))/2;
+      else{var mr=window.__moonRS&&window.__moonRS(y,mo,dd,lat,lon);h=mr&&mr.rise!=null?mr.rise:null;}
+      if(h!=null){var jd=j0+h/24;res={t:panchangAt(jd).t,jd:jd};}
+    }catch(e){}
+    return cache[key]=res;
+  }
+  function monthOf(o){var lm=lunarMonthOf(o.jd);return {m:o.t>15?(lm.m+1)%12:lm.m,adhik:lm.adhik};}
+  window.vjHinduFest=function(y,mo,dd,lat,lon){
+    var out=[];
+    try{
+      var pv=new Date(Date.UTC(y,mo-1,dd-1));
+      var done={};
+      ['u','m','p','n','c'].forEach(function(r){
+        var a=ref(y,mo,dd,lat,lon,r);if(!a)return;
+        var b=ref(pv.getUTCFullYear(),pv.getUTCMonth()+1,pv.getUTCDate(),lat,lon,r);
+        var cand=(IX[a.t]||[]).filter(function(f){return f.r===r&&(!b||b.t!==a.t);});
+        if(b&&nt(b.t,1)!==a.t&&nt(b.t,2)===a.t){ // बीच की तिथि इस क्षण पर नहीं पड़ी (क्षय) — इसी दिन
+          cand=cand.concat((IX[nt(b.t,1)]||[]).filter(function(f){return f.r===r;}));}
+        if(!cand.length)return;
+        var mm=monthOf(a);if(mm.adhik)return;
+        var mb=monthOf(a);
+        cand.forEach(function(f){
+          var tm=f.t===a.t?mm:mm;
+          if(f.m===tm.m&&!done[f.n]){done[f.n]=1;out.push(f.n);}
+        });
+      });
+      if(!arguments[5]){var pf=window.vjHinduFest(pv.getUTCFullYear(),pv.getUTCMonth()+1,pv.getUTCDate(),lat,lon,1);
+        if(pf.some(function(x){return x.indexOf('होलिका दहन')===0;}))out.push('होली (धुलेंडी / रंगवाली होली)');}
+    }catch(e){}
+    return out;
+  };
+})();
 window.vjHinduVrat=function(y,mo,dd,lat,lon){
   var out=[];
   try{
@@ -1445,6 +1506,7 @@ window.vjHinduVrat=function(y,mo,dd,lat,lon){
       out.push((nm?nm+' ':'')+'प्रदोष व्रत');
     }
   }catch(e){}
+  try{out=(window.vjHinduFest?window.vjHinduFest(y,mo,dd,lat,lon):[]).concat(out);}catch(e){}
   return out;
 };
 function panchangDay(y,mo,dd,lat,lon,off){
