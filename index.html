@@ -9181,7 +9181,7 @@ function render(th,X,cb){
   var R=[[[B.sun,1],[B.sam,1],[B.rt,1]],[[B.pan,1]],[[B.pbg,1],[B.vas,1.25]],[[B.rahu,1],[B.shu,1],[B.var,1]],[[B.yg,1],[B.pv,1.25]],[[B.ch,1.4],[B.gr,1]],[[B.jn,1]]];
   var HH=290,y=HH,plan=[];
   R.forEach(function(r){var tw=0;r.forEach(function(b){tw+=b[1];});var avail=W-2*M-G*(r.length-1),ws=r.map(function(b){return Math.floor(avail*b[1]/tw);});var h=0;r.forEach(function(b,i){h=Math.max(h,naturalH(mc,b[0],ws[i]));});plan.push({r:r,ws:ws,h:h,y:y});y+=h+G;});
-  var FH=135,H=y+FH-G+M;
+  var FH=(d.name||d.mob)?152:135,H=y+FH-G+M;
   var cv=D.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
   var bgg=c.createLinearGradient(0,0,0,H);bgg.addColorStop(0,th.bg[0]);bgg.addColorStop(1,th.bg[1]);c.fillStyle=bgg;c.fillRect(0,0,W,H);
   c.lineWidth=6;c.strokeStyle=th.frame;c.strokeRect(5,5,W-10,H-10);
