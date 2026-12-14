@@ -3,18 +3,31 @@
 ऐप की अपनी इंजन (window.vjCompact) से बनता है; रोज़ की ऑटो-सूचना में यही फ़ोटो जाती है।
 चलाने का तरीका:  python3 push/compact_poster.py
 """
-import base64, datetime, glob, json, os, sys
+import base64, datetime, functools, glob, http.server, json, os, sys, threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'daily', 'common')
-APP = 'file://' + os.path.join(ROOT, 'index.html')
+APP = None  # main() में लोकल http-सर्वर का पता (बैकग्राउंड-चित्र canvas को 'tainted' न करे इसलिए file:// नहीं)
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 today = datetime.datetime.now(IST).date()
 CITY = 'ग्वालियर'
 THEME = 'saffron'
 
+def serve():
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    h = functools.partial(Q, directory=ROOT)
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), h)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+
 def main():
+    global APP
+    srv = serve()
+    APP = 'http://127.0.0.1:%d/index.html' % srv.server_address[1]
     os.makedirs(OUT, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch()

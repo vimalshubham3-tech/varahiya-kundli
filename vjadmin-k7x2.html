@@ -46,6 +46,10 @@ if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f
 <input id="jp_t" placeholder="शीर्षक (वरहिया जैन पंचांग)"><input id="jp_s" placeholder="उपशीर्षक">
 <input id="jp_f" placeholder="फुटर (वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन)"><input id="jp_w" placeholder="वेबसाइट (varahiyahelpdesk.in)">
 <select id="jp_th"><option value="">पोस्टर रंग-थीम: अपने-आप (उपयोगकर्ता की)</option><option value="saffron">केसरिया</option><option value="green">हल्का हरा</option><option value="blue">राजसी नीला</option><option value="white">सफ़ेद सादा</option><option value="pink">कमल गुलाबी</option><option value="dark">गहरा रात्रि</option></select>
+<h3 style="font-size:15px">पोस्टर का बैकग्राउंड</h3><div class="m">कोई भी तस्वीर चुनें (अपने-आप 1200 चौड़ाई में छोटी होकर जुड़ेगी)। चुनी तस्वीर कॉम्पैक्ट पोस्टर के पीछे लगेगी, डिब्बे उसके ऊपर रहेंगे। सुनहरा बॉर्डर/सजावट वाली खाली पृष्ठभूमि सबसे अच्छी रहती है।</div>
+<input type="file" id="jp_bf" accept="image/*"><button class="g" id="jp_bu">⬆️ अपलोड करें</button>
+<div id="jp_bl"></div><div class="m" id="jp_bc"></div>
+<input id="jp_bd" type="number" min="0" max="80" placeholder="बैकग्राउंड हल्का करें % (0–80; अक्षर पढ़ने में दिक्कत हो तो बढ़ाएँ)">
 <div class="m">भोजन-काल: सूर्योदय के कितने मिनट बाद से सूर्यास्त के कितने मिनट पहले तक · सामायिक की अवधि (मिनट)</div>
 <input id="jp_b" type="number" min="0" max="180" placeholder="भोजन-काल मिनट (48)"><input id="jp_sm" type="number" min="0" max="180" placeholder="सामायिक अवधि मिनट (48)">
 <textarea id="jp_n" rows="2" placeholder="पंचांग में हर दिन की विशेष सूचना (खाली = नहीं)"></textarea>
@@ -61,7 +65,7 @@ if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f
 <script>
 (function(){var $=function(i){return document.getElementById(i)},tokn=function(){try{return localStorage.getItem('vjadm_t')||localStorage.getItem('vj_gh_tok')||''}catch(e){return ''}},jgh=function(path,opt){opt=opt||{};opt.headers={Authorization:'Bearer '+tokn(),Accept:'application/vnd.github+json'};return fetch('https://api.github.com/repos/vimalshubham3-tech/varahiya-kundli'+path,opt)},MN=['चैत्र','वैशाख','ज्येष्ठ','आषाढ़','श्रावण','भाद्रपद','आश्विन','कार्तिक','मार्गशीर्ष','पौष','माघ','फाल्गुन'],C={enabled:true,parv:[],dates:[]};
 function E(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function fill(){$('jp_on').checked=C.enabled!==false;$('jp_t').value=C.title||'';$('jp_s').value=C.subtitle||'';$('jp_f').value=C.footer||'';$('jp_w').value=C.site||'';$('jp_th').value=C.theme||'';$('jp_b').value=C.bhojanMin||'';$('jp_sm').value=C.samayikMin||'';$('jp_n').value=C.notice||'';lists();}
+function fill(){$('jp_on').checked=C.enabled!==false;$('jp_t').value=C.title||'';$('jp_s').value=C.subtitle||'';$('jp_f').value=C.footer||'';$('jp_w').value=C.site||'';$('jp_th').value=C.theme||'';$('jp_b').value=C.bhojanMin||'';$('jp_sm').value=C.samayikMin||'';$('jp_n').value=C.notice||'';$('jp_bd').value=C.bgDim||'';bgShow();lists();if(tokn())bgList();}
 function lists(){$('jp_pl').innerHTML=(C.parv.length?'':'<div class="m">अभी कोई अपना पर्व नहीं जुड़ा।</div>')+C.parv.map(function(p,i){return '<div class="u"><b>'+E(MN[p.m])+' '+(p.paksha==='K'?'कृष्ण':'शुक्ल')+' '+p.tithi+' — '+E(p.name)+'</b><button class="r" data-p="'+i+'">हटाएँ</button></div>'}).join('');
  $('jp_dl').innerHTML=(C.dates.length?'':'<div class="m">अभी कोई तारीख नहीं जुड़ी।</div>')+C.dates.map(function(p,i){return '<div class="u"><b>'+E(p.date)+' — '+E(p.text||'')+(p.note?' · सूचना: '+E(p.note):'')+'</b><button class="r" data-d="'+i+'">हटाएँ</button></div>'}).join('');
  [].forEach.call($('jp_pl').querySelectorAll('button'),function(b){b.onclick=function(){C.parv.splice(+b.dataset.p,1);lists();$('jp_m').textContent='बदलाव हुआ — "सहेजें" दबाएँ।'}});
@@ -71,7 +75,21 @@ $('jp_pa').onclick=function(){var n=$('jp_pn').value.trim(),t=+$('jp_pt').value;
  C.parv.push({m:+$('jp_pm').value,paksha:$('jp_pp').value,tithi:t,name:n});$('jp_pn').value='';$('jp_pt').value='';lists();$('jp_m').textContent='जुड़ गया — "सहेजें" दबाएँ।'};
 $('jp_da').onclick=function(){var d=$('jp_dd').value,x=$('jp_dx').value.trim(),n=$('jp_dn').value.trim();if(!d||(!x&&!n)){$('jp_m').textContent='तारीख चुनें और पाठ या सूचना भरें।';return}
  var o={date:d};if(x)o.text=x;if(n)o.note=n;C.dates.push(o);$('jp_dx').value='';$('jp_dn').value='';lists();$('jp_m').textContent='जुड़ गया — "सहेजें" दबाएँ।'};
-$('jp_sv').onclick=function(){ var out={enabled:$('jp_on').checked,title:$('jp_t').value.trim(),subtitle:$('jp_s').value.trim(),footer:$('jp_f').value.trim(),site:$('jp_w').value.trim(),theme:$('jp_th').value,bhojanMin:+$('jp_b').value||0,samayikMin:+$('jp_sm').value||0,notice:$('jp_n').value.trim(),parv:C.parv,dates:C.dates};
+function bgShow(){$('jp_bc').textContent=C.bg?'चुना हुआ: '+C.bg:'अभी कोई बैकग्राउंड नहीं चुना (थीम का रंग चलेगा)।';}
+function bgList(){jgh('/contents/img/jpbg').then(function(r){return r.ok?r.json():[]}).then(function(a){var h='<div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0">';
+ h+='<div class="u" style="flex-direction:column"><b>कोई नहीं</b><button class="g" data-bn="1">चुनें</button></div>';
+ (a||[]).forEach(function(f){if(!f.name||!/\.(jpg|png|webp)$/i.test(f.name))return;var pth='img/jpbg/'+f.name;h+='<div class="u" style="flex-direction:column;width:104px"><img src="'+pth+'?x='+Date.now()+'" style="width:100px;height:130px;object-fit:cover;border-radius:6px;border:'+(C.bg===pth?'3px solid #2e7d32':'1px solid #ccc')+'"><button class="g" data-bs="'+pth+'">चुनें</button><button class="r" data-bx="'+f.name+'" data-sha="'+f.sha+'">हटाएँ</button></div>'});
+ $('jp_bl').innerHTML=h+'</div>';
+ [].forEach.call($('jp_bl').querySelectorAll('button'),function(b){b.onclick=function(){
+  if(b.dataset.bn){delete C.bg;delete C.bgv;bgShow();bgList();$('jp_m').textContent='बैकग्राउंड हटा — "सहेजें" दबाएँ।';}
+  else if(b.dataset.bs){C.bg=b.dataset.bs;C.bgv=String(Date.now());bgShow();bgList();$('jp_m').textContent='बैकग्राउंड चुना — "सहेजें" दबाएँ।';}
+  else if(b.dataset.bx){if(!confirm('यह तस्वीर हटा दें?'))return;jgh('/contents/img/jpbg/'+b.dataset.bx,{method:'DELETE',body:JSON.stringify({message:'admin: delete poster bg',sha:b.dataset.sha,branch:'main'})}).then(function(r){if('img/jpbg/'+b.dataset.bx===C.bg){delete C.bg;delete C.bgv;bgShow();}bgList();$('jp_m').textContent=r.ok?'तस्वीर हटी।':'❌ नहीं हटी — कोड '+r.status})}}});}).catch(function(){});}
+$('jp_bu').onclick=function(){var f=$('jp_bf').files&&$('jp_bf').files[0];if(!f){$('jp_m').textContent='पहले तस्वीर चुनें।';return}if(!tokn()){$('jp_m').textContent='पहले नीचे सेटिंग में GitHub टोकन रखें।';return}
+ $('jp_m').textContent='तस्वीर छोटी करके अपलोड कर रहा हूँ…';var im=new Image();im.onload=function(){var w=Math.min(1200,im.width),h=Math.round(im.height*w/im.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
+  var b64=c.toDataURL('image/jpeg',0.9).split(',')[1],nm='jpbg_'+Date.now()+'.jpg';
+  jgh('/contents/img/jpbg/'+nm,{method:'PUT',body:JSON.stringify({message:'admin: poster background',content:b64,branch:'main'})}).then(function(r){if(r.ok){C.bg='img/jpbg/'+nm;C.bgv=String(Date.now());bgShow();bgList();$('jp_m').textContent='✅ अपलोड हुई और चुन ली — नीचे "सहेजें" दबाएँ।';}else $('jp_m').textContent='❌ अपलोड नहीं हुई (टोकन/अनुमति जाँचें) — कोड '+r.status}).catch(function(){$('jp_m').textContent='❌ नेटवर्क समस्या।'})};
+ im.onerror=function(){$('jp_m').textContent='यह तस्वीर पढ़ी नहीं जा सकी।'};im.src=URL.createObjectURL(f);};
+$('jp_sv').onclick=function(){ var out={enabled:$('jp_on').checked,title:$('jp_t').value.trim(),subtitle:$('jp_s').value.trim(),footer:$('jp_f').value.trim(),site:$('jp_w').value.trim(),theme:$('jp_th').value,bhojanMin:+$('jp_b').value||0,samayikMin:+$('jp_sm').value||0,notice:$('jp_n').value.trim(),parv:C.parv,dates:C.dates,bg:C.bg||'',bgv:C.bgv||'',bgDim:+$('jp_bd').value||0};
  for(var k in out){if(out[k]===''||out[k]===0)delete out[k]}
  if(!tokn()){$('jp_m').textContent='पहले नीचे सेटिंग में GitHub टोकन रखें।';return}
  $('jp_m').textContent='सहेज रहा हूँ…';
