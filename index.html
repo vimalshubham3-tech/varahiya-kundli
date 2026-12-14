@@ -1386,6 +1386,9 @@ function XR(d){
   try{const f2=l=>l.map(x=>(x.a<=r+0.01&&x.b>=R2-0.02)?'अहोरात्र':(x.a<=r+0.01?'सूर्योदय से ':tt(x.a)+' से ')+tt(Math.min(x.b,R2))+' तक').join('<br>');
    const GM=[0,8,9,17,18,26],gs=SEGS(d,q=>GM.indexOf(q.nak)>=0?1:0).filter(x=>x.v);
    nv+=kv('गंडमूल',gs.length?'<span style="color:#b23"><b>है</b></span> — '+f2(gs):'नहीं है');
+   nv+=kv('भद्रा',bh.length?'<span style="color:#b23"><b>है</b></span> — '+f2(bh):'आज भद्रा नहीं है');
+   const pks=mr.filter(x=>x.v>=10);
+   nv+=kv('पंचक',pks.length?'<span style="color:#b23"><b>है</b></span> — '+f2(pks):'आज पंचक नहीं है');
    const PK=set=>SEGS(d,q=>([0,2,6].indexOf(wd)>=0&&[2,7,12].indexOf(((q.t-1)%15)+1)>=0&&set.indexOf(q.nak)>=0)?1:0).filter(x=>x.v);
    const dp=PK([4,13,22]),tp=PK([2,6,11,15,20,24]);
    if(dp.length)nv+=kv('द्विपुष्कर योग (विशेष — शुभ/अशुभ फल दुगुना)',f2(dp));
