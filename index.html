@@ -1392,7 +1392,9 @@ function XR(d){
    const PK=set=>SEGS(d,q=>([0,2,6].indexOf(wd)>=0&&[2,7,12].indexOf(((q.t-1)%15)+1)>=0&&set.indexOf(q.nak)>=0)?1:0).filter(x=>x.v);
    const dp=PK([4,13,22]),tp=PK([2,6,11,15,20,24]);
    if(dp.length)nv+=kv('द्विपुष्कर योग (विशेष — शुभ/अशुभ फल दुगुना)',f2(dp));
-   if(tp.length)nv+=kv('त्रिपुष्कर योग (विशेष — शुभ/अशुभ फल तिगुना)',f2(tp));}catch(e){}
+   if(tp.length)nv+=kv('त्रिपुष्कर योग (विशेष — शुभ/अशुभ फल तिगुना)',f2(tp));
+   const AMT=[[1,6,11],[2,7,12],[1,6,11],[3,8,13],[4,9,14],[2,7,12],[5,10,15]][wd],am=t.filter(x=>AMT.indexOf(((x.v-1)%15)+1)>=0);
+   if(am.length)nv+=kv('अमृत योग (तिथि-वार)',f2(am));}catch(e){}
   try{const rz=(i,h)=>rashiOf(at(h).P[i].lon),ch=i=>{if(i===1)return '';const r0=rz(i,r);if(rz(i,R2)===r0)return '';let lo=r,hi=R2;for(let k=0;k<22;k++){const q=(lo+hi)/2;if(rz(i,q)===r0)lo=q;else hi=q;}return ' <small>— '+tt(hi)+' को '+RASHI_H[rz(i,Math.min(hi+0.05,R2+0.5))]+' में प्रवेश</small>';};
    nv+=kv('नवग्रह राशि (सूर्योदय के समय)',d.pc.P.map((p,i)=>'<b>'+PL_H[i]+'</b> : '+RASHI_H[rashiOf(p.lon)]+(p.retro&&i<7?' (वक्री)':'')+(()=>{try{return ch(i);}catch(e){return '';}})()).join('<br>'));}catch(e){}
   try{const mw=window.vjMcWin&&window.vjMcWin(y,mo,dd,['',0,d.ymd[3],d.ymd[4]]);
