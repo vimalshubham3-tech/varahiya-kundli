@@ -8797,6 +8797,7 @@ function getData(){
   var pkt='आज पंचक नहीं है';var cl=rl('चंद्र राशि (');var pw=[];
   cl.forEach(function(z){var m=z.match(/^(.+?) — (?:सूर्योदय से |(.+?) से )(.+?) तक$/);if(m&&/^(कुंभ|मीन)/.test(m[1]))pw.push(m[2]?rng(m[2],m[3]):('सूर्योदय से '+m[3].replace(/\s*\(\+1\)/,'')+' तक'));});
   if(pw.length)pkt='है · '+pw.join(', ');
+  try{for(var _i=0;_i<trs.length;_i++){if(nz(trs[_i].cells[0].textContent)==='पंचक'&&trs[_i].cells[1]){var _t=nz(to24(trs[_i].cells[1].textContent)),_m=_t.match(/^है — (?:सूर्योदय से |(\d\d:\d\d) से )(\d\d:\d\d)( \(\+1\))? तक$/);if(_m)pkt='है · '+(_m[1]?rng(_m[1],_m[2]+(_m[3]||'')):'सूर्योदय से '+_m[2]+' तक');else if(/अहोरात्र/.test(_t))pkt='है · पूरे दिन';else if(/नहीं/.test(_t))pkt='आज पंचक नहीं है';break;}}}catch(e){}
   var bh=rl('भद्रा (अशुभ)'),bv=rl('भद्रा वास'),bd='आज भद्रा नहीं';
   if(bh.length){var mm2=bh[0].match(/^(.+?)\s*[–-]\s*(.+)$/);bd=(mm2?rng(mm2[1],mm2[2]):bh[0]);if(bv.length)bd+=' · वास '+bv[0].split(' ')[0];}
   var ag=rl('अग्निवास'),un=[];ag.forEach(function(z){var nm=z.split(' ')[0];if(un.indexOf(nm)<0)un.push(nm);});
