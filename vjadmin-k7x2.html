@@ -28,6 +28,19 @@ img{width:100%;border-radius:8px}
 <div><a class="d" href="./?v=live" target="_blank">🔆 लाइव पंचांग खोलें</a><a class="d" href="aaj.html" target="_blank">आज का पोस्टर पेज</a><a class="d" href="aahar.html" target="_blank">🍽 आहार समय पोस्टर</a><button id="gen">🔄 पोस्टर अभी नया बनाएँ</button></div>
 <div class="m" id="pm"></div></div>
 
+<div class="c"><h3>🖼️ आज का कॉम्पैक्ट पोस्टर</h3><img id="cpimg" alt="">
+<div><button class="g" id="cpwa">WhatsApp पर भेजें</button><a class="d" id="cpdl" download="compact_panchang.png">डाउनलोड</a></div>
+<div class="m" id="cpm"></div></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},z=function(x){return('0'+x).slice(-2)},
+n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),
+d='daily/common/compact_panchang_'+n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate())+'.png',g='daily/common/compact_panchang.png',u=d,p=$('cpimg');
+p.onerror=function(){if(u===d){u=g;p.src=u+'?t='+Date.now();$('cpdl').href=u}else{p.style.display='none';$('cpm').textContent='कॉम्पैक्ट पोस्टर अभी बना नहीं है। सुबह अपने समय पर बन जाएगा; ऊपर "पोस्टर अभी नया बनाएँ" दबाने पर भी बनेगा।'}};
+p.src=u+'?t='+Date.now();$('cpdl').href=u;
+$('cpwa').onclick=function(){fetch(u,{cache:'no-store'}).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'compact_panchang.png',{type:'image/png'});
+if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('cpm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};})();
+</script>
+
 <div class="c"><h3>🖼️ कल का जैन पोस्टर</h3><img id="pt" alt=""><div class="m" id="ptm"></div>
 <div><button class="g" id="twa">WhatsApp पर भेजें</button><a class="d" id="tdl" download="jain_panchang_kal.png">डाउनलोड</a></div></div>
 
