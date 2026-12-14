@@ -21,6 +21,7 @@ jobs:
       - run: python jainposter/run.py
       - run: python push/gochar_gen.py
       - run: python push/compact_poster.py
+        continue-on-error: true
       - name: commit
         run: |
           git config user.name "daily-posters"
@@ -35,8 +36,9 @@ jobs:
           TG_CHAT_IDS: ${{ secrets.TG_CHAT_IDS }}
         run: |
           if [ -n "$TG_BOT_TOKEN" ] && [ -n "$TG_CHAT_IDS" ]; then
+            PIC=daily/common/compact_panchang_$(TZ=Asia/Kolkata date +%F).png; [ -f "$PIC" ] || PIC=daily/common/jain_panchang.png
             for id in $(echo "$TG_CHAT_IDS" | tr ',' ' '); do
-              curl -s -F chat_id="$id" -F photo=@daily/common/compact_panchang.png -F caption="$(cat jainposter/caption.txt)" "https://api.telegram.org/bot$TG_BOT_TOKEN/sendPhoto" | head -c 200; echo
+              curl -s -F chat_id="$id" -F photo=@$PIC -F caption="$(cat jainposter/caption.txt)" "https://api.telegram.org/bot$TG_BOT_TOKEN/sendPhoto" | head -c 200; echo
             done
           fi
       - uses: actions/setup-node@v4
