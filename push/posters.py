@@ -12,7 +12,7 @@ APP = 'file://' + os.path.join(ROOT, 'index.html')
 CITIES = {'gwalior': 'ग्वालियर', 'sumaoli': 'सुमावली'}
 THEMES = ['saffron']   # ऐप के theme कुंजी (केसरिया-मैरून डिफ़ॉल्ट)
 FOOT = 'वरहिया हेल्प डेस्क · हर पल आपके साथ'
-LINK = 'tinyurl.com/varahiya-jyotish-darshan'
+LINK = 'varahiyahelpdesk.in'
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 today = datetime.datetime.now(IST).date()
 WD = ['सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार', 'रविवार']

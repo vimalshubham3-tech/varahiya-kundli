@@ -5634,7 +5634,7 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
       var k=kalOn(r),pv=parvaOn(r);
       if(k.length)L.push('','🕊️ कल्याणक:')&&k.forEach(function(x){L.push('• '+x);});
       if(pv.length)L.push('','🪷 पर्व/व्रत:')&&pv.forEach(function(x){L.push('• '+x);});
-      L.push('','_वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन_','https://tinyurl.com/varahiya-jyotish-darshan');
+      L.push('','_वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन_','https://varahiyahelpdesk.in');
       window.open('https://wa.me/?text='+encodeURIComponent(L.join('\n')),'_blank');
     }catch(e){alert('संदेश नहीं बन सका।');}
   });
@@ -6665,7 +6665,7 @@ if(fb&&!document.getElementById("vj_pl")){var d=document.createElement("div");d.
     var s='🔆 *आज का राशिफल* — '+String(v[2]).padStart(2,'0')+'/'+String(v[1]).padStart(2,'0')+'/'+v[0]+'\nचंद्र-राशि: '+RASHI_H[mr]+'\n';
     for(var r=0;r<12;r++){var t=RF[(mr-r+12)%12];s+='\n*'+RASHI_H[r]+'* '+star(t[0])+'\n'+t[1]+'\n';}
     s+='\n💼 *आज की करियर टिप:* '+tipOf(v[0],v[1],v[2])+'\n💻 *आधुनिक स्किल टिप:* '+sklOf(v[0],v[1],v[2])+'\n';
-    return s+'\n_केवल मार्गदर्शन के लिए।_\n🙏 वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन\nhttps://tinyurl.com/varahiya-jyotish-darshan';
+    return s+'\n_केवल मार्गदर्शन के लिए।_\n🙏 वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन\nhttps://varahiyahelpdesk.in';
   }
   window.vjRFshare=function(){window.open('https://wa.me/?text='+encodeURIComponent(rfMsg()),'_blank');};
   D.getElementById('rf_wa').onclick=window.vjRFshare;
@@ -6909,7 +6909,7 @@ document.body.appendChild(f);
   var a=D.getElementById('tab-t')||D.getElementById('tab-l')||D.getElementById('tab-h');a.parentNode.insertBefore(b,a.nextSibling);
   I18N.hi.tabPD='व्यक्तित्व विकास';I18N.en.tabPD='Personality';
   function $(i){return D.getElementById(i);}
-  $('pd_wa').onclick=function(){var m="🌟 *आज की आदत*\n"+tod+"\n\n_वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन_\nhttps://tinyurl.com/varahiya-jyotish-darshan";window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank");};
+  $('pd_wa').onclick=function(){var m="🌟 *आज की आदत*\n"+tod+"\n\n_वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन_\nhttps://varahiyahelpdesk.in";window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank");};
   $('pd_r').onchange=function(){var v=this.value,o=$('pd_rr');if(v===""){o.innerHTML="";return;}var x=RS[+v];
     o.innerHTML='<p style="margin:10px 0 4px"><b>✅ ताक़त:</b> '+esc(x[1])+'</p><p style="margin:4px 0"><b>🌱 सुधार का क्षेत्र:</b> '+esc(x[2])+'</p><p style="margin:4px 0"><b>📌 इस हफ़्ते की आदत:</b> '+esc(x[3])+'</p>';};
   var qh='';Q.forEach(function(q,i){qh+='<div style="margin:10px 0"><div style="margin-bottom:4px">'+(i+1)+'. '+esc(q[1])+'</div><select id="pd_q'+i+'"><option value="">— चुनें —</option><option value="2">अक्सर / हमेशा</option><option value="1">कभी-कभी</option><option value="0">कम ही</option></select></div>';});
@@ -6946,7 +6946,7 @@ document.body.appendChild(f);
   TND=['किसी एक तीर्थक्षेत्र का मन में स्मरण करते हुए भावयात्रा करें।','आज जिनवाणी का कोई एक पृष्ठ श्रद्धा से पढ़ें।','आज जिनेंद्र भगवान के दर्शन करें; मंदिर न जा सकें तो घर पर ही स्मरण करें।','आज णमोकार मंत्र की एक माला (108) जपें।','आज 48 मिनट सामायिक करें।','आज 15 मिनट स्वाध्याय करें।','आज किसी ज़रूरतमंद को चुपचाप कुछ दान दें।','आज माता-पिता व बड़ों के चरण छूकर आशीर्वाद लें।'],
   TNS=['जैसा आहार, वैसा विचार; जैसा विचार, वैसा आचरण।','त्याग से कुछ घटता नहीं, भीतर का बोझ घटता है।','अहिंसा केवल मारना छोड़ना नहीं, किसी को दुख न देना भी है।','नियम वही सफल है जो आज, इसी समय निभाया जाए।','जो अपने मन को जीत ले, वही सच्चा विजेता है।','छोटा-सा संयम भी आत्मा को हल्का करता है।','क्षमा से बड़ा कोई आभूषण नहीं।','स्वाध्याय से दृष्टि निर्मल होती है और निर्मल दृष्टि से आचरण।'],
   tnl=[TNA[doy%TNA.length],TNB[(doy*2+1)%TNB.length],TNC[(doy*3+2)%TNC.length],TND[(doy*5+3)%TND.length]],tns=TNS[doy%TNS.length],
-  tnm='🌿 *आज के लिए त्याग एवं नियम* 🌿\n\n'+tnl.map(function(x){return '🔅 '+x;}).join('\n')+'\n\n🔆 *विशेष सूत्र:* '+tns+'\n\n▪️ 3 बार *णमोकार मंत्र* पढ़कर संकल्प लें: "आज मैं यह नियम लेता/लेती हूँ और इसके विपरीत का त्याग करता/करती हूँ।"\n▪️ स्वास्थ्य व परिस्थिति के अनुसार ही नियम लें; परिवार के साथ अपनाएँ।\n\n_वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन_\nhttps://tinyurl.com/varahiya-jyotish-darshan';
+  tnm='🌿 *आज के लिए त्याग एवं नियम* 🌿\n\n'+tnl.map(function(x){return '🔅 '+x;}).join('\n')+'\n\n🔆 *विशेष सूत्र:* '+tns+'\n\n▪️ 3 बार *णमोकार मंत्र* पढ़कर संकल्प लें: "आज मैं यह नियम लेता/लेती हूँ और इसके विपरीत का त्याग करता/करती हूँ।"\n▪️ स्वास्थ्य व परिस्थिति के अनुसार ही नियम लें; परिवार के साथ अपनाएँ।\n\n_वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन_\nhttps://varahiyahelpdesk.in';
   var WD=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'],MO=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
   var pn=D.createElement('div');pn.id='pane-ni';pn.hidden=true;
   pn.innerHTML='<div class="panel"><h3>🌿 आज का त्याग एवं नियम</h3><p class="kmeta">'+WD[d.getDay()]+', '+d.getDate()+' '+MO[d.getMonth()]+' '+d.getFullYear()+' — रोज़ नए नियम। जो आसानी से निभा सकें, वही चुनें।</p>'
@@ -7382,7 +7382,7 @@ document.body.appendChild(f);
   while(tmp.firstChild)pl.insertBefore(tmp.firstChild,last);
   var $=function(i){return D.getElementById(i)};
   $('pm_n').onclick=function(){mi=(mi+1)%MV.length;$('pm_t').textContent=MV[mi]};
-  $('pm_w').onclick=function(){var m="💪 *आज की प्रेरणा*\n"+MV[mi]+"\n\n_वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन_\nhttps://tinyurl.com/varahiya-jyotish-darshan";window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank")};
+  $('pm_w').onclick=function(){var m="💪 *आज की प्रेरणा*\n"+MV[mi]+"\n\n_वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन_\nhttps://varahiyahelpdesk.in";window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank")};
   $('pt_go').onclick=function(){var c=[0,0,0,0],miss=0;QQ.forEach(function(q,i){var v=$('pt_q'+i).value;if(v==='')miss++;else c[+v]++});var o=$('pt_res');
    if(miss){o.innerHTML='<p class="kmeta" style="color:#b91c1c">कृपया सभी 8 प्रश्नों का उत्तर चुनें ('+miss+' बाक़ी)।</p>';return}
    var mx=Math.max.apply(null,c),top=[];c.forEach(function(v,i){if(v===mx)top.push(i)});
@@ -9009,7 +9009,7 @@ function open(){
 function toBlob(cb){if(!cur)return;cur.toBlob(function(b){cb(b);},'image/png');}
 function save(){var d=getData();toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname(d);document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);});}
 function share(){var d=getData();toBlob(function(b){var f=new File([b],fname(d),{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'वरहिया जैन पंचांग',text:'वरहिया जैन पंचांग — '+d.day+' '+d.mon+'\nवरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन\nhttps://tinyurl.com/varahiya-jyotish-darshan'}).catch(function(){});}
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'वरहिया जैन पंचांग',text:'वरहिया जैन पंचांग — '+d.day+' '+d.mon+'\nवरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन\nhttps://varahiyahelpdesk.in'}).catch(function(){});}
   else{save();}});}
 window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-vjp]');if(!b)return;e.stopPropagation();e.preventDefault();
   var a=b.getAttribute('data-vjp');
@@ -10973,7 +10973,7 @@ function blobOf(t){if(dyn(t))return gen(t);return pget(t).then(function(x){retur
 try{setTimeout(function(){var J0=TYPES[TYPES.length-1],th1=LS('vj_jp_th')||'',J=th1?[J0[0]+'_'+th1,J0[1],J0[2]]:J0,k='vj_jp_'+th1+'_'+new Date(Date.now()+19800000).toISOString().slice(0,10);if(navigator.onLine&&!LS(k)){pget(J).then(function(){try{localStorage.setItem(k,'1');}catch(e){}}).catch(function(){});}},8000);}catch(e){}
 function save(t){blobOf(t).then(function(b){var a=D.createElement('a');a.href=URL.createObjectURL(b);a.download=t[0]+'.png';D.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);}).catch(function(){alert('इंटरनेट चाहिए — पोस्टर लोड नहीं हो सका।');});}
 function share(ts){Promise.all(ts.map(blobOf)).then(function(bs){var fs=bs.map(function(b,i){return new File([b],ts[i][0]+'.png',{type:'image/png'});});
- if(navigator.canShare&&navigator.canShare({files:fs}))navigator.share({files:fs,title:'वरहिया जैन पंचांग',text:'वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन\nhttps://tinyurl.com/varahiya-jyotish-darshan'}).catch(function(){});
+ if(navigator.canShare&&navigator.canShare({files:fs}))navigator.share({files:fs,title:'वरहिया जैन पंचांग',text:'वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन\nhttps://varahiyahelpdesk.in'}).catch(function(){});
  else ts.forEach(save);}).catch(function(){alert('इंटरनेट चाहिए — पोस्टर लोड नहीं हो सका।');});}
 function open(){var old=D.getElementById('vjdp');if(old)old.remove();
  var o=D.createElement('div');o.id='vjdp';
