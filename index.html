@@ -1194,7 +1194,7 @@ function drawKundli(){
   phalLines(K).forEach(([a,b])=>{h+='<div class="pl"><b>'+esc(a)+'</b><p>'+esc(b)+'</p></div>';txt.push(a+': '+b);});
   h+='<div class="pl"><b>'+esc(plN(cur.lord)+' '+t('kMaha'))+' / '+esc(plN(sub.lord)+' '+t('kAnt'))+'</b><p>'+esc(DASHA_T[cur.lord])+' महादशा स्वामी '+esc(PL_H[cur.lord])+' '+ordH(P[cur.lord].h)+' भाव में है, इसलिए इस काल का फल '+esc(HT[P[cur.lord].h-1])+' के क्षेत्र में अधिक दिखेगा। अंतर्दशा '+esc(PL_H[sub.lord])+' की है: '+esc(DASHA_T[sub.lord].split(':')[1].trim())+'</p></div>';
   txt.push(DASHA_T[cur.lord]);
-  h+=panchangBirthHTML(K,txt)+namkaranHTML(K,txt)+marriageHTML(K,cur,sub,txt)+(window.__vjSantan=santanHTML(K,cur,sub,txt))+careerHTML(K,txt)+lifeHTML(K,txt);
+  h+=panchangBirthHTML(K,txt)+namkaranHTML(K,txt)+marriageHTML(K,cur,sub,txt)+(window.__vjSantan=santanHTML(K,cur,sub,txt))+careerHTML(K,txt)+lifeHTML(K,txt);try{window.__vjCareer=careerPlusHTML(K,cur,sub);}catch(e){console.error('cp',e);}
   h+='<h3>'+esc(t('kTrans'))+'</h3><div class="mg"><p>'+esc(t('kSat'))+': <b>'+esc(rashiN(K.satR))+'</b></p><p>'+esc(t(sadeSatiKey(K)))+'</p></div>';
   txt.push(t(sadeSatiKey(K)));
   h+=transitHTML(K,txt)+(()=>{try{return sadeSatiHTML(K,txt);}catch(e){return '';}})()+gocharCalHTML(K,txt)+ashtakHTML(K,txt)+shadbalaHTML(K,txt)+ishtaHTML(K,txt)+yuddhaHTML(K,txt)+chalitHTML(K,txt)+upagrahaHTML(K,txt)+jaiminiHTML(K,txt)+avasthaHTML(K,txt)+kpHTML(K,txt)+areasHTML(K,cur,sub,txt)+doshaHTML(K,txt)+sadeSatiLifeHTML(K,txt)+dashaPlusHTML(K,cur,sub,txt)+dashaUpayHTML(K,cur,sub,txt)+ashtottariHTML(K,txt)+charaDashaHTML(K,txt)+varshaHTML(K,txt)+muddaSahamHTML(K,txt)+numerologyHTML(K,txt)+lalKitabHTML(K,txt)+lalSleepHTML(K,txt)+remedyHTML(K,cur,sub,txt)+ratnaJainHTML(K,cur,sub,txt);
@@ -2786,7 +2786,7 @@ function falitHTML(K,txt){
   if(dl.length) h+='<h3>दोष</h3>'+dl.map(d=>'<div class="par"><b>'+esc(d.n)+'</b><p>'+esc(d.t)+'</p></div>').join('');
   txt.push('योग: '+yl.slice(0,6).map(x=>x.split(':')[0]).join(', '));
   // 6. जीवन के विषय
-  const T=[]; h+=marriageHTML(K,cur,sub,T)+(window.__vjSantan=santanHTML(K,cur,sub,T))+careerHTML(K,T);
+  const T=[]; h+=marriageHTML(K,cur,sub,T)+(window.__vjSantan=santanHTML(K,cur,sub,T))+careerHTML(K,T);try{window.__vjCareer=careerPlusHTML(K,cur,sub);}catch(e){console.error('cp',e);}
   // 7. स्वास्थ्य संकेत
   const hl=[]; P.forEach(p=>{ if(p.i<7&&(isWeakP(p)||BAD_H.includes(p.h))) hl.push(p.i); });
   h+='<h3>स्वास्थ्य के संकेत</h3><div class="pl"><p>लग्न '+RASHI_H[ascR]+': संवेदनशील अंग — '+BODY_R[ascR]+'; षष्ठ भाव ('+RASHI_H[(ascR+5)%12]+'): '+BODY_R[(ascR+5)%12]+'।</p>'+(hl.length?'<p>कमज़ोर/दुःस्थ ग्रह: '+hl.map(i=>PL_H[i]+' ('+BODY_P[i]+')').join('; ')+'।</p>':'<p>कोई ग्रह विशेष कमज़ोर नहीं दिखता।</p>')+'<p class="kmeta">यह केवल ज्योतिषीय प्रवृत्ति-संकेत है, चिकित्सकीय निदान नहीं। स्वास्थ्य-संबंधी निर्णय चिकित्सक की सलाह से लें।</p></div>';
@@ -4192,6 +4192,46 @@ function careerHTML(K,txt){
   const s='दशम भाव के स्वामी '+PL_H[l10]+' '+ordH(P[l10].h)+' भाव में'+(strengthTxt(l10,P[l10].r)?' ('+strengthTxt(l10,P[l10].r)+')':'')+' हैं'+(occ.length?'; दशम में '+occ.map(p=>PL_H[p.i]).join(', ')+' स्थित हैं':'')+'। कार्यक्षेत्र के संकेत: '+set.map(i=>PROF[i]).join('; ')+'।';
   txt.push('करियर: '+s);
   return '<h3>करियर के संकेत</h3><div class="pl"><p>'+esc(s)+'</p></div>';
+}
+
+const TIRK={0:'पद्मप्रभु',1:'चंद्रप्रभु',2:'वासुपूज्य',3:'अष्ट-जिन पूजा (कुछ सूचियों में शांतिनाथ/मल्लिनाथ)',4:'ऋषभदेव आदि अष्ट-जिन पूजा (कुछ सूचियों में महावीर)',5:'पुष्पदंत',6:'मुनिसुव्रतनाथ',7:'नेमिनाथ',8:'मल्लिनाथ/पार्श्वनाथ'};
+function careerPlusHTML(K,cur,sub){
+  const {P}=K, l10=lordHouse(K,10), p10=P[l10], l9=lordHouse(K,9), l1=lordHouse(K,1);
+  const occ=P.filter(p=>p.h===10&&p.i<9), asp=P.filter(p=>p.i<7&&p.h!==10&&aspHouses(p).includes(10));
+  const yg=[],bk=[],rem=[];
+  const addR=i=>{if(i!=null&&!rem.includes(i))rem.push(i);};
+  if(GOOD_H.includes(p10.h)||p10.h===11||p10.h===2) yg.push('दशमेश '+PL_H[l10]+' '+ordH(p10.h)+' भाव में है (केंद्र/त्रिकोण या धन-लाभ का स्थान) — करियर को सहारा देने वाली स्थिति।');
+  if(isStrong(p10)) yg.push('दशमेश '+PL_H[l10]+' बलवान है, '+strengthTxt(l10,p10.r)+' — कार्य-क्षेत्र में पहचान बनने के संकेत।');
+  if(p10.h===10) yg.push('दशमेश स्वयं दशम भाव में है — स्वयं के प्रयास से पद और पहचान।');
+  if(occ.some(isStrong)) yg.push('दशम भाव में बलवान ग्रह ('+occ.filter(isStrong).map(p=>PL_H[p.i]).join(', ')+') स्थित हैं — कर्म-क्षेत्र को बल।');
+  if(l9!==l10&&(P[l9].r===p10.r||P[l9].h===10||p10.h===9)) yg.push('धर्म-कर्माधिपति योग: नवमेश और दशमेश का संबंध है — भाग्य और कर्म का साथ; परंपरा में उन्नति देने वाला माना गया है।');
+  if(l1!==l10&&(P[l1].r===p10.r||P[l1].h===10||p10.h===1)) yg.push('लग्नेश और दशमेश का संबंध है — व्यक्तित्व और कर्म में तालमेल।');
+  if(occ.concat(asp).some(p=>[1,3,4,5].includes(p.i))) yg.push('दशम भाव पर शुभ ग्रहों (चंद्र/बुध/गुरु/शुक्र) का प्रभाव है।');
+  if(isStrong(P[6])||[3,6,10,11].includes(P[6].h)) yg.push('कर्म-कारक शनि अच्छी स्थिति में है ('+ordH(P[6].h)+' भाव) — परिश्रम से स्थायी उन्नति।');
+  if(isStrong(P[0])||[1,9,10,11].includes(P[0].h)) yg.push('सूर्य (अधिकार/सम्मान का कारक) अच्छी स्थिति में है।');
+  try{yogasOf(K).forEach(x=>{if(/राजयोग|महापुरुष|गजकेसरी|बुधादित्य/.test(String(x).slice(0,40)))yg.push(x);});}catch(e){}
+  if(BAD_H.includes(p10.h)){bk.push('दशमेश '+PL_H[l10]+' '+ordH(p10.h)+' भाव में है (6/8/12) — करियर में संघर्ष, देरी या बदलाव के बाद स्थिरता का संकेत।');addR(l10);}
+  if(isWeakP(p10)){bk.push('दशमेश नीच राशि में है — परिश्रम और सही मार्गदर्शन से फल।');addR(l10);}
+  const pap=occ.filter(p=>[2,7,8].includes(p.i));
+  if(pap.length){bk.push('दशम भाव में '+pap.map(p=>PL_H[p.i]).join(', ')+' हैं — कार्य-क्षेत्र में अस्थिरता या भ्रम; धैर्य और परामर्श ज़रूरी।');pap.forEach(p=>addR(p.i));}
+  if(asp.some(p=>[2,6].includes(p.i))&&!occ.some(isStrong)) bk.push('दशम भाव पर मंगल/शनि की दृष्टि है — अधिक परिश्रम व विलंब के संकेत।');
+  if(isWeakP(P[6])||[8,12].includes(P[6].h)){bk.push('कर्म-कारक शनि नीच या 8/12 भाव में है — निरंतरता और अनुशासन पर विशेष ध्यान।');addR(6);}
+  if(isWeakP(P[0])||BAD_H.includes(P[0].h)){bk.push('सूर्य कमज़ोर या 6/8/12 में है — आत्मविश्वास और अधिकार-स्थिति में कमी का संकेत।');addR(0);}
+  if(BAD_H.includes(P[l1].h)||isWeakP(P[l1])){bk.push('लग्नेश '+PL_H[l1]+' कमज़ोर या 6/8/12 में है — स्वयं की शक्ति कम पड़ने का संकेत।');addR(l1);}
+  if(BAD_H.includes(P[cur.lord].h)){bk.push('चल रही महादशा के स्वामी '+PL_H[cur.lord]+' 6/8/12 भाव में हैं — यह समय परीक्षा का हो सकता है।');addR(cur.lord);}
+  const cand=[l10].concat(occ.map(p=>p.i),asp.filter(p=>[1,3,4,5].includes(p.i)||isStrong(p)).map(p=>p.i)).filter((x,i,a)=>a.indexOf(x)===i);
+  cand.sort((a,b)=>(isStrong(P[b])?1:0)-(isStrong(P[a])?1:0));
+  let h='<h3>करियर: प्रबल कार्यक्षेत्र, बनाने वाले योग और रुकावट</h3>';
+  h+='<div class="pl"><b>प्रबल कार्यक्षेत्र</b>'+cand.slice(0,3).map(i=>'<p>'+esc(PL_H[i]+(strengthTxt(i,P[i].r)?', '+strengthTxt(i,P[i].r):'')+' — '+(PROF[i]||''))+'</p>').join('')+'<p class="kmeta">क्षेत्र दशमेश, दशम में स्थित और दशम पर शुभ दृष्टि वाले ग्रहों से चुने गए हैं; बलवान ग्रह का क्षेत्र पहले है।</p></div>';
+  h+=listBlock('करियर बनाने वाले योग व अनुकूल संकेत',yg.length?yg:['कोई विशेष योग नहीं मिला; करियर परिश्रम व कौशल से बनेगा।'],'par');
+  h+=listBlock('रुकावट के संकेत',bk,'warn');
+  if(!rem.length) addR(l10);
+  h+='<h3>उपाय (परंपरागत)</h3>'+rem.slice(0,4).map(i=>{const r=REM[i];return r?'<div class="par"><b>'+esc(PL_H[i])+'</b><p>वार: '+esc(r[0])+'। मंत्र: '+esc(r[1])+'। दान: '+esc(r[2])+'। सेवा/आचरण: '+esc(r[3])+'।</p><p>जैन परंपरा: '+esc(TIRK[i]||'')+' की भक्ति।</p></div>':'';}).join('');
+  h+='<p class="kmeta">उपाय श्रद्धा-परंपरा के सुझाव हैं। करियर का मुख्य आधार कौशल, सही क्षेत्र का चुनाव, निरंतर प्रयास और अनुशासन है। करियर वास्तु टैब (वास्तु→भाग 6) भी देखें।</p>';
+  const set=[l10].concat(occ.map(p=>p.i)).filter((x,i,a)=>a.indexOf(x)===i), W=windows(K,set,21,55);
+  _kb=K.I.birthMs;
+  h+='<h3>करियर के संभावित अनुकूल दशा-खंड (आयु 21–55)</h3><p class="kmeta">दशमेश व दशम-स्थित ग्रहों की महादशा/अंतर्दशा — संकेत मात्र हैं, तिथि नहीं।</p>'+winHTML(W,'महादशा / अंतर्दशा');
+  return h;
 }
 function lifeHTML(K,txt){
   const {P,dasha}=K,b=K.I.birthMs; let h='<h3>जीवन के चरण (दशा-वार भविष्य)</h3>';
@@ -7802,7 +7842,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();
 /* v236: टैब छोटे समूहों में */
 (function(){try{
   var G=[['🗓️ पंचांग व मुहूर्त',['tab-p','tab-h','tab-t','tab-m','tab-ut']],
-         ['🔮 कुंडली व ज्योतिष',['tab-k','tab-nj','tab-ix','tab-f','tab-a','tab-q','tab-r','tab-g','tab-d','tab-o','tab-pd','tab-lk','tab-sm','tab-hr','tab-ss']],
+         ['🔮 कुंडली व ज्योतिष',['tab-k','tab-nj','tab-ix','tab-f','tab-a','tab-q','tab-r','tab-g','tab-d','tab-o','tab-pd','tab-lk','tab-sm','tab-hr','tab-ss','tab-cs']],
          ['💍 विवाह व मिलान',['tab-n','tab-b','tab-vl','tab-x']],
          ['🏠 वास्तु',['tab-v','tab-u']],
          ['🙏 जैन धर्म',['tab-j','tab-y','tab-w','tab-ni','tab-qz','tab-ma','tab-sp','tab-z','tab-km','tab-jl','tab-bs','tab-l']]];
@@ -8381,6 +8421,7 @@ var MAIN=[
 ['📜','भद्रबाहु संहिता','Bhadrabahu Samhita','जैन निमित्त-शास्त्र के चुने सूत्र — अंग, शकुन, उत्पात, ग्रहचार, स्वप्न','Selected Jain nimitta-shastra sutras — body signs, omens, utpat, graha, dreams',['G4','tab-bs']],
 ['📖','कर्म सिद्धांत','Karma Siddhant','आठ कर्म, बंध के कारण व 148 उत्तर-प्रकृतियाँ — सरल हिंदी में','Eight karmas, causes of bondage & 148 sub-types',['G4','tab-km']],
 ['👶','संतान सुख','Santan Sukh','संतान भाव, कारक गुरु, अनुकूल व विलंब के संकेत, समय व सावधानियाँ','Children — houses, karaka Jupiter, signs, timing & cautions',['G1','tab-ss']],
+['💼','करियर सुख','Career Sukh','प्रबल कार्यक्षेत्र, करियर बनाने वाले योग, रुकावट के कारण व उपाय','Strong career field, career yogas, obstacles & remedies',['G1','tab-cs']],
 ['🌌','ज्योतिर्लोक (दिगम्बर)','Jyotirloka (Digambar)','चन्द्र, सूर्य, ग्रह, नक्षत्र व तारे — तिलोयपण्णत्ती, त्रिलोकसार, लोकविभाग के अनुसार','Sun, moon, planets & stars as per Digambar texts',['G4','tab-jl']],
 ['📚','स्वाध्याय पुस्तकालय','Swadhyay Library','जैन ग्रंथ व स्वाध्याय-सामग्री','Jain texts & study material',['G4','tab-l']],
 
@@ -12685,6 +12726,9 @@ var n=0,iv=setInterval(function(){mk();if(++n>40)clearInterval(iv);},500);mk();}
     mk('km','tabKM','कर्म सिद्धांत','Karma Siddhant',
       '<div class="panel"><h3>📖 जैन कर्म सिद्धांत</h3><p class="kmeta">आठ कर्म, उनके बंध के कारण (तत्त्वार्थ सूत्र अ. 6 के अनुसार) और 148 उत्तर-प्रकृतियाँ, सरल हिंदी में।</p><iframe id="km_f" title="जैन कर्म सिद्धांत" style="width:100%;height:72vh;border:1.5px solid #c9a15a;border-radius:10px;background:#fff9ee"></iframe><p class="kmeta"><a href="karm_siddhant.html" target="_blank" rel="noopener">पूरी स्क्रीन में खोलें ↗</a></p></div>',
       'tab-bs','pane-bs',function(){var f=D.getElementById('km_f');if(f&&!f.getAttribute('src'))f.setAttribute('src','karm_siddhant.html');});
+    mk('cs','tabCS','करियर सुख','Career Sukh',
+      '<div class="panel"><h3>💼 करियर सुख</h3><p class="kmeta">आपकी कुंडली के अनुसार प्रबल कार्यक्षेत्र, करियर बनाने वाले योग, रुकावट के कारण और उपाय।</p><div id="cs_live"></div></div>',
+      'tab-hr','pane-hr',function(){var L=D.getElementById('cs_live');if(L){L.innerHTML=window.__vjCareer?window.__vjCareer:'<p class="kmeta">अपनी कुंडली के अनुसार करियर-विश्लेषण देखने के लिए पहले "जन्म कुंडली" टैब में कुंडली बनाइए, फिर यहाँ लौटिए।</p>';}});
     mk('ss','tabSS','संतान सुख','Santan Sukh',
       '<div class="panel"><h3>👶 संतान सुख</h3><p class="kmeta">संतान भाव, कारक गुरु, अनुकूल व विलंब के संकेत, समय और सावधानियाँ — सरल हिंदी में।</p><div id="ss_live"></div><iframe id="ss_f" title="संतान सुख" style="width:100%;height:72vh;border:1.5px solid #c9a15a;border-radius:10px;background:#fff9ee"></iframe></div>',
       'tab-hr','pane-hr',function(){var f=D.getElementById('ss_f');if(f&&!f.getAttribute('src'))f.setAttribute('src','santan_sukh.html');var L=D.getElementById('ss_live');if(L){L.innerHTML=window.__vjSantan?'<p class="kmeta">आपकी बनाई हुई कुंडली के अनुसार:</p>'+window.__vjSantan:'<p class="kmeta">अपनी कुंडली के अनुसार संतान-विश्लेषण देखने के लिए पहले "जन्म कुंडली" टैब में कुंडली बनाइए, फिर यहाँ लौटिए।</p>';}});
