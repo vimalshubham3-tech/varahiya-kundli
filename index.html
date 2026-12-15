@@ -12831,7 +12831,15 @@ var n=0,iv=setInterval(function(){mk();if(++n>40)clearInterval(iv);},500);mk();}
           catch(e){box.innerHTML='<div class="err">गणना में त्रुटि: '+esc(e.message)+'</div>';}});}});
     mk('ss','tabSS','संतान सुख','Santan Sukh',
       '<div class="panel"><h3>👶 संतान सुख</h3><p class="kmeta">संतान भाव, कारक गुरु, अनुकूल व विलंब के संकेत, समय और सावधानियाँ — सरल हिंदी में।</p><div id="ss_live"></div><iframe id="ss_f" title="संतान सुख" style="width:100%;height:72vh;border:1.5px solid #c9a15a;border-radius:10px;background:#fff9ee"></iframe></div>',
-      'tab-hr','pane-hr',function(){var f=D.getElementById('ss_f');if(f&&!f.getAttribute('src'))f.setAttribute('src','santan_sukh.html');var L=D.getElementById('ss_live');if(L){L.innerHTML=window.__vjSantan?'<p class="kmeta">आपकी बनाई हुई कुंडली के अनुसार:</p>'+window.__vjSantan:'<p class="kmeta">अपनी कुंडली के अनुसार संतान-विश्लेषण देखने के लिए पहले "जन्म कुंडली" टैब में कुंडली बनाइए, फिर यहाँ लौटिए।</p>';}});
+      'tab-hr','pane-hr',function(){var f=D.getElementById('ss_f');if(f&&!f.getAttribute('src'))f.setAttribute('src','santan_sukh.html');var L=D.getElementById('ss_live');if(L){if(window.__vjSantan){L.innerHTML='<p class="kmeta">आपकी बनाई हुई कुंडली के अनुसार:</p>'+window.__vjSantan;return;}
+        L.innerHTML='<p class="kmeta">अपना जन्म-विवरण यहीं भरिए और "संतान सुख देखें" दबाइए। (या "जन्म कुंडली" टैब में कुंडली बनाइए, तब यहाँ अपने-आप दिखेगा।)</p><div id="ss_form">'+birthFormHTML('sf','groom','tabSS',true)+'</div><button class="copy" type="button" id="ss_go">संतान सुख देखें</button><div id="ss_res"></div>';
+        try{fillPlaces('sf');applyLang();}catch(e){}
+        var pl=D.getElementById('sf_place'),ot=D.getElementById('sf_oth');if(pl&&ot)pl.addEventListener('change',function(){ot.hidden=pl.value!=='other';});
+        D.getElementById('ss_go').addEventListener('click',function(){var box=D.getElementById('ss_res'),I=readInputs('sf');
+          if(I.err){box.innerHTML='<div class="err">'+esc(t(I.err))+'</div>';return;}
+          try{var K=buildKundli(I);K.SB=shadbala(K);var cur=K.dasha.find(function(m){return K.nowMs>=m.start&&K.nowMs<m.end;})||K.dasha[K.dasha.length-1],sub=cur.subs.find(function(x){return K.nowMs>=x.start&&K.nowMs<x.end;})||cur.subs[0];
+            window.__vjSantan=santanHTML(K,cur,sub,[]);box.innerHTML='<div class="res-card"><h2 class="kh">'+esc(I.name||'संतान सुख')+'</h2><p class="kmeta">'+esc(I.dob)+' · '+esc(I.tm)+' · '+esc(I.place)+'</p>'+window.__vjSantan+'</div>';}
+          catch(e){box.innerHTML='<div class="err">गणना में त्रुटि: '+esc(e.message)+'</div>';}});}});
     mk('jl','tabJL','ज्योतिर्लोक','Jyotirloka',
       '<div class="panel"><h3>🌌 ज्योतिर्लोक — दिगम्बर मान्यता</h3><p class="kmeta">चन्द्र, सूर्य, ग्रह, नक्षत्र व तारे — ऊँचाई, गति, ग्रहण, आयु; तिलोयपण्णत्ती, त्रिलोकसार, लोकविभाग व जम्बूद्दीवपण्णत्ति के अनुसार, सरल हिंदी में।</p><iframe id="jl_f" title="ज्योतिर्लोक" style="width:100%;height:72vh;border:1.5px solid #c9a15a;border-radius:10px;background:#fff9ee"></iframe><p class="kmeta"><a href="jyotirloka.html" target="_blank" rel="noopener">पूरी स्क्रीन में खोलें ↗</a></p></div>',
       'tab-km','pane-km',function(){var f=D.getElementById('jl_f');if(f&&!f.getAttribute('src'))f.setAttribute('src','jyotirloka.html');});
