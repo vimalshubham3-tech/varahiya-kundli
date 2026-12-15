@@ -7805,7 +7805,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();
          ['🔮 कुंडली व ज्योतिष',['tab-k','tab-nj','tab-ix','tab-f','tab-a','tab-q','tab-r','tab-g','tab-d','tab-o','tab-pd','tab-lk','tab-sm','tab-hr']],
          ['💍 विवाह व मिलान',['tab-n','tab-b','tab-vl','tab-x']],
          ['🏠 वास्तु',['tab-v','tab-u']],
-         ['🙏 जैन धर्म',['tab-j','tab-y','tab-w','tab-ni','tab-qz','tab-ma','tab-sp','tab-z','tab-km','tab-bs','tab-l']]];
+         ['🙏 जैन धर्म',['tab-j','tab-y','tab-w','tab-ni','tab-qz','tab-ma','tab-sp','tab-z','tab-km','tab-jl','tab-bs','tab-l']]];
   var of={},ord={};G.forEach(function(g,i){g[1].forEach(function(id,k){of[id]=i;ord[id]=k;});});
   var st=document.createElement('style');
   st.textContent='.vjg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.vjg button{font:inherit;font-size:14px;font-weight:700;color:#6b1d2a;background:#fff;border:1.5px solid #c9a15a;border-radius:12px;padding:9px 12px;cursor:pointer}.vjg button[aria-pressed=true]{background:#6b1d2a;color:#fff;border-color:#6b1d2a}@media print{.vjg{display:none!important}}';
@@ -8380,6 +8380,7 @@ var MAIN=[
 ['🕯️','पूजन, यंत्र व मंत्र','Pujan, Yantra & Mantra','जैन पूजन, यंत्र व मंत्र-साधना','Jain pujan, yantra & mantra sadhana',['G4','tab-z']],
 ['📜','भद्रबाहु संहिता','Bhadrabahu Samhita','जैन निमित्त-शास्त्र के चुने सूत्र — अंग, शकुन, उत्पात, ग्रहचार, स्वप्न','Selected Jain nimitta-shastra sutras — body signs, omens, utpat, graha, dreams',['G4','tab-bs']],
 ['📖','कर्म सिद्धांत','Karma Siddhant','आठ कर्म, बंध के कारण व 148 उत्तर-प्रकृतियाँ — सरल हिंदी में','Eight karmas, causes of bondage & 148 sub-types',['G4','tab-km']],
+['🌌','ज्योतिर्लोक (दिगम्बर)','Jyotirloka (Digambar)','चन्द्र, सूर्य, ग्रह, नक्षत्र व तारे — तिलोयपण्णत्ती, त्रिलोकसार, लोकविभाग के अनुसार','Sun, moon, planets & stars as per Digambar texts',['G4','tab-jl']],
 ['📚','स्वाध्याय पुस्तकालय','Swadhyay Library','जैन ग्रंथ व स्वाध्याय-सामग्री','Jain texts & study material',['G4','tab-l']],
 
 ['❓','जैन क्विज़ (प्रश्नोत्तरी)','Jain Quiz','जैन धर्म के 10 प्रश्न — हर बार नए क्रम में, उत्तर के साथ संक्षिप्त व्याख्या','10 questions on Jainism, shuffled each time, with a short explanation',['G4','tab-qz']],
@@ -12683,6 +12684,9 @@ var n=0,iv=setInterval(function(){mk();if(++n>40)clearInterval(iv);},500);mk();}
     mk('km','tabKM','कर्म सिद्धांत','Karma Siddhant',
       '<div class="panel"><h3>📖 जैन कर्म सिद्धांत</h3><p class="kmeta">आठ कर्म, उनके बंध के कारण (तत्त्वार्थ सूत्र अ. 6 के अनुसार) और 148 उत्तर-प्रकृतियाँ, सरल हिंदी में।</p><iframe id="km_f" title="जैन कर्म सिद्धांत" style="width:100%;height:72vh;border:1.5px solid #c9a15a;border-radius:10px;background:#fff9ee"></iframe><p class="kmeta"><a href="karm_siddhant.html" target="_blank" rel="noopener">पूरी स्क्रीन में खोलें ↗</a></p></div>',
       'tab-bs','pane-bs',function(){var f=D.getElementById('km_f');if(f&&!f.getAttribute('src'))f.setAttribute('src','karm_siddhant.html');});
+    mk('jl','tabJL','ज्योतिर्लोक','Jyotirloka',
+      '<div class="panel"><h3>🌌 ज्योतिर्लोक — दिगम्बर मान्यता</h3><p class="kmeta">चन्द्र, सूर्य, ग्रह, नक्षत्र व तारे — ऊँचाई, गति, ग्रहण, आयु; तिलोयपण्णत्ती, त्रिलोकसार, लोकविभाग व जम्बूद्दीवपण्णत्ति के अनुसार, सरल हिंदी में।</p><iframe id="jl_f" title="ज्योतिर्लोक" style="width:100%;height:72vh;border:1.5px solid #c9a15a;border-radius:10px;background:#fff9ee"></iframe><p class="kmeta"><a href="jyotirloka.html" target="_blank" rel="noopener">पूरी स्क्रीन में खोलें ↗</a></p></div>',
+      'tab-km','pane-km',function(){var f=D.getElementById('jl_f');if(f&&!f.getAttribute('src'))f.setAttribute('src','jyotirloka.html');});
   }
   go();
 }catch(e){console.error('newtabs',e);}})();
