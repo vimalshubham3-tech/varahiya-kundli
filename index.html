@@ -9189,25 +9189,6 @@ function drawBox(c,th,bx,x,y,w,h){
 var BGC={};
 function BGI(cb){var g=window.vjJPCfg||{};if(!g.bg){cb(null);return;}var k=g.bg+"|"+(g.bgv||""),im=BGC[k];if(im){cb(im);return;}im=new Image();im.onload=function(){BGC[k]=im;cb(im);};im.onerror=function(){cb(null);};im.src=g.bg+(g.bgv?"?v="+g.bgv:"");}
 function render(th,X,cb){BGI(function(bg){renderCore(th,X,cb,bg);});}
-function dHand(c,cx,cy,s,col){c.save();c.translate(cx,cy);c.lineWidth=2.5;c.strokeStyle=col;c.fillStyle='#fff1c2';
- function fg(x,y,w,h){rr(c,x,y,w,h,w/2,'#fff1c2',col,2.5);}
- fg(-.36*s,-.42*s,.15*s,.5*s);fg(-.18*s,-.52*s,.15*s,.6*s);fg(0,-.52*s,.15*s,.6*s);fg(.18*s,-.42*s,.15*s,.5*s);
- c.save();c.translate(-.3*s,.3*s);c.rotate(-.75);fg(-.075*s,-.38*s,.15*s,.46*s);c.restore();
- rr(c,-.38*s,-.05*s,.74*s,.62*s,.2*s,'#fff1c2',col,2.5);
- c.beginPath();c.arc(0,.26*s,.2*s,0,6.283);c.strokeStyle='#c0392b';c.lineWidth=2.5;c.stroke();
- c.strokeStyle=col;c.lineWidth=1.3;for(var i=0;i<12;i++){var a=i*.5236;c.beginPath();c.moveTo(Math.cos(a)*.05*s,.26*s+Math.sin(a)*.05*s);c.lineTo(Math.cos(a)*.19*s,.26*s+Math.sin(a)*.19*s);c.stroke();}
- c.restore();}
-function dLotus(c,cx,cy,s,col){c.save();c.translate(cx,cy);c.lineWidth=2;c.strokeStyle=col;
- [[-70,.9],[70,.9],[-38,1.05],[38,1.05],[0,1.2]].forEach(function(p){c.save();c.rotate(p[0]*Math.PI/180);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-.22*s*p[1],-.5*s*p[1],0,-s*p[1]);c.quadraticCurveTo(.22*s*p[1],-.5*s*p[1],0,0);c.fillStyle=Math.abs(p[0])>50?'#f7b7c9':(p[0]?'#f48fb1':'#f06292');c.fill();c.stroke();c.restore();});
- c.restore();}
-function dTemple(c,cx,by,s,col){c.save();c.translate(cx,by);c.lineWidth=2;c.strokeStyle=col;c.fillStyle='#fff1c2';
- function tr(w1,w2,y,h){c.beginPath();c.moveTo(-w1/2,y);c.lineTo(w1/2,y);c.lineTo(w2/2,y-h);c.lineTo(-w2/2,y-h);c.closePath();c.fill();c.stroke();}
- c.fillRect(-.5*s,-.18*s,s,.18*s);c.strokeRect(-.5*s,-.18*s,s,.18*s);
- tr(.8*s,.7*s,-.18*s,.22*s);tr(.6*s,.5*s,-.4*s,.2*s);tr(.4*s,.3*s,-.6*s,.18*s);
- c.beginPath();c.moveTo(-.15*s,-.78*s);c.quadraticCurveTo(0,-1.05*s,.15*s,-.78*s);c.closePath();c.fill();c.stroke();
- c.beginPath();c.moveTo(0,-.98*s);c.lineTo(0,-1.25*s);c.stroke();c.beginPath();c.moveTo(0,-1.25*s);c.lineTo(.22*s,-1.18*s);c.lineTo(0,-1.1*s);c.closePath();c.fillStyle='#e65100';c.fill();
- c.fillStyle=col;c.beginPath();c.arc(0,-.09*s,.07*s,Math.PI,0);c.fill();
- c.restore();}
 function renderCore(th,X,cb,bg){
   mci=0;var W=1200,M=16,G=12,B=build(X),d=X.d,mc=D.createElement('canvas').getContext('2d');
   var R=[[[B.sun,1],[B.sam,1],[B.rt,1]],[[B.pan,1]],[[B.pbg,1],[B.vas,1.25]],[[B.rahu,1],[B.shu,1],[B.var,1]],[[B.yg,1],[B.pv,1.25]],[[B.ch,1.4],[B.gr,1]],[[B.jn,1]]];
@@ -9224,7 +9205,6 @@ function renderCore(th,X,cb,bg){
   c.font='700 24px '+FF;c.fillStyle=th.hbSub;c.fillText('॥ श्री जिनाय नमः ॥',W/2,M+30);
   c.font='800 68px '+FF;c.fillStyle=th.hbTx;c.fillText(JC().title,W/2,M+80);
   c.font='700 26px '+FF;c.fillStyle=th.hbSub;c.fillText(JC().subtitle,W/2,M+128);
-  try{dHand(c,M+150,M+80,84,th.hbTx);dHand(c,W-M-150,M+80,84,th.hbTx);dLotus(c,M+62,M+120,52,th.hbTx);dLotus(c,W-M-62,M+120,52,th.hbTx);}catch(e){}
   rr(c,M,168,W-2*M,104,24,gr(c,M,168,W-2*M,104,th.dt),th.frame,3);
   c.font='800 44px '+FF;c.fillStyle=th.dtNum;c.fillText('दिनांक '+d.dd+'/'+('0'+d.mm).slice(-2)+'/'+d.yy+', '+d.wd+' — आज का पंचांग',W/2,204);
   c.font='700 27px '+FF;c.fillStyle=th.dtSub;c.fillText((d.city||'')+(X.mas?' · '+X.mas+' मास':'')+(d.pk?' · '+d.pk:'')+' · आपका दिन मंगलमय हो',W/2,250);
@@ -9233,7 +9213,6 @@ function renderCore(th,X,cb,bg){
   var fy=y;rr(c,M,fy,W-2*M,FH-G,22,gr(c,M,fy,W-2*M,FH,th.hb),th.hbBd,3);fy-=6;
   c.textAlign='center';c.font='800 32px '+FF;c.fillStyle=th.hbTx;c.fillText(JC().footer,W/2,fy+34);
   c.font='700 25px '+FF;c.fillStyle=th.hbSub;c.fillText(JC().site,W/2,fy+72);
-  try{var tb=fy+FH-G-16;dTemple(c,M+95,tb,66,th.hbTx);dTemple(c,W-M-95,tb,66,th.hbTx);}catch(e){}
   var nm=(d.name?d.name:'')+(d.mob?(d.name?' · ':'')+'मो. '+d.mob:'');
   if(nm){c.font='800 28px '+FF;c.fillStyle=th.hbTx;c.fillText(nm,W/2,fy+104);}
   c.font='600 20px '+FF;c.fillStyle=th.hbSub;c.fillText('समय सूर्योदय-सूर्यास्त से गणित द्वारा · अपने गुरु/संघ की विधि के अनुसार मिलाएँ',W/2,fy+(nm?130:112));
