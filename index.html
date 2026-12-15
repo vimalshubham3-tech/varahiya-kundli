@@ -9146,7 +9146,10 @@ function build(X){
   B.shu={t:'शुभ मुहूर्त',k:'g',items:[{k:'अभिजित',v:X.abh},{k:'विजय',v:X.vij},{k:'गोधूलि',v:X.god},{k:'ब्रह्म',v:X.brh}].filter(function(i){return i.v;})};
   B.var={t:'दुर्मुहूर्त · वर्ज्य',k:'b',items:X.dur.map(function(v){return {k:'दुर्मुहूर्त',v:v};}).concat(X.var?[{k:'वर्ज्य',v:X.var}]:[])};
   var yi=(d.yg||[]).map(function(y){return {k:y[0],v:y[1]};});if(X.amt)yi.push({k:'अमृत योग (तिथि-वार)',v:X.amt});if(X.amk)yi.push({k:'अमृत काल',v:X.amk});
-  B.yg={t:'शुभ योग',k:'g',items:yi.length?yi:['आज कोई विशेष शुभ योग नहीं']};
+  if(X.anand)yi.push({k:'आनन्दादि योग',v:X.anand});
+  var km=[];try{row('आज के मुहूर्त').join(' ').split(/(?=[✅❌])/).forEach(function(z){z=nz(z);var m=z.match(/^✅\s*(.+?)\s*करें\s*—\s*(.+)$/);if(m)km.push({k:m[1],v:m[2].replace(/\s*[–-]\s*/g,'–')});});}catch(e){}
+  if(!km.length)yi.push({k:'शुभ कार्य मुहूर्त',v:'आज कोई नहीं'});km.forEach(function(i){yi.push(i);});
+  B.yg={t:'योग · शुभ कार्य मुहूर्त',k:'g',items:yi.length?yi:['आज कोई विशेष शुभ योग नहीं']};
   var pi=[];if(X.spec&&!/कोई विशेष पर्व नहीं/.test(X.spec))pi.push({k:'आज',v:X.spec});else if(!(X.fest&&!/कोई हिंदू त्योहार नहीं/.test(X.fest)))pi.push('आज कोई विशेष पर्व नहीं');
   try{(d.info&&d.info.rows||[]).forEach(function(r){if((r[0]==='कल्याणक'||r[0]==='हिंदू व्रत')&&r[1]&&!/कोई कल्याणक/.test(r[1]))pi.push({k:r[0],v:r[1]});});}catch(e){}
   if(X.fest&&!/कोई हिंदू त्योहार नहीं/.test(X.fest))pi.push({k:'हिंदू त्योहार',v:X.fest});
