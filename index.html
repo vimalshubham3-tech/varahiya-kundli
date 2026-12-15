@@ -12821,7 +12821,14 @@ var n=0,iv=setInterval(function(){mk();if(++n>40)clearInterval(iv);},500);mk();}
       'tab-bs','pane-bs',function(){var f=D.getElementById('km_f');if(f&&!f.getAttribute('src'))f.setAttribute('src','karm_siddhant.html');});
     mk('cs','tabCS','करियर सुख','Career Sukh',
       '<div class="panel"><h3>💼 करियर सुख</h3><p class="kmeta">आपकी कुंडली के अनुसार प्रबल कार्यक्षेत्र, करियर बनाने वाले योग, रुकावट के कारण और उपाय।</p><div id="cs_live"></div></div>',
-      'tab-hr','pane-hr',function(){var L=D.getElementById('cs_live');if(L){L.innerHTML=window.__vjCareer?window.__vjCareer:'<p class="kmeta">अपनी कुंडली के अनुसार करियर-विश्लेषण देखने के लिए पहले "जन्म कुंडली" टैब में कुंडली बनाइए, फिर यहाँ लौटिए।</p>';}});
+      'tab-hr','pane-hr',function(){var L=D.getElementById('cs_live');if(L){if(window.__vjCareer){L.innerHTML=window.__vjCareer;return;}
+        L.innerHTML='<p class="kmeta">अपना जन्म-विवरण यहीं भरिए और "करियर देखें" दबाइए। (या "जन्म कुंडली" टैब में कुंडली बनाइए, तब यहाँ अपने-आप दिखेगा।)</p><div id="cs_form">'+birthFormHTML('cf','groom','tabCS',true)+'</div><button class="copy" type="button" id="cs_go">करियर देखें</button><div id="cs_res"></div>';
+        try{fillPlaces('cf');applyLang();}catch(e){}var pl=D.getElementById('cf_place'),ot=D.getElementById('cf_oth');if(pl&&ot)pl.addEventListener('change',function(){ot.hidden=pl.value!=='other';});
+        D.getElementById('cs_go').addEventListener('click',function(){var box=D.getElementById('cs_res'),I=readInputs('cf');
+          if(I.err){box.innerHTML='<div class="err">'+esc(t(I.err))+'</div>';return;}
+          try{var K=buildKundli(I);K.SB=shadbala(K);var cur=K.dasha.find(function(m){return K.nowMs>=m.start&&K.nowMs<m.end;})||K.dasha[K.dasha.length-1],sub=cur.subs.find(function(x){return K.nowMs>=x.start&&K.nowMs<x.end;})||cur.subs[0];
+            window.__vjCareer=careerPlusHTML(K,cur,sub);box.innerHTML='<div class="res-card"><h2 class="kh">'+esc(I.name||'करियर सुख')+'</h2><p class="kmeta">'+esc(I.dob)+' · '+esc(I.tm)+' · '+esc(I.place)+'</p>'+window.__vjCareer+'</div>';}
+          catch(e){box.innerHTML='<div class="err">गणना में त्रुटि: '+esc(e.message)+'</div>';}});}});
     mk('ss','tabSS','संतान सुख','Santan Sukh',
       '<div class="panel"><h3>👶 संतान सुख</h3><p class="kmeta">संतान भाव, कारक गुरु, अनुकूल व विलंब के संकेत, समय और सावधानियाँ — सरल हिंदी में।</p><div id="ss_live"></div><iframe id="ss_f" title="संतान सुख" style="width:100%;height:72vh;border:1.5px solid #c9a15a;border-radius:10px;background:#fff9ee"></iframe></div>',
       'tab-hr','pane-hr',function(){var f=D.getElementById('ss_f');if(f&&!f.getAttribute('src'))f.setAttribute('src','santan_sukh.html');var L=D.getElementById('ss_live');if(L){L.innerHTML=window.__vjSantan?'<p class="kmeta">आपकी बनाई हुई कुंडली के अनुसार:</p>'+window.__vjSantan:'<p class="kmeta">अपनी कुंडली के अनुसार संतान-विश्लेषण देखने के लिए पहले "जन्म कुंडली" टैब में कुंडली बनाइए, फिर यहाँ लौटिए।</p>';}});
