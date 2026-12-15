@@ -8303,14 +8303,14 @@ document.addEventListener('click',function(e){var l=e.target.closest&&e.target.c
 <style id="vj302css">
 #vjhome{display:none;position:fixed;inset:0;z-index:9996;background:linear-gradient(180deg,#f9e3ad,#f3d28a);overflow-y:auto;-webkit-overflow-scrolling:touch}
 body.vjhm #vjhome{display:block}
-#pn_res .vjtdc>h4,#pn_res .vjtdc .vjtl{display:none!important}
+#pn_res .vjtdc>h4{display:none!important}
 #pane-p #pn_res>.vjtdc{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;overflow:visible!important}
 body.vjtdo #pane-p #pn_res>.vjtdc{background:linear-gradient(165deg,#fffbee 0%,#fdf0c4 55%,#f7dc8c 100%)!important;border:2px solid #d4a84b!important;box-shadow:0 6px 18px rgba(150,110,20,.28)!important;padding:9px 11px!important;margin:0 0 12px!important}
 #pn_ctl .vjpb2{margin:6px 0 10px}
 #pn_ctl .vjpb2 button{display:flex!important;position:relative!important;justify-content:center!important;align-items:center;width:100%;padding:11px 16px!important;border-radius:14px!important;border:2px solid #d4a84b!important;background:linear-gradient(135deg,#a01c36,#6b0f1f)!important;color:#ffd96a!important;font:700 16px/1.2 inherit;font-family:inherit}
 #pn_ctl .vjpb2 .vjar{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:16px}
 body.vjtdo #pn_ctl .vjpb2{display:none!important}
-#pn_res .vjtdc>.vjtsm{display:none!important}
+body:not(.vjtdo) #pn_res .vjtdc>.vjtsm{display:block!important;margin:0 0 10px}
 body.vjtdo #pane-p>*:not(:first-child){display:none!important}
 body.vjtdo #pane-p>.panel:first-child>*:not(#pn_ctl):not(#pn_res){display:none!important}
 body.vjtdo #pn_res>*:not(.vjtdc){display:none!important}
