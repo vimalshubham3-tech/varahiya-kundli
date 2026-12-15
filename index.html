@@ -1194,7 +1194,7 @@ function drawKundli(){
   phalLines(K).forEach(([a,b])=>{h+='<div class="pl"><b>'+esc(a)+'</b><p>'+esc(b)+'</p></div>';txt.push(a+': '+b);});
   h+='<div class="pl"><b>'+esc(plN(cur.lord)+' '+t('kMaha'))+' / '+esc(plN(sub.lord)+' '+t('kAnt'))+'</b><p>'+esc(DASHA_T[cur.lord])+' महादशा स्वामी '+esc(PL_H[cur.lord])+' '+ordH(P[cur.lord].h)+' भाव में है, इसलिए इस काल का फल '+esc(HT[P[cur.lord].h-1])+' के क्षेत्र में अधिक दिखेगा। अंतर्दशा '+esc(PL_H[sub.lord])+' की है: '+esc(DASHA_T[sub.lord].split(':')[1].trim())+'</p></div>';
   txt.push(DASHA_T[cur.lord]);
-  h+=panchangBirthHTML(K,txt)+namkaranHTML(K,txt)+marriageHTML(K,cur,sub,txt)+santanHTML(K,cur,sub,txt)+careerHTML(K,txt)+lifeHTML(K,txt);
+  h+=panchangBirthHTML(K,txt)+namkaranHTML(K,txt)+marriageHTML(K,cur,sub,txt)+(window.__vjSantan=santanHTML(K,cur,sub,txt))+careerHTML(K,txt)+lifeHTML(K,txt);
   h+='<h3>'+esc(t('kTrans'))+'</h3><div class="mg"><p>'+esc(t('kSat'))+': <b>'+esc(rashiN(K.satR))+'</b></p><p>'+esc(t(sadeSatiKey(K)))+'</p></div>';
   txt.push(t(sadeSatiKey(K)));
   h+=transitHTML(K,txt)+(()=>{try{return sadeSatiHTML(K,txt);}catch(e){return '';}})()+gocharCalHTML(K,txt)+ashtakHTML(K,txt)+shadbalaHTML(K,txt)+ishtaHTML(K,txt)+yuddhaHTML(K,txt)+chalitHTML(K,txt)+upagrahaHTML(K,txt)+jaiminiHTML(K,txt)+avasthaHTML(K,txt)+kpHTML(K,txt)+areasHTML(K,cur,sub,txt)+doshaHTML(K,txt)+sadeSatiLifeHTML(K,txt)+dashaPlusHTML(K,cur,sub,txt)+dashaUpayHTML(K,cur,sub,txt)+ashtottariHTML(K,txt)+charaDashaHTML(K,txt)+varshaHTML(K,txt)+muddaSahamHTML(K,txt)+numerologyHTML(K,txt)+lalKitabHTML(K,txt)+lalSleepHTML(K,txt)+remedyHTML(K,cur,sub,txt)+ratnaJainHTML(K,cur,sub,txt);
@@ -2786,7 +2786,7 @@ function falitHTML(K,txt){
   if(dl.length) h+='<h3>दोष</h3>'+dl.map(d=>'<div class="par"><b>'+esc(d.n)+'</b><p>'+esc(d.t)+'</p></div>').join('');
   txt.push('योग: '+yl.slice(0,6).map(x=>x.split(':')[0]).join(', '));
   // 6. जीवन के विषय
-  const T=[]; h+=marriageHTML(K,cur,sub,T)+santanHTML(K,cur,sub,T)+careerHTML(K,T);
+  const T=[]; h+=marriageHTML(K,cur,sub,T)+(window.__vjSantan=santanHTML(K,cur,sub,T))+careerHTML(K,T);
   // 7. स्वास्थ्य संकेत
   const hl=[]; P.forEach(p=>{ if(p.i<7&&(isWeakP(p)||BAD_H.includes(p.h))) hl.push(p.i); });
   h+='<h3>स्वास्थ्य के संकेत</h3><div class="pl"><p>लग्न '+RASHI_H[ascR]+': संवेदनशील अंग — '+BODY_R[ascR]+'; षष्ठ भाव ('+RASHI_H[(ascR+5)%12]+'): '+BODY_R[(ascR+5)%12]+'।</p>'+(hl.length?'<p>कमज़ोर/दुःस्थ ग्रह: '+hl.map(i=>PL_H[i]+' ('+BODY_P[i]+')').join('; ')+'।</p>':'<p>कोई ग्रह विशेष कमज़ोर नहीं दिखता।</p>')+'<p class="kmeta">यह केवल ज्योतिषीय प्रवृत्ति-संकेत है, चिकित्सकीय निदान नहीं। स्वास्थ्य-संबंधी निर्णय चिकित्सक की सलाह से लें।</p></div>';
@@ -12686,8 +12686,8 @@ var n=0,iv=setInterval(function(){mk();if(++n>40)clearInterval(iv);},500);mk();}
       '<div class="panel"><h3>📖 जैन कर्म सिद्धांत</h3><p class="kmeta">आठ कर्म, उनके बंध के कारण (तत्त्वार्थ सूत्र अ. 6 के अनुसार) और 148 उत्तर-प्रकृतियाँ, सरल हिंदी में।</p><iframe id="km_f" title="जैन कर्म सिद्धांत" style="width:100%;height:72vh;border:1.5px solid #c9a15a;border-radius:10px;background:#fff9ee"></iframe><p class="kmeta"><a href="karm_siddhant.html" target="_blank" rel="noopener">पूरी स्क्रीन में खोलें ↗</a></p></div>',
       'tab-bs','pane-bs',function(){var f=D.getElementById('km_f');if(f&&!f.getAttribute('src'))f.setAttribute('src','karm_siddhant.html');});
     mk('ss','tabSS','संतान सुख','Santan Sukh',
-      '<div class="panel"><h3>👶 संतान सुख</h3><p class="kmeta">संतान भाव, कारक गुरु, अनुकूल व विलंब के संकेत, समय और सावधानियाँ — सरल हिंदी में।</p><iframe id="ss_f" title="संतान सुख" style="width:100%;height:72vh;border:1.5px solid #c9a15a;border-radius:10px;background:#fff9ee"></iframe></div>',
-      'tab-hr','pane-hr',function(){var f=D.getElementById('ss_f');if(f&&!f.getAttribute('src'))f.setAttribute('src','santan_sukh.html');});
+      '<div class="panel"><h3>👶 संतान सुख</h3><p class="kmeta">संतान भाव, कारक गुरु, अनुकूल व विलंब के संकेत, समय और सावधानियाँ — सरल हिंदी में।</p><div id="ss_live"></div><iframe id="ss_f" title="संतान सुख" style="width:100%;height:72vh;border:1.5px solid #c9a15a;border-radius:10px;background:#fff9ee"></iframe></div>',
+      'tab-hr','pane-hr',function(){var f=D.getElementById('ss_f');if(f&&!f.getAttribute('src'))f.setAttribute('src','santan_sukh.html');var L=D.getElementById('ss_live');if(L){L.innerHTML=window.__vjSantan?'<p class="kmeta">आपकी बनाई हुई कुंडली के अनुसार:</p>'+window.__vjSantan:'<p class="kmeta">अपनी कुंडली के अनुसार संतान-विश्लेषण देखने के लिए पहले "जन्म कुंडली" टैब में कुंडली बनाइए, फिर यहाँ लौटिए।</p>';}});
     mk('jl','tabJL','ज्योतिर्लोक','Jyotirloka',
       '<div class="panel"><h3>🌌 ज्योतिर्लोक — दिगम्बर मान्यता</h3><p class="kmeta">चन्द्र, सूर्य, ग्रह, नक्षत्र व तारे — ऊँचाई, गति, ग्रहण, आयु; तिलोयपण्णत्ती, त्रिलोकसार, लोकविभाग व जम्बूद्दीवपण्णत्ति के अनुसार, सरल हिंदी में।</p><iframe id="jl_f" title="ज्योतिर्लोक" style="width:100%;height:72vh;border:1.5px solid #c9a15a;border-radius:10px;background:#fff9ee"></iframe><p class="kmeta"><a href="jyotirloka.html" target="_blank" rel="noopener">पूरी स्क्रीन में खोलें ↗</a></p></div>',
       'tab-km','pane-km',function(){var f=D.getElementById('jl_f');if(f&&!f.getAttribute('src'))f.setAttribute('src','jyotirloka.html');});
