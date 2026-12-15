@@ -2786,7 +2786,7 @@ function falitHTML(K,txt){
   if(dl.length) h+='<h3>दोष</h3>'+dl.map(d=>'<div class="par"><b>'+esc(d.n)+'</b><p>'+esc(d.t)+'</p></div>').join('');
   txt.push('योग: '+yl.slice(0,6).map(x=>x.split(':')[0]).join(', '));
   // 6. जीवन के विषय
-  const T=[]; h+=marriageHTML(K,cur,sub,T)+(window.__vjSantan=santanHTML(K,cur,sub,T))+careerHTML(K,T);try{window.__vjCareer=careerPlusHTML(K,cur,sub);}catch(e){console.error('cp',e);}
+  const T=[]; h+=marriageHTML(K,cur,sub,T)+(window.__vjSantan=santanHTML(K,cur,sub,T))+careerHTML(K,T)+(function(){try{const l10=lordHouse(K,10),oc=K.P.filter(p=>p.h===10&&p.i<9).map(p=>p.i);return whenHTML(K,[l10].concat(oc).filter((x,i,a)=>a.indexOf(x)===i),lordHouse(K,9));}catch(e){return '';}})();try{window.__vjCareer=careerPlusHTML(K,cur,sub);}catch(e){console.error('cp',e);}
   // 7. स्वास्थ्य संकेत
   const hl=[]; P.forEach(p=>{ if(p.i<7&&(isWeakP(p)||BAD_H.includes(p.h))) hl.push(p.i); });
   h+='<h3>स्वास्थ्य के संकेत</h3><div class="pl"><p>लग्न '+RASHI_H[ascR]+': संवेदनशील अंग — '+BODY_R[ascR]+'; षष्ठ भाव ('+RASHI_H[(ascR+5)%12]+'): '+BODY_R[(ascR+5)%12]+'।</p>'+(hl.length?'<p>कमज़ोर/दुःस्थ ग्रह: '+hl.map(i=>PL_H[i]+' ('+BODY_P[i]+')').join('; ')+'।</p>':'<p>कोई ग्रह विशेष कमज़ोर नहीं दिखता।</p>')+'<p class="kmeta">यह केवल ज्योतिषीय प्रवृत्ति-संकेत है, चिकित्सकीय निदान नहीं। स्वास्थ्य-संबंधी निर्णय चिकित्सक की सलाह से लें।</p></div>';
@@ -4198,6 +4198,29 @@ function careerHTML(K,txt){
 const JOBM={0:['सरकारी विभाग/प्रशासनिक सेवा','बिजली-ऊर्जा विभाग','चिकित्सा अधिकारी'],1:['होटल/खान-पान प्रबंधन','नर्सिंग/देखभाल','यात्रा-पर्यटन/जनसंपर्क'],2:['इंजीनियर (सिविल/मैकेनिकल/इलेक्ट्रिकल)','पुलिस/सेना/सुरक्षा','सर्वेयर/भूमि-रिकॉर्ड'],3:['लेखा/बैंकिंग/CA के सहायक','शिक्षण','आईटी/कम्प्यूटर','पत्रकारिता/लेखन'],4:['शिक्षक/प्राध्यापक','वकील/कानूनी सलाहकार','बैंक/वित्त','धार्मिक-शैक्षणिक संस्था'],5:['मीडिया/कला','फैशन-ब्यूटी-होटल','इंटीरियर/डिज़ाइन','वाहन-क्षेत्र की कंपनी'],6:['फैक्ट्री/उत्पादन','निर्माण विभाग','लॉजिस्टिक्स/सेवा विभाग'],7:['सॉफ्टवेयर/डिजिटल','आयात-निर्यात/विदेशी कंपनी','शोध'],8:['शोध/विश्लेषण','तकनीकी परीक्षण','सेवा-संस्थाएँ']};
 const BIZM={0:['दवा/मेडिकल स्टोर','सरकारी ठेके-आपूर्ति','बिजली का सामान'],1:['दूध-डेयरी','होटल/रेस्टोरेंट','अनाज-किराना','यात्रा-टूर'],2:['भूमि-प्रॉपर्टी/निर्माण','इलेक्ट्रिकल-मशीनरी','हार्डवेयर','सुरक्षा-सेवा'],3:['पुस्तक-स्टेशनरी','कम्प्यूटर/मोबाइल','कमीशन/एजेंसी','कोचिंग/ट्यूशन','लेखा-वित्त सेवाएँ'],4:['कोचिंग/शिक्षण संस्था','वित्त-सलाह/बीमा','सोना-आभूषण','पुस्तक-प्रकाशन'],5:['वस्त्र/फैशन','ब्यूटी-पार्लर','आभूषण','वाहन-शोरूम','फर्नीचर/इंटीरियर','इवेंट/फोटोग्राफी'],6:['लोहा-स्टील/मशीनरी','ट्रांसपोर्ट/लॉजिस्टिक्स','निर्माण-ठेकेदारी'],7:['आईटी/ऑनलाइन कारोबार','आयात-निर्यात','इलेक्ट्रॉनिक्स/मोबाइल-रिपेयर'],8:['शोध-आधारित सेवा','सॉफ्टवेयर-टेस्टिंग','आध्यात्मिक पुस्तकें/सामग्री']};
 const TIRK={0:'पद्मप्रभु',1:'चंद्रप्रभु',2:'वासुपूज्य',3:'अष्ट-जिन पूजा (कुछ सूचियों में शांतिनाथ/मल्लिनाथ)',4:'ऋषभदेव आदि अष्ट-जिन पूजा (कुछ सूचियों में महावीर)',5:'पुष्पदंत',6:'मुनिसुव्रतनाथ',7:'नेमिनाथ',8:'मल्लिनाथ/पार्श्वनाथ'};
+function whenHTML(K,set,l9){
+  try{
+  const {P}=K;
+    const l11=lordHouse(K,11), sup=set.concat([l9,l11]).filter((x,i,a)=>a.indexOf(x)===i), now=K.nowMs, lim=now+20*365.25*864e5;
+    const mm=ms=>{const d=new Date(ms);return String(d.getUTCMonth()+1).padStart(2,'0')+'/'+d.getUTCFullYear();};
+    const rows=[]; let cm=null;
+    K.dasha.forEach(m=>{m.subs.forEach(x=>{
+      if(x.end<now||x.start>lim) return;
+      const tg=[]; if(set.includes(m.lord)) tg.push('महादशा कर्म-ग्रह की'); if(set.includes(x.lord)) tg.push('अंतर्दशा कर्म-ग्रह की');
+      if(x.lord===l11) tg.push('लाभ-स्थान (11वें) का स्वामी'); if(x.lord===l9) tg.push('भाग्य-स्थान (9वें) का स्वामी');
+      if(x.start<=now&&now<x.end) cm={m:m.lord,s:x.lord,end:x.end,tg:tg};
+      if(tg.length) rows.push({m:m.lord,s:x.lord,start:x.start,end:x.end,tg:tg,now:x.start<=now&&now<x.end});
+    });});
+    let h='<h3>काम कब से सुधरेगा? (आपकी कुंडली के दशा-संकेत)</h3>';
+    if(cm) h+='<p>अभी '+esc(PL_H[cm.m])+' की महादशा में '+esc(PL_H[cm.s])+' की अंतर्दशा ('+mm(cm.end)+' तक) चल रही है'+(cm.tg.length?' — इसमें करियर के अनुकूल संकेत हैं: '+esc(cm.tg.join(', '))+'।':' — यह करियर के प्रमुख ग्रहों की अंतर्दशा नहीं है, इसलिए गति सामान्यतः धीमी रह सकती है।')+'</p>';
+    const nx=rows.filter(r=>!r.now);
+    if(nx.length) h+='<p>अगला अनुकूल दशा-खंड <b>'+mm(nx[0].start)+'</b> से ('+esc(PL_H[nx[0].m]+' / '+PL_H[nx[0].s])+') — इसे काम में सुधार का पहला दशा-संकेत मान सकते हैं।</p>';
+    if(rows.length) h+='<div class="tw"><table><thead><tr><th>महादशा / अंतर्दशा</th><th>से — तक</th><th>अनुकूल क्यों</th></tr></thead><tbody>'+rows.slice(0,10).map(r=>'<tr'+(r.now?' class="cur"':'')+'><td>'+esc(PL_H[r.m]+' / '+PL_H[r.s])+(r.now?' (अभी)':'')+'</td><td>'+mm(r.start)+' — '+mm(r.end)+'</td><td>'+esc(r.tg.join(', '))+'</td></tr>').join('')+'</tbody></table></div>';
+    else h+='<p>अगले 20 वर्षों में करियर के प्रमुख ग्रहों के दशा-खंड नहीं हैं; इस अवधि में प्रगति मुख्यतः अपने प्रयास, कौशल और संपर्कों से होगी।</p>';
+    h+='<p class="kmeta">ये दशा के संकेत हैं, निश्चित तिथि नहीं। दशा केवल अनुकूल समय बताती है; काम प्रयास, संपर्क और नियमित उपस्थिति से ही आता है। गोचर (शनि/गुरु) का असर अलग से "गोचर" भाग में देखें।</p>';
+  return h;
+  }catch(e){console.error('when',e);return '';}
+}
 function careerPlusHTML(K,cur,sub){
   const {P}=K, l10=lordHouse(K,10), p10=P[l10], l9=lordHouse(K,9), l1=lordHouse(K,1);
   const occ=P.filter(p=>p.h===10&&p.i<9), asp=P.filter(p=>p.i<7&&p.h!==10&&aspHouses(p).includes(10));
@@ -4299,25 +4322,7 @@ function careerPlusHTML(K,cur,sub){
   h+='<p class="kmeta">उपाय श्रद्धा-परंपरा के सुझाव हैं। करियर का मुख्य आधार कौशल, सही क्षेत्र का चुनाव, निरंतर प्रयास और अनुशासन है। करियर वास्तु टैब (वास्तु→भाग 6) भी देखें।</p>';
   const set=[l10].concat(occ.map(p=>p.i)).filter((x,i,a)=>a.indexOf(x)===i), W=windows(K,set,21,55);
   _kb=K.I.birthMs;
-  try{
-    const l11=lordHouse(K,11), sup=set.concat([l9,l11]).filter((x,i,a)=>a.indexOf(x)===i), now=K.nowMs, lim=now+8*365.25*864e5;
-    const mm=ms=>{const d=new Date(ms);return String(d.getUTCMonth()+1).padStart(2,'0')+'/'+d.getUTCFullYear();};
-    const rows=[]; let cm=null;
-    K.dasha.forEach(m=>{m.subs.forEach(x=>{
-      if(x.end<now||x.start>lim) return;
-      const tg=[]; if(set.includes(m.lord)) tg.push('महादशा कर्म-ग्रह की'); if(set.includes(x.lord)) tg.push('अंतर्दशा कर्म-ग्रह की');
-      if(x.lord===l11) tg.push('लाभ-स्थान (11वें) का स्वामी'); if(x.lord===l9) tg.push('भाग्य-स्थान (9वें) का स्वामी');
-      if(x.start<=now&&now<x.end) cm={m:m.lord,s:x.lord,end:x.end,tg:tg};
-      if(tg.length) rows.push({m:m.lord,s:x.lord,start:x.start,end:x.end,tg:tg,now:x.start<=now&&now<x.end});
-    });});
-    h+='<h3>काम कब से सुधरेगा? (आपकी कुंडली के दशा-संकेत)</h3>';
-    if(cm) h+='<p>अभी '+esc(PL_H[cm.m])+' की महादशा में '+esc(PL_H[cm.s])+' की अंतर्दशा ('+mm(cm.end)+' तक) चल रही है'+(cm.tg.length?' — इसमें करियर के अनुकूल संकेत हैं: '+esc(cm.tg.join(', '))+'।':' — यह करियर के प्रमुख ग्रहों की अंतर्दशा नहीं है, इसलिए गति सामान्यतः धीमी रह सकती है।')+'</p>';
-    const nx=rows.filter(r=>!r.now);
-    if(nx.length) h+='<p>अगला अनुकूल दशा-खंड <b>'+mm(nx[0].start)+'</b> से ('+esc(PL_H[nx[0].m]+' / '+PL_H[nx[0].s])+') — इसे काम में सुधार का पहला दशा-संकेत मान सकते हैं।</p>';
-    if(rows.length) h+='<div class="tw"><table><thead><tr><th>महादशा / अंतर्दशा</th><th>से — तक</th><th>अनुकूल क्यों</th></tr></thead><tbody>'+rows.slice(0,8).map(r=>'<tr'+(r.now?' class="cur"':'')+'><td>'+esc(PL_H[r.m]+' / '+PL_H[r.s])+(r.now?' (अभी)':'')+'</td><td>'+mm(r.start)+' — '+mm(r.end)+'</td><td>'+esc(r.tg.join(', '))+'</td></tr>').join('')+'</tbody></table></div>';
-    else h+='<p>अगले 8 वर्षों में करियर के प्रमुख ग्रहों के दशा-खंड नहीं हैं; इस अवधि में प्रगति मुख्यतः अपने प्रयास, कौशल और संपर्कों से होगी।</p>';
-    h+='<p class="kmeta">ये दशा के संकेत हैं, निश्चित तिथि नहीं। दशा केवल अनुकूल समय बताती है; काम प्रयास, संपर्क और नियमित उपस्थिति से ही आता है। गोचर (शनि/गुरु) का असर अलग से "गोचर" भाग में देखें।</p>';
-  }catch(e){console.error('when',e);}
+  h+=whenHTML(K,set,l9);
   h+='<h3>करियर के संभावित अनुकूल दशा-खंड (आयु 21–55)</h3><p class="kmeta">दशमेश व दशम-स्थित ग्रहों की महादशा/अंतर्दशा — संकेत मात्र हैं, तिथि नहीं।</p>'+winHTML(W,'महादशा / अंतर्दशा');
   return h;
 }
