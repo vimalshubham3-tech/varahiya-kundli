@@ -6550,12 +6550,23 @@ function reg(force){
     var n=o.querySelector("#vj_n").value.trim(),m=o.querySelector("#vj_m").value.replace(/\D/g,""),c=o.querySelector("#vj_c").value.trim();
     if(!n||m.length!==10||(force&&!c)){alert("नाम, 10 अंकों का मोबाइल नंबर"+(force?" और शहर/गाँव":"")+" भरें।");return;}
     if(!o.querySelector("#vj_ok").checked){alert("भेजने के लिए सहमति पर टिक करें।");return;}
-    sv(RKEY,{name:n,mobile:m,city:c,done:1,ts:Date.now()});
+    sv(RKEY,{name:n,mobile:m,city:c,done:1,wa:0,ts:Date.now()});
     if(CLOUD_URL){try{fetch(CLOUD_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"reg",vjk:"8i4WgUDgCvJkiTlgu8VBmHom",name:n,mobile:m,city:c})});}catch(e){}}
     var msg="जय जिनेन्द्र 🙏\nमैंने *वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन* ऐप के लिए पंजीकरण किया है।\nनाम: "+n+"\nमोबाइल: "+m+"\nस्थान: "+(c||"—");
-    window.open("https://wa.me/"+HELP_WA+"?text="+encodeURIComponent(msg),"_blank");
     o.remove();
+    waStep(msg,force);
+    try{window.location.href=waUrl(msg);}catch(e){}
   };
+}
+function waUrl(msg){return "https://wa.me/"+HELP_WA+"?text="+encodeURIComponent(msg);}
+function regMsg(r){return "जय जिनेन्द्र 🙏\nमैंने *वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन* ऐप के लिए पंजीकरण किया है।\nनाम: "+r.name+"\nमोबाइल: "+r.mobile+"\nस्थान: "+(r.city||"—");}
+/* WhatsApp संदेश: भेजे बिना आगे नहीं — "भेज दिया" दबाने तक हर बार खुलने पर यही दिखेगा */
+function waStep(msg,force){
+  if(D.getElementById("vj_regw"))return;
+  var w=modal('<h3 id="vj_regw">📲 WhatsApp संदेश भेजें</h3><p>पंजीकरण पूरा करने के लिए WhatsApp में खुले संदेश पर <b>Send (➤)</b> दबाइए।<br>WhatsApp न खुला हो तो नीचे का हरा बटन दबाइए।</p>'+
+    '<a class="b" id="vj_wl" href="'+waUrl(msg)+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#16a34a;color:#fff">📲 WhatsApp खोलें</a>'+
+    '<button class="b" id="vj_wd" type="button">✔ मैंने संदेश भेज दिया</button>',true);
+  w.querySelector("#vj_wd").onclick=function(){var r=ld(RKEY,{});r.wa=1;sv(RKEY,r);w.remove();};
 }
 /* हैडर बटन */
 var br=D.querySelector(".brand");
@@ -6567,6 +6578,7 @@ if(br){
 var n=(ld(OKEY,0)|0)+1; sv(OKEY,n);
 var rr=ld(RKEY,{});
 if(!rr.done) setTimeout(function(){reg(true);},600);
+else if(rr.wa===0) setTimeout(function(){waStep(regMsg(rr),true);},600);
 }catch(e){console.error("v74",e);}})();
 
 /* ===== v78: स्थान का डिफ़ॉल्ट — सुमावली की जगह अंतिम चुना हुआ शहर (पहली बार: दिल्ली) ===== */
@@ -6874,7 +6886,7 @@ if(fb&&!document.getElementById("vj_pl")){var d=document.createElement("div");d.
   D.getElementById('rf_wa').onclick=window.vjRFshare;
   try{
     var td=n.y+'-'+n.mo+'-'+n.dd;
-    if(localStorage.getItem('vj_reg_v1')&&localStorage.getItem('vj_rf_day')!==td){
+    if(localStorage.getItem('vj_reg_v1')&&!/"wa":0/.test(localStorage.getItem('vj_reg_v1'))&&localStorage.getItem('vj_rf_day')!==td){
       var bn=D.createElement('div');bn.id='vj_rfb';
       bn.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99998;background:#fff7e0;border:1px solid #d9a441;border-radius:12px;padding:10px;box-shadow:0 2px 10px #0003;font-size:14px';
       bn.innerHTML='🔆 <b>आज का राशिफल तैयार है</b><div style="margin-top:6px"><button type="button" id="rfb_v">देखें</button> <button type="button" id="rfb_w">📤 WhatsApp भेजें</button> <button type="button" id="rfb_x">✕</button></div>';
