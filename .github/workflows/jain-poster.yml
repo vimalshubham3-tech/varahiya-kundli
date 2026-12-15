@@ -39,6 +39,8 @@ jobs:
             PIC=daily/common/compact_panchang_$(TZ=Asia/Kolkata date +%F).png; [ -f "$PIC" ] || PIC=daily/common/jain_panchang.png
             for id in $(echo "$TG_CHAT_IDS" | tr ',' ' '); do
               curl -s -F chat_id="$id" -F photo=@$PIC -F caption="$(cat jainposter/caption.txt)" "https://api.telegram.org/bot$TG_BOT_TOKEN/sendPhoto" | head -c 200; echo
+              PDF=daily/common/compact_panchang_$(TZ=Asia/Kolkata date +%F).pdf
+              [ -f "$PDF" ] && curl -s -F chat_id="$id" -F document=@$PDF "https://api.telegram.org/bot$TG_BOT_TOKEN/sendDocument" | head -c 100; echo
             done
           fi
       - uses: actions/setup-node@v4

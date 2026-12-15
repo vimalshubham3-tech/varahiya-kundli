@@ -3,7 +3,7 @@
 ऐप की अपनी इंजन (window.vjCompact) से बनता है; रोज़ की ऑटो-सूचना में यही फ़ोटो जाती है।
 चलाने का तरीका:  python3 push/compact_poster.py
 """
-import base64, datetime, functools, glob, http.server, json, os, sys, threading
+import base64, io, datetime, functools, glob, http.server, json, os, sys, threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -58,8 +58,16 @@ def main():
         print('बहुत छोटी फ़ाइल — पोस्टर नहीं बना'); sys.exit(1)
     for name in ('compact_panchang.png', 'compact_panchang_%s.png' % today.isoformat()):
         open(os.path.join(OUT, name), 'wb').write(raw)
-    for f in sorted(glob.glob(os.path.join(OUT, 'compact_panchang_20*.png')))[:-7]:
-        os.remove(f)
+    try:
+        from PIL import Image
+        im = Image.open(io.BytesIO(raw)).convert('RGB')
+        for name in ('compact_panchang.pdf', 'compact_panchang_%s.pdf' % today.isoformat()):
+            im.save(os.path.join(OUT, name), 'PDF', resolution=150)
+    except Exception as e:
+        print('PDF नहीं बनी', e)
+    for ext in ('png', 'pdf'):
+        for f in sorted(glob.glob(os.path.join(OUT, 'compact_panchang_20*.' + ext)))[:-7]:
+            os.remove(f)
     print('ठीक', today.isoformat(), len(raw))
 
 if __name__ == '__main__':
