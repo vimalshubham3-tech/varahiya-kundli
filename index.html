@@ -4299,6 +4299,25 @@ function careerPlusHTML(K,cur,sub){
   h+='<p class="kmeta">उपाय श्रद्धा-परंपरा के सुझाव हैं। करियर का मुख्य आधार कौशल, सही क्षेत्र का चुनाव, निरंतर प्रयास और अनुशासन है। करियर वास्तु टैब (वास्तु→भाग 6) भी देखें।</p>';
   const set=[l10].concat(occ.map(p=>p.i)).filter((x,i,a)=>a.indexOf(x)===i), W=windows(K,set,21,55);
   _kb=K.I.birthMs;
+  try{
+    const l11=lordHouse(K,11), sup=set.concat([l9,l11]).filter((x,i,a)=>a.indexOf(x)===i), now=K.nowMs, lim=now+8*365.25*864e5;
+    const mm=ms=>{const d=new Date(ms);return String(d.getUTCMonth()+1).padStart(2,'0')+'/'+d.getUTCFullYear();};
+    const rows=[]; let cm=null;
+    K.dasha.forEach(m=>{m.subs.forEach(x=>{
+      if(x.end<now||x.start>lim) return;
+      const tg=[]; if(set.includes(m.lord)) tg.push('महादशा कर्म-ग्रह की'); if(set.includes(x.lord)) tg.push('अंतर्दशा कर्म-ग्रह की');
+      if(x.lord===l11) tg.push('लाभ-स्थान (11वें) का स्वामी'); if(x.lord===l9) tg.push('भाग्य-स्थान (9वें) का स्वामी');
+      if(x.start<=now&&now<x.end) cm={m:m.lord,s:x.lord,end:x.end,tg:tg};
+      if(tg.length) rows.push({m:m.lord,s:x.lord,start:x.start,end:x.end,tg:tg,now:x.start<=now&&now<x.end});
+    });});
+    h+='<h3>काम कब से सुधरेगा? (आपकी कुंडली के दशा-संकेत)</h3>';
+    if(cm) h+='<p>अभी '+esc(PL_H[cm.m])+' की महादशा में '+esc(PL_H[cm.s])+' की अंतर्दशा ('+mm(cm.end)+' तक) चल रही है'+(cm.tg.length?' — इसमें करियर के अनुकूल संकेत हैं: '+esc(cm.tg.join(', '))+'।':' — यह करियर के प्रमुख ग्रहों की अंतर्दशा नहीं है, इसलिए गति सामान्यतः धीमी रह सकती है।')+'</p>';
+    const nx=rows.filter(r=>!r.now);
+    if(nx.length) h+='<p>अगला अनुकूल दशा-खंड <b>'+mm(nx[0].start)+'</b> से ('+esc(PL_H[nx[0].m]+' / '+PL_H[nx[0].s])+') — इसे काम में सुधार का पहला दशा-संकेत मान सकते हैं।</p>';
+    if(rows.length) h+='<div class="tw"><table><thead><tr><th>महादशा / अंतर्दशा</th><th>से — तक</th><th>अनुकूल क्यों</th></tr></thead><tbody>'+rows.slice(0,8).map(r=>'<tr'+(r.now?' class="cur"':'')+'><td>'+esc(PL_H[r.m]+' / '+PL_H[r.s])+(r.now?' (अभी)':'')+'</td><td>'+mm(r.start)+' — '+mm(r.end)+'</td><td>'+esc(r.tg.join(', '))+'</td></tr>').join('')+'</tbody></table></div>';
+    else h+='<p>अगले 8 वर्षों में करियर के प्रमुख ग्रहों के दशा-खंड नहीं हैं; इस अवधि में प्रगति मुख्यतः अपने प्रयास, कौशल और संपर्कों से होगी।</p>';
+    h+='<p class="kmeta">ये दशा के संकेत हैं, निश्चित तिथि नहीं। दशा केवल अनुकूल समय बताती है; काम प्रयास, संपर्क और नियमित उपस्थिति से ही आता है। गोचर (शनि/गुरु) का असर अलग से "गोचर" भाग में देखें।</p>';
+  }catch(e){console.error('when',e);}
   h+='<h3>करियर के संभावित अनुकूल दशा-खंड (आयु 21–55)</h3><p class="kmeta">दशमेश व दशम-स्थित ग्रहों की महादशा/अंतर्दशा — संकेत मात्र हैं, तिथि नहीं।</p>'+winHTML(W,'महादशा / अंतर्दशा');
   return h;
 }
