@@ -9323,7 +9323,7 @@ function open(){var old=ov();if(old)old.remove();var P=Pst();if(!P||!window.vjCo
   h+='</select></div><div class="nts"></div><div class="row">';
   P.themes.forEach(function(k){h+='<button class="bt" data-jp="t:'+k+'">'+esc(P.TH[k].n)+'</button>';});
   h+='</div><div class="row"><button class="bt" data-jp="z:std">मानक</button><button class="bt" data-jp="z:post">पोस्ट 4:5</button><button class="bt" data-jp="z:story">स्टोरी 9:16</button></div><div class="pc">पंचांग बन रहा है…</div>';
-  h+='<div class="a"><button class="bt pri" data-jp="share">📤 WhatsApp / शेयर</button><button class="bt" data-jp="png">🖼️ PNG डाउनलोड</button><button class="bt" data-jp="pdf">📄 PDF डाउनलोड</button><button class="bt" data-jp="print">🖨️ प्रिंट</button></div>';
+  h+='<div class="a"><button class="bt pri" data-jp="share">📤 WhatsApp / शेयर</button><button class="bt" data-jp="png">🖼️ PNG डाउनलोड</button><button class="bt" data-jp="pdf">📄 PDF डाउनलोड</button><button class="bt" data-jp="print">🖨️ प्रिंट</button><button class="bt pri" data-jp="ep" style="grid-column:1/3">📰 मासिक ई-पेपर (पन्ने पलटें · PDF)</button></div>';
   h+='<h3>पूरा विवरण</h3><div class="det"></div><div class="n">गणना: मौजूदा पंचांग-इंजन (चुने शहर के सूर्योदय-सूर्यास्त से)। जैन पर्व/कल्याणक दिगंबर परंपरा के अनुसार; अपने गुरु/संघ की विधि से मिलाएँ। भोजन-काल व सामायिक का समय एडमिन सेटिंग के अनुसार।</div>';
   o.innerHTML=h;D.body.appendChild(o);
   D.body.classList.remove('vjhm','vjdr','vjst');
@@ -9331,7 +9331,7 @@ function open(){var old=ov();if(old)old.remove();var P=Pst();if(!P||!window.vjCo
 function shift(n){var X=curYmd()||dnow(),t=new Date(Date.UTC(+X.slice(0,4),+X.slice(5,7)-1,+X.slice(8,10)+n));setDate(t.toISOString().slice(0,10),draw);}
 window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-jp]');
   if(b&&ov()&&ov().contains(b)){e.stopPropagation();e.preventDefault();var a=b.getAttribute('data-jp');
-    if(a==='x'){restore();ov().remove();}else if(a==='share')share();else if(a==='png')save();else if(a==='pdf')pdf();else if(a==='print')prt();
+    if(a==='x'){restore();ov().remove();}else if(a==='share')share();else if(a==='png')save();else if(a==='pdf')pdf();else if(a==='print')prt();else if(a==='ep')epOpen();
     else if(a==='prev')shift(-1);else if(a==='next')shift(1);else if(a==='today')setDate(dnow(),draw);
     else if(a.indexOf('t:')===0){tk=a.slice(2);try{localStorage.setItem('vj_pth',tk);}catch(x){}draw();}
     else if(a.indexOf('z:')===0){size=a.slice(2);draw();}return;}
@@ -9343,6 +9343,69 @@ function mk(){try{var g=D.querySelector('#vjhome .hg:not([data-sub])'),c=D.query
   if(g&&!c){c=D.createElement('button');c.type='button';c.className='hc vjjpc';c.setAttribute('data-vjm','jpm');
     c.innerHTML='<div class="t"><i>🛕</i><span>वरहिया जैन पंचांग</span></div><div class="d">संपूर्ण तिथि • पर्व • मुहूर्त • दैनिक पंचांग — तारीख चुनें, पोस्टर PNG/PDF/WhatsApp</div>';g.insertBefore(c,g.firstChild);}
   if(c)c.style.display=CFG.enabled===false?'none':'';}catch(e){}}
+/* ---- मासिक ई-पेपर: पन्ने पलटने वाला दृश्य + पूरे माह का PDF ---- */
+var EP={tok:0,pages:[],y:0,m:0,i:0,done:0,total:0,saved:null},MNS=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'],WD=['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'];
+var ecss=D.createElement('style');ecss.textContent='#vjep{position:fixed;inset:0;z-index:2147483200;background:#1b0408;color:#ffe9a8;display:flex;flex-direction:column;font-family:inherit}#vjep .tb{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;background:#3a0a12}#vjep .tb b{font-size:16px}#vjep .bt{background:#5c0d1c;color:#ffe9a8;border:1px solid #d9b441;border-radius:8px;padding:7px 11px;font-size:14px;font-weight:700;font-family:inherit}#vjep .bt.pri{background:#d9b441;color:#3a0a12}#vjep .st{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px;position:relative;touch-action:pan-y}#vjep .st img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.6);transition:opacity .18s,transform .18s}#vjep .st .ld{text-align:center;font-size:16px;padding:20px}#vjep .nv{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;background:#3a0a12}#vjep .pg{font-weight:700;font-size:14px;text-align:center;flex:1}#vjep .pr{font-size:12px;opacity:.85;text-align:center;padding:2px 8px 6px;background:#3a0a12}';D.head.appendChild(ecss);
+function ndays(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate();}
+function setDateFast(ymd,cb){var inp=D.getElementById('pn_date'),go=D.getElementById('pn_go');if(!inp||!go){cb(0);return;}if(curYmd()===ymd){cb(1);return;}inp.value=ymd;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));go.click();var n=0,iv=setInterval(function(){n++;if(curYmd()===ymd){clearInterval(iv);setTimeout(function(){cb(1);},40);}else if(n>120){clearInterval(iv);cb(0);}},60);}
+function toJpeg(cv,cb){cv.toBlob(function(b){cb({blob:b,url:URL.createObjectURL(b),w:cv.width,h:cv.height});},'image/jpeg',0.8);}
+function wrapText(c,t,x,y,mw,lh){var words=String(t).split(' '),line='';words.forEach(function(w){var tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){c.fillText(line,x,y);y+=lh;line=w;}else line=tt;});if(line){c.fillText(line,x,y);y+=lh;}return y;}
+function pageBase(title,sub){var cv=D.createElement('canvas');cv.width=1200;cv.height=1946;var c=cv.getContext('2d'),g=c.createLinearGradient(0,0,0,1946);g.addColorStop(0,'#fff6d9');g.addColorStop(1,'#fde9b0');c.fillStyle=g;c.fillRect(0,0,1200,1946);c.lineWidth=14;c.strokeStyle='#c9962b';c.strokeRect(14,14,1172,1918);c.lineWidth=3;c.strokeStyle='#7a1428';c.strokeRect(34,34,1132,1878);c.textAlign='center';c.fillStyle='#7a1428';c.font='700 34px "Noto Sans Devanagari",sans-serif';c.fillText('॥ श्री जिनेन्द्र नमः ॥',600,86);c.fillStyle='#8a1128';c.fillRect(120,110,960,110);c.fillStyle='#ffe9a8';c.font='800 62px "Noto Sans Devanagari",sans-serif';c.fillText(title,600,186);if(sub){c.fillStyle='#7a1428';c.font='600 32px "Noto Sans Devanagari",sans-serif';c.fillText(sub,600,268);}return cv;}
+function footer(c){c.textAlign='center';c.fillStyle='#7a1428';c.font='800 38px "Noto Sans Devanagari",sans-serif';c.fillText(CFG.footer,600,1840);c.font='700 32px sans-serif';c.fillStyle='#1e4fa3';c.fillText(CFG.site,600,1886);}
+function coverPage(y,m,X,city){var cv=pageBase(CFG.title,'मासिक ई-पेपर'),c=cv.getContext('2d');c.textAlign='center';c.fillStyle='#7a1428';c.font='800 110px "Noto Sans Devanagari",sans-serif';c.fillText(MNS[m-1],600,640);c.font='800 90px "Noto Sans Devanagari",sans-serif';c.fillText(String(y),600,760);
+  c.fillStyle='#1e4fa3';c.font='700 40px "Noto Sans Devanagari",sans-serif';var ln=[];if(X){ln.push('विक्रम संवत '+(X.vk||'')+' · शाके '+(X.shk||''));ln.push('वीर निर्वाण संवत '+(X.vn||''));}ln.push('शहर: '+(city||''));
+  var yy=900;ln.forEach(function(t){c.fillText(t,600,yy);yy+=70;});
+  c.fillStyle='#7a1428';c.font='600 36px "Noto Sans Devanagari",sans-serif';c.fillText('तिथि · नक्षत्र · योग · करण · राहुकाल · चौघड़िया',600,1230);c.fillText('पर्व · त्योहार · तीर्थंकर कल्याणक · भोजन-काल व सामायिक',600,1290);
+  c.fillStyle='#5c0d1c';c.font='600 30px "Noto Sans Devanagari",sans-serif';c.fillText('पन्ना पलटें — हर तारीख का पूरा पंचांग एक पन्ने पर',600,1420);c.fillText('समय सूर्योदय-सूर्यास्त से गणित द्वारा · अपने गुरु/संघ की विधि के अनुसार मिलाएँ',600,1480);footer(c);return cv;}
+function parvPages(y,m,rows,city){var out=[],per=24,n=Math.max(1,Math.ceil(rows.length/per));for(var p=0;p<n;p++){var cv=pageBase('पर्व · त्योहार · कल्याणक',MNS[m-1]+' '+y+(n>1?' ('+(p+1)+'/'+n+')':'')),c=cv.getContext('2d'),yy=340,part=rows.slice(p*per,p*per+per);
+  if(!rows.length){c.fillStyle='#5c0d1c';c.font='600 40px "Noto Sans Devanagari",sans-serif';c.textAlign='center';c.fillText('इस माह में कोई विशेष पर्व दर्ज नहीं',600,600);}
+  part.forEach(function(r,i){var h=0;c.textAlign='left';c.font='700 32px "Noto Sans Devanagari",sans-serif';var lines=[],t=r.t,words=t.split(' '),line='';words.forEach(function(w){var tt=line?line+' '+w:w;if(c.measureText(tt).width>770&&line){lines.push(line);line=w;}else line=tt;});if(line)lines.push(line);h=Math.max(1,lines.length)*42+16;
+   c.fillStyle=i%2?'rgba(201,150,43,.15)':'rgba(122,20,40,.07)';c.fillRect(70,yy-34,1060,h);c.fillStyle='#8a1128';c.font='800 32px "Noto Sans Devanagari",sans-serif';c.fillText(r.d,86,yy);c.fillStyle='#5c0d1c';c.font='600 32px "Noto Sans Devanagari",sans-serif';lines.forEach(function(L,k){c.fillText(L,340,yy+k*42);});yy+=h+4;});
+  footer(c);out.push(cv);}return out;}
+function epOv(){return D.getElementById('vjep');}
+function epShow(){var o=epOv();if(!o)return;var P=EP.pages,pg=P[EP.i],st=o.querySelector('.st');
+  if(pg&&pg.url){st.innerHTML='<img src="'+pg.url+'" alt="">';}else st.innerHTML='<div class="ld">⏳ यह पन्ना बन रहा है…<br>('+EP.done+'/'+EP.total+' पन्ने तैयार)</div>';
+  o.querySelector('.pg').textContent='पन्ना '+(EP.i+1)+' / '+Math.max(P.length,EP.done<EP.total?EP.total:0);
+  o.querySelector('.mt').textContent=MNS[EP.m-1]+' '+EP.y;
+  o.querySelector('.pr').textContent=EP.done<EP.total?'पन्ने बन रहे हैं… '+EP.done+'/'+EP.total:'सभी पन्ने तैयार';}
+function epMonth(y,m){var tk=++EP.tok;EP.y=y;EP.m=m;EP.pages=[];EP.i=0;EP.done=0;var N=ndays(y,m);EP.total=N+2;
+  var rows=[],first=null,city='';EP.pages.push({});EP.parvAt=0;var dayStart=1;
+  var todayY=dnow();var want=(todayY.slice(0,7)===y+'-'+p2(m))?+todayY.slice(8):0;
+  function step(d){if(tk!==EP.tok)return;if(d>N){var pp=parvPages(y,m,rows,city),cnt=pp.length,k=0,addAll=function(){if(tk!==EP.tok)return;if(k>=cnt){EP.done=EP.total;if(EP.i>=1&&EP.i<1+cnt&&0){}epShow();return;}toJpeg(pp[k],function(j){EP.pages.splice(1+k,0,j);if(EP.i>=1+k)EP.i++;k++;addAll();});};addAll();return;}
+    var ymd=y+'-'+p2(m)+'-'+p2(d);
+    function work(tries){setDateFast(ymd,function(ok){if(tk!==EP.tok)return;if(!ok&&tries<1){work(tries+1);return;}var X=getX();if(!ok||!X){EP.pages.push({err:1});EP.done++;step(d+1);return;}
+      if(!first){first=X;var ps=D.getElementById('pn_place');city=ps&&ps.selectedIndex>=0?ps.options[ps.selectedIndex].text:'';toJpeg(coverPage(y,m,X,city),function(j){EP.pages[0]=j;EP.done++;if(EP.i===0)epShow();});}
+      var dd=Pst().getData(),txt=[];[X.spec,X.fest].forEach(function(t){if(t&&!/कोई/.test(t))txt.push(String(t).replace(/\s*\n+\s*/g,' · ').trim());});if(txt.length)rows.push({d:d+' '+MNS[m-1].slice(0,3)+' '+WD[new Date(Date.UTC(y,m-1,d)).getUTCDay()],t:txt.join(' · ')});
+      var P=Pst(),th=P.TH[tk0()];window.vjCompact.render(th,X,function(cv){toJpeg(cv,function(j){EP.pages.push(j);EP.done++;if(EP.i===EP.pages.length-1)epShow();else if(EP.pages.length-1===EP.i)epShow();epShow0();step(d+1);});});});}
+    work(0);}
+  function epShow0(){var o=epOv();if(o)o.querySelector('.pr').textContent='पन्ने बन रहे हैं… '+EP.done+'/'+EP.total;}
+  if(want){EP.jump=want;}else EP.jump=0;
+  step(1);}
+function tk0(){var P=Pst();return P.TH[tk]?tk:P.themes[0];}
+function epGo(n){var P=EP.pages;if(n<0)n=0;if(n>=Math.max(P.length,1))n=Math.max(P.length,1)-1;EP.i=n;epShow();}
+function epOpen(){var old=epOv();if(old)old.remove();var d0=Pst().getData(),y=d0.yy,m=d0.mm;var o=D.createElement('div');o.id='vjep';
+  o.innerHTML='<div class="tb"><b>📰 '+esc(CFG.title)+' ई-पेपर</b><button class="bt" data-ep="x">✕ बंद</button></div><div class="tb" style="padding-top:0"><button class="bt" data-ep="mp">◀</button><b class="mt"></b><button class="bt" data-ep="mn">▶</button><button class="bt pri" data-ep="pdf">📄 पूरा माह PDF</button></div><div class="st"></div><div class="pr"></div><div class="nv"><button class="bt" data-ep="pv">◀ पिछला</button><div class="pg"></div><button class="bt" data-ep="nx">अगला ▶</button></div>';
+  D.body.appendChild(o);var sx=0;o.querySelector('.st').addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});o.querySelector('.st').addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)epGo(EP.i+(dx<0?1:-1));},{passive:true});
+  D.addEventListener('keydown',epKey);epMonth(y,m);epShow();
+  // आज वाला पन्ना: कवर के बाद की तारीख पर पहुँचें (तैयार होते ही)
+  if(EP.jump){var j=EP.jump,w=setInterval(function(){if(!epOv()||EP.tok===0){clearInterval(w);return;}if(EP.pages[j]&&EP.pages[j].url){EP.i=j;epShow();clearInterval(w);}},400);}}
+function epKey(e){if(!epOv())return;if(e.key==='ArrowRight')epGo(EP.i+1);else if(e.key==='ArrowLeft')epGo(EP.i-1);}
+function epClose(){EP.tok++;var o=epOv();if(o)o.remove();D.removeEventListener('keydown',epKey);EP.pages.forEach(function(p){if(p&&p.url)URL.revokeObjectURL(p.url);});EP.pages=[];var dt=ov()&&ov().querySelector('.dt');var v=dt&&dt.value;if(ov()){var iso=dt&&dt.type==='date'?v:(v&&v.match(/^(\d{2})\/(\d{2})\/(\d{4})$/)?v.slice(6)+'-'+v.slice(3,5)+'-'+v.slice(0,2):'');setDate(iso||dnow(),draw);}}
+function pdfMulti(list){var parts=[],off=[],len=0;function add(s){parts.push(s);len+=s.length;}add('%PDF-1.4\n');var n=list.length,kids=[],i;for(i=0;i<n;i++)kids.push((3+3*i)+' 0 R');
+  off.push(len);add('1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n');off.push(len);add('2 0 obj\n<</Type/Pages/Kids['+kids.join(' ')+']/Count '+n+'>>\nendobj\n');
+  list.forEach(function(p,k){var pw=Math.round(p.w*0.75),ph=Math.round(p.h*0.75),a=3+3*k,cs='q '+pw+' 0 0 '+ph+' 0 0 cm /Im0 Do Q';
+   off.push(len);add(a+' 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+pw+' '+ph+']/Resources<</XObject<</Im0 '+(a+1)+' 0 R>>>>/Contents '+(a+2)+' 0 R>>\nendobj\n');
+   off.push(len);add((a+1)+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+p.w+'/Height '+p.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+p.bin.length+'>>\nstream\n');add(p.bin);add('\nendstream\nendobj\n');
+   off.push(len);add((a+2)+' 0 obj\n<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream\nendobj\n');});
+  var xr=len,cnt=3+3*n;add('xref\n0 '+cnt+'\n0000000000 65535 f \n');off.forEach(function(x){add(('0000000000'+x).slice(-10)+' 00000 n \n');});add('trailer\n<</Size '+cnt+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');
+  var all=parts.join(''),u=new Uint8Array(all.length);for(var q=0;q<all.length;q++)u[q]=all.charCodeAt(q)&255;return new Blob([u],{type:'application/pdf'});}
+function epPdf(){var o=epOv();if(!o)return;if(EP.done<EP.total){o.querySelector('.pr').textContent='⏳ पहले सभी पन्ने बनने दें ('+EP.done+'/'+EP.total+'), फिर PDF दबाएँ।';return;}
+  var list=EP.pages.filter(function(p){return p&&p.blob;}),out=[],k=0;o.querySelector('.pr').textContent='PDF बन रही है…';
+  (function nx(){if(k>=list.length){dl(pdfMulti(out),'varahiya_jain_epaper_'+EP.y+'-'+p2(EP.m)+'.pdf');o.querySelector('.pr').textContent='✅ PDF तैयार — डाउनलोड हो गई।';return;}var p=list[k++];p.blob.arrayBuffer().then(function(ab){var u=new Uint8Array(ab),s='';for(var i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));out.push({w:p.w,h:p.h,bin:s});nx();});})();}
+window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ep]');if(!b||!epOv()||!epOv().contains(b))return;e.stopPropagation();e.preventDefault();var a=b.getAttribute('data-ep');
+  if(a==='x')epClose();else if(a==='pv')epGo(EP.i-1);else if(a==='nx')epGo(EP.i+1);else if(a==='pdf')epPdf();
+  else if(a==='mp'||a==='mn'){var y=EP.y,m=EP.m+(a==='mn'?1:-1);if(m<1){m=12;y--;}if(m>12){m=1;y++;}EP.pages.forEach(function(p){if(p&&p.url)URL.revokeObjectURL(p.url);});epMonth(y,m);epShow();}},true);
+window.vjJPEpaper=epOpen;
 window.vjJPM={open:function(){ensure(open);},cfg:CFG};
 setInterval(mk,700);loadCfg();
 }catch(e){}})();
