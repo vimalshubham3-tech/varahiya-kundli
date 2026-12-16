@@ -9277,7 +9277,7 @@ function get(){
   X.rahu=rng(row('राहुकाल (')[0]||''),X.gul=rng(row('गुलिक')[0]||''),X.yam=rng(row('यमगंड')[0]||'');
   X.abh=rng(row('अभिजित')[0]||''),X.vij=rng(row('विजय')[0]||''),X.god=rng(row('गोधूलि')[0]||''),X.brh=rng(row('ब्रह्म')[0]||''),X.amk=rng(row('अमृत काल')[0]||'');
   X.dur=row('दुर्मुहूर्त').map(rng),X.var=rng(row('वर्ज्य')[0]||'');
-  X.amt=row('अमृत योग (तिथि-वार)').map(rng).join(', ');X.anand=seg(row('आनन्दादि'));
+  X.amt=row('अमृत योग (तिथि-वार)').map(rng).join(', ');X.sdt=row('सिद्ध योग (वार-तिथि').map(rng).join(', ');X.anand=seg(row('आनन्दादि'));
   X.spec=nz((row('आज के विशेष')[0]||''));X.fest=nz((row('हिंदू त्योहार')[0]||''));X.tn=(row('आज की जैन तिथि का नियम')[0]||'').replace(/\s*—\s*.*$/,'');X.up=row('आगामी 7 दिन के पर्व');
   X.bhoj=rng(row('भोजन-काल')[0]||'');X.sam=[['प्रातः सामायिक','प्रातः सामायिक'],['मध्याह्न सामायिक','मध्याह्न'],['सायं सामायिक','सायं'],['रात्रि (मध्यरात्रि) सामायिक','मध्यरात्रि']].map(function(a){var v=row(a[0])[0];return v?a[1]+' '+cl(v).replace(/\s*[–-]\s*/,'–'):'';}).filter(Boolean);
   return X;}
@@ -9294,7 +9294,7 @@ function build(X){
   B.rahu={t:'राहुकाल · गुलिक · यमगंड',k:'b',items:[{k:'राहुकाल',v:X.rahu},{k:'गुलिक',v:X.gul},{k:'यमगंड',v:X.yam}].filter(function(i){return i.v;})};
   B.shu={t:'शुभ मुहूर्त',k:'g',items:[{k:'अभिजित',v:X.abh},{k:'विजय',v:X.vij},{k:'गोधूलि',v:X.god},{k:'ब्रह्म',v:X.brh}].filter(function(i){return i.v;})};
   B.var={t:'दुर्मुहूर्त · वर्ज्य',k:'b',items:X.dur.map(function(v){return {k:'दुर्मुहूर्त',v:v};}).concat(X.var?[{k:'वर्ज्य',v:X.var}]:[])};
-  var yi=(d.yg||[]).map(function(y){return {k:y[0],v:y[1]};});if(X.amt)yi.push({k:'अमृत योग (तिथि-वार)',v:X.amt});if(X.amk)yi.push({k:'अमृत काल',v:X.amk});
+  var yi=(d.yg||[]).map(function(y){return {k:y[0],v:y[1]};});if(X.sdt)yi.push({k:'सिद्ध योग (तिथि-वार)',v:X.sdt});if(X.amt)yi.push({k:'अमृत योग (तिथि-वार)',v:X.amt});if(X.amk)yi.push({k:'अमृत काल',v:X.amk});
   if(X.anand)yi.push({k:'आनन्दादि योग',v:X.anand});
   var km=[];try{row('आज के मुहूर्त').join(' ').split(/(?=[✅❌])/).forEach(function(z){z=nz(z);var m=z.match(/^✅\s*(.+?)\s*करें\s*—\s*(.+)$/);if(m)km.push({k:m[1],v:m[2].replace(/\s*[–-]\s*/g,'–')});});}catch(e){}
   if(!km.length)yi.push({k:'शुभ कार्य मुहूर्त',v:'आज कोई नहीं'});km.forEach(function(i){yi.push(i);});
