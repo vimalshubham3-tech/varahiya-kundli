@@ -8043,6 +8043,9 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();
   // दिन
   var pd=D.getElementById('pn_date');if(pd){var bx=pd.previousElementSibling&&pd.previousElementSibling.classList.contains('vjdf')?pd.previousElementSibling:null;[pd,bx,D.querySelector('label[for=pn_date]')].forEach(function(e){if(e)e.classList.add('vjnh');});
    var n2=mk('pn_ctl','पिछला दिन','अगला दिन',function(){var v=(pd.value||'').split('-').map(Number);if(!v[0])return '';var q=new Date(Date.UTC(v[0],v[1]-1,v[2]));return v[2]+' '+MNm[v[1]-1]+' '+v[0]+' ('+WD[q.getUTCDay()]+')';},function(k){var v=pd.value.split('-').map(Number),q=new Date(Date.UTC(v[0],v[1]-1,v[2]+k));if(q.getUTCFullYear()<1900||q.getUTCFullYear()>2050)return;pd.value=q.getUTCFullYear()+'-'+String(q.getUTCMonth()+1).padStart(2,'0')+'-'+String(q.getUTCDate()).padStart(2,'0');pd.dispatchEvent(new Event('change',{bubbles:true}));});
+   if(n2){var pk=D.createElement('div');pk.className='vjpick';pk.style.cssText='display:flex;gap:8px;align-items:center;justify-content:center;margin:6px 0';pk.innerHTML='<span style="font-weight:700;color:#6b1c28;font-size:14px">📅 तारीख़ चुनें:</span><input type="date" min="1900-01-01" max="2050-12-31" style="padding:7px 10px;border:1.5px solid #c9a227;border-radius:8px;font-size:15px;background:#fff7e0;color:#6b1c28">';n2.parentNode.insertBefore(pk,n2.nextSibling);var pi=pk.querySelector('input');
+    var u0=n2.__u;n2.__u=function(){u0();pi.value=pd.value;};n2.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){pi.value=pd.value;},50);});});
+    pi.addEventListener('change',function(){if(!pi.value)return;var y=+pi.value.slice(0,4);if(y<1900||y>2050)return;pd.value=pi.value;pd.dispatchEvent(new Event('change',{bubbles:true}));u0();});}
    pa.addEventListener('click',function(){setTimeout(function(){if(n2)n2.__u();},500);});}
  })();
 
