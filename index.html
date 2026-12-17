@@ -1495,6 +1495,7 @@ window.vjHinduVrat=function(y,mo,dd,lat,lon){
   try{
     var pd=panchangDay(y,mo,dd,lat,lon,5.5),wd=pd.wd,t0=pd.pc.t;
     if(t0===11||t0===26) out.push((t0===11?'शुक्ल':'कृष्ण')+' पक्ष एकादशी व्रत');
+    if(t0===8){var hf0=window.vjHinduFest?window.vjHinduFest(y,mo,dd,lat,lon):[];if(!hf0.some(function(x){return x.indexOf('दुर्गा अष्टमी')===0;}))out.push('मासिक दुर्गाष्टमी');}
     var pr=function(Y,M,D){var q=panchangDay(Y,M,D,lat,lon,5.5);var jd=toJD(Y,M,D,Math.floor(q.sun.set+1.2),Math.round(((q.sun.set+1.2)%1)*60),5.5);var t=panchangAt(jd).t;return t===13||t===28;};
     var j0=toJD(y,mo,dd,0,0,5.5);
     var tS=panchangAt(j0+pd.sun.set/24).t;
@@ -9303,7 +9304,7 @@ function build(X){
   if(!km.length)yi.push({k:'शुभ कार्य मुहूर्त',v:'आज कोई नहीं'});km.forEach(function(i){yi.push(i);});
   B.yg={t:'योग · शुभ कार्य मुहूर्त',k:'g',items:yi.length?yi:['आज कोई विशेष शुभ योग नहीं']};
   var pi=[];if(X.spec&&!/कोई विशेष पर्व नहीं/.test(X.spec))pi.push({k:'आज',v:X.spec});else if(!(X.fest&&!/कोई हिंदू त्योहार नहीं/.test(X.fest)))pi.push('आज कोई विशेष पर्व नहीं');
-  try{(d.info&&d.info.rows||[]).forEach(function(r){if((r[0]==='कल्याणक'||r[0]==='हिंदू व्रत')&&r[1]&&!/कोई कल्याणक/.test(r[1]))pi.push({k:r[0],v:r[1]});});}catch(e){}
+  try{(d.info&&d.info.rows||[]).forEach(function(r){if((r[0]==='कल्याणक'||r[0]==='हिंदू व्रत')&&r[1]&&!/कोई कल्याणक/.test(r[1])&&!(X.spec&&nz(r[1]).split(/\s*[;,]\s*/).every(function(q){return !q||X.spec.indexOf(q)>-1;})))pi.push({k:r[0],v:r[1]});});}catch(e){}
   if(X.fest&&!/कोई हिंदू त्योहार नहीं/.test(X.fest))pi.push({k:'हिंदू त्योहार',v:X.fest});
   if(X.tn)pi.push({k:'तिथि नियम',v:X.tn});
   try{var nt=window.vjJPNotice&&window.vjJPNotice(d.yy,d.mm,d.dd);if(nt&&nt.length)pi.push({k:'सूचना',v:nt.join(' · ')});}catch(e){}
