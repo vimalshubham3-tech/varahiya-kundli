@@ -1373,9 +1373,9 @@ function XR(d){
     const j0=toJD(gy,3,25,0,0,5.5),mesh=ing(0,j0),karka=ing(90,mesh),simha=ing(120,karka),kanya=ing(150,simha),tula=ing(180,kanya),dhanu=ing(240,tula),makara=ing(270,dhanu),meena=ing(330,makara),ardra=ing(66.6667,mesh-40);
     window.__mm[gy]=[['राजा',pr],['मंत्री',wdj(mesh)],['सेनाधिपति',wdj(simha)],['सस्याधिपति',wdj(karka)],['धान्याधिपति',wdj(dhanu)],['धनाधिपति',wdj(kanya)],['मेघाधिपति',wdj(ardra)],['रसाधिपति',wdj(tula)],['नीरसाधिपति',wdj(makara)],['फलाधिपति',wdj(meena)]];}
    nv+='<tr><td>संवत् का मंत्री-मण्डल</td><td>'+window.__mm[gy].map(x=>x[0]+': <b>'+(x[1]===null?'—':GR[x[1]])+'</b>').join('<br>')+'</td></tr>';}catch(e){console.error('RM',e);}
-  try{const gq=q=>((q.t-1)%15)%5,AMT={0:0,2:0,1:1,5:1,3:2,4:3,6:4},SDT={5:0,3:1,2:2,6:3,4:4};
+  try{const gq=q=>((q.t-1)%15)%5,AMT={0:0,2:0,1:1,5:1,3:2,4:3,6:4},AMR={0:4,1:4,2:1,3:0,4:2,5:3,6:0},SDT={5:0,3:1,2:2,6:3,4:4};
    const tv=(mp,lab)=>{if(mp[wd]===undefined)return;const sg=SEGS(d,q=>gq(q)===mp[wd]?1:0).filter(x=>x.v);if(sg.length)nv+='<tr><td>'+lab+'</td><td>'+sg.map(x=>(x.a<=r+0.01&&x.b>=R2-0.02)?'अहोरात्र':tt(Math.max(x.a,r))+' – '+tt(Math.min(x.b,R2))).join('<br>')+'</td></tr>';};
-   tv(AMT,'अमृत योग (वार-तिथि, शुभ)');tv(SDT,'सिद्ध योग (वार-तिथि, शुभ)');}catch(e){}
+   tv(AMR,'अमृत योग (वार-तिथि, शुभ)');tv(AMT,'मृत्यु योग (वार-तिथि, अशुभ)');tv(SDT,'सिद्ध योग (वार-तिथि, शुभ)');}catch(e){}
   try{nv+=BALH(d);}catch(e){}
   try{const pn=PNR(d);nv+='<tr><td>पंचक रहित मुहूर्त</td><td>'+pn.map(x=>'<span style="color:'+(x.n==='शुभ मुहूर्त'?'#2e7d32':'#c62828')+'"><b>'+x.n+'</b></span> '+tt(x.a)+' – '+tt(x.b)).join('<br>')+'</td></tr>';}catch(e){}
   try{nv+='<tr><td>दैनिक नियम</td><td><details><summary>भोजन-काल, रात्रि-भोजन त्याग व सामायिक</summary><table class="vjbal"><tbody>'+JNH(d)+'</tbody></table></details></td></tr>';}catch(e){}
@@ -1396,7 +1396,9 @@ function XR(d){
    if(dp.length)nv+=kv('द्विपुष्कर योग (विशेष — शुभ/अशुभ फल दुगुना)',f2(dp));
    if(tp.length)nv+=kv('त्रिपुष्कर योग (विशेष — शुभ/अशुभ फल तिगुना)',f2(tp));
    const AMT=[[1,6,11],[2,7,12],[1,6,11],[3,8,13],[4,9,14],[2,7,12],[5,10,15]][wd],am=t.filter(x=>AMT.indexOf(((x.v-1)%15)+1)>=0);
-   if(am.length)nv+=kv('अमृत योग (तिथि-वार)',f2(am));}catch(e){}
+   const AMR2=[[5,10,15],[5,10,15],[2,7,12],[1,6,11],[3,8,13],[4,9,14],[1,6,11]][wd],ar=t.filter(x=>AMR2.indexOf(((x.v-1)%15)+1)>=0);
+   if(ar.length)nv+=kv('अमृत योग (तिथि-वार)',f2(ar));
+   if(am.length)nv+=kv('मृत्यु योग (तिथि-वार) ✗ अशुभ',f2(am));}catch(e){}
   try{const rz=(i,h)=>rashiOf(at(h).P[i].lon),ch=i=>{if(i===1)return '';const r0=rz(i,r);if(rz(i,R2)===r0)return '';let lo=r,hi=R2;for(let k=0;k<22;k++){const q=(lo+hi)/2;if(rz(i,q)===r0)lo=q;else hi=q;}return ' <small>— '+tt(hi)+' को '+RASHI_H[rz(i,Math.min(hi+0.05,R2+0.5))]+' में प्रवेश</small>';};
    nv+=kv('नवग्रह राशि (सूर्योदय के समय)',d.pc.P.map((p,i)=>'<b>'+PL_H[i]+'</b> : '+RASHI_H[rashiOf(p.lon)]+(p.retro&&i<7?' (वक्री)':'')+(()=>{try{return ch(i);}catch(e){return '';}})()).join('<br>'));}catch(e){}
   try{const mw=window.vjMcWin&&window.vjMcWin(y,mo,dd,['',0,d.ymd[3],d.ymd[4]]);
@@ -9281,7 +9283,7 @@ function get(){
   X.rahu=rng(row('राहुकाल (')[0]||''),X.gul=rng(row('गुलिक')[0]||''),X.yam=rng(row('यमगंड')[0]||'');
   X.abh=rng(row('अभिजित')[0]||''),X.vij=rng(row('विजय')[0]||''),X.god=rng(row('गोधूलि')[0]||''),X.brh=rng(row('ब्रह्म')[0]||''),X.amk=rng(row('अमृत काल')[0]||'');
   X.dur=row('दुर्मुहूर्त').map(rng),X.var=rng(row('वर्ज्य')[0]||'');
-  X.amt=row('अमृत योग (तिथि-वार)').map(rng).join(', ');X.sdt=row('सिद्ध योग (वार-तिथि').map(rng).join(', ');X.anand=seg(row('आनन्दादि'));
+  X.amt=row('मृत्यु योग (तिथि-वार)').map(rng).join(', ');X.amr=row('अमृत योग (तिथि-वार)').map(rng).join(', ');X.sdt=row('सिद्ध योग (वार-तिथि').map(rng).join(', ');X.anand=seg(row('आनन्दादि'));
   X.spec=nz((row('आज के विशेष')[0]||''));X.fest=nz((row('हिंदू त्योहार')[0]||''));X.tn=(row('आज की जैन तिथि का नियम')[0]||'').replace(/\s*—\s*.*$/,'');X.up=row('आगामी 7 दिन के पर्व');
   X.bhoj=rng(row('भोजन-काल')[0]||'');X.sam=[['प्रातः सामायिक','प्रातः सामायिक'],['मध्याह्न सामायिक','मध्याह्न'],['सायं सामायिक','सायं'],['रात्रि (मध्यरात्रि) सामायिक','मध्यरात्रि']].map(function(a){var v=row(a[0])[0];return v?a[1]+' '+cl(v).replace(/\s*[–-]\s*/,'–'):'';}).filter(Boolean);
   return X;}
@@ -9298,7 +9300,7 @@ function build(X){
   B.rahu={t:'राहुकाल · गुलिक · यमगंड',k:'b',items:[{k:'राहुकाल',v:X.rahu},{k:'गुलिक',v:X.gul},{k:'यमगंड',v:X.yam}].filter(function(i){return i.v;})};
   B.shu={t:'शुभ मुहूर्त',k:'g',items:[{k:'अभिजित',v:X.abh},{k:'विजय',v:X.vij},{k:'गोधूलि',v:X.god},{k:'ब्रह्म',v:X.brh}].filter(function(i){return i.v;})};
   B.var={t:'दुर्मुहूर्त · वर्ज्य',k:'b',items:X.dur.map(function(v){return {k:'दुर्मुहूर्त',v:v};}).concat(X.var?[{k:'वर्ज्य',v:X.var}]:[])};
-  var yi=(d.yg||[]).map(function(y){return {k:y[0],v:y[1]};});if(X.sdt)yi.push({k:'सिद्ध योग (तिथि-वार)',v:X.sdt});if(X.amt)yi.push({k:'अमृत योग (तिथि-वार)',v:X.amt});if(X.amk)yi.push({k:'अमृत काल',v:X.amk});
+  var yi=(d.yg||[]).map(function(y){return {k:y[0],v:y[1]};});if(X.sdt)yi.push({k:'सिद्ध योग (तिथि-वार)',v:X.sdt});if(X.amr)yi.push({k:'अमृत योग (तिथि-वार)',v:X.amr});if(X.amt)yi.push({k:'मृत्यु योग ✗ (तिथि-वार)',v:X.amt});if(X.amk)yi.push({k:'अमृत काल',v:X.amk});
   if(X.anand)yi.push({k:'आनन्दादि योग',v:X.anand});
   var km=[];try{row('आज के मुहूर्त').join(' ').split(/(?=[✅❌])/).forEach(function(z){z=nz(z);var m=z.match(/^✅\s*(.+?)\s*करें\s*—\s*(.+)$/);if(m)km.push({k:m[1],v:m[2].replace(/\s*[–-]\s*/g,'–')});});}catch(e){}
   if(!km.length)yi.push({k:'शुभ कार्य मुहूर्त',v:'आज कोई नहीं'});km.forEach(function(i){yi.push(i);});
@@ -9337,7 +9339,7 @@ function drawBox(c,th,bx,x,y,w,h){
   var tz=27;c.font='800 '+tz+'px '+FF;while(c.measureText(bx.t).width>w-20&&tz>18){tz--;c.font='800 '+tz+'px '+FF;}
   c.fillStyle=hcol;c.textAlign='center';c.textBaseline='middle';c.fillText(bx.t,x+w/2,y+HEAD/2+1);
   var yy=y+HEAD+10,lh=Math.round(p.sz*LHF);c.textAlign='left';
-  p.rows.forEach(function(r){r.ls.forEach(function(s,i){var cy=yy+lh/2;if(i===0&&r.k){c.font='800 '+p.sz+'px '+FF;c.fillStyle=kcol;c.fillText(r.k+': ',x+PADX,cy);c.font='600 '+p.sz+'px '+FF;c.fillStyle=tcol;c.fillText(s,x+PADX+r.kw,cy);}else{c.font='600 '+p.sz+'px '+FF;c.fillStyle=tcol;c.fillText(s,x+PADX,cy);}yy+=lh;});yy+=GAP;});
+  p.rows.forEach(function(r){r.ls.forEach(function(s,i){var cy=yy+lh/2;if(i===0&&r.k){var bd0=r.k&&/✗/.test(r.k);c.font='800 '+p.sz+'px '+FF;c.fillStyle=bd0?'#c62828':kcol;c.fillText(r.k+': ',x+PADX,cy);c.font='600 '+p.sz+'px '+FF;c.fillStyle=bd0?'#c62828':tcol;c.fillText(s,x+PADX+r.kw,cy);}else{c.font='600 '+p.sz+'px '+FF;c.fillStyle=(r.bad0?'#c62828':tcol);c.fillText(s,x+PADX,cy);}yy+=lh;});yy+=GAP;});
 }
 var BGC={};
 function BGI(cb){var g=window.vjJPCfg||{};if(!g.bg){cb(null);return;}var k=g.bg+"|"+(g.bgv||""),im=BGC[k];if(im){cb(im);return;}im=new Image();im.onload=function(){BGC[k]=im;cb(im);};im.onerror=function(){cb(null);};im.src=g.bg+(g.bgv?"?v="+g.bgv:"");}
