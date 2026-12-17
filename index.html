@@ -12784,14 +12784,14 @@ function bar(){
   b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#1b6b2f;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 6px 22px rgba(0,0,0,.4);display:flex;gap:10px;align-items:center;font-size:17px';
   b.innerHTML='<span style="flex:1;line-height:1.35"><b>📲 ऐप फ़ोन में रखें</b><br><small style="opacity:.9">एक बार दबाएँ — आइकन होम स्क्रीन पर</small></span><button type="button" id="vj_ib_go" style="border:0;background:#fff;color:#1b6b2f;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800">इंस्टॉल</button><button type="button" id="vj_ib_x" aria-label="बंद" style="border:0;background:transparent;color:#fff;font-size:20px;padding:6px">✕</button>';
   D.body.appendChild(b);
-  b.querySelector('#vj_ib_go').onclick=function(){b.remove();if(asked||!dp)return;asked=true;try{dp.prompt();dp.userChoice.then(function(r){snooze(r&&r.outcome==='accepted'?3650:2);dp=null;});}catch(e){}};
-  b.querySelector('#vj_ib_x').onclick=function(){snooze(2);b.remove();};
+  b.querySelector('#vj_ib_go').onclick=function(){b.remove();if(asked||!dp)return;asked=true;try{dp.prompt();dp.userChoice.then(function(r){snooze(r&&r.outcome==='accepted'?3650:0.04);dp=null;});}catch(e){}};
+  b.querySelector('#vj_ib_x').onclick=function(){snooze(0.04);b.remove();};
 }
 W.addEventListener('beforeinstallprompt',function(){setTimeout(bar,1500);});
 function auto(){
   if(asked||!dp||skipped())return;
   asked=true;
-  try{dp.prompt();dp.userChoice.then(function(r){snooze(r&&r.outcome==='accepted'?3650:2);dp=null;});}catch(e){}
+  try{dp.prompt();dp.userChoice.then(function(r){snooze(r&&r.outcome==='accepted'?3650:0.04);dp=null;});}catch(e){}
 }
 ['pointerup','touchend','click'].forEach(function(t){D.addEventListener(t,function(){setTimeout(auto,60);},{capture:true,passive:true});});
 if(ios&&/safari/i.test(ua)&&!/crios|fxios/i.test(ua)){
@@ -12801,7 +12801,7 @@ if(ios&&/safari/i.test(ua)&&!/crios|fxios/i.test(ua)){
     d.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#fff4d6;border:3px solid #6b1d2a;border-radius:18px;padding:16px 16px 12px;box-shadow:0 8px 28px rgba(0,0,0,.4);font-size:18px;line-height:1.55;color:#3b1d0a;text-align:center';
     d.innerHTML='<b style="font-size:20px;color:#6b1d2a">📲 ऐप को फ़ोन में रखें</b><br>नीचे बीच में <b>Share ⬆️</b> दबाएँ,<br>फिर <b>"Add to Home Screen"</b> चुनें,<br>फिर <b>Add</b> दबाएँ। आइकन होम स्क्रीन पर आ जाएगा।<div style="font-size:34px;line-height:1.1;margin:4px 0">⬇️</div><button type="button" id="vj_ios_x" style="border:0;background:#6b1d2a;color:#fff;border-radius:10px;padding:8px 22px;font:inherit;font-weight:700">ठीक है</button>';
     D.body.appendChild(d);
-    d.querySelector('#vj_ios_x').onclick=function(){snooze(1);d.remove();};
+    d.querySelector('#vj_ios_x').onclick=function(){snooze(0.04);d.remove();};
   },2500);
 }
 
@@ -12812,7 +12812,7 @@ if(!ios&&/android|mobile/i.test(ua)){
     d.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#fff4d6;border:3px solid #6b1d2a;border-radius:18px;padding:16px 16px 12px;box-shadow:0 8px 28px rgba(0,0,0,.4);font-size:18px;line-height:1.55;color:#3b1d0a;text-align:center';
     d.innerHTML='<b style="font-size:20px;color:#6b1d2a">📲 ऐप को फ़ोन में रखें</b><br>ब्राउज़र के ऊपर या नीचे <b>मेनू (⋮ या ☰)</b> दबाएँ,<br>फिर <b>"Add to Home screen"</b> / <b>"होम स्क्रीन पर जोड़ें"</b> / <b>"Install"</b> चुनें।<br>आइकन होम स्क्रीन पर आ जाएगा।<div style="margin-top:10px"><button type="button" id="vj_andfb_x" style="border:0;background:#6b1d2a;color:#fff;border-radius:10px;padding:8px 22px;font:inherit;font-weight:700">ठीक है</button></div>';
     D.body.appendChild(d);
-    d.querySelector('#vj_andfb_x').onclick=function(){snooze(1);d.remove();};
+    d.querySelector('#vj_andfb_x').onclick=function(){snooze(0.04);d.remove();};
     W.addEventListener('beforeinstallprompt',function(){var x=D.getElementById('vj_andfb');if(x)x.remove();});
     W.addEventListener('appinstalled',function(){var x=D.getElementById('vj_andfb');if(x)x.remove();});
   },7000);
