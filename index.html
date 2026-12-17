@@ -1389,8 +1389,10 @@ function XR(d){
    const GM=[0,8,9,17,18,26],gs=SEGS(d,q=>GM.indexOf(q.nak)>=0?1:0).filter(x=>x.v);
    nv+=kv('गंडमूल',gs.length?'<span style="color:#b23"><b>है</b></span> — '+f2(gs):'नहीं है');
    nv+=kv('भद्रा',bh.length?'<span style="color:#b23"><b>है</b></span> — '+f2(bh):'आज भद्रा नहीं है');
-   const pks=mr.filter(x=>x.v>=10);
+   const pks=SEGS(d,q=>(q.nak>=22&&q.nak<=26)?1:0).filter(x=>x.v);
    nv+=kv('पंचक',pks.length?'<span style="color:#b23"><b>है</b></span> — '+f2(pks):'आज पंचक नहीं है');
+   try{const PKT={22:'ग्राम पंचक',23:'कुल पंचक',24:'मोहल्ला पंचक',25:'गृह पंचक',26:'ग्राम-बाह्य पंचक'},pkn=SEGS(d,q=>(q.nak>=22&&q.nak<=26)?q.nak:0).filter(x=>x.v);
+    if(pkn.length)nv+=kv('पंचक प्रकार (पृष्ठ 317)',pkn.map(x=>NAK_H[x.v]+' — '+PKT[x.v]+' <small>('+(x.a<=r+0.01?'सूर्योदय से ':tt(x.a)+' से ')+tt(Math.min(x.b,R2))+' तक)</small>').join('<br>'));}catch(e){}
    const PK=set=>SEGS(d,q=>([0,2,6].indexOf(wd)>=0&&[2,7,12].indexOf(((q.t-1)%15)+1)>=0&&set.indexOf(q.nak)>=0)?1:0).filter(x=>x.v);
    const dp=PK([4,13,22]),tp=PK([2,6,11,15,20,24]);
    if(dp.length)nv+=kv('द्विपुष्कर योग (विशेष — शुभ/अशुभ फल दुगुना)',f2(dp));
@@ -1533,6 +1535,7 @@ function SEGS(d,f,upto){
   const y=d.ymd[0],mo=d.ymd[1],dd=d.ymd[2],r=d.sun.rise,to=r+(upto||24),at=h=>panchangAt(toJD(y,mo,dd,Math.floor(h),(h-Math.floor(h))*60,5.5));
   const o=[];let prev=f(at(r)),st=r;
   for(let h=r+0.1;h<=to+30;h+=0.1){const v=f(at(h));if(v!==prev){let lo=h-0.1,hi=h;for(let i=0;i<20;i++){const q=(lo+hi)/2;if(f(at(q))===prev)lo=q;else hi=q;}const e=(lo+hi)/2;o.push({v:prev,a:st,b:e});st=e;prev=v;if(st>to)break;}}
+  if(st<to)o.push({v:prev,a:st,b:to+31});
   return o.filter(x=>x.a<to);}
 function SEGH(d,f,lab,from){const sg=SEGS(d,f);return sg.map((x,i)=>lab(x.v)+' — '+(i===0?'सूर्योदय से ':'')+(i>0?tt(x.a)+' से ':'')+tt(x.b)+' तक').join('<br>');}
 function curChog(lat,lon){
@@ -2628,7 +2631,7 @@ function muhurtaScanViv(name,sy,sm,sd,days,lat,lon,jn,jr){
         else{const jd0=jd;let lo=jd0-1.2,hi=jd0;for(let i=0;i<14;i++){const q=(lo+hi)/2;if(YOGA_N.indexOf(panchangAt(q).yg)===yi)hi=q;else lo=q;}
           const el=(jd0-hi)*24;if(yi===18){if(el<6)why.push('योग');}else if(gh&&el<gh*0.4)why.push('योग');}}}
       if(YAMG[wd]===pc.nak)why.push('यमघंट');if(MRTY[wd]===pc.nak)why.push('मृत्यु योग');
-      if(R.pan&&(pc.moonR===10||pc.moonR===11))why.push('पंचक');
+      if(R.pan&&pc.nak>=22&&pc.nak<=26)why.push('पंचक');
       if(!why.length&&F.length){
         const P=pc.P,el=(a,b)=>{let x=Math.abs(P[a].lon-P[b].lon);return x>180?360-x:x;};
         if(F.includes('khar')&&(pc.sunR===8||pc.sunR===11))why.push('खरमास');
@@ -2664,7 +2667,7 @@ function muhurtaScanX(name,sy,sm,sd,days,lat,lon,jn,jr,strict){
     if(pc.kn.includes('विष्टि')) why.push('भद्रा');
     if(BADYG.includes(YOGA_N.indexOf(pc.yg))) why.push('योग');
     if(YAMG[wd]===pc.nak) why.push('यमघंट'); if(MRTY[wd]===pc.nak) why.push('मृत्यु योग');
-    if(R.pan&&(pc.moonR===10||pc.moonR===11)) why.push('पंचक');
+    if(R.pan&&pc.nak>=22&&pc.nak<=26) why.push('पंचक');
     if(F.length){
       const P=pc.P, el=(a,b)=>{let x=Math.abs(P[a].lon-P[b].lon); return x>180?360-x:x;};
       if(F.includes('khar')&&(pc.sunR===8||pc.sunR===11)) why.push('खरमास');
@@ -5407,7 +5410,7 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
     var prev=isB(0),st0=prev?0:null;
     for(var h=1;h<=24;h+=1){
       var cur=isB(Math.min(h,23.99));
-      if(h<24){var pc=panchangAt(toJD(y,mo,dd,h,0,5.5));if(pc.moonR===10||pc.moonR===11)pk=true;if(MOOL.indexOf(pc.nak)>=0)ml=true;}
+      if(h<24){var pc=panchangAt(toJD(y,mo,dd,h,0,5.5));if(pc.nak>=22&&pc.nak<=26)pk=true;if(MOOL.indexOf(pc.nak)>=0)ml=true;}
       if(cur!==prev){var lo=h-1,hi=h;for(var q=0;q<7;q++){var mid=(lo+hi)/2;if(isB(mid)===prev)lo=mid;else hi=mid;}
         if(!prev)st0=hi;else{bh.push([st0,hi]);st0=null;}prev=cur;}
     }
@@ -9279,7 +9282,7 @@ function get(){
   X.vk=vk?vk[1]+' ('+nz(vk[2])+')':'';X.vn=vn?vn[1]:'';X.mj=mj?mj[1]:'';X.shk=(row('शाके संवत्')[0]||'');X.mas=ms?ms[1]:'';
   X.dm=((row('दिनमान / रात्रिमान')[0]||'').split(' / ')[0]||'').replace(/\s*से\s*$/,'').replace(/ घं /,':').replace(/ मि /,':').replace(/(\d+):(\d+):(\d+).*/,'$1 घं $2 मि');X.ru=(row('ऋतु · अयन · गोल')[0]||'').split(' · ');X.ssn=(row('सूर्य राशि',1)[0]||'');
   function jn(ls){ls=(ls||[]).filter(Boolean);if(ls.length<2)return ls[0]||'';var f=ls[0].replace(/^है — /,''),l=ls[ls.length-1].replace(/^है — /,''),pre=/^है — /.test(ls[0])?'है — ':'',m1=f.match(/^(.+?) से /),m2=l.match(/ से (.+?) तक/);return(m1&&m2)?pre+m1[1]+' से '+m2[1]+' तक':ls[0];}
-  X.pk=(function(z){if(!z)return '';var m=z.match(/^है — (.+)$/);return m?'है — '+rng(m[1]).replace(/ तक बजे तक/,' तक').replace(/ तक(?= \(अगले दिन\)|$)/,' बजे तक').replace(/बजे तक बजे तक/,'बजे तक'):cl(z);})(jn(row('पंचक',1)));X.bh=cl(jn(row('भद्रा',1))||'');X.gm=cl(jn(row('गंडमूल',1))||'');
+  X.pk=(function(z){if(!z)return '';var m=z.match(/^है — (.+)$/);return m?'है — '+rng(m[1]).replace(/ तक बजे तक/,' तक').replace(/ तक(?= \(अगले दिन\)|$)/,' बजे तक').replace(/बजे तक बजे तक/,'बजे तक'):cl(z);})(jn(row('पंचक',1)));X.pkt=(function(ls){return (ls||[]).filter(Boolean).map(function(z){return cl(z).replace(/ \(.*$/,'');}).join(' · ');})(row('पंचक प्रकार (पृष्ठ 317)',1));X.bh=cl(jn(row('भद्रा',1))||'');X.gm=cl(jn(row('गंडमूल',1))||'');
   X.ag=vas(row('अग्निवास'));X.sv=vas(row('शिववास'));X.cv=vas(row('चंद्र वास'));X.ds=(row('दिशा शूल')[0]||'');
   X.rahu=rng(row('राहुकाल (')[0]||''),X.gul=rng(row('गुलिक')[0]||''),X.yam=rng(row('यमगंड')[0]||'');
   X.abh=rng(row('अभिजित')[0]||''),X.vij=rng(row('विजय')[0]||''),X.god=rng(row('गोधूलि')[0]||''),X.brh=rng(row('ब्रह्म')[0]||''),X.amk=rng(row('अमृत काल')[0]||'');
@@ -9296,7 +9299,7 @@ function build(X){
   B.sam={t:'संवत्',k:'n',items:[{k:'विक्रम',v:X.vk},{k:'शाके',v:X.shk},{k:'वीर निर्वाण',v:X.vn}]};
   B.rt={t:'सूर्य · ऋतु',k:'n',items:[{k:'सूर्य राशि',v:X.ssn},{k:'अयन',v:(X.ru[1]||'')+' · '+(X.ru[2]||'')},{k:'ऋतु',v:X.ru[0]||''}]};
   B.pan={t:'सूर्योदय के समय तिथि · नक्षत्र · योग · करण',k:'n',items:[{k:'तिथि',v:X.tithi},{k:'नक्षत्र',v:X.nak},{k:'योग',v:X.yog},{k:'करण',v:X.kar},{k:'चंद्र राशि',v:X.cr}].filter(function(i){return i.v;})};
-  B.pbg={t:'पंचक · भद्रा · गंडमूल',k:'n',items:[{k:'पंचक',v:X.pk},{k:'भद्रा',v:X.bh},{k:'गंडमूल',v:X.gm}].filter(function(i){return i.v;})};
+  B.pbg={t:'पंचक · भद्रा · गंडमूल',k:'n',items:[{k:'पंचक',v:X.pk},{k:'प्रकार',v:X.pkt},{k:'भद्रा',v:X.bh},{k:'गंडमूल',v:X.gm}].filter(function(i){return i.v;})};
   B.vas={t:'वास · दिशाशूल',k:'n',items:[{k:'अग्निवास',v:X.ag},{k:'शिववास',v:X.sv},{k:'दिशाशूल',v:X.ds}].filter(function(i){return i.v;})};
   B.rahu={t:'राहुकाल · गुलिक · यमगंड',k:'b',items:[{k:'राहुकाल',v:X.rahu},{k:'गुलिक',v:X.gul},{k:'यमगंड',v:X.yam}].filter(function(i){return i.v;})};
   B.shu={t:'शुभ मुहूर्त',k:'g',items:[{k:'अभिजित',v:X.abh},{k:'विजय',v:X.vij},{k:'गोधूलि',v:X.god},{k:'ब्रह्म',v:X.brh}].filter(function(i){return i.v;})};
