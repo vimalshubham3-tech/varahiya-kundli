@@ -2111,7 +2111,7 @@ const rateD=s=>s>=4?'बहुत शुभ':s>=2.5?'शुभ':s>=1?'मध्�
 function rashifalHTML(rashi,y,mo,dd){
   const base=Date.UTC(y,mo-1,dd,6,30)/86400000+2440587.5; // 12:00 IST
   const r=rashiScore(rashi,base), wd=['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'];
-  let h='<div class="res-card"><h2 class="kh">'+RASHI_H[rashi]+' राशि — '+dd+'/'+mo+'/'+y+'</h2><div class="mg"><p>आज का संकेत: <b>'+rateD(r.sc)+'</b></p><p>चंद्र आपसे '+r.mh+'वें भाव में: '+MOONH[r.mh]+'।</p></div>';
+  let h='<div class="res-card"><h2 class="kh">'+RASHI_H[rashi]+' राशि — '+dd+'/'+mo+'/'+y+'</h2><div class="mg"><p>आज का संकेत: <b>'+rateD(r.sc)+'</b></p>'+(function(){var m=window.vjRfMoon&&window.vjRfMoon(rashi,y,mo,dd);if(m&&m.b)return '<p>चंद्र आपसे सुबह से '+m.ts+' तक '+m.a+'वें भाव में: '+MOONH[m.a]+'।</p><p>'+m.ts+' के बाद '+m.b+'वें भाव में: '+MOONH[m.b]+'।</p>';return '<p>चंद्र आपसे '+r.mh+'वें भाव में: '+MOONH[r.mh]+'।</p>';})()+'</div>';
   h+='<p>अनुकूल गोचर: '+(r.ok.join(', ')||'—')+'<br>प्रतिकूल गोचर: '+(r.bad.join(', ')||'—')+'</p>';
   const adv=r.sc>=2.5?'आज नए कार्य, बातचीत व निर्णय के लिए अनुकूल दिन है।':r.sc>=1?'सामान्य दिन; योजना बनाकर चलें।':'महत्त्वपूर्ण निर्णय व जोखिम टालें; शांत रहें।';
   h+='<p>'+adv+'</p>'+(window.vjRfBlock?window.vjRfBlock(rashi,y,mo,dd):'');
@@ -6888,6 +6888,9 @@ if(fb&&!document.getElementById("vj_pl")){var d=document.createElement("div");d.
    '🔢 <b>शुभ अंक:</b> '+LNUM[ld]+' (स्वामी '+ld+') · आज के वार का अंक '+VNUM[wk]+'<br>'+
    '🙏 <b>उपाय:</b> प्रातः णमोकार मंत्र की 1 माला (108 बार) और देव-दर्शन; मान्यता अनुसार '+ld+' ग्रह हेतु '+LDAN[ld]+' का यथाशक्ति दान।</div>';}
   function star(n){return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);}
+  window.vjRfMoon=function(r,y,mo,dd){try{var mr=panchangAt(toJD(y,mo,dd,6,0,5.5)).moonR,chg=null,pq=function(h){return panchangAt(toJD(y,mo,dd,Math.floor(h),(h-Math.floor(h))*60,5.5)).moonR;};
+   for(var h0=6;h0<30&&!chg;h0+=0.25){if(pq(h0+0.25)!==mr){var lo=h0,hi=h0+0.25;for(var q=0;q<18;q++){var md=(lo+hi)/2;if(pq(md)===mr)lo=md;else hi=md;}chg={t:hi,r2:pq(hi+0.01)};}}if(chg&&chg.t>=24)chg=null;
+   return {a:(mr-r+12)%12+1,b:chg?(chg.r2-r+12)%12+1:0,ts:chg?ap(chg.t):''};}catch(e){return null;}};
   window.vjRfBlock=function(r,y,mo,dd){try{var v=[y,mo,dd],P=panchangAt(toJD(y,mo,dd,6,0,5.5)),mr=P.moonR,wk=new Date(Date.UTC(y,mo-1,dd)).getUTCDay(),hs=(mr-r+12)%12,chg=null;
    var pq=function(h){return panchangAt(toJD(y,mo,dd,Math.floor(h),(h-Math.floor(h))*60,5.5)).moonR;};
    for(var h0=6;h0<30&&!chg;h0+=0.25){if(pq(h0+0.25)!==mr){var lo=h0,hi=h0+0.25;for(var q=0;q<18;q++){var md=(lo+hi)/2;if(pq(md)===mr)lo=md;else hi=md;}chg={t:hi,r2:pq(hi+0.01)};}}if(chg&&chg.t>=24)chg=null;
