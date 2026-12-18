@@ -4648,6 +4648,7 @@ function careerPlusHTML(K,cur,sub){
   h+=listBlock('रुकावट के संकेत',bk,'warn');
   if(!rem.length) addR(l10,'दशमेश करियर का मुख्य ग्रह है');
   h+='<h3>उपाय (परंपरागत)</h3>'+rem.slice(0,4).map(i=>{const r=REM[i];return r?'<div class="par"><b>'+esc(PL_H[i])+'</b>'+(remWhy[i]?' <small>(कारण: '+esc(remWhy[i])+')</small>':'')+'<p>वार: '+esc(r[0])+'। मंत्र: '+esc(r[1])+'। दान: '+esc(r[2])+'। सेवा/आचरण: '+esc(r[3])+'।</p><p>जैन परंपरा: '+esc(TIRK[i]||'')+' की भक्ति।</p></div>':'';}).join('');
+  h+='<p class="kmeta">लाल किताब के उपाय (बाहरी वेबसाइट — AstroSage): <a href="https://www.astrosage.com/lalkitab/LKRemedies.asp" target="_blank" rel="noopener">देखें</a>। लाल किताब के उपाय भाव-विशेष होते हैं और उनमें कुछ जैन आचरण (अहिंसा) के अनुकूल नहीं भी हो सकते — अपनाने से पहले किसी जानकार व गुरुजन से पूछ लें। यह लिंक सिर्फ़ जानकारी के लिए है; इस ऐप का हिस्सा नहीं।</p>';
   h+='<p class="kmeta">उपाय श्रद्धा-परंपरा के सुझाव हैं। करियर का मुख्य आधार कौशल, सही क्षेत्र का चुनाव, निरंतर प्रयास और अनुशासन है। करियर वास्तु टैब (वास्तु→भाग 6) भी देखें।</p>';
   const set=[l10].concat(occ.map(p=>p.i)).filter((x,i,a)=>a.indexOf(x)===i), W=windows(K,set,21,55);
   _kb=K.I.birthMs;
