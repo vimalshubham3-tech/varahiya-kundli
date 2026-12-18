@@ -8895,7 +8895,6 @@ var MAIN=[
 ['👶','संतान सुख','Santan Sukh','संतान भाव, कारक गुरु, अनुकूल व विलंब के संकेत, समय व सावधानियाँ','Children — houses, karaka Jupiter, signs, timing & cautions',['G1','tab-ss']],
 ['💼','करियर सुख','Career Sukh','प्रबल कार्यक्षेत्र, करियर बनाने वाले योग, रुकावट के कारण व उपाय','Strong career field, career yogas, obstacles & remedies',['G1','tab-cs']],
 ['🌌','ज्योतिर्लोक (दिगम्बर)','Jyotirloka (Digambar)','चन्द्र, सूर्य, ग्रह, नक्षत्र व तारे — तिलोयपण्णत्ती, त्रिलोकसार, लोकविभाग के अनुसार','Sun, moon, planets & stars as per Digambar texts',['G4','tab-jl']],
-['🗂️','ग्राहक रिकॉर्ड','Client Record','कुंडली-ग्राहकों का नाम, सवाल, दी गई सलाह व फ़ॉलो-अप — सिर्फ़ आपके फ़ोन में','Client name, question, advice given and follow-up — stored only on your phone','CLIENTS'],
 ['🏛️','सरकारी भर्ती','Government Jobs','जाँची हुई सरकारी भर्ती-सूचना, GATE की तिथियाँ व आधिकारिक भर्ती-वेबसाइटें','Verified govt job notices, GATE dates & official recruitment sites','JOBS'],
 ['📚','स्वाध्याय पुस्तकालय','Swadhyay Library','जैन ग्रंथ व स्वाध्याय-सामग्री','Jain texts & study material',['G4','tab-l']],
 
@@ -8954,42 +8953,7 @@ function jobsView(h,en){h.innerHTML='';
   w.innerHTML=o;}
  fetch('jobs.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(fill).catch(function(){w.innerHTML='<p>सूची अभी नहीं खुल पाई (इंटरनेट/ऑफ़लाइन)। कृपया इंटरनेट चालू कर दोबारा खोलें।</p>';});
  h.scrollTop=0;}
-function clientsView(h,en){h.innerHTML='';
- var KEY='vj_clients';function ld(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
- function sv(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true;}catch(e){return false;}}
- var bar=D.createElement('div');bar.className='hb';
- var back=D.createElement('button');back.type='button';back.textContent='←';back.addEventListener('click',function(){render('main');});
- var tt=D.createElement('b');tt.textContent='ग्राहक रिकॉर्ड';
- var x=D.createElement('button');x.type='button';x.textContent='✕';x.addEventListener('click',closeHome);
- bar.appendChild(back);bar.appendChild(tt);bar.appendChild(x);h.appendChild(bar);
- var w=D.createElement('div');w.style.cssText='padding:12px 14px;line-height:1.6';h.appendChild(w);
- var today=new Date(Date.now()+19800000).toISOString().slice(0,10);
- function opts(){var o='<option value="">— जन्म-स्थान चुनें —</option>';try{CITIES.forEach(function(c,i){o+='<option value="'+i+'">'+esc2(c[0])+'</option>';});}catch(e){}return o;}
- function openK(c){closeHome();try{D.getElementById('tab-k').click();}catch(e){}setTimeout(function(){function set(id,v){var e=D.getElementById(id);if(e){e.value=v;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'));}}
-  set('bk_name',c.name);set('bk_date',c.dob);set('bk_time',c.tm);set('bk_place',c.place);var g=D.getElementById('go3');if(g)g.click();},400);}
- function draw(){var a=ld();
-  var o='<p class="kmeta">ज्योतिष-परंपरा पर आधारित मार्गदर्शन; किसी परिणाम की गारंटी नहीं। यह रिकॉर्ड सिर्फ़ इसी फ़ोन/ब्राउज़र में सहेजा जाता है — ग्राहक की जानकारी रखने से पहले उनकी सहमति लें। फ़ोन बदलना हो तो नीचे से बैकअप कॉपी कर लें।</p>';
-  o+='<details class="res-card"><summary><b>➕ नया ग्राहक जोड़ें</b></summary><p><label>नाम<br><input id="cl_n" type="text" style="width:100%"></label></p><p><label>मोबाइल (वैकल्पिक)<br><input id="cl_m" type="tel" inputmode="numeric" style="width:100%"></label></p><p><label>जन्म-तिथि<br><input id="cl_d" type="date" style="width:100%"></label></p><p><label>जन्म-समय<br><input id="cl_t" type="time" style="width:100%"></label></p><p><label>जन्म-स्थान<br><select id="cl_p" style="width:100%">'+opts()+'</select></label></p><p><label>सवाल / समस्या<br><textarea id="cl_q" rows="2" style="width:100%"></textarea></label></p><p><label>अगला फ़ॉलो-अप (वैकल्पिक)<br><input id="cl_f" type="date" style="width:100%"></label></p><p><button type="button" class="vjupb" id="cl_add" style="width:100%">सहेजें</button></p><p class="kmeta" id="cl_msg"></p></details>';
-  if(!a.length)o+='<p>अभी कोई ग्राहक नहीं है।</p>';
-  else{var due=a.filter(function(c){return c.fu&&c.fu<=today;});
-   if(due.length)o+='<div class="res-card" style="border-color:#E8A92B"><b>⏰ फ़ॉलो-अप का समय: '+due.map(function(c){return esc2(c.name);}).join(', ')+'</b></div>';
-   o+='<h3>ग्राहक ('+a.length+')</h3>';
-   a.slice().sort(function(p,q){return (p.fu||'9999')<(q.fu||'9999')?-1:1;}).forEach(function(c){
-    o+='<div class="res-card" data-id="'+c.id+'"><b>'+esc2(c.name)+'</b>'+(c.mob?' <small>'+esc2(c.mob)+'</small>':'')+'<p class="kmeta">'+esc2(c.dob)+' · '+esc2(c.tm)+' · '+esc2(c.pname)+'</p>'+(c.q?'<p>सवाल: '+esc2(c.q)+'</p>':'')+(c.note?'<p>दी गई सलाह/नोट: '+esc2(c.note)+'</p>':'')+(c.fu?'<p class="kmeta">फ़ॉलो-अप: '+esc2(c.fu)+'</p>':'')+'<p><button type="button" class="vjupb cl_o">कुंडली व रिपोर्ट खोलें</button> <button type="button" class="vjupb cl_e">नोट / फ़ॉलो-अप</button> <button type="button" class="vjupb cl_x">हटाएँ</button></p></div>';});
-   o+='<p><button type="button" class="vjupb" id="cl_bk" style="width:100%">बैकअप कॉपी करें</button></p><p class="kmeta" id="cl_bm"></p>';}
-  w.innerHTML=o;
-  var ad=D.getElementById('cl_add');if(ad)ad.addEventListener('click',function(){var g=function(i){return D.getElementById(i).value.trim();},m=D.getElementById('cl_msg');
-   if(!g('cl_n')||!g('cl_d')||!g('cl_t')||g('cl_p')===''){m.textContent='नाम, जन्म-तिथि, समय और स्थान ज़रूरी हैं।';return;}
-   var ci=CITIES[+g('cl_p')],arr=ld();arr.push({id:Date.now(),name:g('cl_n'),mob:g('cl_m'),dob:g('cl_d'),tm:g('cl_t'),place:g('cl_p'),pname:ci?ci[0]:'',q:g('cl_q'),note:'',fu:g('cl_f'),at:today});
-   if(!sv(arr)){m.textContent='सहेजा नहीं जा सका (ब्राउज़र ने भंडारण रोका)।';return;}draw();});
-  [].forEach.call(w.querySelectorAll('.res-card[data-id]'),function(cd){var id=+cd.getAttribute('data-id');
-   cd.querySelector('.cl_o').addEventListener('click',function(){var c=ld().filter(function(z){return z.id===id;})[0];if(c)openK(c);});
-   cd.querySelector('.cl_e').addEventListener('click',function(){var arr=ld(),c=arr.filter(function(z){return z.id===id;})[0];if(!c)return;var n=prompt('दी गई सलाह / नोट:',c.note||'');if(n===null)return;var f=prompt('अगला फ़ॉलो-अप (YYYY-MM-DD, खाली छोड़ें तो हट जाएगा):',c.fu||'');if(f===null)return;c.note=n.trim();c.fu=f.trim();sv(arr);draw();});
-   cd.querySelector('.cl_x').addEventListener('click',function(){if(!confirm('इस ग्राहक का रिकॉर्ड हटाएँ?'))return;sv(ld().filter(function(z){return z.id!==id;}));draw();});});
-  var bk=D.getElementById('cl_bk');if(bk)bk.addEventListener('click',function(){var t=JSON.stringify(ld()),m=D.getElementById('cl_bm');function ok(){m.textContent='बैकअप कॉपी हो गया — इसे किसी सुरक्षित जगह (जैसे खुद को WhatsApp संदेश) में रख लें।';}
-   try{navigator.clipboard.writeText(t).then(ok,function(){m.textContent='कॉपी नहीं हुआ।';});}catch(e){m.textContent='कॉपी नहीं हुआ।';}});}
- draw();}
-function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';if(view==='jobs'){jobsView(h,en);return;}if(view==='clients'){clientsView(h,en);return;}
+function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';if(view==='jobs'){jobsView(h,en);return;}
  var bar=D.createElement('div');bar.className='hb';
  var back=D.createElement('button');back.type='button';back.textContent=view==='sub'?'←':'✕';back.addEventListener('click',function(){if(view==='sub')render('main');else closeHome();});
  var tt=D.createElement('b');tt.textContent=view==='sub'?(en?'Daily Muhurta':'दैनिक मुहूर्त'):(en?'Varahiya Jain Panchang — Menu':'वरहिया जैन पंचांग — मेनू');
@@ -9001,7 +8965,7 @@ function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';i
  if(view==='sub'){var hs=D.createElement('div');hs.className='hs';hs.textContent=en?'Tap a card — today\'s panchang opens with that section':'किसी कार्ड को दबाएँ — आज का पंचांग उसी खंड के साथ खुलेगा';g.appendChild(hs);
   SUB.forEach(function(c){g.appendChild(card(c,function(){openRows(c[5]);}));});}
  else MAIN.forEach(function(c){var a=c[5];g.appendChild(card(c,function(){
-  if(a==='SUB')render('sub');else if(a==='JOBS')render('jobs');else if(a==='CLIENTS')render('clients');else if(a==='RASHI')openRashi();else if(a==='FINDER')openFinder();else if(a==='LAGNA'){openRashi();setTimeout(function(){window.vjLagna&&window.vjLagna();},500);}else if(a==='DRAWER'){closeHome();D.body.classList.add('vjdr');}
+  if(a==='SUB')render('sub');else if(a==='JOBS')render('jobs');else if(a==='RASHI')openRashi();else if(a==='FINDER')openFinder();else if(a==='LAGNA'){openRashi();setTimeout(function(){window.vjLagna&&window.vjLagna();},500);}else if(a==='DRAWER'){closeHome();D.body.classList.add('vjdr');}
   
   else if(a[0]==='TDX'){openTdx();}
   else if(a[0]==='SEC'){goTab(a[1],a[2]);setTimeout(function(){window.vjSec&&window.vjSec(a[2],a[3]);},400);}
