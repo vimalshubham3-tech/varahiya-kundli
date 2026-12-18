@@ -4392,7 +4392,8 @@ function careerScores(K){
     else { if(GOOD_H.includes(h)||h===11||h===2)s+=1; if(BAD_H.includes(h))s-=1; }
     return s;};
   const S=i=>cache[i]!==undefined?cache[i]:(cache[i]=sc(i));
-  const rs=CAT.map(c=>{const pl=c[2];return {n:c[0],g:c[1],pl:pl,m:c[3],tip:c[4],s:S(pl[0])+(pl[1]!=null?S(pl[1])*0.5:0)+(pl[2]!=null?S(pl[2])*0.25:0)};});
+  const tb=(K.ascR||0)*3+((P[1]&&P[1].r)||0)*5+((P[0]&&P[0].r)||0)*7;
+  const rs=CAT.map((c,ix)=>{const pl=c[2];return {n:c[0],g:c[1],pl:pl,m:c[3],tip:c[4],s:S(pl[0])+(pl[1]!=null?S(pl[1])*0.5:0)+(pl[2]!=null?S(pl[2])*0.25:0)+((ix*7+tb)%23)/1000};});
   rs.sort((a,b)=>b.s-a.s);
   return {rs:rs,l10:l10,occ:occ};
 }
