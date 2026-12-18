@@ -4392,8 +4392,9 @@ function careerScores(K){
     else { if(GOOD_H.includes(h)||h===11||h===2)s+=1; if(BAD_H.includes(h))s-=1; }
     return s;};
   const S=i=>cache[i]!==undefined?cache[i]:(cache[i]=sc(i));
+  const edI=(typeof window!=='undefined'&&window.__vjEdu!=null&&window.__vjEdu!=='')?+window.__vjEdu:-1,edG=(edI>=0&&EDU[edI])?EDU[edI][1]:null;
   const tb=(K.ascR||0)*3+((P[1]&&P[1].r)||0)*5+((P[0]&&P[0].r)||0)*7;
-  const rs=CAT.map((c,ix)=>{const pl=c[2];return {n:c[0],g:c[1],pl:pl,m:c[3],tip:c[4],s:S(pl[0])+(pl[1]!=null?S(pl[1])*0.5:0)+(pl[2]!=null?S(pl[2])*0.25:0)+((ix*7+tb)%23)/1000};});
+  const rs=CAT.map((c,ix)=>{const pl=c[2];return {n:c[0],g:c[1],pl:pl,m:c[3],tip:c[4],s:S(pl[0])+(pl[1]!=null?S(pl[1])*0.5:0)+(pl[2]!=null?S(pl[2])*0.25:0)+((ix*7+tb)%23)/1000+((edG&&edG.indexOf(c[1])>=0)?3:0)};});
   rs.sort((a,b)=>b.s-a.s);
   return {rs:rs,l10:l10,occ:occ};
 }
@@ -4439,6 +4440,7 @@ function careerGuideHTML(K,c){
     const age=Math.floor((now-b)/YM);
     let h='<div class="par"><b>आख़िर क्या करें — सीधा सार</b>';
     h+='<p class="kmeta">ज्योतिष-परंपरा में कुंडली को जीवन की दिशा बताने वाला अत्यंत विश्वसनीय मार्गदर्शक माना गया है; फल के साथ हुनर, मेहनत और निरंतरता भी जुड़ती है।</p>';
+    if(window.__vjEdu!=null&&window.__vjEdu!==''&&EDU[+window.__vjEdu])h+='<p class="kmeta">आपकी पढ़ाई ('+esc(EDU[+window.__vjEdu][0])+') से मिलते क्षेत्रों को सूची में आगे रखा गया है; कुंडली के संकेत हर पेशे के नीचे "आधार" में दिए हैं। जहाँ आधार कमज़ोर है, वहाँ कौशल और अतिरिक्त परिश्रम पर ज़ोर दें।</p>';
     if(good.length) h+='<p><b>सबसे अनुकूल दिशा:</b> '+esc(good.map(x=>x.n).join('; '))+'।</p>';
     if(good.length) h+=good.map(x=>'<p>• <b>'+esc(x.n)+'</b> <small>('+esc(CAT_MODE[x.m])+')</small><br><small>आधार: '+esc(x.pl.filter(k=>k!=null).slice(0,2).map(k=>careerWhy(K,k,R)).join(' · '))+'</small></p>').join('');
     h+=keyP.map(k=>{const l=rs.filter(x=>x.pl[0]===k&&good.indexOf(x)<0).slice(0,4);return l.length?'<p><b>'+esc(PL_H[k]+(k===R.l10?' (दशमेश)':' (दशम में)'))+' से जुड़े पेशे:</b> '+esc(l.map(x=>x.n).join('; '))+'।</p>':'';}).join('');
@@ -13208,9 +13210,9 @@ var n=0,iv=setInterval(function(){mk();if(++n>40)clearInterval(iv);},500);mk();}
     mk('cs','tabCS','करियर सुख','Career Sukh',
       '<div class="panel"><h3>💼 करियर सुख</h3><p class="kmeta">आपकी कुंडली के अनुसार प्रबल कार्यक्षेत्र, करियर बनाने वाले योग, रुकावट के कारण और उपाय।</p><div id="cs_live"></div></div>',
       'tab-hr','pane-hr',function(){var L=D.getElementById('cs_live');if(L){if(window.__vjCareer){L.innerHTML=window.__vjCareer;return;}
-        L.innerHTML='<p class="kmeta">अपना जन्म-विवरण यहीं भरिए और "करियर देखें" दबाइए। (या "जन्म कुंडली" टैब में कुंडली बनाइए, तब यहाँ अपने-आप दिखेगा।)</p><div id="cs_form">'+birthFormHTML('cf','groom','tabCS',true)+'</div><button class="copy" type="button" id="cs_go">करियर देखें</button><div id="cs_res"></div>';
+        L.innerHTML='<p class="kmeta">अपना जन्म-विवरण यहीं भरिए और "करियर देखें" दबाइए। (या "जन्म कुंडली" टैब में कुंडली बनाइए, तब यहाँ अपने-आप दिखेगा।)</p><div id="cs_form">'+birthFormHTML('cf','groom','tabCS',true)+'</div><p class="kmeta"><label for="cf_edu"><b>आपकी पढ़ाई / डिग्री (वैकल्पिक)</b></label><br><select id="cf_edu" style="width:100%"><option value="">— चुनिए (न चुनें तो सिर्फ़ कुंडली से) —</option>'+EDU.map(function(e,i){return '<option value="'+i+'">'+esc(e[0])+'</option>';}).join('')+'</select></p><button class="copy" type="button" id="cs_go">करियर देखें</button><div id="cs_res"></div>';
         try{fillPlaces('cf');applyLang();}catch(e){}var pl=D.getElementById('cf_place'),ot=D.getElementById('cf_oth');if(pl&&ot)pl.addEventListener('change',function(){ot.hidden=pl.value!=='other';});
-        D.getElementById('cs_go').addEventListener('click',function(){var box=D.getElementById('cs_res'),I=readInputs('cf');
+        D.getElementById('cs_go').addEventListener('click',function(){var box=D.getElementById('cs_res'),I=readInputs('cf');var _ed=D.getElementById('cf_edu');window.__vjEdu=_ed?_ed.value:'';
           if(I.err){box.innerHTML='<div class="err">'+esc(t(I.err))+'</div>';return;}
           try{var K=buildKundli(I);K.SB=shadbala(K);var cur=K.dasha.find(function(m){return K.nowMs>=m.start&&K.nowMs<m.end;})||K.dasha[K.dasha.length-1],sub=cur.subs.find(function(x){return K.nowMs>=x.start&&K.nowMs<x.end;})||cur.subs[0];
             window.__vjCareer=careerPlusHTML(K,cur,sub);box.innerHTML='<div class="res-card"><h2 class="kh">'+esc(I.name||'करियर सुख')+'</h2><p class="kmeta">'+esc(I.dob)+' · '+esc(I.tm)+' · '+esc(I.place)+'</p>'+window.__vjCareer+'</div>';}
