@@ -8879,6 +8879,7 @@ var MAIN=[
 ['👶','संतान सुख','Santan Sukh','संतान भाव, कारक गुरु, अनुकूल व विलंब के संकेत, समय व सावधानियाँ','Children — houses, karaka Jupiter, signs, timing & cautions',['G1','tab-ss']],
 ['💼','करियर सुख','Career Sukh','प्रबल कार्यक्षेत्र, करियर बनाने वाले योग, रुकावट के कारण व उपाय','Strong career field, career yogas, obstacles & remedies',['G1','tab-cs']],
 ['🌌','ज्योतिर्लोक (दिगम्बर)','Jyotirloka (Digambar)','चन्द्र, सूर्य, ग्रह, नक्षत्र व तारे — तिलोयपण्णत्ती, त्रिलोकसार, लोकविभाग के अनुसार','Sun, moon, planets & stars as per Digambar texts',['G4','tab-jl']],
+['🏛️','सरकारी भर्ती','Government Jobs','जाँची हुई सरकारी भर्ती-सूचना, GATE की तिथियाँ व आधिकारिक भर्ती-वेबसाइटें','Verified govt job notices, GATE dates & official recruitment sites','JOBS'],
 ['📚','स्वाध्याय पुस्तकालय','Swadhyay Library','जैन ग्रंथ व स्वाध्याय-सामग्री','Jain texts & study material',['G4','tab-l']],
 
 ['❓','जैन क्विज़ (प्रश्नोत्तरी)','Jain Quiz','जैन धर्म के 10 प्रश्न — हर बार नए क्रम में, उत्तर के साथ संक्षिप्त व्याख्या','10 questions on Jainism, shuffled each time, with a short explanation',['G4','tab-qz']],
@@ -8918,7 +8919,25 @@ D.addEventListener('click',function(e){var t=e.target;if(e.isTrusted&&t&&t.close
 function openFinder(){closeHome();goTab(0,'tab-p');setTimeout(function(){window.vjSec&&window.vjSec('tab-p','शुभ मुहूर्त खोजक');setTimeout(function(){var h=[].slice.call(D.querySelectorAll('#pane-p h3')).find(function(x){return /शुभ मुहूर्त खोजक/.test(x.textContent);});if(h){var e=D.getElementById('mu_purpose');if(e&&!e.offsetParent)h.click();try{window.scrollTo(0,0);}catch(x){}}},100);},400);}
 function openRashi(){closeHome();ensurePane();setTimeout(function(){var h=[].slice.call(D.querySelectorAll('#pane-p h3')).find(function(x){return /दैनिक राशिफल|Daily Rashifal/i.test(x.textContent);});if(h){var pn=h.closest('.panel')||h.parentNode;if(!h.classList.contains('open'))h.click();try{h.scrollIntoView({block:'start'});}catch(e){}}},150);}
 function card(c,onclick){var b=D.createElement('button');b.type='button';b.className='hc';var en=L();b.innerHTML='<div class="t"><i>'+c[0]+'</i><span>'+(en?c[2]:c[1])+'</span></div><div class="d">'+(en?c[4]:c[3])+'</div>';b.addEventListener('click',onclick);return b;}
-function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';
+function esc2(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function jobsView(h,en){h.innerHTML='';
+ var bar=D.createElement('div');bar.className='hb';
+ var back=D.createElement('button');back.type='button';back.textContent='←';back.addEventListener('click',function(){render('main');});
+ var tt=D.createElement('b');tt.textContent=en?'Government Jobs':'सरकारी भर्ती';
+ var x=D.createElement('button');x.type='button';x.textContent='✕';x.addEventListener('click',closeHome);
+ bar.appendChild(back);bar.appendChild(tt);bar.appendChild(x);h.appendChild(bar);
+ var w=D.createElement('div');w.style.cssText='padding:12px 14px;line-height:1.6';w.innerHTML='<p class="kmeta">लोड हो रहा है…</p>';h.appendChild(w);
+ function fill(d){var o='<p class="kmeta">अद्यतन: '+esc2(d.updated)+' — '+esc2(d.note)+'</p>';
+  if(d.exams&&d.exams.length){o+='<h3>परीक्षा-सूचना</h3>';d.exams.forEach(function(e){o+='<div class="res-card"><b>'+esc2(e.name)+'</b><p>'+esc2(e.info)+'</p><p><a href="'+esc2(e.link)+'" target="_blank" rel="noopener">आधिकारिक वेबसाइट</a></p></div>';});}
+  o+='<h3>खुली भर्ती</h3>';
+  if(d.items&&d.items.length){d.items.forEach(function(i){o+='<div class="res-card"><b>'+esc2(i.org)+'</b>'+(i.status?' <small>('+esc2(i.status)+')</small>':'')+'<p>पद: '+esc2(i.post)+'<br>योग्यता: '+esc2(i.qual)+'<br>अंतिम तिथि: '+esc2(i.last)+(i.how?'<br>चयन: '+esc2(i.how):'')+'</p><p><a href="'+esc2(i.link)+'" target="_blank" rel="noopener">आधिकारिक वेबसाइट</a></p></div>';});}
+  else o+='<p>अभी कोई जाँची हुई खुली भर्ती सूचीबद्ध नहीं है।</p>';
+  o+='<h3>आधिकारिक भर्ती-वेबसाइटें</h3><ul>';(d.portals||[]).forEach(function(p){o+='<li><a href="'+esc2(p[1])+'" target="_blank" rel="noopener">'+esc2(p[0])+'</a></li>';});o+='</ul>';
+  o+='<p class="kmeta">यह जानकारी सहायता हेतु है; चयन की कोई गारंटी नहीं। केवल आधिकारिक विज्ञापन व वेबसाइट पर ही आवेदन करें।</p>';
+  w.innerHTML=o;}
+ fetch('jobs.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(fill).catch(function(){w.innerHTML='<p>सूची अभी नहीं खुल पाई (इंटरनेट/ऑफ़लाइन)। कृपया इंटरनेट चालू कर दोबारा खोलें।</p>';});
+ h.scrollTop=0;}
+function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';if(view==='jobs'){jobsView(h,en);return;}
  var bar=D.createElement('div');bar.className='hb';
  var back=D.createElement('button');back.type='button';back.textContent=view==='sub'?'←':'✕';back.addEventListener('click',function(){if(view==='sub')render('main');else closeHome();});
  var tt=D.createElement('b');tt.textContent=view==='sub'?(en?'Daily Muhurta':'दैनिक मुहूर्त'):(en?'Varahiya Jain Panchang — Menu':'वरहिया जैन पंचांग — मेनू');
@@ -8929,7 +8948,7 @@ function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';
  if(view==='sub'){var hs=D.createElement('div');hs.className='hs';hs.textContent=en?'Tap a card — today\'s panchang opens with that section':'किसी कार्ड को दबाएँ — आज का पंचांग उसी खंड के साथ खुलेगा';g.appendChild(hs);
   SUB.forEach(function(c){g.appendChild(card(c,function(){openRows(c[5]);}));});}
  else MAIN.forEach(function(c){var a=c[5];g.appendChild(card(c,function(){
-  if(a==='SUB')render('sub');else if(a==='RASHI')openRashi();else if(a==='FINDER')openFinder();else if(a==='LAGNA'){openRashi();setTimeout(function(){window.vjLagna&&window.vjLagna();},500);}else if(a==='DRAWER'){closeHome();D.body.classList.add('vjdr');}
+  if(a==='SUB')render('sub');else if(a==='JOBS')render('jobs');else if(a==='RASHI')openRashi();else if(a==='FINDER')openFinder();else if(a==='LAGNA'){openRashi();setTimeout(function(){window.vjLagna&&window.vjLagna();},500);}else if(a==='DRAWER'){closeHome();D.body.classList.add('vjdr');}
   
   else if(a[0]==='TDX'){openTdx();}
   else if(a[0]==='SEC'){goTab(a[1],a[2]);setTimeout(function(){window.vjSec&&window.vjSec(a[2],a[3]);},400);}
