@@ -4452,8 +4452,8 @@ function careerGuideHTML(K,c){
         if(nx.start-now>1.2*YM)h+=' तब तक का समय हुनर, डिग्री/प्रशिक्षण और संपर्क बनाने का है; बड़ा जोखिम या बड़ा निवेश इस बीच न करें।';}
       h+='</p>';
     }
-    const R2=(c.rem||[]).slice(0,2).map(i=>{const r=REM[i];return r?PL_H[i]+': '+r[0]+' को '+r[1]+'; दान — '+r[2]:'';}).filter(Boolean);
-    if(R2.length)h+='<p><b>रोज़ का सहारा (श्रद्धा अनुसार):</b> '+esc(R2.join(' · '))+'। साथ में रोज़ णमोकार माला करें।</p>';
+    const R2=(c.rem||[]).slice(0,2).map(i=>{const r=REM[i];return r?'<p><b>उपाय — '+esc(PL_H[i])+'</b> <small>(कारण: '+esc((c.remWhy&&c.remWhy[i])||'')+')</small><br>वार: '+esc(r[0])+'; मंत्र: '+esc(r[1])+'; दान: '+esc(r[2])+'; आचरण: '+esc(r[3])+'; जैन परंपरा: '+esc(TIRK[i]||'')+' की भक्ति।</p>':'';}).filter(Boolean);
+    if(R2.length)h+='<p><b>आपकी कुंडली के सबसे ज़रूरी उपाय</b> <small>(श्रद्धा अनुसार; सिर्फ़ ये 1–2 ग्रह, बाकी सूची नीचे)</small></p>'+R2.join('')+'<p>साथ में रोज़ णमोकार माला करें।</p>';
     h+='</div>';
     return h;
   }catch(e){console.error('guide',e);return '';}
@@ -4502,7 +4502,7 @@ function careerPlusHTML(K,cur,sub){
   const {P}=K, l10=lordHouse(K,10), p10=P[l10], l9=lordHouse(K,9), l1=lordHouse(K,1);
   const occ=P.filter(p=>p.h===10&&p.i<9), asp=P.filter(p=>p.i<7&&p.h!==10&&aspHouses(p).includes(10));
   const yg=[],bk=[],rem=[];
-  const addR=i=>{if(i!=null&&!rem.includes(i))rem.push(i);};
+  const remWhy={};const addR=(i,w)=>{if(i!=null&&!rem.includes(i)){rem.push(i);remWhy[i]=w||'';}};
   if(GOOD_H.includes(p10.h)||p10.h===11||p10.h===2) yg.push('दशमेश '+PL_H[l10]+' '+ordH(p10.h)+' भाव में है (केंद्र/त्रिकोण या धन-लाभ का स्थान) — करियर को सहारा देने वाली स्थिति।');
   if(isStrong(p10)) yg.push('दशमेश '+PL_H[l10]+' बलवान है, '+strengthTxt(l10,p10.r)+' — कार्य-क्षेत्र में पहचान बनने के संकेत।');
   if(p10.h===10) yg.push('दशमेश स्वयं दशम भाव में है — स्वयं के प्रयास से पद और पहचान।');
@@ -4513,15 +4513,15 @@ function careerPlusHTML(K,cur,sub){
   if(isStrong(P[6])||[3,6,10,11].includes(P[6].h)) yg.push('कर्म-कारक शनि अच्छी स्थिति में है ('+ordH(P[6].h)+' भाव) — परिश्रम से स्थायी उन्नति।');
   if(isStrong(P[0])||[1,9,10,11].includes(P[0].h)) yg.push('सूर्य (अधिकार/सम्मान का कारक) अच्छी स्थिति में है।');
   try{yogasOf(K).forEach(x=>{if(/राजयोग|महापुरुष|गजकेसरी|बुधादित्य/.test(String(x).slice(0,40)))yg.push(x);});}catch(e){}
-  if(BAD_H.includes(p10.h)){bk.push('दशमेश '+PL_H[l10]+' '+ordH(p10.h)+' भाव में है (6/8/12) — करियर में संघर्ष, देरी या बदलाव के बाद स्थिरता का संकेत।');addR(l10);}
-  if(isWeakP(p10)){bk.push('दशमेश नीच राशि में है — परिश्रम और सही मार्गदर्शन से फल।');addR(l10);}
+  if(BAD_H.includes(p10.h)){bk.push('दशमेश '+PL_H[l10]+' '+ordH(p10.h)+' भाव में है (6/8/12) — करियर में संघर्ष, देरी या बदलाव के बाद स्थिरता का संकेत।');addR(l10,'दशमेश 6/8/12 भाव में है');}
+  if(isWeakP(p10)){bk.push('दशमेश नीच राशि में है — परिश्रम और सही मार्गदर्शन से फल।');addR(l10,'दशमेश नीच राशि में है');}
   const pap=occ.filter(p=>[2,7,8].includes(p.i));
-  if(pap.length){bk.push('दशम भाव में '+pap.map(p=>PL_H[p.i]).join(', ')+' हैं — कार्य-क्षेत्र में अस्थिरता या भ्रम; धैर्य और परामर्श ज़रूरी।');pap.forEach(p=>addR(p.i));}
+  if(pap.length){bk.push('दशम भाव में '+pap.map(p=>PL_H[p.i]).join(', ')+' हैं — कार्य-क्षेत्र में अस्थिरता या भ्रम; धैर्य और परामर्श ज़रूरी।');pap.forEach(p=>addR(p.i,'दशम भाव में पाप-ग्रह स्थित है'));}
   if(asp.some(p=>[2,6].includes(p.i))&&!occ.some(isStrong)) bk.push('दशम भाव पर मंगल/शनि की दृष्टि है — अधिक परिश्रम व विलंब के संकेत।');
-  if(isWeakP(P[6])||[8,12].includes(P[6].h)){bk.push('कर्म-कारक शनि नीच या 8/12 भाव में है — निरंतरता और अनुशासन पर विशेष ध्यान।');addR(6);}
-  if(isWeakP(P[0])||BAD_H.includes(P[0].h)){bk.push('सूर्य कमज़ोर या 6/8/12 में है — आत्मविश्वास और अधिकार-स्थिति में कमी का संकेत।');addR(0);}
-  if(BAD_H.includes(P[l1].h)||isWeakP(P[l1])){bk.push('लग्नेश '+PL_H[l1]+' कमज़ोर या 6/8/12 में है — स्वयं की शक्ति कम पड़ने का संकेत।');addR(l1);}
-  if(BAD_H.includes(P[cur.lord].h)){bk.push('चल रही महादशा के स्वामी '+PL_H[cur.lord]+' 6/8/12 भाव में हैं — यह समय परीक्षा का हो सकता है।');addR(cur.lord);}
+  if(isWeakP(P[6])||[8,12].includes(P[6].h)){bk.push('कर्म-कारक शनि नीच या 8/12 भाव में है — निरंतरता और अनुशासन पर विशेष ध्यान।');addR(6,'कर्म-कारक शनि नीच या 8/12 भाव में है');}
+  if(isWeakP(P[0])||BAD_H.includes(P[0].h)){bk.push('सूर्य कमज़ोर या 6/8/12 में है — आत्मविश्वास और अधिकार-स्थिति में कमी का संकेत।');addR(0,'सूर्य कमज़ोर या 6/8/12 भाव में है');}
+  if(BAD_H.includes(P[l1].h)||isWeakP(P[l1])){bk.push('लग्नेश '+PL_H[l1]+' कमज़ोर या 6/8/12 में है — स्वयं की शक्ति कम पड़ने का संकेत।');addR(l1,'लग्नेश कमज़ोर या 6/8/12 भाव में है');}
+  if(BAD_H.includes(P[cur.lord].h)){bk.push('चल रही महादशा के स्वामी '+PL_H[cur.lord]+' 6/8/12 भाव में हैं — यह समय परीक्षा का हो सकता है।');addR(cur.lord,'चल रही महादशा का स्वामी 6/8/12 भाव में है');}
   const cand=[l10].concat(occ.map(p=>p.i),asp.filter(p=>[1,3,4,5].includes(p.i)||isStrong(p)).map(p=>p.i)).filter((x,i,a)=>a.indexOf(x)===i);
   cand.sort((a,b)=>(isStrong(P[b])?1:0)-(isStrong(P[a])?1:0));
   let h='<h3>करियर: प्रबल कार्यक्षेत्र, बनाने वाले योग और रुकावट</h3>';
@@ -4631,14 +4631,14 @@ function careerPlusHTML(K,cur,sub){
   h+=careerCatalogHTML(K);
   h+=listBlock('करियर बनाने वाले योग व अनुकूल संकेत',yg.length?yg:['कोई विशेष योग नहीं मिला; करियर परिश्रम व कौशल से बनेगा।'],'par');
   h+=listBlock('रुकावट के संकेत',bk,'warn');
-  if(!rem.length) addR(l10);
-  h+='<h3>उपाय (परंपरागत)</h3>'+rem.slice(0,4).map(i=>{const r=REM[i];return r?'<div class="par"><b>'+esc(PL_H[i])+'</b><p>वार: '+esc(r[0])+'। मंत्र: '+esc(r[1])+'। दान: '+esc(r[2])+'। सेवा/आचरण: '+esc(r[3])+'।</p><p>जैन परंपरा: '+esc(TIRK[i]||'')+' की भक्ति।</p></div>':'';}).join('');
+  if(!rem.length) addR(l10,'दशमेश करियर का मुख्य ग्रह है');
+  h+='<h3>उपाय (परंपरागत)</h3>'+rem.slice(0,4).map(i=>{const r=REM[i];return r?'<div class="par"><b>'+esc(PL_H[i])+'</b>'+(remWhy[i]?' <small>(कारण: '+esc(remWhy[i])+')</small>':'')+'<p>वार: '+esc(r[0])+'। मंत्र: '+esc(r[1])+'। दान: '+esc(r[2])+'। सेवा/आचरण: '+esc(r[3])+'।</p><p>जैन परंपरा: '+esc(TIRK[i]||'')+' की भक्ति।</p></div>':'';}).join('');
   h+='<p class="kmeta">उपाय श्रद्धा-परंपरा के सुझाव हैं। करियर का मुख्य आधार कौशल, सही क्षेत्र का चुनाव, निरंतर प्रयास और अनुशासन है। करियर वास्तु टैब (वास्तु→भाग 6) भी देखें।</p>';
   const set=[l10].concat(occ.map(p=>p.i)).filter((x,i,a)=>a.indexOf(x)===i), W=windows(K,set,21,55);
   _kb=K.I.birthMs;
   h+=whenHTML(K,set,l9);
   h+='<h3>करियर के संभावित अनुकूल दशा-खंड (आयु 21–55)</h3><p class="kmeta">दशमेश व दशम-स्थित ग्रहों की महादशा/अंतर्दशा — संकेत मात्र हैं, तिथि नहीं।</p>'+winHTML(W,'महादशा / अंतर्दशा');
-  try{const CX={sv:sv,bz:bz,rem:rem,l9:l9,set:set};const G=careerFinalHTML(K,CX)+careerGuideHTML(K,CX);const A='रुकावट</h3>';const ix=h.indexOf(A);if(ix>=0)h=h.slice(0,ix+A.length)+G+h.slice(ix+A.length);}catch(e){console.error('guide',e);}
+  try{const CX={sv:sv,bz:bz,rem:rem,remWhy:remWhy,l9:l9,set:set};const G=careerFinalHTML(K,CX)+careerGuideHTML(K,CX);const A='रुकावट</h3>';const ix=h.indexOf(A);if(ix>=0)h=h.slice(0,ix+A.length)+G+h.slice(ix+A.length);}catch(e){console.error('guide',e);}
   return h;
 }
 function lifeHTML(K,txt){
