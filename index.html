@@ -4513,6 +4513,31 @@ function careerFinalHTML(K,c){
     return h;
   }catch(e){console.error('final',e);return '';}
 }
+function careerSumHTML(K,c){
+  try{
+    const R=careerScores(K),rs=R.rs,now=K.nowMs,YM=365.25*864e5,l11=lordHouse(K,11);
+    const good=careerPick(rs,3,2,2.5,2).length?careerPick(rs,3,2,2.5,2):rs.slice(0,3);
+    const mm=ms=>{const d=new Date(ms);return String(d.getUTCMonth()+1).padStart(2,'0')+'/'+d.getUTCFullYear();};
+    let cML=-1,cAL=-1,cm=null,nx=null;
+    K.dasha.forEach(m=>{m.subs.forEach(x=>{
+      const tg=c.set.includes(m.lord)||c.set.includes(x.lord)||x.lord===l11||x.lord===c.l9;
+      if(x.start<=now&&now<x.end){cML=m.lord;cAL=x.lord;cm={m:m.lord,s:x.lord,end:x.end,tg:tg};}
+      else if(x.start>now&&tg&&!nx&&x.start<now+20*YM)nx={start:x.start};
+    });});
+    const edI=(window.__vjEdu!=null&&window.__vjEdu!=='')?+window.__vjEdu:-1,edG=(edI>=0&&EDU[edI])?EDU[edI][1]:null;
+    const sig=x=>{const pp=x.pl.filter(k=>k!=null).slice(0,3),p2=pp.slice(0,2);let n=0;
+      if(p2.includes(R.l10))n++;if(p2.some(k=>R.occ.some(o=>o.i===k)))n++;if(p2.some(k=>isStrong(K.P[k])))n++;
+      if(p2.some(k=>GOOD_H.includes(K.P[k].h)||K.P[k].h===11||K.P[k].h===2))n++;if(pp.includes(cML)||pp.includes(cAL))n++;if(edG&&edG.indexOf(x.g)>=0)n++;return n;};
+    const lean=c.bz>c.sv?'स्वयं के काम / व्यापार की ओर झुकाव अधिक':(c.sv>c.bz?'नौकरी की ओर झुकाव अधिक':'नौकरी और व्यापार दोनों के संकेत लगभग बराबर');
+    let h='<div class="par" style="border:2px solid #7E1810"><b>📌 सार — सीधे में</b>';
+    h+='<p><b>1. दिशा:</b> '+esc(lean)+'।</p>';
+    h+='<p><b>2. अनुकूल पेशे (संकेत-गिनती के साथ):</b></p>'+good.map(x=>'<p>• '+esc(x.n)+' <small>— '+sig(x)+'/6 संकेत मिले</small></p>').join('');
+    if(cm)h+='<p><b>3. अभी का समय:</b> '+esc(PL_H[cm.m])+' की महादशा, '+esc(PL_H[cm.s])+' की अंतर्दशा ('+mm(cm.end)+' तक)'+(cm.tg?' — यह करियर से जुड़ा दशा-खंड है।':(nx?' — करियर से जुड़ा अगला अनुकूल दशा-खंड '+mm(nx.start)+' से है।':' — यह करियर से सीधे जुड़ा दशा-खंड नहीं है।'))+'</p>';
+    h+='<p><b>4. अगला कदम:</b> '+esc(cm&&!cm.tg&&nx?'अभी हुनर, डिग्री/प्रशिक्षण और संपर्क बनाइए; बड़ा जोखिम या निवेश अनुकूल दशा-खंड आने पर।':'अपनी पढ़ाई/कौशल को ऊपर के पेशों से मिलाकर आगे बढ़ाइए और अनुभव बनाइए।')+'</p>';
+    h+='<p class="kmeta">ये परंपरागत ग्रह-संकेत हैं, गारंटी नहीं। हर संकेत का आधार और बाकी विवरण नीचे "विस्तार से देखें" में है।</p></div>';
+    return h;
+  }catch(e){console.error('sum',e);return '';}
+}
 function careerPlusHTML(K,cur,sub){
   const {P}=K, l10=lordHouse(K,10), p10=P[l10], l9=lordHouse(K,9), l1=lordHouse(K,1);
   const occ=P.filter(p=>p.h===10&&p.i<9), asp=P.filter(p=>p.i<7&&p.h!==10&&aspHouses(p).includes(10));
@@ -4653,7 +4678,7 @@ function careerPlusHTML(K,cur,sub){
   _kb=K.I.birthMs;
   h+=whenHTML(K,set,l9);
   h+='<h3>करियर के संभावित अनुकूल दशा-खंड (आयु 21–55)</h3><p class="kmeta">दशमेश व दशम-स्थित ग्रहों की महादशा/अंतर्दशा — संकेत मात्र हैं, तिथि नहीं।</p>'+winHTML(W,'महादशा / अंतर्दशा');
-  try{const CX={sv:sv,bz:bz,rem:rem,remWhy:remWhy,l9:l9,set:set};const G=careerFinalHTML(K,CX)+careerGuideHTML(K,CX);const A='रुकावट</h3>';const ix=h.indexOf(A);if(ix>=0)h=h.slice(0,ix+A.length)+G+h.slice(ix+A.length);}catch(e){console.error('guide',e);}
+  try{const CX={sv:sv,bz:bz,rem:rem,remWhy:remWhy,l9:l9,set:set};const G=careerFinalHTML(K,CX)+careerGuideHTML(K,CX);const A='रुकावट</h3>';const ix=h.indexOf(A);if(ix>=0){const S=careerSumHTML(K,CX);h=h.slice(0,ix+A.length)+S+'<details class="par"><summary><b>विस्तार से देखें</b></summary>'+G+h.slice(ix+A.length)+'</details>';}}catch(e){console.error('guide',e);}
   return h;
 }
 function lifeHTML(K,txt){
