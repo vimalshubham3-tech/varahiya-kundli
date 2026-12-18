@@ -4447,6 +4447,45 @@ function careerGuideHTML(K,c){
     return h;
   }catch(e){console.error('guide',e);return '';}
 }
+const EDU=[
+['B.Tech / BE — कंप्यूटर साइंस / IT',['तकनीक / कंप्यूटर'],'B.Tech पूरी करें → डेटा/AI या साइबर सिक्योरिटी में विशेषज्ञता (सिर्फ़ कोडिंग नहीं: AI-टूल्स + किसी एक क्षेत्र का ज्ञान) → प्रोजेक्ट GitHub पर और 2 इंटर्नशिप → आख़िरी साल में GATE की तैयारी: अच्छी रैंक पर M.Tech या PSU की सरकारी नौकरी, नहीं तो सीधे निजी नौकरी → {T} के बाद नौकरी के साथ अपनी AI-ऑटोमेशन/आईटी सेवा।'],
+['B.Tech / BE — अन्य इंजीनियरिंग (मैकेनिकल, सिविल, इलेक्ट्रिकल)',['इंजीनियरिंग / निर्माण'],'कैंपस-प्लेसमेंट या GATE से PSU → साइट/प्लांट का अनुभव और प्रमाणन → {T} के बाद अपनी सर्विस/ठेका/परामर्श।'],
+['MBBS / BDS / BAMS / फार्मेसी / नर्सिंग',['चिकित्सा / स्वास्थ्य'],'प्रवेश-परीक्षा व पंजीकरण पूरा करें → अस्पताल में अनुभव → {T} के बाद अपना क्लीनिक/दवा-स्टोर/लैब।'],
+['LLB / कानून',['कानून / प्रशासन'],'वरिष्ठ वकील के साथ 2–3 वर्ष अनुभव → न्यायिक सेवा/सरकारी वकील परीक्षा का प्रयास साथ में → {T} के बाद स्वतंत्र वकालत/कानूनी सेवा।'],
+['B.Com / M.Com / CA / वाणिज्य',['वित्त / लेखा'],'Tally-GST-ITR में दक्षता → CA/CS या बैंक-परीक्षा का प्रयास → अनुभव के बाद {T} में अपना लेखा-टैक्स कार्यालय।'],
+['B.Ed / M.Ed / शिक्षा',['शिक्षा / ज्ञान'],'TET व सरकारी शिक्षक भर्ती की तैयारी → निजी स्कूल/कोचिंग में अनुभव → {T} के बाद अपनी कोचिंग/संस्था।'],
+['BA / B.Sc / कला-विज्ञान',['कला / मीडिया','शिक्षा / ज्ञान'],'विषय में आगे की पढ़ाई (M.A./M.Sc., NET) या प्रतियोगी परीक्षा → लेखन, कंटेंट, शिक्षण या मीडिया में अनुभव → {T} के बाद अपना काम।'],
+['ITI / डिप्लोमा / कौशल',['उत्पादन / कौशल','इंजीनियरिंग / निर्माण'],'प्रमाणित कौशल और अनुभव (किसी अच्छे कारीगर/कंपनी के साथ) → {T} के बाद अपनी वर्कशॉप/सर्विस।'],
+['12वीं पास / दिशा अभी तय नहीं',null,'ऊपर की सूची में अनुकूल क्षेत्र देखकर उसी की डिग्री/डिप्लोमा चुनें; रुचि भी साथ रखें → फिर उस क्षेत्र का रास्ता।']
+];
+function careerFinalHTML(K,c){
+  try{
+    const R=careerScores(K),rs=R.rs,now=K.nowMs,YM=365.25*864e5,l11=lordHouse(K,11);
+    const mm=ms=>{const d=new Date(ms);return String(d.getUTCMonth()+1).padStart(2,'0')+'/'+d.getUTCFullYear();};
+    let cm=null,nx=null;
+    K.dasha.forEach(m=>{m.subs.forEach(x=>{
+      const tg=c.set.includes(m.lord)||c.set.includes(x.lord)||x.lord===l11||x.lord===c.l9;
+      if(x.start<=now&&now<x.end)cm={tg:tg};
+      else if(x.start>now&&tg&&!nx&&x.start<now+20*YM)nx={start:x.start};
+    });});
+    const T=cm&&cm.tg?'अभी से':(nx?mm(nx.start):'अनुकूल दशा-खंड');
+    const topAvg=g=>{const a=rs.filter(x=>g===null||g.indexOf(x.g)>=0).map(x=>x.s).slice(0,3);return a.length?a.reduce((p,q)=>p+q,0)/a.length:0;};
+    const gg=rs.filter(x=>x.n.indexOf('सरकारी / प्रशासनिक')===0)[0], govA=gg?gg.s:0, govTech=topAvg(['तकनीक / कंप्यूटर','इंजीनियरिंग / निर्माण','शिक्षा / ज्ञान']), govDept=topAvg(['सरकारी विभाग']);
+    const sat=K.P[6], satBad=isWeakP(sat)||[8,12].includes(sat.h);
+    const job=c.sv>=c.bz?'पहली पसंद — स्थिर नौकरी/संस्थागत भूमिका से आगे बढ़ें।':'हाँ, पहले 2–3 साल अनुभव के लिए ज़रूर लें; इसे सीढ़ी मानें, मंज़िल नहीं।';
+    const biz=c.bz>c.sv?'हाँ, पर पहले नहीं — पहले अनुभव और बचत; फिर '+T+' के आसपास नौकरी के साथ छोटे स्तर पर, कम पूँजी, बिना उधारी और साझेदार से लिखित अनुबंध के साथ।':(c.sv>c.bz?'मुख्य रास्ता नहीं; अनुभव के बाद छोटे स्तर पर सोचें।':'साझेदारी में छोटी शुरुआत संभव; पहले अनुभव।');
+    const gv=govA>=2.5?'अनुकूल — सरकारी नौकरी की तैयारी ज़रूर रखें।':(govA>=1.2?'दूसरा रास्ता रखें; तकनीकी/विशेषज्ञ सरकारी पद (जैसे GATE से PSU, तकनीकी विभाग) सामान्य प्रशासनिक परीक्षा से बेहतर बैठते हैं।':'सामान्य प्रशासनिक परीक्षा (UPSC/PCS जैसी) पर सालों लगाना मुख्य रास्ता न बनाएँ। '+(govTech>=1.5?'तकनीकी/विशेषज्ञ सरकारी पद (जैसे GATE से PSU, तकनीकी विभाग) साथ में रखें।':'सिर्फ़ अपनी योग्यता के अनुकूल विशेषज्ञ पदों का प्रयास साथ में रखें।'))+(govDept>=3&&govA<2.5?' राज्य/स्थानीय विभागीय पद (क्लर्क, राजस्व, ग्रामीण सेवा आदि) भी देख सकते हैं।':'')+(satBad?' कर्म-कारक शनि कठिन स्थान में है — चयन में देरी संभव, इसलिए एक साल पर न टिकें।':'');
+    const edAll=EDU.map(e=>({l:e[0],s:topAvg(e[1]),p:e[2].replace('{T}',T),last:e[1]===null})), ed=edAll.filter(x=>!x.last).sort((a,b)=>b.s-a.s).concat(edAll.filter(x=>x.last));
+    const lab=s=>s>=3?'अनुकूल':(s>=1.5?'मध्यम-अच्छा':'अतिरिक्त परिश्रम');
+    let h='<div class="par"><b>अंतिम निर्णय — पक्का रास्ता</b>';
+    h+='<p class="kmeta">भविष्य की गारंटी कोई कुंडली नहीं देती; यह ग्रह-संकेतों और बाज़ार की समझ पर आधारित मार्गदर्शन है। असली आधार हुनर, मेहनत और निरंतरता है।</p>';
+    h+='<p><b>नौकरी:</b> '+esc(job)+'</p><p><b>व्यापार:</b> '+esc(biz)+'</p><p><b>सरकारी नौकरी:</b> '+esc(gv)+'</p>';
+    h+='<p><b>पढ़ाई के अनुसार रास्ता</b> <small>(जो पढ़ रहे हैं या पढ़ चुके हैं, वही पंक्ति देखें)</small></p>';
+    h+=ed.map(e=>'<p>• <b>'+esc(e.l)+'</b>'+(e.last?'':' — <i>'+lab(e.s)+'</i>')+'<br>'+esc(e.p)+'</p>').join('');
+    h+='<p class="kmeta">आज के समय में सिर्फ़ कोडिंग जैसे शुरुआती काम घट रहे हैं; AI-टूल्स चलाने, जाँचने और किसी क्षेत्र-ज्ञान के साथ जोड़ने वाले कौशल की माँग है।</p></div>';
+    return h;
+  }catch(e){console.error('final',e);return '';}
+}
 function careerPlusHTML(K,cur,sub){
   const {P}=K, l10=lordHouse(K,10), p10=P[l10], l9=lordHouse(K,9), l1=lordHouse(K,1);
   const occ=P.filter(p=>p.h===10&&p.i<9), asp=P.filter(p=>p.i<7&&p.h!==10&&aspHouses(p).includes(10));
@@ -4587,7 +4626,7 @@ function careerPlusHTML(K,cur,sub){
   _kb=K.I.birthMs;
   h+=whenHTML(K,set,l9);
   h+='<h3>करियर के संभावित अनुकूल दशा-खंड (आयु 21–55)</h3><p class="kmeta">दशमेश व दशम-स्थित ग्रहों की महादशा/अंतर्दशा — संकेत मात्र हैं, तिथि नहीं।</p>'+winHTML(W,'महादशा / अंतर्दशा');
-  try{const G=careerGuideHTML(K,{sv:sv,bz:bz,rem:rem,l9:l9,set:set});const A='रुकावट</h3>';const ix=h.indexOf(A);if(ix>=0)h=h.slice(0,ix+A.length)+G+h.slice(ix+A.length);}catch(e){console.error('guide',e);}
+  try{const CX={sv:sv,bz:bz,rem:rem,l9:l9,set:set};const G=careerFinalHTML(K,CX)+careerGuideHTML(K,CX);const A='रुकावट</h3>';const ix=h.indexOf(A);if(ix>=0)h=h.slice(0,ix+A.length)+G+h.slice(ix+A.length);}catch(e){console.error('guide',e);}
   return h;
 }
 function lifeHTML(K,txt){
