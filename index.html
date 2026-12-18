@@ -4442,7 +4442,19 @@ function careerGuideHTML(K,c){
     h+='<p class="kmeta">ज्योतिष-परंपरा में कुंडली को जीवन की दिशा बताने वाला अत्यंत विश्वसनीय मार्गदर्शक माना गया है; फल के साथ हुनर, मेहनत और निरंतरता भी जुड़ती है।</p>';
     if(window.__vjEdu!=null&&window.__vjEdu!==''&&EDU[+window.__vjEdu])h+='<p class="kmeta">आपकी पढ़ाई ('+esc(EDU[+window.__vjEdu][0])+') से मिलते क्षेत्रों को सूची में आगे रखा गया है; कुंडली के संकेत हर पेशे के नीचे "आधार" में दिए हैं। जहाँ आधार कमज़ोर है, वहाँ कौशल और अतिरिक्त परिश्रम पर ज़ोर दें।</p>';
     if(good.length) h+='<p><b>सबसे अनुकूल दिशा:</b> '+esc(good.map(x=>x.n).join('; '))+'।</p>';
-    if(good.length) h+=good.map(x=>'<p>• <b>'+esc(x.n)+'</b> <small>('+esc(CAT_MODE[x.m])+')</small> <small><b>— कुंडली का संकेत: '+(x.raw>=3?'प्रबल':x.raw>=1.5?'मध्यम':'हल्का')+'</b></small><br><small>आधार: '+esc(x.pl.filter(k=>k!=null).slice(0,2).map(k=>careerWhy(K,k,R)).join(' · '))+'</small></p>').join('');
+    if(good.length){
+      let cML=-1,cAL=-1;K.dasha.forEach(m=>{m.subs.forEach(x=>{if(x.start<=now&&now<x.end){cML=m.lord;cAL=x.lord;}});});
+      const edI=(window.__vjEdu!=null&&window.__vjEdu!=='')?+window.__vjEdu:-1,edG=(edI>=0&&EDU[edI])?EDU[edI][1]:null;
+      h+=good.map(x=>{
+        const pp=x.pl.filter(k=>k!=null).slice(0,3),p2=pp.slice(0,2),sg=[];
+        if(p2.includes(R.l10))sg.push('दशमेश से जुड़ा');
+        if(p2.some(k=>R.occ.some(o=>o.i===k)))sg.push('दशम भाव का ग्रह');
+        if(p2.some(k=>isStrong(K.P[k])))sg.push('ग्रह बलवान');
+        if(p2.some(k=>GOOD_H.includes(K.P[k].h)||K.P[k].h===11||K.P[k].h===2))sg.push('शुभ भाव में');
+        if(pp.includes(cML)||pp.includes(cAL))sg.push('चल रही दशा से जुड़ा');
+        if(edG&&edG.indexOf(x.g)>=0)sg.push('आपकी पढ़ाई से मेल');
+        return '<p>• <b>'+esc(x.n)+'</b> <small>('+esc(CAT_MODE[x.m])+')</small> <small><b>— कुंडली का संकेत: '+(x.raw>=3?'प्रबल':x.raw>=1.5?'मध्यम':'हल्का')+'</b></small><br><small>एक साथ मिलते संकेत ('+sg.length+'/6): '+esc(sg.length?sg.join(', '):'कोई नहीं')+'</small><br><small>आधार: '+esc(p2.map(k=>careerWhy(K,k,R)).join(' · '))+'</small></p>';}).join('');
+    }
     h+=keyP.map(k=>{const l=rs.filter(x=>x.pl[0]===k&&good.indexOf(x)<0).slice(0,4);return l.length?'<p><b>'+esc(PL_H[k]+(k===R.l10?' (दशमेश)':' (दशम में)'))+' से जुड़े पेशे:</b> '+esc(l.map(x=>x.n).join('; '))+'।</p>':'';}).join('');
     h+='<p class="kmeta">अपनी पढ़ाई/डिग्री का क्षेत्र भी साथ देखें — वह ऊपर की सूची से मिले तो उसी को प्राथमिकता दें; न मिले तो भी योग्यता और रुचि पहले रखें।</p>';
     const how=c.bz>c.sv?'स्वयं के काम की ओर झुकाव अधिक है; फिर भी पहले 2–3 साल किसी अच्छी जगह सीखते हुए अनुभव लें, फिर छोटे स्तर पर और कम उधारी से अपना काम शुरू करें।':c.sv>c.bz?'नौकरी/संस्थागत भूमिका में स्थिर होकर पद बढ़ाना अधिक अनुकूल है; साथ में एक हुनर पक्का करें।':'नौकरी से अनुभव लेकर बाद में स्वयं का काम, या साझेदारी में छोटी शुरुआत — दोनों संभव हैं।';
