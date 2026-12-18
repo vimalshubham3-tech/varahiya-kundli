@@ -8944,6 +8944,7 @@ function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';i
  bar.appendChild(back);bar.appendChild(tt);
  if(view==='sub'){var x=D.createElement('button');x.type='button';x.textContent='✕';x.addEventListener('click',closeHome);bar.appendChild(x);}
  h.appendChild(bar);
+ if(view==='main'){var bn=D.createElement('img');bn.src='banner.jpg';bn.alt='वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन';bn.style.cssText='display:block;width:calc(100% - 16px);max-width:720px;height:auto;margin:8px auto 4px;border-radius:10px';bn.onerror=function(){bn.style.display='none';};h.appendChild(bn);}
  var g=D.createElement('div');g.className='hg';if(view==='sub')g.setAttribute('data-sub','1');
  if(view==='sub'){var hs=D.createElement('div');hs.className='hs';hs.textContent=en?'Tap a card — today\'s panchang opens with that section':'किसी कार्ड को दबाएँ — आज का पंचांग उसी खंड के साथ खुलेगा';g.appendChild(hs);
   SUB.forEach(function(c){g.appendChild(card(c,function(){openRows(c[5]);}));});}
