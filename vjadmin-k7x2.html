@@ -62,6 +62,20 @@ $('sbwa').onclick=function(){fetch(u,{cache:'no-store'}).then(function(r){return
  if(navigator.canShare&&navigator.canShare(o))navigator.share(o);else if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('sbm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};})();
 </script>
 
+<div class="c"><h3>🏛️ आज की सरकारी योजना पोस्टर (रोज़ अपने-आप, हर दिन नई योजना)</h3><img id="syimg" alt="">
+<div><button class="g" id="sywa">WhatsApp पर भेजें</button><a class="d" id="sydl" href="daily/common/sarkari_yojana.png" download="sarkari_yojana.png">डाउनलोड</a><button id="sycp">📋 शेयर-संदेश कॉपी करें</button></div>
+<div class="m" id="sym">पोस्टर रोज़ सुबह yojana.json की सूची से अपने-आप बनता है, साथ में आधिकारिक पोर्टल का लिंक।</div></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},u='daily/common/sarkari_yojana.png',p=$('syimg'),tx='';
+p.onerror=function(){p.style.display='none';$('sym').textContent='योजना पोस्टर अभी बना नहीं है। सुबह अपने समय पर बन जाएगा।'};
+p.src=u+'?t='+Date.now();
+fetch('daily/common/sarkari_yojana.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){tx=t}).catch(function(){});
+$('sycp').onclick=function(){if(!tx){$('sym').textContent='संदेश अभी तैयार नहीं है।';return}
+ (navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){$('sym').textContent='संदेश कॉपी हो गया — WhatsApp में चिपका दें।'}).catch(function(){$('sym').textContent=tx})};
+$('sywa').onclick=function(){fetch(u,{cache:'no-store'}).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'sarkari_yojana.png',{type:'image/png'}),o={files:[f]};if(tx)o.text=tx;
+ if(navigator.canShare&&navigator.canShare(o))navigator.share(o);else if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('sym').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};})();
+</script>
+
 <div class="c" id="jpcard"><h3>🛕 वरहिया जैन पंचांग मॉड्यूल — सेटिंग</h3><div class="m">ऐप के "वरहिया जैन पंचांग" मॉड्यूल व कॉम्पैक्ट पोस्टर की सेटिंग। "सहेजें" दबाने पर 1–2 मिनट में ऐप में दिखेगी। मेन्यू में क्रम नीचे "मेन्यू क्रम" से बदलें।</div>
 <label><input type="checkbox" id="jp_on" checked> मॉड्यूल चालू</label>
 <input id="jp_t" placeholder="शीर्षक (वरहिया जैन पंचांग)"><input id="jp_s" placeholder="उपशीर्षक">
