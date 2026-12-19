@@ -1,0 +1,48 @@
+name: health-check
+on:
+  schedule:
+    - cron: '0 1 * * *'   # रोज़ सुबह लगभग 6:30 (भारतीय समय)
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: health-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: जाँच
+        id: c1
+        continue-on-error: true
+        run: python3 push/health_check.py
+      - name: अपने-आप सुधार (पोस्टर वर्कफ़्लो दोबारा चलाना)
+        if: steps.c1.outcome == 'failure'
+        run: |
+          gh workflow run daily-posters.yml --repo "$GITHUB_REPOSITORY" || true
+          sleep 240
+          gh workflow run jain-poster.yml --repo "$GITHUB_REPOSITORY" || true
+          sleep 540
+      - name: दोबारा जाँच
+        id: c2
+        if: steps.c1.outcome == 'failure'
+        continue-on-error: true
+        run: python3 push/health_check.py | tee /tmp/h.txt
+      - name: Telegram सूचना (सिर्फ़ तब जब सुधार के बाद भी गड़बड़ी हो)
+        if: steps.c1.outcome == 'failure' && steps.c2.outcome == 'failure'
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_IDS: ${{ secrets.TG_CHAT_IDS }}
+        run: |
+          if [ -n "$TG_BOT_TOKEN" ] && [ -n "$TG_CHAT_IDS" ]; then
+            for id in $(echo "$TG_CHAT_IDS" | tr ',' ' '); do
+              curl -s -d chat_id="$id" --data-urlencode text="⚠️ वरहिया ऐप: आज की जाँच में गड़बड़ी, अपने-आप सुधार के बाद भी: $(head -c 600 /tmp/h.txt)" "https://api.telegram.org/bot$TG_BOT_TOKEN/sendMessage" | head -c 100; echo
+            done
+          fi
+      - name: नतीजा
+        if: steps.c1.outcome == 'failure' && steps.c2.outcome == 'failure'
+        run: exit 1
