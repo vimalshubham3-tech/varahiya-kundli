@@ -22,6 +22,8 @@ jobs:
       - run: python push/gochar_gen.py
       - run: python push/compact_poster.py
         continue-on-error: true
+      - run: python push/rich_poster.py
+        continue-on-error: true
       - name: commit
         run: |
           git config user.name "daily-posters"
