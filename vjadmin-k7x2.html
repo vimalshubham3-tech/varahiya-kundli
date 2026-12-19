@@ -76,6 +76,17 @@ $('sywa').onclick=function(){fetch(u,{cache:'no-store'}).then(function(r){return
  if(navigator.canShare&&navigator.canShare(o))navigator.share(o);else if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('sym').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};})();
 </script>
 
+<div class="c"><h3>📅 दिगम्बर जैन पंचांग 2027 (PDF + पर्व पोस्टर)</h3><img id="p27img" alt="" src="books/vj_jain_parv_2027_poster.png" style="max-width:100%;border-radius:10px">
+<div><button class="g" id="p27wa">पोस्टर WhatsApp पर भेजें</button><a class="d" href="books/vj_jain_parv_2027_poster.png" download="vj_jain_parv_2027_poster.png">पोस्टर डाउनलोड</a><a class="d" href="books/vj_jain_panchang_2027.pdf" download="vj_jain_panchang_2027.pdf">📄 PDF डाउनलोड</a><button id="p27cp">📋 शेयर-संदेश कॉपी करें</button></div>
+<div class="m" id="p27m">PDF में 12 महीने के पन्ने और पूरे साल के पर्व हैं। पर्व की तिथि अपने मंदिर/संघ से मिला लें।</div></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},u='books/vj_jain_parv_2027_poster.png',
+tx='🙏 जय जिनेन्द्र\n📅 *दिगम्बर जैन पंचांग 2027* — पूरे साल की तिथि व पर्व (PDF) और पर्व-सूची।\n\nपूरा पंचांग मोबाइल पर निःशुल्क 👇\nhttps://varahiyahelpdesk.in\n\nPDF: https://varahiyahelpdesk.in/books/vj_jain_panchang_2027.pdf\n— *वरहिया हेल्प डेस्क*';
+$('p27cp').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){$('p27m').textContent='संदेश कॉपी हो गया — WhatsApp में चिपका दें।'}).catch(function(){$('p27m').textContent=tx})};
+$('p27wa').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'vj_jain_parv_2027_poster.png',{type:'image/png'}),o={files:[f],text:tx};
+ if(navigator.canShare&&navigator.canShare(o))navigator.share(o);else if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('p27m').textContent='सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};})();
+</script>
+
 <div class="c" id="jpcard"><h3>🛕 वरहिया जैन पंचांग मॉड्यूल — सेटिंग</h3><div class="m">ऐप के "वरहिया जैन पंचांग" मॉड्यूल व कॉम्पैक्ट पोस्टर की सेटिंग। "सहेजें" दबाने पर 1–2 मिनट में ऐप में दिखेगी। मेन्यू में क्रम नीचे "मेन्यू क्रम" से बदलें।</div>
 <label><input type="checkbox" id="jp_on" checked> मॉड्यूल चालू</label>
 <input id="jp_t" placeholder="शीर्षक (वरहिया जैन पंचांग)"><input id="jp_s" placeholder="उपशीर्षक">
