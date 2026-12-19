@@ -24,6 +24,8 @@ jobs:
         continue-on-error: true
       - run: python push/rich_poster.py
         continue-on-error: true
+      - run: pip install segno && python push/bharti_poster.py
+        continue-on-error: true
       - name: commit
         run: |
           git config user.name "daily-posters"
