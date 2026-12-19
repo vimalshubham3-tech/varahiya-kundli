@@ -26,4 +26,4 @@ jobs:
           git add daily
           git diff --cached --quiet || git commit -m "daily posters $(date -u +%F)"
           git pull --rebase origin main
-          git push
+          for i in 1 2 3; do timeout 120 git push && break; echo retry $i; sleep 20; git pull --rebase --autostash origin main; done

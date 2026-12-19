@@ -31,7 +31,7 @@ jobs:
           git add -A daily/common jainposter/data.json jainposter/upcoming.json gochar.json
           git diff --cached --quiet || git commit -m "jain poster $(TZ=Asia/Kolkata date +%F)"
           git pull --rebase --autostash origin main
-          git push
+          for i in 1 2 3; do timeout 120 git push && break; echo retry $i; sleep 20; git pull --rebase --autostash origin main; done
       - name: telegram
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
