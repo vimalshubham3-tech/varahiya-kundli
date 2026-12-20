@@ -109,6 +109,41 @@ def jain_poster():
                   % (DATE_H, esc(t['tithi']), esc(t['mas']), rows, nx))
     return page('जैन तिथि व कल्याणक', 'आज का जैन पंचांग', body)
 
+def din_kalyanak_poster():
+    """आज के दिन के तीर्थंकर-कल्याणक का अलग पोस्टर (हर तीर्थंकर का बड़ा कार्ड)।"""
+    D = json.load(open(os.path.join(ROOT, 'push', 'daily.json'), encoding='utf-8'))
+    t = D.get(today.isoformat())
+    if not t:
+        return None
+    css = ('<style>.dt2{background:#7a1a2c;color:#ffd98a;border-radius:18px;text-align:center;font-size:40px;font-weight:700;padding:14px;margin-bottom:18px}'
+           '.tt{display:flex;justify-content:space-around;margin-bottom:22px}.tt div{background:#fff;border:2px solid #e3c987;border-radius:18px;padding:12px 24px;text-align:center;font-size:38px;font-weight:700;color:#7a1a2c}'
+           '.tt small{display:block;font-size:24px;color:#a0651b;font-weight:500}'
+           '.tk{background:#fff3d6;border:3px solid #d4a84b;border-radius:24px;padding:26px 30px;margin-bottom:22px;text-align:center}'
+           '.tk b{display:block;font-size:56px;color:#7a1a2c;line-height:1.3}.tk span{display:block;font-size:40px;font-weight:600;color:#3b0c16;margin-top:6px;line-height:1.4}'
+           '.nm{background:#fff;border:2px solid #e3c987;border-radius:18px;padding:16px 22px;font-size:34px;font-weight:600;color:#4a1020;text-align:center;margin-top:8px;line-height:1.5}'
+           '.nx2{font-size:32px;color:#4a1020;text-align:center;line-height:1.5;margin:10px 0}</style>')
+    cards = ''
+    for x in t.get('kal', []):
+        a = x.split(' — ', 1)
+        if len(a) == 2:
+            cards += '<div class="tk"><b>%s</b><span>%s</span></div>' % (esc(a[0]), esc(a[1]))
+    if cards:
+        body = (css + '<div class="dt2">%s</div><div class="tt"><div><small>तिथि</small>%s</div><div><small>मास</small>%s</div></div>%s'
+                '<div class="nm">जिनेन्द्र पूजन-अभिषेक, यथाशक्ति व्रत/दान, णमोकार मंत्र-जाप व स्वाध्याय करें।<br>🙏 जय जिनेन्द्र 🙏</div>'
+                % (DATE_H, esc(t['tithi']), esc(t['mas']), cards))
+        return page('तीर्थंकर कल्याणक', 'आज का दिन विशेष', body)
+    nx = ''
+    for i in range(1, 60):
+        d2 = today + datetime.timedelta(days=i)
+        e = D.get(d2.isoformat())
+        if e and e.get('kal'):
+            nx = '<div class="tk"><b>%d %s</b>%s</div>' % (d2.day, MON[d2.month - 1], ''.join('<span>%s</span>' % esc(z) for z in e['kal']))
+            break
+    body = (css + '<div class="dt2">%s</div><div class="tt"><div><small>तिथि</small>%s</div><div><small>मास</small>%s</div></div>'
+            '<div class="nm">आज किसी तीर्थंकर का कल्याणक नहीं है।<br>देव-शास्त्र-गुरु का स्मरण व णमोकार मंत्र-जाप करें।</div>'
+            '<div class="nx2"><b>अगला कल्याणक</b></div>%s' % (DATE_H, esc(t['tithi']), esc(t['mas']), nx))
+    return page('तीर्थंकर कल्याणक', 'आज का दिन विशेष', body)
+
 def rashi_posters(rs):
     out = []
     star = lambda n: '★' * n + '☆' * (5 - n)
@@ -272,6 +307,9 @@ def main():
         j = jain_poster()
         if j:
             shot(ctx, j, os.path.join(cm, 'jain_tithi.png')); files.append('jain_tithi.png')
+        dk = din_kalyanak_poster()
+        if dk:
+            shot(ctx, dk, os.path.join(cm, 'din_kalyanak.png')); files.append('din_kalyanak.png')
         shot(ctx, vrat_poster(), os.path.join(cm, 'vrat_calendar.png')); files.append('vrat_calendar.png')
         shot(ctx, sutra_poster(), os.path.join(cm, 'jain_sutra.png')); files.append('jain_sutra.png')
         shot(ctx, tip_poster(data['habit'], data['career'], data['skill']), os.path.join(cm, 'aaj_ki_aadat.png')); files.append('aaj_ki_aadat.png')

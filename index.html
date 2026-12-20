@@ -11731,7 +11731,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)pull
 (function(){
 var D=document,BASE='https://varahiyahelpdesk.in/daily/';
 var TYPES=[['panchang','🗓️ दैनिक पंचांग','c'],['saptah_panchang','📅 अगले 7 दिन का पंचांग','c'],['shubh_muhurat','✅ आज का शुभ मुहूर्त','c'],['panchang_status','📱 पंचांग — स्टेटस (लंबा)','c'],['panchang_chhota','🟧 पंचांग — छोटा कार्ड','c'],['choghadiya','⏱️ चौघड़िया','c'],
- ['rashifal_1','🌟 आज का राशिफल (मेष–कन्या)','m'],['rashifal_2','🌟 आज का राशिफल (तुला–मीन)','m'],['jain_tithi','🪔 जैन तिथि व कल्याणक','m'],['aaj_ki_aadat','💡 आज की आदत व सीख','m'],['vrat_calendar','🪔 आगामी कल्याणक व पर्व','m'],['jain_sutra','📿 आज का जैन सूत्र','m'],['aaj_ka_panchang_rich','🖼️ आज का पंचांग — भरा-पूरा (WhatsApp)','m'],['jain_panchang','🪔 जैन पंचांग पोस्टर (आज)','x']];
+ ['rashifal_1','🌟 आज का राशिफल (मेष–कन्या)','m'],['rashifal_2','🌟 आज का राशिफल (तुला–मीन)','m'],['din_kalyanak','🙏 आज का तीर्थंकर कल्याणक','m'],['jain_tithi','🪔 जैन तिथि व कल्याणक','m'],['aaj_ki_aadat','💡 आज की आदत व सीख','m'],['vrat_calendar','🪔 आगामी कल्याणक व पर्व','m'],['jain_sutra','📿 आज का जैन सूत्र','m'],['aaj_ka_panchang_rich','🖼️ आज का पंचांग — भरा-पूरा (WhatsApp)','m'],['jain_panchang','🪔 जैन पंचांग पोस्टर (आज)','x']];
 function LS(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function gwIdx(n){for(var i=0;i<CITIES.length;i++)if(CITIES[i][0]===n)return i;return 0;}
 function pref(){var p=LS('vj_dp_city')||'auto';if(p==='gwalior')return String(gwIdx('ग्वालियर'));if(p==='sumaoli')return String(gwIdx('सुमावली'));return p;}
