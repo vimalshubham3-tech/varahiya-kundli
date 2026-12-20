@@ -119,14 +119,20 @@ def din_kalyanak_poster():
            '.tt{display:flex;justify-content:space-around;margin-bottom:22px}.tt div{background:#fff;border:2px solid #e3c987;border-radius:18px;padding:12px 24px;text-align:center;font-size:38px;font-weight:700;color:#7a1a2c}'
            '.tt small{display:block;font-size:24px;color:#a0651b;font-weight:500}'
            '.tk{background:#fff3d6;border:3px solid #d4a84b;border-radius:24px;padding:26px 30px;margin-bottom:22px;text-align:center}'
-           '.tk b{display:block;font-size:56px;color:#7a1a2c;line-height:1.3}.tk span{display:block;font-size:40px;font-weight:600;color:#3b0c16;margin-top:6px;line-height:1.4}'
+           '.tk em{display:block;font-style:normal;font-size:32px;color:#8a5a14;margin-top:10px}.tk b{display:block;font-size:56px;color:#7a1a2c;line-height:1.3}.tk span{display:block;font-size:40px;font-weight:600;color:#3b0c16;margin-top:6px;line-height:1.4}'
            '.nm{background:#fff;border:2px solid #e3c987;border-radius:18px;padding:16px 22px;font-size:34px;font-weight:600;color:#4a1020;text-align:center;margin-top:8px;line-height:1.5}'
            '.nx2{font-size:32px;color:#4a1020;text-align:center;line-height:1.5;margin:10px 0}</style>')
+    TKINFO = json.load(open(os.path.join(ROOT, 'push', 'tirthankar_info.json'), encoding='utf-8'))
     cards = ''
     for x in t.get('kal', []):
         a = x.split(' — ', 1)
         if len(a) == 2:
-            cards += '<div class="tk"><b>%s</b><span>%s</span></div>' % (esc(a[0]), esc(a[1]))
+            inf = ''
+            for kk, vv in TKINFO.items():
+                if kk in a[0]:
+                    inf = '<em>चिह्न: %s &nbsp;·&nbsp; जन्म-नगरी: %s</em>' % (esc(vv['chihn']), esc(vv['janm']))
+                    break
+            cards += '<div class="tk"><b>%s</b><span>%s</span>%s</div>' % (esc(a[0]), esc(a[1]), inf)
     if cards:
         body = (css + '<div class="dt2">%s</div><div class="tt"><div><small>तिथि</small>%s</div><div><small>मास</small>%s</div></div>%s'
                 '<div class="nm">जिनेन्द्र पूजन-अभिषेक, यथाशक्ति व्रत/दान, णमोकार मंत्र-जाप व स्वाध्याय करें।<br>🙏 जय जिनेन्द्र 🙏</div>'
