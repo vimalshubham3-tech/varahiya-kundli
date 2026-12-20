@@ -5932,12 +5932,13 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
     for(i=0;i<=days;i++){out[i].dup=i>0&&out[i-1].t===out[i].t;out[i].dupNext=i<days&&out[i+1].t===out[i].t;}
     return out;
   }
+  window.vjKalGrp=function(a){var o=[],m={};a.forEach(function(x){var r=x.match(/^(.+?) — (.+?) कल्याणक(.*)$/);if(!r){o.push(x);return;}var k=r[1]+'|'+r[3];if(m[k]===undefined){m[k]=o.length;o.push({n:r[1],l:[r[2]],s:r[3]});}else o[m[k]].l.push(r[2]);});return o.map(function(x){if(typeof x==='string')return x;var l=x.l;return x.n+' — '+(l.length>1?l.slice(0,-1).join(', ')+' व '+l[l.length-1]:l[0])+' कल्याणक'+x.s;});};
   function kalOn(r){
     var res=[],a;
     if(r.adhik)return res;
     if(!r.dup)(IDX[r.pm*100+r.t]||[]).forEach(function(p){res.push('तीर्थंकर '+KAL[p[0]].n+' — '+KT[p[1]]+' कल्याणक'+(r.dupNext?' (तिथि-वृद्धि: उदय-तिथि अगले दिन भी)':''));});
     if(r.skip&&(a=IDX[r.pm*100+r.skip]))a.forEach(function(p){res.push('तीर्थंकर '+KAL[p[0]].n+' — '+KT[p[1]]+' कल्याणक (तिथि-क्षय, इसी दिन)');});
-    return res;
+    return window.vjKalGrp(res);
   }
   // ---- जैन (दिगंबर) व्रत-पर्व-उत्सव ----
   var PV=[
@@ -8271,6 +8272,7 @@ function build(y,m,c){
   if(tP.t===tA.t)ks.shift();
   var kl=[];if(!lm0.adhik)ks.forEach(function(tt_){var mm=(f0>15&&tt_<=15)?(lm0.m+1)%12:lm0.m,L_=TR==='S'?(KM[mm+'|'+tt_]||[]):(KMD[(tt_>15?(mm+1)%12:mm)+'|'+tt_]||[]);L_.forEach(function(x){kl.push(x);});});
   if(y===2026&&m===7&&TR!=='S'){var NJ=['तीर्थंकर नमिनाथ — जन्म कल्याणक','तीर्थंकर नमिनाथ — दीक्षा (तप) कल्याणक'];if(d===10)kl=kl.filter(function(x){return NJ.indexOf(x)<0;});if(d===9)NJ.forEach(function(x){kl.push(x);});}
+  kl=window.vjKalGrp(kl);
   var MN_=['चैत्र','वैशाख','ज्येष्ठ','आषाढ़','श्रावण','भाद्रपद','आश्विन','कार्तिक','मार्गशीर्ष','पौष','माघ','फाल्गुन'],tNo=tA.t===30?'अमावस्या':tA.t===15?'पूर्णिमा':(tA.t<=15?'शुक्ल ':'कृष्ण ')+(tA.t>15?tA.t-15:tA.t),pmA=tA.t>15?(lm0.m+1)%12:lm0.m,tLbl=(lm0.adhik?'अधिक ':'')+MN_[pmA]+' '+tNo;
   if(d===1)SM1={y:y,m:m,lm:lm0};
   var pp=pc.t===30?'अमावस्या':pc.t===15?'पूर्णिमा':PP[b]?(sh?'शुक्ल ':'कृष्ण ')+PP[b]:'';
