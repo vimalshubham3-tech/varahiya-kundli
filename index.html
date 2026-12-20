@@ -6223,7 +6223,7 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
     if(i<0){var h='<div class="res-card"><h2 class="kh">चौबीस तीर्थंकर — पंचकल्याणक तिथियाँ</h2><div class="tw"><table><thead><tr><th>तीर्थंकर</th><th>गर्भ</th><th>जन्म</th><th>तप</th><th>ज्ञान</th><th>मोक्ष</th></tr></thead><tbody>';
       KAL.forEach(function(k,j){h+='<tr><td><b>'+(j+1)+'. तीर्थंकर '+E(k.n)+'</b></td>'+k.e.map(function(x){return '<td>'+E(kText(x))+'</td>';}).join('')+'</tr>';});
       o.innerHTML=h+'</tbody></table></div><p class="kmeta">मास हिंदी (पूर्णिमांत) पंचांग के हैं — कृष्ण पक्ष चैत्र कृष्ण आदि, शुक्ल पक्ष से पहले आता है। दिगंबर परंपरा की तिथियाँ।</p></div>';return;}
-    var now=istNow(),rows=scan(Date.UTC(now.y,now.mo-1,now.dd),400,c[2],c[3]),k=KAL[i],h='<div class="res-card"><h2 class="kh">'+E(k.n)+' — पंचकल्याणक</h2><div class="tw"><table><thead><tr><th>कल्याणक</th><th>तिथि</th><th>अगली तारीख़</th></tr></thead><tbody>';
+    var now=istNow(),rows=scan(Date.UTC(now.y,now.mo-1,now.dd),400,c[2],c[3]),k=KAL[i],h='<div class="res-card"><h2 class="kh">तीर्थंकर '+E(k.n)+' — पंचकल्याणक</h2><div class="tw"><table><thead><tr><th>कल्याणक</th><th>तिथि</th><th>अगली तारीख़</th></tr></thead><tbody>';
     k.e.forEach(function(x,j){var nd='—';for(var q=0;q<rows.length;q++){var kk=kalOn(rows[q]).filter(function(s){return s.indexOf(k.n+' — '+KT[j])===0;});if(kk.length){nd=dstr(rows[q]);break;}}
       h+='<tr><td>'+KT[j]+'</td><td>'+E(kText(x))+'</td><td>'+nd+'</td></tr>';});
     o.innerHTML=h+'</tbody></table></div></div>';});
