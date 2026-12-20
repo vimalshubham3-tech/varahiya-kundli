@@ -12968,7 +12968,11 @@ function lg(){var r=document.getElementById('pn_res');if(!r)return;var w=r.query
  for(var i=0;i<chips.length;i++){var tt=chips[i].textContent,re=/(\d{1,2}):(\d\d)\s*(AM|PM)(\s*\(\+1\))?/g,m1=re.exec(tt),m2=re.exec(tt);if(!m1||!m2)continue;var a=mins(m1[1],m1[2],m1[3],m1[4]),b=mins(m2[1],m2[2],m2[3],m2[4]);
   if((now>=a&&now<b)||(now+1440>=a&&now+1440<b)){var bn=chips[i].querySelector('b');cur={n:bn?bn.textContent.trim():'',a:m1[0].replace(/\s*\(\+1\)/,' (+1)'),b:m2[0].replace(/\s*\(\+1\)/,' (+1)')};var nb=chips[i+1]&&chips[i+1].querySelector('b');nxt=nb?{n:nb.textContent.trim(),a:m2[0]}:null;break;}}
  if(!cur){rm();return;}
- var h='🧭 वर्तमान लग्न: <b>'+cur.n+'</b><small>'+cur.a+' से '+cur.b+' तक'+(nxt?' · अगला: '+nxt.n+' '+nxt.a:'')+'</small>';
+function hrx(){try{var rw=[].filter.call(r.querySelectorAll('.vjcw2 tr'),function(t){return t.cells[0]&&t.cells[0].textContent.indexOf('ग्रह-होरा')===0;})[0];if(!rw)return '';var K=[].slice.call(rw.cells[1].querySelectorAll('.vjchip')),c=null,n='';
+  for(var i=0;i<K.length;i++){var q=K[i].textContent,re=/(\d{1,2}):(\d\d)\s*(AM|PM)(\s*\(\+1\))?/g,m1=re.exec(q),m2=re.exec(q);if(!m1||!m2)continue;var a=mins(m1[1],m1[2],m1[3],m1[4]),b=mins(m2[1],m2[2],m2[3],m2[4]);
+   if((now>=a&&now<b)||(now+1440>=a&&now+1440<b)){var bb=K[i].querySelector('b');c={n:bb?bb.textContent.trim():'',a:m1[0],b:m2[0]};var nk=K[i+1];if(nk){var nb=nk.querySelector('b'),mm=/(\d{1,2}):(\d\d)\s*(AM|PM)/.exec(nk.textContent);n=(nb?nb.textContent.trim():'')+(mm?' ('+mm[0]+' से)':'');}break;}}
+  return c?'<small style="margin-top:6px;padding-top:6px;border-top:1px dashed #d9b441">🪐 चल रही होरा: <b style="font-size:15px">'+c.n+'</b> · '+c.a+' से '+c.b+(n?'<br>अगली होरा: <b>'+n+'</b>':'')+'</small>':'';}catch(e){return '';}}
+ var h='🧭 वर्तमान लग्न: <b>'+cur.n+'</b><small>'+cur.a+' से '+cur.b+' तक'+(nxt?' · अगला: '+nxt.n+' '+nxt.a:'')+'</small>'+hrx();
  if(!old){old=document.createElement('div');old.className='vjlg';w.appendChild(old);}
  if(old.__s!==h){old.__s=h;old.innerHTML=h;}}
 function init(){var r=document.getElementById('pn_res');if(!r)return setTimeout(init,500);new MutationObserver(lg).observe(r,{childList:true});lg();setInterval(lg,15000);}
