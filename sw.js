@@ -1,6 +1,6 @@
 // service worker: ऐप-पृष्ठ फ़ोन में सहेजकर तुरंत खोलता है (पीछे से नया संस्करण लाता है) + सूचना (push)।
 var C='vj-shell-1';
-self.addEventListener('install',function(){self.skipWaiting();});
+self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return Promise.all(['icon-192.png','./'].map(function(u){return c.add(u).catch(function(){});}));}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==C;}).map(function(n){return caches.delete(n);}));}).then(function(){return self.clients.claim();}));});
 function isPage(r){var u=new URL(r.url);return r.method==='GET'&&u.origin===self.location.origin&&(r.mode==='navigate')&&/\/(index\.html)?$/.test(u.pathname);}
 self.addEventListener('fetch',function(e){

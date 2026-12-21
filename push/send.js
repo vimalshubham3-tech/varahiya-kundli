@@ -26,7 +26,7 @@ webpush.setVapidDetails('mailto:vimalshubham3@gmail.com', process.env.VAPID_PUBL
   const rashi = JSON.stringify({ title: '🔆 आज का राशिफल', body: 'आज की चंद्र-राशि व 12 राशियों का फल देखें\n💼 करियर टिप: ' + tip + '\n💻 स्किल टिप: ' + skl, tag: 'vj-daily', url: './?rf=1' });
   let ok = 0, dead = 0;
   for (const s of subs) {
-    try { await webpush.sendNotification(s, jain, { TTL: 43200 }); await webpush.sendNotification(s, rashi, { TTL: 43200 }); ok++; }
+    try { await webpush.sendNotification(s, jain, { TTL: 86400, urgency: "high" }); await webpush.sendNotification(s, rashi, { TTL: 86400, urgency: "high" }); ok++; }
     catch (e) {
       if (e.statusCode === 404 || e.statusCode === 410 || (!e.statusCode && /subscription|p256dh|auth|endpoint/i.test(String(e.message)))) {
         dead++;

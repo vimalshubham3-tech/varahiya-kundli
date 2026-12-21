@@ -15,7 +15,7 @@ webpush.setVapidDetails('mailto:vimalshubham3@gmail.com', process.env.VAPID_PUBL
   const msg = JSON.stringify({ title: '🌟 आज का व्यक्तित्व विकास', body: '💡 आज की आदत: ' + hab + '\n🪷 ' + jv[0] + ': ' + jv[1], tag: 'vj-pd', url: './?pd=1' });
   let ok = 0, dead = 0;
   for (const s of subs) {
-    try { await webpush.sendNotification(s, msg, { TTL: 43200 }); ok++; }
+    try { await webpush.sendNotification(s, msg, { TTL: 86400, urgency: "high" }); ok++; }
     catch (e) {
       if (e.statusCode === 404 || e.statusCode === 410 || (!e.statusCode && /subscription|p256dh|auth|endpoint/i.test(String(e.message)))) {
         dead++;

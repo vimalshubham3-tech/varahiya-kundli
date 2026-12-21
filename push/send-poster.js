@@ -12,7 +12,7 @@ webpush.setVapidDetails('mailto:vimalshubham3@gmail.com', process.env.VAPID_PUBL
   const msg = JSON.stringify({ title: '🙏 आज का जैन पंचांग', body: 'आज का पोस्टर देखें और WhatsApp पर भेजें', tag: 'vj-poster', image: img, url: BASE + 'aaj.html' });
   let ok = 0, dead = 0;
   for (const x of subs) {
-    try { await webpush.sendNotification(x, msg, { TTL: 43200 }); ok++; }
+    try { await webpush.sendNotification(x, msg, { TTL: 86400, urgency: "high" }); ok++; }
     catch (e) {
       if (e.statusCode === 404 || e.statusCode === 410) { dead++; await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ type: 'pushdel', token: TOKEN, endpoint: x.endpoint }) }).catch(() => {}); }
       else console.log('err', e.statusCode);

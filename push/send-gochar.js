@@ -24,7 +24,7 @@ webpush.setVapidDetails('mailto:vimalshubham3@gmail.com', process.env.VAPID_PUBL
   console.log('subscribers:', subs.length);
   let ok = 0, dead = 0;
   for (const x of subs) for (const m of msgs) {
-    try { await webpush.sendNotification(x, JSON.stringify(m), { TTL: 43200 }); ok++; }
+    try { await webpush.sendNotification(x, JSON.stringify(m), { TTL: 86400, urgency: "high" }); ok++; }
     catch (e) {
       if (e.statusCode === 404 || e.statusCode === 410) { dead++; await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ type: 'pushdel', token: TOKEN, endpoint: x.endpoint }) }).catch(() => {}); break; }
       else console.log('err', e.statusCode);
