@@ -8940,6 +8940,7 @@ var MAIN=[
 ['📋','MP की सरकारी भर्ती','MP Government Jobs','मध्य प्रदेश की आधिकारिक भर्ती-वेबसाइटें — MPESB, MPPSC, उच्च न्यायालय आदि','Official recruitment websites of Madhya Pradesh — MPESB, MPPSC, High Court etc.','MPJ'],
 ['📍','आपके पास की नौकरी','Jobs Near Me','राष्ट्रीय करियर सेवा (NCS) पर आपके शहर के पास की नौकरियाँ — लोकेशन की अनुमति देने पर','Jobs near you on the National Career Service (NCS) — allow location access','NEARJOB'],
 ['🏪','स्थानीय दुकानदार / सेवाएँ','Local Shops & Services','अपने गाँव/शहर के दुकानदार व सेवा-प्रदाता, क्षेत्र के अनुसार — फ़ोन व WhatsApp से सीधे संपर्क','Local shopkeepers and service providers by sector — contact directly by phone or WhatsApp','SHOPS'],
+['📞','उपयोगी हेल्पलाइन','Useful Helplines','आपातकाल, महिला-बाल-वरिष्ठ, साइबर ठगी, कानूनी सहायता, मध्य प्रदेश शिकायत व अन्य हेल्पलाइन — एक दबाव में कॉल','Emergency, women/child/senior, cyber fraud, legal aid, MP grievance and other helplines — call in one tap','HELPL'],
 ['📝','MP रोज़गार पंजीयन','MP Rozgar Registration','मध्य प्रदेश के रोज़गार पोर्टल पर बेरोज़गार/नौकरी-खोजी पंजीयन व रोज़गार मेले','Madhya Pradesh employment portal — job seeker registration and job fairs','MPROJGAR'],
 ['🎓','स्किल इंडिया डिजिटल','Skill India Digital','सरकारी कौशल-प्रशिक्षण व पाठ्यक्रम — नौकरी या स्वरोज़गार की तैयारी','Government skill training and courses — for jobs or self-employment','SKILLIN'],
 ['📚','स्वाध्याय पुस्तकालय','Swadhyay Library','जैन ग्रंथ व स्वाध्याय-सामग्री','Jain texts & study material',['G4','tab-l']],
@@ -9091,7 +9092,24 @@ function shopsView(h,en){h.innerHTML='';
    var m='जय जिनेन्द्र 🙏\nदुकान/सेवा सूची में जुड़वाना है:\nनाम: '+n+'\nसंचालक: '+(g('fo')||'-')+'\nक्षेत्र: '+g('fs')+'\nस्थान: '+p+'\nमोबाइल: '+t+'\nजानकारी: '+(g('fd')||'-')+'\nसहमति: हाँ, मेरी जानकारी ऐप में सबको दिखाई जाए।';
    window.open('https://wa.me/919977004518?text='+encodeURIComponent(m),'_blank','noopener');});});
  h.scrollTop=0;}
-function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';if(view==='jobs'){jobsView(h,en);return;}if(view==='near'){nearView(h,en);return;}if(view==='shops'){shopsView(h,en);return;}if(view==='mpj'){mpjView(h,en);return;}
+function helpView(h,en){h.innerHTML='';
+ var bar=D.createElement('div');bar.className='hb';
+ var back=D.createElement('button');back.type='button';back.textContent='←';back.addEventListener('click',function(){render('main');});
+ var tt=D.createElement('b');tt.textContent=en?'Useful Helplines':'उपयोगी हेल्पलाइन';
+ var x=D.createElement('button');x.type='button';x.textContent='✕';x.addEventListener('click',closeHome);
+ bar.appendChild(back);bar.appendChild(tt);bar.appendChild(x);h.appendChild(bar);
+ var G=[['🚨 आपातकाल',[['सभी आपातकाल के लिए (पुलिस, आग, एम्बुलेंस)','112','112'],['पुलिस','100','100'],['अग्निशमन (फ़ायर)','101','101'],['एम्बुलेंस (MP)','108','108'],['एम्बुलेंस','102','102']]],
+  ['👩‍👧 महिला, बच्चे व वरिष्ठ नागरिक',[['महिला हेल्पलाइन (महिला पुलिस)','1091','1091'],['राष्ट्रीय महिला आयोग हेल्पलाइन','7827170170','7827170170'],['चाइल्डलाइन (बच्चों की सुरक्षा)','1098','1098'],['वरिष्ठ नागरिक हेल्पलाइन (Elderline)','14567','14567']]],
+  ['🛡️ साइबर ठगी व कानूनी सहायता',[['साइबर क्राइम / ऑनलाइन ठगी (तुरंत कॉल करें)','1930','1930'],['निःशुल्क कानूनी सहायता (NALSA)','15100','15100']]],
+  ['🏛️ मध्य प्रदेश सरकार',[['CM हेल्पलाइन — शिकायत व योजनाओं की जानकारी (सुबह से रात 11 बजे तक)','181','181']]],
+  ['🩺 स्वास्थ्य व मानसिक सहायता',[['Tele-MANAS (मानसिक स्वास्थ्य परामर्श, निःशुल्क)','14416','14416']]],
+  ['🚗 सड़क, रेल, गैस व आपदा',[['राष्ट्रीय राजमार्ग दुर्घटना सहायता','1033','1033'],['सड़क दुर्घटना हेल्पलाइन','1073','1073'],['रेल पूछताछ','139','139'],['रेलवे सुरक्षा (RPF)','182','182'],['LPG गैस रिसाव आपात','1906','1906'],['आपदा प्रबंधन (NDMA)','1078','1078'],['ज़िला आपदा नियंत्रण कक्ष','1077','1077']]],
+  ['🧾 उपभोक्ता व चुनाव',[['राष्ट्रीय उपभोक्ता हेल्पलाइन','1915','1915'],['मतदाता हेल्पलाइन','1950','1950']]]];
+ var o='<p class="kmeta">नंबर पर दबाते ही फ़ोन की डायल-स्क्रीन खुलेगी। संकट में सबसे पहले <b>112</b> लगाएँ।</p>';
+ G.forEach(function(g){o+='<b style="display:block;margin:12px 0 6px">'+g[0]+'</b><div style="display:grid;gap:8px">';g[1].forEach(function(r){o+='<a class="res-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;color:inherit" href="tel:'+r[2]+'"><span>'+esc2(r[0])+'</span><b style="white-space:nowrap;color:#6b1c28">📞 '+esc2(r[1])+'</b></a>';});o+='</div>';});
+ o+='<p class="kmeta">⚠️ नंबर समय के साथ बदल सकते हैं; ज़्यादातर निःशुल्क हैं। साइबर ठगी में पैसे कटने के तुरंत बाद 1930 पर कॉल करें और cybercrime.gov.in पर भी शिकायत करें। यह सूची सहायता हेतु है।</p>';
+ var w=D.createElement('div');w.style.cssText='padding:12px 14px;line-height:1.6';w.innerHTML=o;h.appendChild(w);h.scrollTop=0;}
+function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';if(view==='jobs'){jobsView(h,en);return;}if(view==='near'){nearView(h,en);return;}if(view==='shops'){shopsView(h,en);return;}if(view==='help'){helpView(h,en);return;}if(view==='mpj'){mpjView(h,en);return;}
  var bar=D.createElement('div');bar.className='hb';
  var back=D.createElement('button');back.type='button';back.textContent=view==='sub'?'←':'✕';back.addEventListener('click',function(){if(view==='sub')render('main');else closeHome();});
  var tt=D.createElement('b');tt.textContent=view==='sub'?(en?'Daily Muhurta':'दैनिक मुहूर्त'):(en?'Varahiya Jain Panchang — Menu':'वरहिया जैन पंचांग — मेनू');
@@ -9103,7 +9121,7 @@ function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';i
  if(view==='sub'){var hs=D.createElement('div');hs.className='hs';hs.textContent=en?'Tap a card — today\'s panchang opens with that section':'किसी कार्ड को दबाएँ — आज का पंचांग उसी खंड के साथ खुलेगा';g.appendChild(hs);
   SUB.forEach(function(c){g.appendChild(card(c,function(){openRows(c[5]);}));});}
  else MAIN.forEach(function(c){var a=c[5];g.appendChild(card(c,function(){
-  if(a==='SUB')render('sub');else if(a==='JOBS')render('jobs');else if(a==='MPJ')render('mpj');else if(a==='NEARJOB')render('near');else if(a==='SHOPS')render('shops');else if(a==='MPROJGAR'){window.open('go.html?s=mprojgar','_blank','noopener');}else if(a==='SKILLIN'){window.open('go.html?s=skill','_blank','noopener');}else if(a==='RASHI')openRashi();else if(a==='FINDER')openFinder();else if(a==='LAGNA'){openRashi();setTimeout(function(){window.vjLagna&&window.vjLagna();},500);}else if(a==='DRAWER'){closeHome();D.body.classList.add('vjdr');}
+  if(a==='SUB')render('sub');else if(a==='JOBS')render('jobs');else if(a==='MPJ')render('mpj');else if(a==='NEARJOB')render('near');else if(a==='SHOPS')render('shops');else if(a==='HELPL')render('help');else if(a==='MPROJGAR'){window.open('go.html?s=mprojgar','_blank','noopener');}else if(a==='SKILLIN'){window.open('go.html?s=skill','_blank','noopener');}else if(a==='RASHI')openRashi();else if(a==='FINDER')openFinder();else if(a==='LAGNA'){openRashi();setTimeout(function(){window.vjLagna&&window.vjLagna();},500);}else if(a==='DRAWER'){closeHome();D.body.classList.add('vjdr');}
   
   else if(a[0]==='TDX'){openTdx();}
   else if(a[0]==='SEC'){goTab(a[1],a[2]);setTimeout(function(){window.vjSec&&window.vjSec(a[2],a[3]);},400);}
