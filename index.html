@@ -8925,7 +8925,7 @@ var MAIN=[
 ['💼','करियर सुख','Career Sukh','प्रबल कार्यक्षेत्र, करियर बनाने वाले योग, रुकावट के कारण व उपाय','Strong career field, career yogas, obstacles & remedies',['G1','tab-cs']],
 ['🌌','ज्योतिर्लोक (दिगम्बर)','Jyotirloka (Digambar)','चन्द्र, सूर्य, ग्रह, नक्षत्र व तारे — तिलोयपण्णत्ती, त्रिलोकसार, लोकविभाग के अनुसार','Sun, moon, planets & stars as per Digambar texts',['G4','tab-jl']],
 ['🏛️','सरकारी भर्ती','Government Jobs','जाँची हुई सरकारी भर्ती-सूचना, GATE की तिथियाँ व आधिकारिक भर्ती-वेबसाइटें','Verified govt job notices, GATE dates & official recruitment sites','JOBS'],
-['📋','MP की सरकारी भर्ती','MP Government Jobs','मध्य प्रदेश की आधिकारिक भर्ती-वेबसाइटें — MPESB, MPPSC, MP पुलिस आदि','Official recruitment websites of Madhya Pradesh — MPESB, MPPSC, MP Police etc.','MPJ'],
+['📋','MP की सरकारी भर्ती','MP Government Jobs','मध्य प्रदेश की आधिकारिक भर्ती-वेबसाइटें — MPESB, MPPSC, MP Online आदि','Official recruitment websites of Madhya Pradesh — MPESB, MPPSC, MP Online etc.','MPJ'],
 ['📚','स्वाध्याय पुस्तकालय','Swadhyay Library','जैन ग्रंथ व स्वाध्याय-सामग्री','Jain texts & study material',['G4','tab-l']],
 
 ['❓','जैन क्विज़ (प्रश्नोत्तरी)','Jain Quiz','जैन धर्म के 10 प्रश्न — हर बार नए क्रम में, उत्तर के साथ संक्षिप्त व्याख्या','10 questions on Jainism, shuffled each time, with a short explanation',['G4','tab-qz']],
@@ -8989,7 +8989,7 @@ function mpjView(h,en){h.innerHTML='';
  var tt=D.createElement('b');tt.textContent=en?'MP Government Jobs':'MP की सरकारी भर्ती';
  var x=D.createElement('button');x.type='button';x.textContent='✕';x.addEventListener('click',closeHome);
  bar.appendChild(back);bar.appendChild(tt);bar.appendChild(x);h.appendChild(bar);
- var S=[['MPESB (कर्मचारी चयन मंडल / पूर्व व्यापम)','esb'],['MPPSC (लोक सेवा आयोग)','mppsc'],['MP Online','mponline'],['MP उच्च न्यायालय','mphc'],['MP पुलिस','mppolice'],['NHM मध्य प्रदेश','nhmmp'],['NCS (राष्ट्रीय करियर सेवा)','ncs'],['रोज़गार समाचार','employmentnews']];
+ var S=[['MPESB (कर्मचारी चयन मंडल / पूर्व व्यापम)','esb'],['MPPSC (लोक सेवा आयोग)','mppsc'],['MP Online','mponline'],['MP उच्च न्यायालय','mphc'],['NHM मध्य प्रदेश','nhmmp'],['NCS (राष्ट्रीय करियर सेवा)','ncs'],['रोज़गार समाचार','employmentnews']];
  var o='<p class="kmeta">मध्य प्रदेश की भर्ती की सही जानकारी आधिकारिक साइट पर ही मिलती है। नीचे से सीधे वहाँ जाएँ।</p><div style="display:grid;gap:8px">';
  S.forEach(function(s){o+='<a class="res-card" style="display:block;text-decoration:none;color:inherit" href="go.html?s='+s[1]+'" target="_blank" rel="noopener"><b>'+esc2(s[0])+'</b></a>';});
  o+='</div><p class="kmeta">यह जानकारी सहायता हेतु है; चयन की कोई गारंटी नहीं। पद, पात्रता व तिथियाँ आधिकारिक सूचना पर ही मान्य हैं। किसी को आवेदन के लिए पैसे न दें।</p>';
