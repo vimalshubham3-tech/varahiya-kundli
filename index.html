@@ -8926,6 +8926,7 @@ var MAIN=[
 ['🌌','ज्योतिर्लोक (दिगम्बर)','Jyotirloka (Digambar)','चन्द्र, सूर्य, ग्रह, नक्षत्र व तारे — तिलोयपण्णत्ती, त्रिलोकसार, लोकविभाग के अनुसार','Sun, moon, planets & stars as per Digambar texts',['G4','tab-jl']],
 ['🏛️','सरकारी भर्ती','Government Jobs','जाँची हुई सरकारी भर्ती-सूचना, GATE की तिथियाँ व आधिकारिक भर्ती-वेबसाइटें','Verified govt job notices, GATE dates & official recruitment sites','JOBS'],
 ['📋','MP की सरकारी भर्ती','MP Government Jobs','मध्य प्रदेश की आधिकारिक भर्ती-वेबसाइटें — MPESB, MPPSC, उच्च न्यायालय आदि','Official recruitment websites of Madhya Pradesh — MPESB, MPPSC, High Court etc.','MPJ'],
+['📍','आपके पास की नौकरी','Jobs Near Me','राष्ट्रीय करियर सेवा (NCS) पर आपके शहर के पास की नौकरियाँ — लोकेशन की अनुमति देने पर','Jobs near you on the National Career Service (NCS) — allow location access','NEARJOB'],
 ['📚','स्वाध्याय पुस्तकालय','Swadhyay Library','जैन ग्रंथ व स्वाध्याय-सामग्री','Jain texts & study material',['G4','tab-l']],
 
 ['❓','जैन क्विज़ (प्रश्नोत्तरी)','Jain Quiz','जैन धर्म के 10 प्रश्न — हर बार नए क्रम में, उत्तर के साथ संक्षिप्त व्याख्या','10 questions on Jainism, shuffled each time, with a short explanation',['G4','tab-qz']],
@@ -9011,7 +9012,7 @@ function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';i
  if(view==='sub'){var hs=D.createElement('div');hs.className='hs';hs.textContent=en?'Tap a card — today\'s panchang opens with that section':'किसी कार्ड को दबाएँ — आज का पंचांग उसी खंड के साथ खुलेगा';g.appendChild(hs);
   SUB.forEach(function(c){g.appendChild(card(c,function(){openRows(c[5]);}));});}
  else MAIN.forEach(function(c){var a=c[5];g.appendChild(card(c,function(){
-  if(a==='SUB')render('sub');else if(a==='JOBS')render('jobs');else if(a==='MPJ')render('mpj');else if(a==='RASHI')openRashi();else if(a==='FINDER')openFinder();else if(a==='LAGNA'){openRashi();setTimeout(function(){window.vjLagna&&window.vjLagna();},500);}else if(a==='DRAWER'){closeHome();D.body.classList.add('vjdr');}
+  if(a==='SUB')render('sub');else if(a==='JOBS')render('jobs');else if(a==='MPJ')render('mpj');else if(a==='NEARJOB'){window.open('go.html?s=ncs','_blank','noopener');}else if(a==='RASHI')openRashi();else if(a==='FINDER')openFinder();else if(a==='LAGNA'){openRashi();setTimeout(function(){window.vjLagna&&window.vjLagna();},500);}else if(a==='DRAWER'){closeHome();D.body.classList.add('vjdr');}
   
   else if(a[0]==='TDX'){openTdx();}
   else if(a[0]==='SEC'){goTab(a[1],a[2]);setTimeout(function(){window.vjSec&&window.vjSec(a[2],a[3]);},400);}
