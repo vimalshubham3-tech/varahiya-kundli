@@ -12959,7 +12959,7 @@ var st=D.createElement('style');st.textContent='#vjhome .hg:not([data-grp])>.hc[
 function tt(c){var sp=c.querySelector('.t span');if(sp)return sp.textContent.replace(/\s*\(\d+\)$/,'').trim();var t=c.querySelector('.t');return t?t.textContent.trim():''}
 function en(){return /^en/i.test(D.documentElement.lang||'')}
 function all(){try{var g=D.querySelector('#vjhome .hg:not([data-sub])');if(!g)return;
- [].forEach.call(g.children,function(c){if(/^(व्यक्तित्व विकास|Personality Growth)$/.test(tt(c)))c.setAttribute('data-wide','1');if(c.classList.contains('vjsetc')||c.classList.contains('vjsupc')||/^(सभी टैब की सूची|List of all tabs)$/.test(tt(c)))c.setAttribute('data-sm','1')});
+ [].forEach.call(g.children,function(c){if(c.classList.contains('vjsupc')||/^(सभी टैब की सूची|List of all tabs)$/.test(tt(c)))c.setAttribute('data-sm','1')});
  var cards=[].slice.call(g.children).filter(function(c){return c.classList.contains('hc')&&!c.classList.contains('vjgrp')&&!c.classList.contains('vjgback')});
  G.forEach(function(x){var first=null,cnt=0;cards.forEach(function(c){var t=tt(c);if(!c.getAttribute('data-gm')&&(x.m.indexOf(t)>=0||(x.x&&x.x.some(function(n){return n.toLowerCase()===t.toLowerCase()}))||(x.c&&x.c.some(function(k){return c.classList.contains(k)})))){c.setAttribute('data-gm',x.k)}if(c.getAttribute('data-gm')===x.k){cnt++;if(!first)first=c}});
   var b=g.querySelector('.vjgrp[data-k="'+x.k+'"]');
