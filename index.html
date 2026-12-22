@@ -5487,6 +5487,41 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
     if(left&&++n<80)setTimeout(go,300);})();
 }catch(e){console&&console.error&&console.error('vfig3',e);}})();
 
+
+/* ===== भक्तामर: रोग/कष्ट-उपाय व नामकरण संस्कार के चित्र ===== */
+(function(){try{
+  var D=document,G='#1b7a2e',K='#8b5a2b';
+  function ul(a){return '<ul class="ul">'+a.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';}
+  function T(x,y,t,c,sz,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" font-size="'+(sz||10)+'" fill="'+(c||'#4a2c0a')+'">'+t+'</text>';}
+  function svgw(vb,inner,lab){return '<svg viewBox="'+vb+'" width="100%" style="max-width:320px;display:block;margin:8px auto" role="img" aria-label="'+lab+'">'+inner+'</svg>';}
+  function pin(x,y,n,lx,ly,lab,a){return '<path d="M'+x+' '+y+' L'+lx+' '+ly+'" stroke="#b3261e" stroke-width="1.2"/><circle cx="'+x+'" cy="'+y+'" r="8" fill="#e8a33d" stroke="#b3261e" stroke-width="1.5"/>'+T(x,y+3.5,n,'#4a1010',9)+T(lx+(a==='end'?-3:3),ly+3,lab,'#4a2c0a',8.5,a);}
+  var rog=svgw('0 0 320 260',
+    '<circle cx="160" cy="34" r="24" fill="#fde9d0" stroke="'+K+'" stroke-width="2.5"/><path d="M160 58 L160 68 M128 74 Q160 62 192 74 L198 160 Q160 172 122 160 Z" fill="#fff3da" stroke="'+K+'" stroke-width="2"/><path d="M128 74 L108 130 M192 74 L212 130" stroke="'+K+'" stroke-width="9" stroke-linecap="round" opacity=".35"/><path d="M138 164 L136 250 M182 164 L184 250" stroke="'+K+'" stroke-width="14" stroke-linecap="round" opacity=".3"/>'
+    +pin(160,26,'24',60,20,'सिर/आज्ञा चक्र','start')+pin(172,36,'34',60,48,'कान/सिर-चक्कर','start')
+    +pin(150,100,'21',60,100,'हृदय','start')+pin(160,122,'43',60,128,'रक्त की कमी','start')
+    +pin(160,146,'22',60,154,'स्त्री रोग','start')+pin(172,152,'26',60,180,'प्रसव-पीड़ा','start')
+    +'<rect x="226" y="190" width="86" height="28" rx="6" fill="#fff8ea" stroke="'+K+'" stroke-width="1.5"/>'+T(269,203,'46 कर्ज़/व्यापार','#4a2c0a',8.5)+T(269,213,'16 परीक्षा','#4a2c0a',8.5)
+    +T(160,258,'संख्या = काव्य-संख्या (पुस्तक के संकेत); चित्र मोटे तौर पर','#6b4a1f',8),'रोग-काव्य चित्र')
+    +'<p><b>🙏 उपाय (सहायक):</b></p>'+ul(['किसी भी रोग में पहले चिकित्सक से जाँच कराएँ; पाठ व जाप उसके साथ सहायक के रूप में करें।','पाठ से पहले हाथ-मुँह धोकर शांत स्थान पर बैठें; आरंभ में णमोकार मंत्र का स्मरण करें।','रोगी के लिए परिवार मिलकर पाठ करे व सेवा करे; दान व जीवदया का संकल्प रखें।','हृदय, मिर्गी, प्रसव, रक्त-कमी में घरेलू लेप/औषधि बिना चिकित्सक की सलाह न लें।','कर्ज़/परीक्षा के लिए पाठ के साथ मेहनत, योजना व ईमानदारी सबसे बड़ा उपाय है।']);
+  var nam=svgw('0 0 320 190',
+    T(160,12,'पूर्व ↑','#7a1f2b',11)+'<rect x="40" y="20" width="240" height="140" rx="10" fill="#fff8ea" stroke="'+K+'" stroke-width="2.5"/>'
+    +'<rect x="110" y="80" width="100" height="40" rx="10" fill="#e8f1fb" stroke="#3a6fb0" stroke-width="2"/>'+T(160,104,'शिशु (सूती कपड़ा)','#1f4f8a',10)+'<circle cx="160" cy="66" r="10" fill="#fde9d0" stroke="'+K+'" stroke-width="2"/>'
+    +'<path d="M160 56 L160 30" stroke="'+G+'" stroke-width="2" stroke-dasharray="4 3"/><path d="M155 36 L160 28 L165 36" fill="none" stroke="'+G+'" stroke-width="2"/>'+T(160,28,'सिर पूर्व की ओर','#1b7a2e',9)
+    +'<circle cx="76" cy="60" r="9" fill="#ffd54a" stroke="#c88a00" stroke-width="2"/>'+T(76,84,'दीप','#4a2c0a',9)
+    +'<circle cx="244" cy="60" r="8" fill="#e8f1fb" stroke="#3a6fb0" stroke-width="2"/>'+T(244,84,'जल-कलश','#4a2c0a',9)
+    +'<circle cx="222" cy="108" r="5" fill="#222"/>'+T(250,126,'काला धागा','#222',8.5)+T(250,137,'दाएँ हाथ में','#222',8.5)
+    +T(160,148,'12वें या 45वें दिन, पूजा-सत्कार सहित (पुस्तक के अनुसार)','#6b4a1f',8.5)+T(160,178,'चित्र: पुस्तक में बताए चरणों का सरल दृश्य','#9a8a6a',7.5),'नामकरण')
+    +'<p><b>🙏 उपाय (सहायक):</b></p>'+ul(['संस्कार स्वच्छ, शांत व शुभ वातावरण में करें; शिशु को हवा, शोर व भीड़ से बचाएँ।','आरंभ में णमोकार मंत्र का पाठ करें; शिशु के लिए मंगल-कामना व जिनदर्शन करें।','धागा या कोई वस्तु शिशु के हाथ में बाँधते समय सुरक्षा का ध्यान रखें (ढीला व सुरक्षित, मुँह में न जाए)।','नाम शुभ अर्थ वाला रखें (ऊपर नक्षत्र-अनुसार नाम-सुझाव देखें); दान व जीवदया करें।']);
+  var jobs=[['पुस्तक में बताए रोग/कष्ट-उपाय',rog],['भक्तामर नामकरण संस्कार',nam]];
+  var n=0;(function go(){var left=0;
+    jobs.forEach(function(j){if(j.done)return;
+      var b=[].slice.call(D.querySelectorAll('.par>b,details>summary')).filter(function(x){return x.textContent.indexOf(j[0])>=0;})[0];
+      if(!b){left++;return;}
+      var box=b.parentNode.tagName==='DETAILS'?(b.parentNode.querySelector('div')||b.parentNode):b.parentNode;
+      var d=D.createElement('div');d.className='vfig';d.innerHTML=j[1];box.appendChild(d);j.done=1;});
+    if(left&&++n<80)setTimeout(go,300);})();
+}catch(e){console&&console.error&&console.error('vfig4',e);}})();
+
 /* ===== v47: वास्तु-दोष निवारण — क्षेत्रवार (तर्क सहित) ===== */
 (function(){try{
   var D=document,ref=D.getElementById('v_ref');if(!ref)return;
