@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>वरहिया हेल्प डेस्क — आधिकारिक साइट</title>
+<style>body{margin:0;font-family:"Noto Sans Devanagari","Mukta",system-ui,sans-serif;background:#e8eefc;color:#3b1a1a;text-align:center;padding:28px 16px}
+.b{max-width:460px;margin:30px auto;background:#fff;border-radius:16px;padding:22px;border-top:8px solid #1f3a93}
+h1{font-size:20px;color:#1f3a93;margin:0 0 10px}p{margin:8px 0;font-size:16px}
+a.btn{display:inline-block;margin-top:12px;background:#1f3a93;color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:700}
+.u{word-break:break-all;color:#4a5a8a;font-size:14px}.w{color:#8a1a1a;font-size:14px}</style></head><body>
+<div class="b"><h1>वरहिया हेल्प डेस्क</h1><p id="m">आधिकारिक साइट खोली जा रही है…</p><p class="u" id="u"></p><a class="btn" id="go" href="#" style="display:none">साइट खोलें</a>
+<p class="w">पद, पात्रता व तिथियाँ आधिकारिक सूचना पर ही मान्य हैं। किसी को आवेदन के लिए पैसे न दें।</p><p><a href="./" style="color:#1f3a93">varahiyahelpdesk.in</a></p></div>
+<script>(function(){
+var S={esb:'https://esb.mp.gov.in/',mppsc:'https://mppsc.mp.gov.in/',mponline:'https://www.mponline.gov.in/',mphc:'https://mphc.gov.in/',mppolice:'https://mppolice.gov.in/',nhmmp:'https://www.nhmmp.gov.in/',ncs:'https://www.ncs.gov.in/',employmentnews:'https://www.employmentnews.gov.in/'};
+var q=new URLSearchParams(location.search),t=S[q.get('s')]||'',auto=!!t;
+if(!t){var u=q.get('u')||'';try{var x=new URL(u);if(x.protocol==='https:'||x.protocol==='http:'){t=x.href;auto=/(^|\.)(gov\.in|nic\.in)$/i.test(x.hostname);}}catch(e){}}
+var m=document.getElementById('m'),uu=document.getElementById('u'),b=document.getElementById('go');
+if(!t){m.textContent='यह पता नहीं खुल सका।';}
+else{uu.textContent=t;b.href=t;b.style.display='inline-block';if(auto)setTimeout(function(){location.replace(t);},1200);else m.textContent='यह लिंक सरकारी साइट का नहीं है; खोलने से पहले पता जाँच लें।';}
+})();</script></body></html>
