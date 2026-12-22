@@ -1,0 +1,29 @@
+name: naukri-admin
+# एडमिन पेज के लिए सरकारी भर्ती की सूची naukri.json में बनाता है (किसी को सूचना नहीं भेजता)
+on:
+  schedule:
+    - cron: '0 2 * * *'   # रोज़ लगभग 07:30 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: naukri-admin
+  cancel-in-progress: false
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node push/send-naukri.js
+        env:
+          WRITE: '1'
+      - name: commit
+        run: |
+          git config user.name "naukri-admin"
+          git config user.email "actions@users.noreply.github.com"
+          git add naukri.json
+          git diff --cached --quiet || git commit -m "naukri list $(date -u +%F)"
+          git pull --rebase origin main
+          for i in 1 2 3; do timeout 120 git push && break; echo retry $i; sleep 20; git pull --rebase --autostash origin main; done

@@ -19,6 +19,14 @@ const subj = process.env.VAPID_SUBJECT || 'https://varahiyahelpdesk.in';
   items = items.filter(i => i.t && /^https:\/\//.test(i.l) && now - i.d < 36 * 3600e3 && !seen.has(i.t.toLowerCase().slice(0, 30)) && seen.add(i.t.toLowerCase().slice(0, 30)))
     .sort((a, b) => b.d - a.d);
   if (!items.length) { console.log('कोई नई भर्ती सूचना नहीं'); return; }
+  const ranked = items.filter(i => PRI.test(i.t)).concat(items.filter(i => !PRI.test(i.t)));
+  if (process.env.WRITE) {
+    const clean2 = t => t.replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+    const out = { updated: new Date().toISOString(), items: ranked.slice(0, 20).map(i => ({ t: clean2(i.t), l: i.l, p: PRI.test(i.t) ? 1 : 0, d: new Date(i.d).toISOString() })) };
+    require('fs').writeFileSync(__dirname + '/../naukri.json', JSON.stringify(out));
+    console.log('naukri.json लिखी:', out.items.length);
+    return;
+  }
   const top = items.filter(i => PRI.test(i.t)).concat(items.filter(i => !PRI.test(i.t))).slice(0, 5);
   const clean = t => t.replace(/&amp;/g, '&').replace(/\s*[–-]\s*Apply.*$/i, '').replace(/\s+/g, ' ').slice(0, 90);
   const body = top.map(i => '• ' + clean(i.t)).join('\n') + '\n(आवेदन से पहले आधिकारिक साइट अवश्य देखें)';

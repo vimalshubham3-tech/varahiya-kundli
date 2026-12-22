@@ -9,7 +9,7 @@ on:
     - cron: '17 */3 * * *'
   workflow_dispatch:
   workflow_run:
-    workflows: [daily-posters, jain-poster, daily-rashifal-push, daily-personality-push, gochar-push, samayik-reminder, special-occasion-push, count-subscribers]
+    workflows: [naukri-admin, daily-posters, jain-poster, daily-rashifal-push, daily-personality-push, gochar-push, samayik-reminder, special-occasion-push, count-subscribers]
     types: [completed]
 
 concurrency:
