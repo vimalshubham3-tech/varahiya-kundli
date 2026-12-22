@@ -104,11 +104,63 @@ function ljobsJson_() {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
+
+/* ---------- Matrimonial (needs YOUR approval: new rows are 'pending') ---------- */
+var MAT_SHEET = 'Matri';
+var MAT_HEAD = ['ts','name','gender','age','edu','work','gotra','place','mobile','desc','status'];
+function matSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(MAT_SHEET);
+  if (!sh) { sh = ss.insertSheet(MAT_SHEET); sh.appendRow(MAT_HEAD); }
+  return sh;
+}
+/* called from doPost when d.type === 'matriadd' */
+function matriAdd_(d) {
+  if (d.hp || !d.consent) return;
+  var name = clean_(d.name, 60), place = clean_(d.place, 40), gender = (d.gender === 'वर' || d.gender === 'वधू') ? d.gender : '';
+  var age = parseInt(d.age, 10), mob = String(d.mobile || '').replace(/\D/g, '').slice(-10);
+  if (!name || !place || !gender || !/^[6-9]\d{9}$/.test(mob)) return;
+  if (!(age >= (gender === 'वर' ? 21 : 18) && age <= 70)) return;            // adults only
+  var edu = clean_(d.edu, 60), work = clean_(d.work, 60), gotra = clean_(d.gotra, 30), desc = clean_(d.desc, 200);
+  if (/https?:|www\.|\.com|\.in\b/i.test(name + edu + work + desc)) return;
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var sh = matSheet_(), last = sh.getLastRow();
+    if (last > 1) {
+      var rows = sh.getRange(Math.max(2, last - 200), 1, Math.min(200, last - 1), 11).getValues();
+      var now = Date.now(), cnt = 0;
+      for (var i = 0; i < rows.length; i++) {
+        if (String(rows[i][8]) === mob && String(rows[i][1]).toLowerCase() === name.toLowerCase()) return;
+        if (now - new Date(rows[i][0]).getTime() < 3600000) cnt++;
+      }
+      if (cnt > 20) return;
+    }
+    sh.appendRow([new Date(), name, gender, age, edu, work, gotra, place, mob, desc, 'pending']);   // you change 'pending' to 'ok' to publish
+  } finally { lock.releaseLock(); }
+}
+/* called from doGet when e.parameter.a === 'matri' : only rows you set to 'ok' */
+function matriJson_() {
+  var sh = matSheet_(), last = sh.getLastRow(), items = [];
+  if (last > 1) {
+    var rows = sh.getRange(2, 1, last - 1, 11).getValues();
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (String(r[10]).toLowerCase() !== 'ok') continue;
+      items.push({ n: r[1], g: r[2], a: r[3], u: r[4], w: r[5], o: r[6], p: r[7], m: String(r[8]), d: r[9] });
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ v: 2, items: items }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
 /* HOOKS (add to your existing functions):
    in doPost(e), after you parse the body into d and verify the key:
-       if (d.type === 'shopadd') { shopAdd_(d); return ContentService.createTextOutput('ok'); }
-       if (d.type === 'jobadd')  { jobAdd_(d);  return ContentService.createTextOutput('ok'); }
+       if (d.type === 'shopadd')  { shopAdd_(d);  return ContentService.createTextOutput('ok'); }
+       if (d.type === 'jobadd')   { jobAdd_(d);   return ContentService.createTextOutput('ok'); }
+       if (d.type === 'matriadd') { matriAdd_(d); return ContentService.createTextOutput('ok'); }
    at the top of doGet(e):
        if (e.parameter && e.parameter.a === 'shops') return shopsJson_();
        if (e.parameter && e.parameter.a === 'ljobs') return ljobsJson_();
-   Then: Deploy > Manage deployments > edit > New version > Deploy.  */
+       if (e.parameter && e.parameter.a === 'matri') return matriJson_();
+   Then: Deploy > Manage deployments > edit > New version > Deploy.
+   Matrimonial: open sheet 'Matri', read the new 'pending' row, and change it to 'ok' to publish (or 'hide' to reject). */
