@@ -9350,9 +9350,9 @@ function shopsView(h,en,tech){var CU0='https://script.google.com/macros/s/AKfycb
  var w=D.createElement('div');w.style.cssText='padding:12px 14px;line-height:1.6';h.appendChild(w);
  var sty='width:100%;padding:10px;border:1px solid #b8860b;border-radius:10px;font-size:16px;margin:4px 0;background:#fff;box-sizing:border-box';
  w.innerHTML='<p class="kmeta">अपने गाँव/शहर के दुकानदार व सेवा-प्रदाता, क्षेत्र के अनुसार। सीधे फ़ोन या WhatsApp से संपर्क करें। हेल्प डेस्क किसी दुकान या सेवा की गुणवत्ता या सत्यता की गारंटी नहीं देता; लेन-देन से पहले स्वयं जाँच लें।</p>'+
-  '<select id="shst" style="'+sty+'"></select><input id="shq" type="search" autocomplete="off" name="vjplacesearch" placeholder="🔎 जिला / शहर खोजें" style="'+sty+'"><select id="shp" style="'+sty+'"></select><select id="shs" style="'+sty+'"><option value="">सभी क्षेत्र</option>'+SEC.map(function(q){return '<option>'+esc2(q)+'</option>';}).join('')+'</select><div id="shl"></div>'+
+  '<select id="shst" style="'+sty+'"></select><select id="shp" style="'+sty+'"></select><select id="shs" style="'+sty+'"><option value="">सभी क्षेत्र</option>'+SEC.map(function(q){return '<option>'+esc2(q)+'</option>';}).join('')+'</select><div id="shl"></div>'+
   '<button type="button" id="shadd" style="display:block;width:100%;padding:12px;border-radius:12px;border:2px solid #b8860b;background:#fff7dd;font-size:16px;font-weight:700;color:#6b1c28;margin-top:12px">➕ अपना व्यवसाय / सेवा निःशुल्क जुड़वाएँ</button><a id="shshare" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:8px;padding:10px;border-radius:12px;border:1px solid #b8860b;color:#6b1c28;font-weight:700;text-decoration:none">📤 किसी व्यवसायी को यह ऐप भेजें</a><div id="shf" style="display:none;margin-top:8px"></div>';
- var items=[],stat=[],live=[],auto=false,mine=[],sp=w.querySelector('#shp'),st=w.querySelector('#shst'),sq=w.querySelector('#shq'),ss=w.querySelector('#shs'),sl=w.querySelector('#shl');
+ var items=[],stat=[],live=[],auto=false,mine=[],sp=w.querySelector('#shp'),st=w.querySelector('#shst'),sq=D.createElement('input'),ss=w.querySelector('#shs'),sl=w.querySelector('#shl');
  try{mine=JSON.parse(localStorage.getItem('vj_my_shops')||'[]').filter(function(i){return Date.now()-i.ts<7*864e5;});}catch(e){}
  function saveMine(){try{localStorage.setItem('vj_my_shops',JSON.stringify(mine.slice(-10)));}catch(e){}}
  function key(i){return String(i.t||'').replace(/\D/g,'').slice(-10)+'|'+String(i.n||'').trim().toLowerCase();}
@@ -9372,7 +9372,7 @@ function shopsView(h,en,tech){var CU0='https://script.google.com/macros/s/AKfycb
   if(s0&&s0!=='मध्य प्रदेश')P=(DIST[s0]||[]).slice();else{P=MPL.slice();if(!s0&&q){Object.keys(DIST).forEach(function(k){DIST[k].forEach(function(n){if(P.indexOf(n)<0)P.push(n);});});}}
   if(!s0||s0==='मध्य प्रदेश')items.forEach(function(i){var p=String(i.p||'').trim();if(p&&P.indexOf(p)<0)P.push(p);});
   P.sort();if(q)P=P.filter(function(p){return (p+' '+(MPA[p]||'')).toLowerCase().indexOf(q)>=0;});
-  sp.innerHTML='<option value="">सभी स्थान</option>'+P.map(function(p){return '<option>'+esc2(p)+'</option>';}).join('');
+  sp.innerHTML='<option value="">सभी जिला / शहर</option>'+P.map(function(p){return '<option>'+esc2(p)+'</option>';}).join('');
   var m=cur&&P.indexOf(cur)>=0?cur:P.filter(function(p){return !q&&!s0&&rc&&p.toLowerCase()===rc.toLowerCase();})[0];if(m)sp.value=m;}
  st.addEventListener('change',function(){sp.value='';sq.value='';fillPlaces();draw();});sq.addEventListener('input',function(){fillPlaces();draw();});
  sp.addEventListener('change',draw);ss.addEventListener('change',draw);draw();
@@ -9451,7 +9451,7 @@ function ljobsView(h,en){var CU0='https://script.google.com/macros/s/AKfycbwRBH_
   L.forEach(function(i){var t=ph(i.m);o+='<div class="res-card"><b>'+esc2(i.t||'')+'</b><br>🏪 '+esc2(i.n||'')+'<br>📍 '+esc2(i.p||'')+(i.w?'<br>💰 '+esc2(i.w):'')+(i.d?'<br>'+esc2(i.d):'')+(i.e?'<br><small>अंतिम तारीख: '+esc2(i.e)+'</small>':'')+(t?'<br><a href="tel:+91'+t+'" style="margin-right:14px">📞 फ़ोन करें</a><a href="https://wa.me/91'+t+'" target="_blank" rel="noopener">💬 WhatsApp</a>':'')+'</div>';});
   sl.innerHTML=o+'</div>';}
  function fillPlaces(){var P=[];items.forEach(function(i){var p=String(i.p||'').trim();if(p&&P.indexOf(p)<0)P.push(p);});P.sort();
-  sp.innerHTML='<option value="">सभी स्थान</option>'+P.map(function(p){return '<option>'+esc2(p)+'</option>';}).join('');
+  sp.innerHTML='<option value="">सभी जिला / शहर</option>'+P.map(function(p){return '<option>'+esc2(p)+'</option>';}).join('');
   var m=P.filter(function(p){return rc&&p.toLowerCase()===rc.toLowerCase();})[0];if(m)sp.value=m;}
  sp.addEventListener('change',draw);draw();
  function liveLoad(){try{fetch(CU0+'?a=ljobs&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){if(d&&d.v===2){auto=true;live=d.items||[];merge();fillPlaces();draw();updBtn();}}).catch(function(){});}catch(e){}}
@@ -9509,7 +9509,7 @@ function matriView(h,en){var CU0='https://script.google.com/macros/s/AKfycbwRBH_
   sl.innerHTML=o+'</div>';
   [].forEach.call(sl.querySelectorAll('.mgm'),function(a){a.addEventListener('click',function(e){e.preventDefault();goTab(2,'tab-vl');});});}
  function fillPlaces(){var P=[];items.forEach(function(i){var p=String(i.p||'').trim();if(p&&P.indexOf(p)<0)P.push(p);});P.sort();
-  sp.innerHTML='<option value="">सभी स्थान</option>'+P.map(function(p){return '<option>'+esc2(p)+'</option>';}).join('');
+  sp.innerHTML='<option value="">सभी जिला / शहर</option>'+P.map(function(p){return '<option>'+esc2(p)+'</option>';}).join('');
   var G=[];items.forEach(function(i){var o=String(i.o||'').trim();if(o&&G.indexOf(o)<0)G.push(o);});G.sort();var cg=so.value;
   so.innerHTML='<option value="">सभी गोत्र</option>'+G.map(function(o){return '<option>'+esc2(o)+'</option>';}).join('');so.value=cg;}
  sg.addEventListener('change',draw);sp.addEventListener('change',draw);sa.addEventListener('change',draw);so.addEventListener('change',draw);sq.addEventListener('input',draw);fillPlaces();draw();
