@@ -5,7 +5,11 @@ const API = 'https://employmentnews.gov.in/backend/api/home-api?lang=en';
   const r = await fetch(API, { headers: { 'User-Agent': 'Mozilla/5.0' } });
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const d = await r.json();
-  const hi = (d.jobHighlight || []).map(j => ({ o: j.organisation, n: j.post, m: j.method_of_appointment, e: j.last_date, l: j.job_link || '' }));
+  // जिन संस्थाओं का आधिकारिक भर्ती-पन्ना जाँचा हुआ है, उनका सीधा लिंक; बाक़ी के लिए ऐप खोज का लिंक बनाता है
+  const OFF = [[/coast guard/i, 'https://www.indiancoastguard.gov.in/recruitment'], [/reserve bank of india/i, 'https://opportunities.rbi.org.in/Scripts/Vacancies.aspx'],
+    [/balmer lawrie/i, 'https://www.balmerlawrie.com/careers/current-openings'], [/nhpc/i, 'https://www.nhpcindia.com/'], [/andaman lakshadweep harbour/i, 'https://www.ipa.org.in/']];
+  const hi = (d.jobHighlight || []).map(j => ({ o: j.organisation, n: j.post, m: j.method_of_appointment, e: j.last_date,
+    l: j.job_link || ((OFF.find(x => x[0].test(j.organisation)) || [])[1] || '') }));
   const seen = new Set();
   // सभी विज्ञापन रखें; पुराने/नए का फ़ैसला en_ocr.py करता है (अंतिम तिथि पढ़कर)। iss = शीर्षक में लिखे अंक की अंतिम तारीख (हो तो)
   const ads = (d.advertisement || []).filter(a => a.title && /^https:\/\/employmentnews\.gov\.in\//.test(a.pdf || '')).map(a => {
