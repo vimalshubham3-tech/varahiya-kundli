@@ -87,6 +87,22 @@ $('p27wa').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(f
  if(navigator.canShare&&navigator.canShare(o))navigator.share(o);else if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('p27m').textContent='सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};})();
 </script>
 
+<div class="c" id="admphone"><h3>📱 इस फ़ोन को एडमिन बनाएँ</h3><div class="m">इसके बाद नई सूचनाएँ (जैसे सरकारी नौकरी) पहले केवल इसी फ़ोन पर भेजकर देखी जा सकेंगी। यही बटन उसी फ़ोन पर दबाएँ जिस पर आप सूचना देखना चाहते हैं।</div><div><button type="button" class="d" id="admphone_b">इस फ़ोन को एडमिन बनाएँ</button></div><div class="m" id="admphone_m"></div></div>
+<script>(function(){var VAPID="BLIipe_dZmfa9hHbyRH3nZffAmNZWLFpZ0iZ7B0RzjJJkU_Hk_YpeSjxXZ3PS6blhJGh-WcB90yZq5qeCDCL9lU",URL_='https://script.google.com/macros/s/AKfycbwRBH_bPXcOMLTnPd3aTdWggZhrDUnb0Mh6BlJG9oAU0GxX90ssmFi3yb2cl6eNB-sQ1w/exec',KEY='8i4WgUDgCvJkiTlgu8VBmHom';
+function u8(s){s=(s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/');var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
+function m(t){document.getElementById('admphone_m').textContent=t;}
+document.getElementById('admphone_b').addEventListener('click',function(){
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){m('इस ब्राउज़र में सूचना उपलब्ध नहीं है।');return;}
+ m('जोड़ा जा रहा है…');
+ Notification.requestPermission().then(function(r){
+  if(r!=='granted'){m('अनुमति नहीं मिली। फ़ोन में सूचना की अनुमति दें और फिर दबाएँ।');return;}
+  return navigator.serviceWorker.ready.then(function(reg){
+   return reg.pushManager.getSubscription().then(function(o){return o||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});})
+   .then(function(s){var j=s.toJSON();j.admin=true;
+     fetch(URL_,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'push',vjk:KEY,sub:j})});
+     m('✅ यह फ़ोन एडमिन के रूप में दर्ज हो गया। (ऐप में "सूचना फिर से जोड़ें" दबाने पर यह निशान हट जाएगा; तब यहाँ बटन दोबारा दबाएँ।)');});});
+ }).catch(function(e){m('नहीं हो सका: '+(e&&e.message?e.message:e));});
+});})();</script>
 <div class="c" id="p27mcard"><h3>📅 पंचांग 2027 — मासिक PDF (हर महीना अलग)</h3><div><a class="d" href="books/vj_panchang_2027_01_jan.pdf" download="vj_panchang_2027_01_jan.pdf">जनवरी</a><a class="d" href="books/vj_panchang_2027_02_feb.pdf" download="vj_panchang_2027_02_feb.pdf">फ़रवरी</a><a class="d" href="books/vj_panchang_2027_03_mar.pdf" download="vj_panchang_2027_03_mar.pdf">मार्च</a><a class="d" href="books/vj_panchang_2027_04_apr.pdf" download="vj_panchang_2027_04_apr.pdf">अप्रैल</a><a class="d" href="books/vj_panchang_2027_05_may.pdf" download="vj_panchang_2027_05_may.pdf">मई</a><a class="d" href="books/vj_panchang_2027_06_jun.pdf" download="vj_panchang_2027_06_jun.pdf">जून</a><a class="d" href="books/vj_panchang_2027_07_jul.pdf" download="vj_panchang_2027_07_jul.pdf">जुलाई</a><a class="d" href="books/vj_panchang_2027_08_aug.pdf" download="vj_panchang_2027_08_aug.pdf">अगस्त</a><a class="d" href="books/vj_panchang_2027_09_sep.pdf" download="vj_panchang_2027_09_sep.pdf">सितंबर</a><a class="d" href="books/vj_panchang_2027_10_oct.pdf" download="vj_panchang_2027_10_oct.pdf">अक्टूबर</a><a class="d" href="books/vj_panchang_2027_11_nov.pdf" download="vj_panchang_2027_11_nov.pdf">नवंबर</a><a class="d" href="books/vj_panchang_2027_12_dec.pdf" download="vj_panchang_2027_12_dec.pdf">दिसंबर</a></div><div class="m">हर PDF में 6 पन्ने: कैलेंडर, दैनिक सारणी, शुभ समय, शुभ मुहूर्त, दिन-रात का होरा। छपाई/भेजने से पहले तिथि व मुहूर्त अपने पंडित/विद्वान से मिला लें।</div></div>
 
 <div class="c" id="jpcard"><h3>🛕 वरहिया जैन पंचांग मॉड्यूल — सेटिंग</h3><div class="m">ऐप के "वरहिया जैन पंचांग" मॉड्यूल व कॉम्पैक्ट पोस्टर की सेटिंग। "सहेजें" दबाने पर 1–2 मिनट में ऐप में दिखेगी। मेन्यू में क्रम नीचे "मेन्यू क्रम" से बदलें।</div>

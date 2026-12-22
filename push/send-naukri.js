@@ -26,7 +26,12 @@ const subj = process.env.VAPID_SUBJECT || 'https://varahiyahelpdesk.in';
   console.log(body);
   if (DRY) return;
   webpush.setVapidDetails(subj, process.env.VAPID_PUBLIC, process.env.VAPID_PRIVATE);
-  const subs = await (await fetch(URL_ + '?push=' + encodeURIComponent(TOKEN))).json();
+  let subs = await (await fetch(URL_ + '?push=' + encodeURIComponent(TOKEN))).json();
+  if (process.env.TO !== 'all') {
+    subs = subs.filter(s => s && s.admin === true);
+    console.log('केवल एडमिन फ़ोन:', subs.length);
+    if (!subs.length) { console.log('कोई एडमिन फ़ोन दर्ज नहीं (एडमिन पेज पर "इस फ़ोन को एडमिन बनाएँ" दबाएँ)'); return; }
+  }
   let ok = 0, dead = 0;
   for (const s of subs) {
     try { await webpush.sendNotification(s, msg, { TTL: 43200, urgency: 'high' }); ok++; }
