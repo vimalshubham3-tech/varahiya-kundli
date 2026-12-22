@@ -107,7 +107,7 @@ function ljobsJson_() {
 
 /* ---------- Matrimonial (needs YOUR approval: new rows are 'pending') ---------- */
 var MAT_SHEET = 'Matri';
-var MAT_HEAD = ['ts','name','gender','age','edu','work','gotra','place','mobile','desc','status'];
+var MAT_HEAD = ['ts','name','gender','age','edu','work','gotra','place','mobile','desc','status','dob','btime','bplace','height','family','manglik'];
 function matSheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(MAT_SHEET);
@@ -135,18 +135,21 @@ function matriAdd_(d) {
       }
       if (cnt > 20) return;
     }
-    sh.appendRow([new Date(), name, gender, age, edu, work, gotra, place, mob, desc, 'pending']);   // you change 'pending' to 'ok' to publish
+    var dob = /^\d{4}-\d{2}-\d{2}$/.test(String(d.dob || '')) ? d.dob : '', bt = /^\d{2}:\d{2}$/.test(String(d.btime || '')) ? d.btime : '';
+    sh.appendRow([new Date(), name, gender, age, edu, work, gotra, place, mob, desc, 'pending', dob, bt, clean_(d.bplace, 40), clean_(d.height, 20), clean_(d.family, 120), clean_(d.manglik, 12)]);   // you change 'pending' to 'ok' to publish
   } finally { lock.releaseLock(); }
 }
 /* called from doGet when e.parameter.a === 'matri' : only rows you set to 'ok' */
 function matriJson_() {
   var sh = matSheet_(), last = sh.getLastRow(), items = [];
   if (last > 1) {
-    var rows = sh.getRange(2, 1, last - 1, 11).getValues();
+    var rows = sh.getRange(2, 1, last - 1, 17).getValues();
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
       if (String(r[10]).toLowerCase() !== 'ok') continue;
-      items.push({ n: r[1], g: r[2], a: r[3], u: r[4], w: r[5], o: r[6], p: r[7], m: String(r[8]), d: r[9] });
+      var dob = r[11] instanceof Date ? Utilities.formatDate(r[11], 'Asia/Kolkata', 'yyyy-MM-dd') : String(r[11] || '');
+      var bt = r[12] instanceof Date ? Utilities.formatDate(r[12], 'Asia/Kolkata', 'HH:mm') : String(r[12] || '');
+      items.push({ n: r[1], g: r[2], a: r[3], u: r[4], w: r[5], o: r[6], p: r[7], m: String(r[8]), d: r[9], b: dob, bt: bt, bp: r[13], h: r[14], f: r[15], mg: r[16] });
     }
   }
   return ContentService.createTextOutput(JSON.stringify({ v: 2, items: items }))
@@ -163,4 +166,5 @@ function matriJson_() {
        if (e.parameter && e.parameter.a === 'ljobs') return ljobsJson_();
        if (e.parameter && e.parameter.a === 'matri') return matriJson_();
    Then: Deploy > Manage deployments > edit > New version > Deploy.
+   If you already created the 'Matri' sheet with the older header, delete that sheet (or add the 6 new columns after 'status': dob, btime, bplace, height, family, manglik) so it is rebuilt.
    Matrimonial: open sheet 'Matri', read the new 'pending' row, and change it to 'ok' to publish (or 'hide' to reject). */
