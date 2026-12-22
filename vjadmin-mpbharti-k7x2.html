@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>MP की आधिकारिक भर्तियाँ — एडमिन</title>
+<style>
+body{font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:#faf3e6;color:#3b1a1a;margin:0;padding:12px 12px 60px;max-width:760px;margin:auto}
+h1{font-size:20px;color:#6b1d2a;margin:6px 0}h2{font-size:16px;color:#6b1d2a;margin:16px 0 6px}
+.m{font-size:13px;color:#6b5a4a;margin:6px 0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn,input,select{font:inherit;font-size:14px;border:1.5px solid #c9a15a;background:#fffdf7;color:#6b1d2a;border-radius:10px;padding:9px 10px;text-align:left;text-decoration:none;font-weight:700}
+input,select{width:100%;box-sizing:border-box;margin:3px 0;font-weight:400}
+.it{background:#fff;border:1px solid #e8d9b5;border-radius:10px;padding:10px;margin:8px 0}
+.it.old{opacity:.55}.it a{color:#6b1d2a;font-weight:700;text-decoration:none}
+.x{border:0;background:none;font-size:16px;cursor:pointer;float:right}.tag{display:inline-block;font-size:12px;border-radius:8px;padding:2px 7px;background:#f3e3c2;color:#6b1d2a;margin-left:4px}
+.tag.r{background:#f6d4d4}
+</style></head><body>
+<a href="vjadmin-k7x2.html" class="m">← एडमिन पेज</a>
+<h1>🏛️ MP की आधिकारिक भर्तियाँ (केवल एडमिन)</h1>
+<div class="m">ये आधिकारिक साइटें अपने-आप पढ़ी नहीं जा सकतीं (भारत के बाहर के सर्वरों से नहीं खुलतीं)। इसलिए यहाँ सीधे आधिकारिक पेजों के बटन हैं, और जो भर्ती आप देखें उसे नीचे अपनी सूची में जोड़ें। बटन दबाने पर साइट आपके फ़ोन से खुलेगी।</div>
+<h2>आधिकारिक साइटें</h2>
+<div class="g">
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://esb.mp.gov.in/">MPESB (व्यापम) — भर्ती/परीक्षा</a>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://mppsc.mp.gov.in/">MPPSC — लोक सेवा आयोग</a>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.mponline.gov.in/">MP Online</a>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://mphc.gov.in/">MP उच्च न्यायालय — भर्ती</a>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://mppolice.gov.in/">MP पुलिस</a>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.nhmmp.gov.in/">राष्ट्रीय स्वास्थ्य मिशन MP</a>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.ncs.gov.in/">राष्ट्रीय कैरियर सेवा (NCS)</a>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.employmentnews.gov.in/">रोज़गार समाचार</a>
+</div>
+<div class="m">कोई बटन न खुले तो साइट का पता बदला हो सकता है; खोज में उसका नाम लिखकर आधिकारिक साइट खोलें।</div>
+<h2>➕ भर्ती जोड़ें</h2>
+<div class="it">
+<input id="n" type="text" placeholder="भर्ती का नाम (जैसे MPESB पटवारी भर्ती 2027)">
+<select id="s"><option>MPESB</option><option>MPPSC</option><option>उच्च न्यायालय/ज़िला न्यायालय</option><option>पुलिस</option><option>स्वास्थ्य/NHM</option><option>पंचायत/आंगनवाड़ी</option><option>अन्य</option></select>
+<input id="p" type="text" placeholder="पद संख्या (वैकल्पिक)">
+<label class="m">अंतिम तिथि</label><input id="d" type="date">
+<input id="k" type="text" placeholder="आधिकारिक सूचना का लिंक (वैकल्पिक)">
+<button class="btn" id="add" type="button">जोड़ें</button>
+</div>
+<h2>मेरी सूची <span class="m" id="cnt"></span></h2>
+<div class="m"><button class="btn" id="dl" type="button">⬇️ सूची डाउनलोड करें (.txt)</button></div>
+<div id="list"></div>
+<div class="m">यह सूची इसी फ़ोन के ब्राउज़र में सेव रहती है। जोड़ने से पहले तारीख व पद आधिकारिक सूचना से मिला लें। ब्राउज़र का डेटा साफ़ करने पर सूची मिट जाएगी, इसलिए ज़रूरी सूची डाउनलोड करके रख लें।</div>
+<script>(function(){
+var G=document.getElementById.bind(document),SK='vj_mpb_my';
+function ld(){try{return JSON.parse(localStorage.getItem(SK)||'[]');}catch(e){return [];}}
+function sv(x){try{localStorage.setItem(SK,JSON.stringify(x));}catch(e){}}
+function days(d){if(!d)return null;var t=Date.parse(d+'T23:59:59+05:30');return Math.ceil((t-Date.now())/86400000);}
+function fd(d){if(!d)return '';var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+function sorted(){var L=ld().map(function(i,n){i._n=n;return i;});return L.sort(function(a,b){var x=days(a.d),y=days(b.d);var ax=(x===null?9999:(x<0?10000+(-x):x)),ay=(y===null?9999:(y<0?10000+(-y):y));return ax-ay;});}
+function draw(){var L=G('list');L.textContent='';var S=sorted();G('cnt').textContent='('+S.length+')';
+ S.forEach(function(i){var dd=days(i.d),w=document.createElement('div');w.className='it'+(dd!==null&&dd<0?' old':'');
+  var x=document.createElement('button');x.className='x';x.type='button';x.textContent='✖';x.addEventListener('click',function(){var A=ld();A.splice(i._n,1);sv(A);draw();});
+  var a=document.createElement(i.l?'a':'b');if(i.l){a.href=i.l;a.target='_blank';a.rel='noopener noreferrer';}a.textContent=i.t;
+  var s=document.createElement('div');s.className='m';s.textContent=i.s+(i.p?' · '+i.p+' पद':'')+(i.d?' · अंतिम तिथि '+fd(i.d):'');
+  if(dd!==null){var t=document.createElement('span');t.className='tag'+(dd<=7&&dd>=0?' r':'');t.textContent=dd<0?'समाप्त':(dd===0?'आज अंतिम दिन':dd+' दिन शेष');s.appendChild(t);}
+  w.appendChild(x);w.appendChild(a);w.appendChild(s);L.appendChild(w);});
+ if(!S.length)L.textContent='अभी कोई भर्ती नहीं जोड़ी गई।';}
+G('add').addEventListener('click',function(){var n=G('n').value.trim();if(!n)return;var k=G('k').value.trim();if(k&&!/^https?:\/\//i.test(k))k='https://'+k;
+ var A=ld();A.push({t:n,s:G('s').value,p:G('p').value.trim(),d:G('d').value,l:k});sv(A.slice(-100));['n','p','d','k'].forEach(function(id){G(id).value='';});draw();});
+G('dl').addEventListener('click',function(){var dt=new Date(),tx='MP की भर्तियाँ — '+dt.toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata'})+'\n\n';
+ sorted().forEach(function(i,n){tx+=(n+1)+'. '+i.t+' ['+i.s+']'+(i.p?' · '+i.p+' पद':'')+(i.d?' · अंतिम तिथि '+fd(i.d):'')+'\n'+(i.l?i.l+'\n':'')+'\n';});
+ tx+='आवेदन से पहले आधिकारिक सूचना अवश्य देखें।\n';
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([tx],{type:'text/plain;charset=utf-8'}));a.download='mp_bharti_'+dt.toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();a.remove();});
+draw();})();</script></body></html>
