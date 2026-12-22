@@ -11,11 +11,11 @@ a.btn{display:inline-block;margin-top:12px;background:#1f3a93;color:#fff;text-de
 <script>(function(){
 var S={esb:'https://esb.mp.gov.in/home_n.html',mppsc:'https://mppsc.mp.gov.in/',mphc:'https://portal.mphc.gov.in/recruitment',nhmmp:'https://www.nhmmp.gov.in/Vacancy.aspx',ncs:'https://ncs.gov.in/job-listing',employmentnews:'https://employmentnews.gov.in/'};
 var q=new URLSearchParams(location.search),t=S[q.get('s')]||'',auto=!!t;
-if(!t){var u=q.get('u')||'';try{var x=new URL(u);if(x.protocol==='https:'||x.protocol==='http:'){t=x.href;auto=/(^|\.)(gov\.in|nic\.in)$/i.test(x.hostname);}}catch(e){}}
+if(!t){var u=q.get('u')||'';try{var x=new URL(u);if(x.protocol==='https:'||x.protocol==='http:'){t=x.href;auto=/(^|\.)(gov\.in|nic\.in)$/i.test(x.hostname)||(x.hostname==='www.google.com'&&x.pathname==='/search');}}catch(e){}}
 var m=document.getElementById('m'),uu=document.getElementById('u'),b=document.getElementById('go');
 var RK='vj_reg_v1',CU='https://script.google.com/macros/s/AKfycbwRBH_bPXcOMLTnPd3aTdWggZhrDUnb0Mh6BlJG9oAU0GxX90ssmFi3yb2cl6eNB-sQ1w/exec',VK='8i4WgUDgCvJkiTlgu8VBmHom';
 function isReg(){try{var r=JSON.parse(localStorage.getItem(RK)||'{}');return !!(r&&r.done&&r.name&&r.mobile);}catch(e){return false;}}
-function show(){uu.textContent=t;b.href=t;b.style.display='inline-block';if(auto){m.textContent='आधिकारिक साइट खोली जा रही है…';setTimeout(function(){location.replace(t);},1200);}else m.textContent='यह लिंक सरकारी साइट का नहीं है; खोलने से पहले पता जाँच लें।';}
+function show(){try{uu.textContent=decodeURI(t);}catch(e){uu.textContent=t;}b.href=t;b.style.display='inline-block';if(auto){m.textContent=/google\.com$/.test(t.split('/')[2]||'')?'इस भर्ती की सूचना खोजी जा रही है… (यह Google खोज है, आधिकारिक सूचना ही देखें)':'आधिकारिक साइट खोली जा रही है…';setTimeout(function(){location.replace(t);},1200);}else m.textContent='यह लिंक सरकारी साइट का नहीं है; खोलने से पहले पता जाँच लें।';}
 if(!t){m.textContent='यह पता नहीं खुल सका।';}
 else if(isReg()){show();}
 else{m.textContent='ऐप निःशुल्क है। आधिकारिक साइट खोलने से पहले कृपया एक बार पंजीकरण करें।';var rf=document.getElementById('rf');rf.style.display='block';
