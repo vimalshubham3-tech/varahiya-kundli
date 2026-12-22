@@ -9366,7 +9366,7 @@ function shopsView(h,en,tech){var CU0='https://script.google.com/macros/s/AKfycb
   SEC.concat(Object.keys(g)).filter(function(k,ix,a){return a.indexOf(k)===ix&&g[k];}).forEach(function(k){o+='<b style="display:block;margin:10px 0 6px">'+esc2(k)+'</b><div style="display:grid;gap:8px">';
    g[k].forEach(function(i){var t=ph(i.t);o+='<div class="res-card"><b>'+esc2(i.n||'')+'</b>'+(i.o?' <small>('+esc2(i.o)+')</small>':'')+'<br>📍 '+esc2(i.p||'')+(i.d?'<br>'+esc2(i.d):'')+(t?'<br><a href="tel:+91'+t+'" style="margin-right:14px">📞 फ़ोन करें</a><a href="https://wa.me/91'+t+'" target="_blank" rel="noopener">💬 WhatsApp</a>':'')+'</div>';});o+='</div>';});
   sl.innerHTML=o;}
- function fillPlaces(){var P=['सुमावली','जौरा','मुरैना','अंबाह','पोरसा','कैलारस','सबलगढ़','ग्वालियर','भिंड','दतिया','शिवपुरी','मालनपुर'];items.forEach(function(i){var p=String(i.p||'').trim();if(p&&P.indexOf(p)<0)P.push(p);});P.sort();
+ function fillPlaces(){var P=['सुमावली','जौरा','मुरैना','अंबाह','पोरसा','कैलारस','सबलगढ़','बानमोर','नूराबाद','सिहोनिया','पहाड़गढ़','ग्वालियर','डबरा','भितरवार','बिलौआ','घाटीगाँव','भिंड','गोहद','लहार','दतिया','शिवपुरी','मालनपुर','श्योपुर','गुना','अशोकनगर','धौलपुर','करौली','आगरा','जयपुर','दिल्ली','भोपाल','इंदौर','अन्य'];items.forEach(function(i){var p=String(i.p||'').trim();if(p&&P.indexOf(p)<0)P.push(p);});P.sort();
   sp.innerHTML='<option value="">सभी स्थान</option>'+P.map(function(p){return '<option>'+esc2(p)+'</option>';}).join('');
   var m=P.filter(function(p){return rc&&p.toLowerCase()===rc.toLowerCase();})[0];if(m)sp.value=m;}
  sp.addEventListener('change',draw);ss.addEventListener('change',draw);draw();
