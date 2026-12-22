@@ -50,6 +50,7 @@ with sync_playwright() as p:
 five={k:v for k,v in d['five']}
 tithi=five['तिथि'];nak=five['नक्षत्र'];yog=five['योग'];kar=five['करण']
 rows=dict(d['info']['rows'])
+if '→' in rows.get('अग्निवास',''): rows['अग्निवास']=rows['अग्निवास'].split(' ')[0]+' पर'  # समय-बदलाव नीचे की पंक्ति ख़ुद जोड़ती है
 g=dict(d['grah']);shubh=dict(d['shubh']);ash=dict(d['ashubh'])
 dch=d['dch']
 good=[x for x in dch if x['t'] in('g','n') and x['n'] in('अमृत','शुभ','चर','लाभ')]

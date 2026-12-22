@@ -9435,7 +9435,7 @@ function getData(){
   var ING={u:[[20200101,0],[20240602,1],[20241214,0],[20250319,1],[20310707,2],[20320109,1],[20320422,2],[20380717,3],[20440917,4],[20450222,3],[20450704,4]],n:[[20200101,10],[20220419,11],[20220912,10],[20230219,11],[20350627,0],[20350830,11],[20360416,0],[20361202,11],[20370206,0]],p:[[20200101,8],[20200226,9],[20200629,8],[20201231,9],[20390306,10],[20390824,9],[20400117,10]]};
   var dkey=+(String(d.yy)+('0'+d.mm).slice(-2)+String(d.dd));
   function og(k){var a=ING[k],r=a[0][1];for(var i=0;i<a.length;i++){if(a[i][0]<=dkey)r=a[i][1];}return RS[r];}
-  function rl(k){for(var i=0;i<trs.length;i++){if(nz(trs[i].cells[0].textContent).indexOf(k)===0&&trs[i].cells[1])return trs[i].cells[1].innerText.split('\n').map(nz).filter(function(x){return x&&!/^ⓘ/.test(x);});}return [];}
+  function rl(k){for(var i=0;i<trs.length;i++){if(nz(trs[i].cells[0].textContent).indexOf(k)===0&&trs[i].cells[1])return trs[i].cells[1].innerHTML.split(/<br\s*\/?>|\n/i).map(function(z){return nz(z.replace(/<[^>]*>/g,''));}).filter(function(x){return x&&!/^ⓘ/.test(x);});}return [];}
   function rng(a,b){var nx=/\(\+1\)/.test(a+b);return a.replace(/\s*\(\+1\)/,'')+' से '+b.replace(/\s*\(\+1\)/,'')+' तक'+(nx?' (अगले दिन)':'');}
   var ssn=nz(find('सूर्य राशि',true));
   var ayan=(['मकर','कुंभ','मीन','मेष','वृषभ','मिथुन'].indexOf(ssn)>-1)?'उत्तरायण':'दक्षिणायन';
@@ -9447,7 +9447,7 @@ function getData(){
   try{for(var _i=0;_i<trs.length;_i++){if(nz(trs[_i].cells[0].textContent)==='पंचक'&&trs[_i].cells[1]){var _t=nz(to24(trs[_i].cells[1].textContent)),_m=_t.match(/^है — (?:सूर्योदय से |(\d\d:\d\d) से )(\d\d:\d\d)( \(\+1\))? तक$/);if(_m)pkt='है · '+(_m[1]?rng(_m[1],_m[2]+(_m[3]||'')):'सूर्योदय से '+_m[2]+' तक');else if(/अहोरात्र/.test(_t))pkt='है · पूरे दिन';else if(/नहीं/.test(_t))pkt='आज पंचक नहीं है';break;}}}catch(e){}
   var bh=rl('भद्रा (अशुभ)'),bv=rl('भद्रा वास'),bd='आज भद्रा नहीं';
   if(bh.length){var mm2=bh[0].match(/^(.+?)\s*[–-]\s*(.+)$/);bd=(mm2?rng(mm2[1],mm2[2]):bh[0]);if(bv.length)bd+=' · वास '+bv[0].split(' ')[0];}
-  var ag=rl('अग्निवास'),un=[];ag.forEach(function(z){var nm=z.split(' ')[0];if(un.indexOf(nm)<0)un.push(nm);});
+  var ag=rl('अग्निवास').map(function(z){return nz(to24(z));}),un=[];(function(){var a2=[];ag.forEach(function(z){var nm=z.split(' ')[0];if(a2.length&&a2[a2.length-1].split(' ')[0]===nm)a2[a2.length-1]=z;else a2.push(z);});ag=a2;})();ag.forEach(function(z){var nm=z.split(' ')[0];if(un.indexOf(nm)<0)un.push(nm);});
   var agt=ag.length?(un.length===1?un[0]+' पर':ag.join(' → ')):'';
   var dsh=nz((rl('दिशा शूल')[0]||'').split(' ')[0]);
   INFO={top:'सूर्य: '+ayan+', '+gol+' · ऋतु: '+(rtM[ssn]||'')+' ऋतु',rows:[['अयन',ayan+' · '+gol],['ऋतु',(rtM[ssn]||'')+' ऋतु'],['पंचक',pkt],['भद्रा',bd],['अग्निवास',agt],['दिशाशूल',dsh?('आज '+dsh+' दिशा में'):'']].filter(function(r){return r[1];})};

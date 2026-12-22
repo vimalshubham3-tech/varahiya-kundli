@@ -74,7 +74,12 @@ def extra_en(pgt, hd):
             rows.append(('Bhadra', 'No Bhadra today' if 'नहीं' in val else T(val)))
         elif lbl == 'अग्निवास':
             v = val.replace(' पर', '')
-            rows.append(('Agnivas', ' → '.join('On ' + LOK_EN.get(z.strip(), z.strip()) if len(v.split('→')) == 1 else LOK_EN.get(z.strip(), z.strip()) for z in v.split('→'))))
+            _sg = [z.strip() for z in v.split('→')]
+            def _ag1(z):
+                m = re.match(r'(\S+)\s*(?:\((\d\d:\d\d) तक\))?', z)
+                nm = LOK_EN.get(m.group(1), m.group(1))
+                return nm + ((' (till ' + m.group(2) + ')') if m.group(2) else '')
+            rows.append(('Agnivas', ('On ' + _ag1(_sg[0])) if len(_sg) == 1 else ' → '.join(_ag1(z) for z in _sg)))
         elif lbl == 'दिशाशूल':
             k = val.replace('आज ', '').replace(' दिशा में', '').strip()
             rows.append(('Dishashool', DIR_EN.get(k, k)))
