@@ -9126,7 +9126,7 @@ function helpView(h,en){h.innerHTML='';
  o+='<p class="kmeta">⚖️ निःशुल्क विधिक सहायता के पात्र लोग (जैसे SC/ST, महिलाएँ, बच्चे, कम आय वाले) अपने ज़िला न्यायालय परिसर में स्थित ज़िला विधिक सेवा प्राधिकरण (DLSA) में भी आवेदन कर सकते हैं।</p>';
  o+='<p class="kmeta">⚠️ नंबर समय के साथ बदल सकते हैं; ज़्यादातर निःशुल्क हैं। साइबर ठगी में पैसे कटने के तुरंत बाद 1930 पर कॉल करें और cybercrime.gov.in पर भी शिकायत करें। यह सूची सहायता हेतु है।</p>';
  var w=D.createElement('div');w.style.cssText='padding:12px 14px;line-height:1.6';w.innerHTML=o;h.appendChild(w);h.scrollTop=0;}
-function ljobsView(h,en){h.innerHTML='';
+function ljobsView(h,en){var CU0='https://script.google.com/macros/s/AKfycbwRBH_bPXcOMLTnPd3aTdWggZhrDUnb0Mh6BlJG9oAU0GxX90ssmFi3yb2cl6eNB-sQ1w/exec';h.innerHTML='';
  var bar=D.createElement('div');bar.className='hb';
  var back=D.createElement('button');back.type='button';back.textContent='←';back.addEventListener('click',function(){render('main');});
  var tt=D.createElement('b');tt.textContent=en?'Local Jobs / Staff Wanted':'स्थानीय नौकरी / स्टाफ चाहिए';
@@ -9138,10 +9138,16 @@ function ljobsView(h,en){h.innerHTML='';
  w.innerHTML='<p class="kmeta">अपने गाँव/शहर के दुकानदारों व मालिकों की "स्टाफ चाहिए" वाली नौकरियाँ। सीधे फ़ोन या WhatsApp से संपर्क करें। <b>नौकरी के नाम पर कभी पहले पैसे न दें।</b> हेल्प डेस्क किसी नौकरी या मालिक की सत्यता की गारंटी नहीं देता; जाने से पहले स्वयं जाँच लें।</p>'+
   '<select id="ljp" style="'+sty+'"></select><div id="ljl"></div>'+
   '<button type="button" id="ljadd" style="display:block;width:100%;padding:12px;border-radius:12px;border:2px solid #b8860b;background:#fff7dd;font-size:16px;font-weight:700;color:#6b1c28;margin-top:12px">➕ स्टाफ चाहिए — अपनी वैकेंसी जुड़वाएँ</button><div id="ljf" style="display:none;margin-top:8px"></div>';
- var items=[],sp=w.querySelector('#ljp'),sl=w.querySelector('#ljl');
+ var items=[],stat=[],live=[],auto=false,mine=[],sp=w.querySelector('#ljp'),sl=w.querySelector('#ljl');
+ try{mine=JSON.parse(localStorage.getItem('vj_my_ljobs')||'[]').filter(function(i){return Date.now()-i.ts<7*864e5;});}catch(e){}
+ function saveMine(){try{localStorage.setItem('vj_my_ljobs',JSON.stringify(mine.slice(-10)));}catch(e){}}
+ function key(i){return String(i.m||'').replace(/\D/g,'').slice(-10)+'|'+String(i.t||'').trim().toLowerCase()+'|'+String(i.n||'').trim().toLowerCase();}
+ function merge(){var seen={},o=[];stat.concat(live).forEach(function(i){var k=key(i);if(!seen[k]){seen[k]=1;o.push(i);}});items=o;mine=mine.filter(function(i){return !seen[key(i)];});saveMine();}
+ function mineHTML(){if(!mine.length)return '';return '<b style="display:block;margin:10px 0 6px">📨 आपकी भेजी वैकेंसी</b><div style="display:grid;gap:8px">'+mine.map(function(i){return '<div class="res-card" style="border:2px dashed #b8860b"><b>'+esc2(i.t||'')+'</b><br>🏪 '+esc2(i.n||'')+'<br>📍 '+esc2(i.p||'')+'<br><small>✅ भेज दी गई — कुछ मिनट में सबको सूची में दिखेगी। अभी यह सिर्फ़ आपको दिख रही है। 10 मिनट बाद भी न दिखे तो WhatsApp 9977004518 पर बताएँ।</small></div>';}).join('')+'</div>';}
  function ph(t){t=String(t||'').replace(/\D/g,'').slice(-10);return t.length===10?t:'';}
  function today(){return new Date(Date.now()+19800000).toISOString().slice(0,10);}
- function draw(){var p=sp.value,td=today(),L=items.filter(function(i){return (!p||String(i.p||'').trim()===p)&&(!i.e||i.e>=td);});
+ function draw(){draw0();var mh=mineHTML();if(mh)sl.insertAdjacentHTML('afterbegin',mh);}
+ function draw0(){var p=sp.value,td=today(),L=items.filter(function(i){return (!p||String(i.p||'').trim()===p)&&(!i.e||i.e>=td);});
   if(!L.length){sl.innerHTML='<p class="kmeta">'+(items.length?'इस स्थान की अभी कोई नौकरी नहीं है। "सभी स्थान" चुनकर देखें।':'अभी कोई स्थानीय वैकेंसी नहीं है। अगर आपको स्टाफ चाहिए तो नीचे से जुड़वाएँ।')+'</p>';return;}
   var o='<div style="display:grid;gap:8px;margin-top:8px">';
   L.forEach(function(i){var t=ph(i.m);o+='<div class="res-card"><b>'+esc2(i.t||'')+'</b><br>🏪 '+esc2(i.n||'')+'<br>📍 '+esc2(i.p||'')+(i.w?'<br>💰 '+esc2(i.w):'')+(i.d?'<br>'+esc2(i.d):'')+(i.e?'<br><small>अंतिम तारीख: '+esc2(i.e)+'</small>':'')+(t?'<br><a href="tel:+91'+t+'" style="margin-right:14px">📞 फ़ोन करें</a><a href="https://wa.me/91'+t+'" target="_blank" rel="noopener">💬 WhatsApp</a>':'')+'</div>';});
@@ -9150,17 +9156,22 @@ function ljobsView(h,en){h.innerHTML='';
   sp.innerHTML='<option value="">सभी स्थान</option>'+P.map(function(p){return '<option>'+esc2(p)+'</option>';}).join('');
   var m=P.filter(function(p){return rc&&p.toLowerCase()===rc.toLowerCase();})[0];if(m)sp.value=m;}
  sp.addEventListener('change',draw);draw();
- try{fetch('local_jobs.json?'+Math.floor(Date.now()/3600000)).then(function(r){return r.json();}).then(function(d){items=(d&&d.items)||[];fillPlaces();draw();}).catch(function(){});}catch(e){}
+ function liveLoad(){try{fetch(CU0+'?a=ljobs&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){if(d&&d.v===2){auto=true;live=d.items||[];merge();fillPlaces();draw();updBtn();}}).catch(function(){});}catch(e){}}
+ try{fetch('local_jobs.json?'+Math.floor(Date.now()/3600000)).then(function(r){return r.json();}).then(function(d){stat=(d&&d.items)||[];merge();fillPlaces();draw();}).catch(function(){});}catch(e){}
+ liveLoad();
+ function updBtn(){var b=w.querySelector('#jsend');if(b)b.textContent=auto?'📤 सूची में जोड़ें':'📲 WhatsApp से हेल्प डेस्क को भेजें';}
  var fb=w.querySelector('#ljadd'),ff=w.querySelector('#ljf');
  fb.addEventListener('click',function(){if(ff.innerHTML){ff.style.display=ff.style.display==='none'?'block':'none';return;}ff.style.display='block';
   ff.innerHTML='<input id="jn" placeholder="दुकान / संस्था का नाम" style="'+sty+'"><input id="jt" placeholder="कौन-सा काम / पद (जैसे सेल्समैन, हेल्पर)" style="'+sty+'"><input id="jp" placeholder="गाँव / शहर" value="'+esc2(rc)+'" style="'+sty+'"><input id="jw" placeholder="वेतन / मानदेय (वैकल्पिक)" style="'+sty+'"><input id="jm" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल (जो दिखाना है)" style="'+sty+'"><textarea id="jd" rows="2" placeholder="योग्यता, समय आदि (वैकल्पिक)" style="'+sty+'"></textarea><label style="font-size:14px;display:block;margin:4px 0">अंतिम तारीख (वैकल्पिक)<input id="je" type="date" style="'+sty+'"></label>'+
    '<label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:6px 0"><input id="jk" type="checkbox" style="margin-top:4px"><span>मैं सहमत हूँ कि यह वैकेंसी व मेरा फ़ोन ऐप में सबको दिखाया जाए। मैं कभी भी WhatsApp 9977004518 पर लिखकर इसे हटवा सकता/सकती हूँ। मैं नौकरी के नाम पर कोई पैसा नहीं माँगूँगा/माँगूँगी।</span></label>'+
-   '<button type="button" id="jsend" style="display:block;width:100%;padding:12px;border:0;border-radius:12px;background:#7c2d12;color:#fff;font-size:16px">📲 WhatsApp से हेल्प डेस्क को भेजें</button><p class="kmeta">जाँच के बाद वैकेंसी सूची में जोड़ी जाएगी। जोड़ने का कोई शुल्क नहीं है।</p>';
+   '<button type="button" id="jsend" style="display:block;width:100%;padding:12px;border:0;border-radius:12px;background:#7c2d12;color:#fff;font-size:16px">📲 WhatsApp से हेल्प डेस्क को भेजें</button><p class="kmeta">जोड़ने का कोई शुल्क नहीं है।</p>';updBtn();
   ff.querySelector('#jsend').addEventListener('click',function(){var g=function(i){return ff.querySelector('#'+i).value.trim();},n=g('jn'),t0=g('jt'),p=g('jp'),m=ph(g('jm'));
    if(!n||!t0||!p||!m){alert('दुकान का नाम, काम/पद, गाँव/शहर और 10 अंकों का मोबाइल भरें।');return;}
    if(!ff.querySelector('#jk').checked){alert('भेजने के लिए सहमति पर टिक करें।');return;}
    var msg='जय जिनेन्द्र 🙏\nस्टाफ चाहिए — वैकेंसी जुड़वानी है:\nदुकान/संस्था: '+n+'\nकाम/पद: '+t0+'\nस्थान: '+p+'\nवेतन: '+(g('jw')||'-')+'\nमोबाइल: '+m+'\nजानकारी: '+(g('jd')||'-')+'\nअंतिम तारीख: '+(g('je')||'-')+'\nसहमति: हाँ, यह वैकेंसी ऐप में सबको दिखाई जाए। मैं नौकरी के नाम पर पैसा नहीं माँगूँगा/माँगूँगी।';
-   window.open('https://wa.me/919977004518?text='+encodeURIComponent(msg),'_blank','noopener');});});
+   if(auto){var rec={t:t0,n:n,p:p,w:g('jw'),m:m,d:g('jd'),e:g('je')};try{fetch(CU0,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'jobadd',vjk:'8i4WgUDgCvJkiTlgu8VBmHom',title:rec.t,name:rec.n,place:rec.p,wage:rec.w,mobile:rec.m,desc:rec.d,expiry:rec.e,consent:true,hp:''})});}catch(e){}
+    rec.ts=Date.now();mine.push(rec);saveMine();ff.style.display='none';draw();try{sl.scrollIntoView({block:'start'});}catch(e){}setTimeout(liveLoad,4000);setTimeout(liveLoad,20000);}
+   else window.open('https://wa.me/919977004518?text='+encodeURIComponent(msg),'_blank','noopener');});});
  h.scrollTop=0;}
 function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';if(view==='jobs'){jobsView(h,en);return;}if(view==='near'){nearView(h,en);return;}if(view==='shops'){shopsView(h,en);return;}if(view==='help'){helpView(h,en);return;}if(view==='ljobs'){ljobsView(h,en);return;}if(view==='mpj'){mpjView(h,en);return;}
  var bar=D.createElement('div');bar.className='hb';
