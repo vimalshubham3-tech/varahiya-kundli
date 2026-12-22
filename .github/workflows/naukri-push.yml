@@ -1,8 +1,15 @@
 name: naukri-push
+# अभी केवल एडमिन के लिए: रोज़ अपने-आप नहीं चलता और सब्सक्राइबर्स को नहीं भेजता।
+# हाथ से Run करने पर सूची सिर्फ़ लॉग में दिखती है; सबको भेजना हो तो send = yes चुनें।
 on:
-  schedule:
-    - cron: '30 2 * * *'   # रोज़ लगभग 08:00 IST
   workflow_dispatch:
+    inputs:
+      send:
+        description: 'सभी सब्सक्राइबर्स को भेजें? (no = केवल लॉग में देखें)'
+        required: true
+        default: 'no'
+        type: choice
+        options: ['no', 'yes']
 jobs:
   send:
     runs-on: ubuntu-latest
@@ -12,6 +19,7 @@ jobs:
         with: { node-version: 20 }
       - run: cd push && npm install --no-audit --no-fund && node send-naukri.js
         env:
+          DRY: ${{ github.event.inputs.send != 'yes' && '1' || '' }}
           CLOUD_URL: ${{ secrets.CLOUD_URL }}
           PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
           VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
