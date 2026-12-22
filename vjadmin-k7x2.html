@@ -223,13 +223,18 @@ var b=document.getElementById('nk_dl');
 b.style.display='';
 b.addEventListener('click',function(){var dt=D?new Date(D.updated):new Date(),tx='आज की सरकारी नौकरी सूचनाएँ — '+dt.toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata'})+'\n\n',n=0;
  ld().forEach(function(i){n++;tx+=n+'. ⭐ '+fmt(i)+'\n'+(i.l?i.l+'\n':'')+'\n';});
- ((D&&D.items)||[]).forEach(function(i){n++;tx+=n+'. '+(i.p?'★ ':'')+i.t+'\n'+i.l+'\n\n';});
+ ((D&&D.items)||[]).forEach(function(i){n++;tx+=n+'. '+(i.p?'★ ':'')+i.t+'\nआधिकारिक: '+offUrl(i.t)+'\n\n';});
  tx+='आवेदन से पहले आधिकारिक साइट व विज्ञापन अवश्य देखें।\n';
  var bl=new Blob([tx],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);
  a.download='sarkari_naukri_'+dt.toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();a.remove();});
+
+/* आधिकारिक साइट: शीर्षक से विभाग पहचानकर सीधी आधिकारिक साइट; न मिले तो सरकारी साइटों में खोज */
+function offUrl(t){t=String(t||'');var M=[[/\bUPSC\b|Union Public Service/i,'https://upsc.gov.in/'],[/\bSSC\b|Staff Selection/i,'https://ssc.gov.in/'],[/\bIBPS\b/i,'https://www.ibps.in/'],[/\bSBI\b|State Bank of India/i,'https://sbi.co.in/web/careers'],[/\bMPESB\b|\bESB\b|Madhya Pradesh Employees Selection|\bVyapam\b/i,'https://esb.mp.gov.in/home_n.html'],[/\bMPPSC\b/i,'https://mppsc.mp.gov.in/'],[/\bNHM\b.*(MP|Madhya)|\bNHM MP\b/i,'https://www.nhmmp.gov.in/Vacancy.aspx'],[/Employment News/i,'https://employmentnews.gov.in/']];
+ for(var i=0;i<M.length;i++)if(M[i][0].test(t))return M[i][1];
+ return 'https://www.google.com/search?q='+encodeURIComponent(t.replace(/\s*[–-]\s*Apply Online.*$/i,'')+' official notification site:gov.in OR site:nic.in OR site:ac.in');}
 fetch('naukri.json?'+Date.now()).then(function(r){return r.json();}).then(function(d){d.items=(d.items||[]).slice().sort(function(a,b){return (b.p-a.p)||(Date.parse(b.d)-Date.parse(a.d));}).slice(0,20);D=d;
  try{u.textContent='अपडेट: '+new Date(d.updated).toLocaleString('hi-IN',{timeZone:'Asia/Kolkata'});}catch(e){u.textContent='';}
- (d.items||[]).forEach(function(i){var a=document.createElement('a');a.className='d';a.target='_blank';a.rel='noopener noreferrer';a.href=i.l;a.textContent=(i.p?'★ ':'')+i.t;a.style.display='block';a.style.margin='6px 0';l.appendChild(a);});
+ (d.items||[]).forEach(function(i){var a=document.createElement('a');a.className='d';a.target='_blank';a.rel='noopener noreferrer';a.href=i.l;a.textContent=(i.p?'★ ':'')+i.t;a.style.display='block';a.style.margin='6px 0';l.appendChild(a);var o=document.createElement('a');o.href=offUrl(i.t);o.target='_blank';o.rel='noopener noreferrer';o.textContent='🏛️ आधिकारिक साइट';o.style.cssText='display:block;margin:0 0 6px 14px;font-size:13px';l.appendChild(o);});
  if(!(d.items||[]).length)u.textContent='अभी कोई सूचना नहीं।';
 }).catch(function(){u.textContent='सूची अभी उपलब्ध नहीं है।';});})();</script>
 
