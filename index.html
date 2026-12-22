@@ -8996,8 +8996,7 @@ function mpjView(h,en){h.innerHTML='';
  var w=D.createElement('div');w.style.cssText='padding:12px 14px;line-height:1.6';w.innerHTML='<div id="enj"></div>'+o;h.appendChild(w);h.scrollTop=0;
  try{fetch('en_jobs.json?'+Math.floor(Date.now()/3600000)).then(function(r){return r.json();}).then(function(d){var c=D.getElementById('enj');if(!c||!d)return;
   var q='<b>📰 रोज़गार समाचार — ताज़ा भर्तियाँ (आधिकारिक)</b><div style="display:grid;gap:6px;margin:6px 0 12px">';
-  (d.hi||[]).forEach(function(j){q+='<div class="res-card"><b>'+esc2(j.o)+'</b><br>'+esc2(j.m)+(j.n?' · '+esc2(j.n)+' पद':'')+(j.e?'<br>अंतिम तिथि: '+esc2(j.e):'')+'</div>';});
-  (d.ads||[]).slice(0,15).forEach(function(a){q+='<a class="res-card" style="display:block;text-decoration:none;color:inherit" href="go.html?u='+encodeURIComponent(a.p)+'" target="_blank" rel="noopener">📄 '+esc2(a.t)+'</a>';});
+  (d.hi||[]).forEach(function(j){q+='<a class="res-card" style="display:block;text-decoration:none;color:inherit" href="go.html?s=employmentnews" target="_blank" rel="noopener"><b>'+esc2(j.o)+'</b><br>'+esc2(j.m)+(j.n?' · '+esc2(j.n)+' पद':'')+(j.e?'<br>अंतिम तिथि: '+esc2(j.e):'')+'<br><u>आधिकारिक सूचना देखें →</u></a>';});
   q+='</div>';c.innerHTML=q;}).catch(function(){});}catch(e){}}
 function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';if(view==='jobs'){jobsView(h,en);return;}if(view==='mpj'){mpjView(h,en);return;}
  var bar=D.createElement('div');bar.className='hb';
