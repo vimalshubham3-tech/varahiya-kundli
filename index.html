@@ -9009,8 +9009,13 @@ function nearView(h,en){h.innerHTML='';
  var x=D.createElement('button');x.type='button';x.textContent='✕';x.addEventListener('click',closeHome);
  bar.appendChild(back);bar.appendChild(tt);bar.appendChild(x);h.appendChild(bar);
  var G=[['सरकारी पोर्टल',[['NCS — राष्ट्रीय करियर सेवा (आपके पास की नौकरी)','ncs'],['MP रोज़गार पोर्टल (पंजीयन व रोज़गार मेले)','mprojgar']]],['निजी जॉब-साइटें (अपने शहर के हिसाब से)',[['Google नौकरियाँ — आपके पास','gjobs'],['Apna — स्थानीय नौकरियाँ','apna'],['Indeed India','indeed']]]];
+ var rc='';try{rc=((JSON.parse(localStorage.getItem('vj_reg_v1')||'{}').city)||'').trim().slice(0,40);}catch(e){}
+ if(rc){var ec=encodeURIComponent(rc),ou=function(u){return 'go.html?u='+encodeURIComponent(u);};
+  var L2=[['Google नौकरियाँ — '+rc+' में',ou('https://www.google.com/search?q='+encodeURIComponent('jobs in '+rc)+'&ibp=htl;jobs')],['सरकारी नौकरी — '+rc+' के आसपास (Google)',ou('https://www.google.com/search?q='+encodeURIComponent(rc+' सरकारी नौकरी भर्ती'))],['Indeed — '+rc,ou('https://in.indeed.com/jobs?l='+ec)]];
+  if(/^[A-Za-z ]+$/.test(rc))L2.push(['Naukri — '+rc,ou('https://www.naukri.com/jobs-in-'+rc.toLowerCase().replace(/ +/g,'-'))]);
+  G.unshift(['आपके पंजीकृत शहर/गाँव ('+rc+') के अनुसार',L2.map(function(z){return [z[0],null,z[1]];})]);}
  var o='<p class="kmeta">अपने शहर की नौकरी खोजने के लिए नीचे से चुनें। लोकेशन की अनुमति देने पर साइट आपके पास की नौकरियाँ दिखाती है।</p>';
- G.forEach(function(g){o+='<b style="display:block;margin:10px 0 6px">'+g[0]+'</b><div style="display:grid;gap:8px">';g[1].forEach(function(s){o+='<a class="res-card" style="display:block;text-decoration:none;color:inherit" href="go.html?s='+s[1]+'" target="_blank" rel="noopener"><b>'+esc2(s[0])+'</b></a>';});o+='</div>';});
+ G.forEach(function(g){o+='<b style="display:block;margin:10px 0 6px">'+g[0]+'</b><div style="display:grid;gap:8px">';g[1].forEach(function(s){o+='<a class="res-card" style="display:block;text-decoration:none;color:inherit" href="'+(s[2]||('go.html?s='+s[1]))+'" target="_blank" rel="noopener"><b>'+esc2(s[0])+'</b></a>';});o+='</div>';});
  o+='<p class="kmeta">⚠️ निजी साइटों पर कई विज्ञापन फ़र्ज़ी भी होते हैं। नौकरी के नाम पर पैसे, सिक्योरिटी या "रजिस्ट्रेशन फ़ीस" कभी न दें। आवेदन से पहले कंपनी की जाँच करें। यह जानकारी सहायता हेतु है; चयन की कोई गारंटी नहीं।</p>';
  var w=D.createElement('div');w.style.cssText='padding:12px 14px;line-height:1.6';w.innerHTML=o;h.appendChild(w);h.scrollTop=0;}
 function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';if(view==='jobs'){jobsView(h,en);return;}if(view==='near'){nearView(h,en);return;}if(view==='mpj'){mpjView(h,en);return;}
