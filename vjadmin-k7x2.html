@@ -141,7 +141,7 @@ $('mpbwa').onclick=function(){blob(function(b){var f=new File([b],'mp_bharti_pos
 })();</script>
 <div class="c" id="mpscard"><h3>🗂️ अलग-अलग कार्ड — हर साइट व हर भर्ती का एक कार्ड (केवल एडमिन)</h3><div class="m" id="mpsm">हर कार्ड अलग से WhatsApp पर भेजें या डाउनलोड करें। भर्ती के कार्ड आपकी MP भर्ती-सूची से बनते हैं।</div><div id="mpsl"></div></div>
 <script>(function(){var $=function(i){return document.getElementById(i)},F='"Noto Sans Devanagari","Mukta",system-ui,sans-serif',box=$('mpsl');
-var SITES=[['MPESB','मध्य प्रदेश कर्मचारी चयन मंडल (व्यापम)','esb.mp.gov.in','esb'],['MPPSC','मध्य प्रदेश लोक सेवा आयोग','mppsc.mp.gov.in','mppsc'],['उच्च न्यायालय','मध्य प्रदेश उच्च न्यायालय — भर्ती','mphc.gov.in','mphc'],['NHM MP','राष्ट्रीय स्वास्थ्य मिशन, मध्य प्रदेश','nhmmp.gov.in','nhmmp'],['NCS','राष्ट्रीय कैरियर सेवा','ncs.gov.in','ncs'],['रोज़गार समाचार','साप्ताहिक सरकारी रोज़गार-पत्र','employmentnews.gov.in','employmentnews']];
+var SITES=[['MPESB','मध्य प्रदेश कर्मचारी चयन मंडल (व्यापम)','esb.mp.gov.in','esb'],['MPPSC','मध्य प्रदेश लोक सेवा आयोग','mppsc.mp.gov.in','mppsc'],['उच्च न्यायालय','मध्य प्रदेश उच्च न्यायालय — भर्ती','mphc.gov.in','mphc'],['NHM MP','राष्ट्रीय स्वास्थ्य मिशन, मध्य प्रदेश','nhmmp.gov.in','nhmmp'],['NCS','राष्ट्रीय कैरियर सेवा','ncs.gov.in','ncs'],['रोज़गार समाचार','साप्ताहिक सरकारी रोज़गार-पत्र','employmentnews.gov.in','employmentnews'],['UPSC','संघ लोक सेवा आयोग (केंद्र सरकार की भर्ती)','upsc.gov.in','upsc']];
 function ld(){try{return JSON.parse(localStorage.getItem('vj_mpb_my')||'[]');}catch(e){return [];}}
 function dl(d){if(!d)return null;return Math.ceil((Date.parse(d+'T23:59:59+05:30')-Date.now())/86400000);}
 function fd(d){var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
