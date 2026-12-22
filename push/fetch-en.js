@@ -5,9 +5,9 @@ const API = 'https://employmentnews.gov.in/backend/api/home-api?lang=en';
   const r = await fetch(API, { headers: { 'User-Agent': 'Mozilla/5.0' } });
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const d = await r.json();
-  // जिन संस्थाओं का आधिकारिक भर्ती-पन्ना जाँचा हुआ है, उनका सीधा लिंक; बाक़ी के लिए ऐप खोज का लिंक बनाता है
-  const OFF = [[/coast guard/i, 'https://www.indiancoastguard.gov.in/recruitment'], [/reserve bank of india/i, 'https://opportunities.rbi.org.in/Scripts/Vacancies.aspx'],
-    [/balmer lawrie/i, 'https://www.balmerlawrie.com/careers/current-openings'], [/nhpc/i, 'https://www.nhpcindia.com/'], [/andaman lakshadweep harbour/i, 'https://www.ipa.org.in/']];
+  // जिन संस्थाओं का आधिकारिक भर्ती-पन्ना जाँचा हुआ है (push/en_official.json: [{re, url}]), उनका सीधा लिंक; बाक़ी के लिए ऐप खोज का लिंक बनाता है
+  let OFF = [];
+  try { OFF = JSON.parse(fs.readFileSync(__dirname + '/en_official.json', 'utf8')).map(x => [new RegExp(x.re, 'i'), x.url]); } catch (e) { console.log('en_official.json नहीं पढ़ी'); }
   const hi = (d.jobHighlight || []).map(j => ({ o: j.organisation, n: j.post, m: j.method_of_appointment, e: j.last_date,
     l: j.job_link || ((OFF.find(x => x[0].test(j.organisation)) || [])[1] || '') }));
   const seen = new Set();
