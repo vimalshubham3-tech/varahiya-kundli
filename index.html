@@ -9024,10 +9024,25 @@ function nearView(h,en){h.innerHTML='';
   var L2=[['Google नौकरियाँ — '+rc+' में',ou('https://www.google.com/search?q='+encodeURIComponent('jobs in '+rc)+'&ibp=htl;jobs')],['सरकारी नौकरी — '+rc+' के आसपास (Google)',ou('https://www.google.com/search?q='+encodeURIComponent(rc+' सरकारी नौकरी भर्ती'))],['Indeed — '+rc,ou('https://in.indeed.com/jobs?l='+ec)]];
   if(/^[A-Za-z ]+$/.test(rc))L2.push(['Naukri — '+rc,ou('https://www.naukri.com/jobs-in-'+rc.toLowerCase().replace(/ +/g,'-'))]);
   G.unshift(['आपके पंजीकृत शहर/गाँव ('+rc+') के अनुसार',L2.map(function(z){return [z[0],null,z[1]];})]);}
- var o='<p class="kmeta">अपने शहर की नौकरी खोजने के लिए नीचे से चुनें। लोकेशन की अनुमति देने पर साइट आपके पास की नौकरियाँ दिखाती है।</p>';
+ var o='<p class="kmeta">अपने शहर की नौकरी खोजने के लिए नीचे से चुनें।</p><button type="button" id="vjgeob" style="display:block;width:100%;padding:12px;border-radius:12px;border:2px solid #b8860b;background:#fff7dd;font-size:16px;font-weight:700;color:#6b1c28">📍 मेरी वर्तमान लोकेशन से पास की नौकरी खोजें</button><div id="vjgeo" class="kmeta"></div>';
  G.forEach(function(g){o+='<b style="display:block;margin:10px 0 6px">'+g[0]+'</b><div style="display:grid;gap:8px">';g[1].forEach(function(s){o+='<a class="res-card" style="display:block;text-decoration:none;color:inherit" href="'+(s[2]||('go.html?s='+s[1]))+'" target="_blank" rel="noopener"><b>'+esc2(s[0])+'</b></a>';});o+='</div>';});
  o+='<p class="kmeta">⚠️ निजी साइटों पर कई विज्ञापन फ़र्ज़ी भी होते हैं। नौकरी के नाम पर पैसे, सिक्योरिटी या "रजिस्ट्रेशन फ़ीस" कभी न दें। आवेदन से पहले कंपनी की जाँच करें। यह जानकारी सहायता हेतु है; चयन की कोई गारंटी नहीं।</p>';
- var w=D.createElement('div');w.style.cssText='padding:12px 14px;line-height:1.6';w.innerHTML=o;h.appendChild(w);h.scrollTop=0;}
+ var w=D.createElement('div');w.style.cssText='padding:12px 14px;line-height:1.6';w.innerHTML=o;h.appendChild(w);h.scrollTop=0;
+ var gb=w.querySelector('#vjgeob'),gm=w.querySelector('#vjgeo');
+ gb.addEventListener('click',function(){
+  if(!navigator.geolocation){gm.textContent='इस फ़ोन/ब्राउज़र में लोकेशन उपलब्ध नहीं है।';return;}
+  gm.textContent='लोकेशन ली जा रही है… (अनुमति माँगे तो "अनुमति दें" दबाएँ)';
+  navigator.geolocation.getCurrentPosition(function(p){
+   var la=p.coords.latitude,lo=p.coords.longitude,best=null,bd=1e9;
+   CITIES.forEach(function(c){var R=6371,dl=(c[2]-la)*Math.PI/180,dn=(c[3]-lo)*Math.PI/180,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(la*Math.PI/180)*Math.cos(c[2]*Math.PI/180)*Math.sin(dn/2)*Math.sin(dn/2),d=2*R*Math.asin(Math.sqrt(x));if(d<bd){bd=d;best=c;}});
+   if(!best||bd>150){gm.textContent='आपकी लोकेशन हमारी शहर-सूची के 150 किमी के भीतर नहीं मिली। ऊपर की सूची से खोजें।';return;}
+   var ou=function(u){return 'go.html?u='+encodeURIComponent(u);},hn=best[0],en2=best[1];
+   var L=[['Google नौकरियाँ — '+hn+' में',ou('https://www.google.com/search?q='+encodeURIComponent('jobs in '+en2)+'&ibp=htl;jobs')],['सरकारी नौकरी — '+hn+' के आसपास (Google)',ou('https://www.google.com/search?q='+encodeURIComponent(hn+' सरकारी नौकरी भर्ती'))],['Indeed — '+en2,ou('https://in.indeed.com/jobs?l='+encodeURIComponent(en2))],['Naukri — '+en2,ou('https://www.naukri.com/jobs-in-'+en2.toLowerCase().replace(/[^a-z]+/g,'-'))]];
+   var q='<b style="display:block;margin:10px 0 6px">आपकी वर्तमान लोकेशन के सबसे पास: '+esc2(hn)+' (लगभग '+Math.round(bd)+' किमी)</b><div style="display:grid;gap:8px">';
+   L.forEach(function(z){q+='<a class="res-card" style="display:block;text-decoration:none;color:inherit" href="'+z[1]+'" target="_blank" rel="noopener"><b>'+esc2(z[0])+'</b></a>';});
+   gm.innerHTML=q+'</div><div style="margin-top:4px">आपकी लोकेशन सिर्फ़ इसी फ़ोन पर इस्तेमाल होती है; हमें भेजी या सहेजी नहीं जाती।</div>';
+  },function(){gm.textContent='लोकेशन नहीं मिली। फ़ोन की लोकेशन व ब्राउज़र की अनुमति चालू करें, या ऊपर/नीचे की सूची से शहर चुनें।';},{timeout:15000,maximumAge:600000});});
+}
 function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';if(view==='jobs'){jobsView(h,en);return;}if(view==='near'){nearView(h,en);return;}if(view==='mpj'){mpjView(h,en);return;}
  var bar=D.createElement('div');bar.className='hb';
  var back=D.createElement('button');back.type='button';back.textContent=view==='sub'?'←':'✕';back.addEventListener('click',function(){if(view==='sub')render('main');else closeHome();});
