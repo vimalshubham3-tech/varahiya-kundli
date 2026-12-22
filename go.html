@@ -15,7 +15,7 @@ if(!t){var u=q.get('u')||'';try{var x=new URL(u);if(x.protocol==='https:'||x.pro
 var m=document.getElementById('m'),uu=document.getElementById('u'),b=document.getElementById('go');
 var RK='vj_reg_v1',CU='https://script.google.com/macros/s/AKfycbwRBH_bPXcOMLTnPd3aTdWggZhrDUnb0Mh6BlJG9oAU0GxX90ssmFi3yb2cl6eNB-sQ1w/exec',VK='8i4WgUDgCvJkiTlgu8VBmHom';
 function isReg(){try{var r=JSON.parse(localStorage.getItem(RK)||'{}');return !!(r&&r.done&&r.name&&r.mobile);}catch(e){return false;}}
-function show(){try{uu.textContent=decodeURI(t);}catch(e){uu.textContent=t;}b.href=t;b.style.display='inline-block';if(auto){m.textContent=/google\.com$/.test(t.split('/')[2]||'')?'इस भर्ती की सूचना खोजी जा रही है… (यह Google खोज है, आधिकारिक सूचना ही देखें)':'आधिकारिक साइट खोली जा रही है…';setTimeout(function(){location.replace(t);},2000);}else m.textContent='यह लिंक सरकारी साइट का नहीं है; खोलने से पहले पता जाँच लें।';}
+function show(){try{uu.textContent=decodeURI(t);}catch(e){uu.textContent=t;}b.href=t;b.style.display='inline-block';if(auto){var hh=t.split('/')[2]||'';m.textContent=/google\.com$/.test(hh)?'खोज खोली जा रही है… (यह Google खोज है; आधिकारिक सूचना ही देखें)':/(apna\.co|indeed\.com)$/.test(hh)?'निजी जॉब-साइट खोली जा रही है… (यह सरकारी साइट नहीं है; नौकरी के नाम पर पैसे न दें)':'आधिकारिक साइट खोली जा रही है…';setTimeout(function(){location.replace(t);},2000);}else m.textContent='यह लिंक सरकारी साइट का नहीं है; खोलने से पहले पता जाँच लें।';}
 if(!t){m.textContent='यह पता नहीं खुल सका।';}
 else if(isReg()){show();}
 else{m.textContent='ऐप निःशुल्क है। आधिकारिक साइट खोलने से पहले कृपया एक बार पंजीकरण करें।';var rf=document.getElementById('rf');rf.style.display='block';
