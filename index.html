@@ -6744,6 +6744,7 @@ var D=document, KEY="vj_kundli_v1", RKEY="vj_reg_v1", OKEY="vj_opens_v1";
 var HELP_WA="919977004518";
 /* वैकल्पिक: Google Form से भी पंजीकरण सीधे पहुँचे तो यहाँ भरें (अभी खाली = केवल WhatsApp) */
 /* क्लाउड: Google Apps Script वेब-ऐप का लिंक यहाँ भरें (खाली = क्लाउड बंद) */
+var VJX=[["पहाड़गढ़", "Pahargarh"], ["विजयपुर", "Vijaypur"], ["कराहल", "Karahal"], ["बड़ौदा (श्योपुर)", "Baroda Sheopur"], ["मिहोना", "Mihona"], ["रौन", "Raun"], ["गोरमी", "Gormi"], ["अमायन", "Amayan"], ["घाटीगाँव", "Ghatigaon"], ["चीनौर", "Chinor"], ["बिलौआ", "Bilaua"], ["मुरार", "Murar"], ["भांडेर", "Bhander"], ["इंदरगढ़", "Indergarh"], ["कोलारस", "Kolaras"], ["पिछोर", "Pichhore"], ["करैरा", "Karera"], ["बदरवास", "Badarwas"], ["पोहरी", "Pohri"], ["खनियाधाना", "Khaniyadhana"], ["बमोरी", "Bamori"], ["चाचौड़ा", "Chachaura"], ["राघोगढ़", "Raghogarh"], ["आरोन", "Aron"], ["मधुसूदनगढ़", "Madhusudangarh"], ["चंदेरी", "Chanderi"], ["मुंगावली", "Mungaoli"], ["ईसागढ़", "Isagarh"]];
 function vjFixCity(c,L){c=(c||'').trim();if(c.length<3)return c;
 function nl(x){x=x.toLowerCase().replace(/[^a-z]/g,'').replace(/ph/g,'f').replace(/h/g,'').replace(/w/g,'v').replace(/y/g,'i').replace(/z/g,'j').replace(/(.)\1+/g,'$1').replace(/[aeiou]+/g,'a');return x;}
 function nh(x){return x.replace(/[\u093c\u0901\u0902\u094d\s]/g,'').replace(/\u0940/g,'\u093f').replace(/\u0942/g,'\u0941').replace(/\u0948/g,'\u0947').replace(/\u094c/g,'\u094b').replace(/[\u0936\u0937]/g,'\u0938').replace(/\u0923/g,'\u0928').replace(/\u0921\u093c/g,'\u0921').replace(/\u0922\u093c/g,'\u0922').replace(/\u0935/g,'\u092c');}
@@ -6909,12 +6910,12 @@ function reg(force){
   var o=modal('<h3 id="vj_regm">🙏 उपयोगकर्ता पंजीकरण</h3>'+(force?'<p><b>ऐप निःशुल्क है। आगे बढ़ने के लिए कृपया एक बार पंजीकरण करें।</b></p>':'')+'<small>वरहिया हेल्प डेस्क को यह जानने में मदद मिलती है कि ऐप का उपयोग कौन कर रहा है, ताकि नई सुविधाओं व सूचनाओं की जानकारी दी जा सके। आपकी कुंडली या जन्म-विवरण इसमें नहीं भेजा जाता। केवल नीचे का नाम, मोबाइल व स्थान, और वह भी आपके खुद दबाने पर।</small>'+
     '<label for="vj_n">नाम</label><input id="vj_n" type="text" value="'+esc(r.name||"")+'" autocomplete="name">'+
     '<label for="vj_m">मोबाइल नंबर</label><input id="vj_m" type="tel" inputmode="numeric" maxlength="10" value="'+esc(r.mobile||"")+'" autocomplete="tel">'+
-    '<label for="vj_c">शहर / गाँव</label><input id="vj_c" type="text" list="vj_cl" autocomplete="off" placeholder="सूची से चुनें या अपना गाँव लिखें" value="'+esc(r.city||"")+'"><datalist id="vj_cl">'+CITIES.map(function(x){return '<option value="'+esc(x[0])+'">';}).join("")+'</datalist>'+
+    '<label for="vj_c">शहर / गाँव</label><input id="vj_c" type="text" list="vj_cl" autocomplete="off" placeholder="सूची से चुनें या अपना गाँव लिखें" value="'+esc(r.city||"")+'"><datalist id="vj_cl">'+CITIES.concat(VJX).map(function(x){return '<option value="'+esc(x[0])+'">';}).join("")+'</datalist>'+
     '<label style="display:flex;gap:6px;align-items:flex-start"><input id="vj_ok" type="checkbox"> <span>मैं सहमत हूँ कि यह जानकारी वरहिया हेल्प डेस्क को भेजी जाए। <a href="#" onclick="vjPriv();return false" style="color:#7c2d12;text-decoration:underline">Privacy policy</a></span></label>'+
     '<button class="b" id="vj_s" type="button">'+(force?'📲 WhatsApp से भेजें और आगे बढ़ें':'📲 WhatsApp से भेजें')+'</button>'+(force?'':'<button class="b g" id="vj_l" type="button">बाद में</button>'),force);
   var lb=o.querySelector("#vj_l");if(lb)lb.onclick=function(){o.remove();};
   o.querySelector("#vj_s").onclick=function(){
-    var n=o.querySelector("#vj_n").value.trim(),m=o.querySelector("#vj_m").value.replace(/\D/g,""),c=o.querySelector("#vj_c").value.trim();c=vjFixCity(c,CITIES);
+    var n=o.querySelector("#vj_n").value.trim(),m=o.querySelector("#vj_m").value.replace(/\D/g,""),c=o.querySelector("#vj_c").value.trim();c=vjFixCity(c,CITIES.concat(VJX));
     if(!n||m.length!==10||(force&&!c)){alert("नाम, 10 अंकों का मोबाइल नंबर"+(force?" और शहर/गाँव":"")+" भरें।");return;}
     if(!o.querySelector("#vj_ok").checked){alert("भेजने के लिए सहमति पर टिक करें।");return;}
     sv(RKEY,{name:n,mobile:m,city:c,done:1,wa:0,ts:Date.now()});
@@ -9668,7 +9669,7 @@ function openProf(){
 }
 function saveProf(){
   var g=function(i){return (document.getElementById(i)||{}).value||'';},m=document.getElementById('vjpf_msg');
-  var n=g('vjpf_n').trim(),mo=g('vjpf_m').replace(/\D/g,''),c=vjFixCity(g('vjpf_c').trim(),CITIES);
+  var n=g('vjpf_n').trim(),mo=g('vjpf_m').replace(/\D/g,''),c=vjFixCity(g('vjpf_c').trim(),CITIES.concat(VJX));
   if(n.length<2){m.textContent='⚠ कृपया नाम लिखें।';m.style.color='#ffb3b3';return;}
   if(mo.length!==10){m.textContent='⚠ मोबाइल नंबर 10 अंक का होना चाहिए।';m.style.color='#ffb3b3';return;}
   var r=getReg();r.name=n;r.mobile=mo;r.city=c;r.done=1;
