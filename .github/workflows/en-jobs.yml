@@ -17,6 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node push/fetch-en.js
+      - name: OCR (अंतिम तिथि व MP पहचान)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr poppler-utils
+          python3 push/en_ocr.py
       - name: commit
         run: |
           git config user.name "en-jobs"
