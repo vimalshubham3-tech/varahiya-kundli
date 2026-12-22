@@ -9002,7 +9002,18 @@ function mpjView(h,en){h.innerHTML='';
   (d.hi||[]).forEach(function(j){var sq=j.l||('https://www.google.com/search?q='+encodeURIComponent(j.o+' '+j.m+' recruitment 2026 official notification'));q+='<a class="res-card" style="display:block;text-decoration:none;color:inherit" href="go.html?u='+encodeURIComponent(sq)+'" target="_blank" rel="noopener"><b>'+esc2(j.o)+'</b><br>'+esc2(j.m)+(j.n?' · '+esc2(j.n)+' पद':'')+(j.e?'<br>अंतिम तिथि: '+esc2(j.e):'')+'<br><u>'+(j.l?'आधिकारिक भर्ती पन्ना खोलें →':'इस भर्ती की सूचना खोजें →')+'</u></a>';});
   if((d.ads||[]).length){q+='<b style="display:block;margin-top:4px">📄 भर्ती विज्ञापन (PDF)</b>';(d.ads||[]).forEach(function(a){var dd=a.dl?a.dl.split('-').reverse().join('/'):'';q+='<a class="res-card" style="display:block;text-decoration:none;color:inherit" href="go.html?u='+encodeURIComponent(a.p)+'" target="_blank" rel="noopener">'+(a.mp?'📍 <b>MP</b> · ':'📄 ')+esc2(a.t)+(dd?'<br><small>अंतिम तिथि: '+dd+'</small>':'')+'</a>';});}
   q+='</div>';c.innerHTML=q;}).catch(function(){});}catch(e){}}
-function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';if(view==='jobs'){jobsView(h,en);return;}if(view==='mpj'){mpjView(h,en);return;}
+function nearView(h,en){h.innerHTML='';
+ var bar=D.createElement('div');bar.className='hb';
+ var back=D.createElement('button');back.type='button';back.textContent='←';back.addEventListener('click',function(){render('main');});
+ var tt=D.createElement('b');tt.textContent=en?'Jobs Near Me':'आपके पास की नौकरी';
+ var x=D.createElement('button');x.type='button';x.textContent='✕';x.addEventListener('click',closeHome);
+ bar.appendChild(back);bar.appendChild(tt);bar.appendChild(x);h.appendChild(bar);
+ var G=[['सरकारी पोर्टल',[['NCS — राष्ट्रीय करियर सेवा (आपके पास की नौकरी)','ncs'],['MP रोज़गार पोर्टल (पंजीयन व रोज़गार मेले)','mprojgar']]],['निजी जॉब-साइटें (अपने शहर के हिसाब से)',[['Google नौकरियाँ — आपके पास','gjobs'],['Apna — स्थानीय नौकरियाँ','apna'],['Indeed India','indeed']]]];
+ var o='<p class="kmeta">अपने शहर की नौकरी खोजने के लिए नीचे से चुनें। लोकेशन की अनुमति देने पर साइट आपके पास की नौकरियाँ दिखाती है।</p>';
+ G.forEach(function(g){o+='<b style="display:block;margin:10px 0 6px">'+g[0]+'</b><div style="display:grid;gap:8px">';g[1].forEach(function(s){o+='<a class="res-card" style="display:block;text-decoration:none;color:inherit" href="go.html?s='+s[1]+'" target="_blank" rel="noopener"><b>'+esc2(s[0])+'</b></a>';});o+='</div>';});
+ o+='<p class="kmeta">⚠️ निजी साइटों पर कई विज्ञापन फ़र्ज़ी भी होते हैं। नौकरी के नाम पर पैसे, सिक्योरिटी या "रजिस्ट्रेशन फ़ीस" कभी न दें। आवेदन से पहले कंपनी की जाँच करें। यह जानकारी सहायता हेतु है; चयन की कोई गारंटी नहीं।</p>';
+ var w=D.createElement('div');w.style.cssText='padding:12px 14px;line-height:1.6';w.innerHTML=o;h.appendChild(w);h.scrollTop=0;}
+function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';if(view==='jobs'){jobsView(h,en);return;}if(view==='near'){nearView(h,en);return;}if(view==='mpj'){mpjView(h,en);return;}
  var bar=D.createElement('div');bar.className='hb';
  var back=D.createElement('button');back.type='button';back.textContent=view==='sub'?'←':'✕';back.addEventListener('click',function(){if(view==='sub')render('main');else closeHome();});
  var tt=D.createElement('b');tt.textContent=view==='sub'?(en?'Daily Muhurta':'दैनिक मुहूर्त'):(en?'Varahiya Jain Panchang — Menu':'वरहिया जैन पंचांग — मेनू');
@@ -9014,7 +9025,7 @@ function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';i
  if(view==='sub'){var hs=D.createElement('div');hs.className='hs';hs.textContent=en?'Tap a card — today\'s panchang opens with that section':'किसी कार्ड को दबाएँ — आज का पंचांग उसी खंड के साथ खुलेगा';g.appendChild(hs);
   SUB.forEach(function(c){g.appendChild(card(c,function(){openRows(c[5]);}));});}
  else MAIN.forEach(function(c){var a=c[5];g.appendChild(card(c,function(){
-  if(a==='SUB')render('sub');else if(a==='JOBS')render('jobs');else if(a==='MPJ')render('mpj');else if(a==='NEARJOB'){window.open('go.html?s=ncs','_blank','noopener');}else if(a==='MPROJGAR'){window.open('go.html?s=mprojgar','_blank','noopener');}else if(a==='SKILLIN'){window.open('go.html?s=skill','_blank','noopener');}else if(a==='RASHI')openRashi();else if(a==='FINDER')openFinder();else if(a==='LAGNA'){openRashi();setTimeout(function(){window.vjLagna&&window.vjLagna();},500);}else if(a==='DRAWER'){closeHome();D.body.classList.add('vjdr');}
+  if(a==='SUB')render('sub');else if(a==='JOBS')render('jobs');else if(a==='MPJ')render('mpj');else if(a==='NEARJOB')render('near');else if(a==='MPROJGAR'){window.open('go.html?s=mprojgar','_blank','noopener');}else if(a==='SKILLIN'){window.open('go.html?s=skill','_blank','noopener');}else if(a==='RASHI')openRashi();else if(a==='FINDER')openFinder();else if(a==='LAGNA'){openRashi();setTimeout(function(){window.vjLagna&&window.vjLagna();},500);}else if(a==='DRAWER'){closeHome();D.body.classList.add('vjdr');}
   
   else if(a[0]==='TDX'){openTdx();}
   else if(a[0]==='SEC'){goTab(a[1],a[2]);setTimeout(function(){window.vjSec&&window.vjSec(a[2],a[3]);},400);}
