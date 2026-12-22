@@ -118,7 +118,7 @@ function draw(){
   ctx.fillStyle='#3b1a1a';ctx.font='700 38px '+F;var ls=wrap(i.t,880,2);ls.forEach(function(t,k){ctx.fillText(t,92,y+52+k*46);});
   var d=dl(i.d),meta=i.s+(i.p?' · '+i.p+' पद':'')+(i.d?' · अंतिम तिथि '+fd(i.d):'');ctx.fillStyle='#4a5a8a';ctx.font='500 30px '+F;ctx.fillText(meta,92,y+h-24);
   if(d!==null&&d<=7){ctx.fillStyle='#b3261e';ctx.font='700 28px '+F;ctx.textAlign='right';ctx.fillText(d===0?'आज अंतिम दिन':d+' दिन शेष',1000,y+h-24);ctx.textAlign='left';}
-  tx+=(n+1)+'. '+i.t+' ['+i.s+']'+(i.p?' · '+i.p+' पद':'')+(i.d?' · अंतिम तिथि '+fd(i.d):'')+'\n'+(i.l?i.l+'\n':'')+'\n';y+=h+14;});
+  tx+=(n+1)+'. '+i.t+' ['+i.s+']'+(i.p?' · '+i.p+' पद':'')+(i.d?' · अंतिम तिथि '+fd(i.d):'')+'\n'+(i.l?'https://varahiyahelpdesk.in/go.html?u='+encodeURIComponent(i.l)+'\n':'')+'\n';y+=h+14;});
  var LK=[['MPESB','esb.mp.gov.in','esb'],['MPPSC','mppsc.mp.gov.in','mppsc'],['MP Online','mponline.gov.in','mponline'],['उच्च न्यायालय','mphc.gov.in','mphc'],['MP पुलिस','mppolice.gov.in','mppolice'],['NHM MP','nhmmp.gov.in','nhmmp'],['NCS','ncs.gov.in','ncs'],['रोज़गार समाचार','employmentnews.gov.in','employmentnews']];
  if(!L.length){ctx.textAlign='left';ctx.fillStyle='#1f3a93';ctx.font='700 36px '+F;ctx.fillText('नई भर्ती इन आधिकारिक साइटों पर देखें:',70,300);
   LK.forEach(function(x,k){ctx.fillStyle='#1f3a93';ctx.font='700 32px '+F;ctx.fillText('• '+x[0],90,384+k*50);ctx.fillStyle='#3b1a1a';ctx.font='500 32px '+F;ctx.fillText(x[1],400,384+k*50);});
@@ -128,7 +128,7 @@ function draw(){
  LK.forEach(function(x,k){var cx=60+240*(k%4)+120,top=856+Math.floor(k/4)*158,im=QI[x[2]];
   if(im&&im.complete&&im.naturalWidth)ctx.drawImage(im,cx-60,top,120,120);
   ctx.fillStyle='#3b1a1a';ctx.font='700 22px '+F;ctx.fillText(x[0],cx,top+142);});
- tx+='आधिकारिक साइटें:\n'+LK.map(function(x){return x[0]+'\nhttps://'+(/^(nhmmp|ncs|employmentnews|mponline)\./.test(x[1])?'www.':'')+x[1]+'/';}).join('\n\n')+'\n\n';
+ tx+='आधिकारिक साइटें:\n'+LK.map(function(x){return x[0]+'\nhttps://varahiyahelpdesk.in/go.html?s='+x[2];}).join('\n\n')+'\n\n';
  ctx.textAlign='center';ctx.fillStyle='#8a1a1a';ctx.font='500 28px '+F;ctx.fillText('पद, पात्रता व तिथियाँ आधिकारिक सूचना पर ही मान्य हैं।',540,1268);ctx.fillText('किसी को आवेदन के लिए पैसे न दें।',540,1304);
  ctx.fillStyle='#1f3a93';ctx.font='500 28px '+F;ctx.fillText('varahiyahelpdesk.in',540,1226);
  tx+='आवेदन से पहले आधिकारिक सूचना अवश्य देखें। किसी को पैसे न दें।\nवरहिया हेल्प डेस्क · varahiyahelpdesk.in';}
