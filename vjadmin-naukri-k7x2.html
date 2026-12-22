@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>सरकारी भर्ती — एडमिन</title>
+<style>
+body{font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:#faf3e6;color:#3b1a1a;margin:0;padding:12px 12px 60px;max-width:760px;margin:auto}
+h1{font-size:20px;color:#6b1d2a;margin:6px 0}
+.m{font-size:13px;color:#6b5a4a;margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip,.btn,input{font:inherit;font-size:14px;border:1.5px solid #c9a15a;background:#fffdf7;color:#6b1d2a;border-radius:10px;padding:8px 10px}
+.chip{cursor:pointer;font-weight:700}.chip.on{background:#6b1d2a;color:#fff}
+input{width:100%;box-sizing:border-box;margin:3px 0}
+.it{background:#fff;border:1px solid #e8d9b5;border-radius:10px;padding:10px;margin:8px 0}
+.it a{color:#6b1d2a;font-weight:700;text-decoration:none;display:block}
+.it small{color:#7a6a58}
+.x{border:0;background:none;font-size:16px;cursor:pointer;float:right}
+</style></head><body>
+<a href="vjadmin-k7x2.html" class="m">← एडमिन पेज</a>
+<h1>💼 सरकारी भर्ती — पूरी सूची (केवल एडमिन)</h1>
+<div class="m" id="up">लोड हो रहा है…</div>
+<input id="q" type="search" placeholder="खोजें (जैसे MP, railway, bank, teacher)">
+<div class="row" id="chips"></div>
+<div class="row"><button class="btn" id="dl" type="button">⬇️ यह सूची डाउनलोड करें (.txt)</button><span class="m" id="cnt"></span></div>
+<details class="it"><summary style="font-weight:700;cursor:pointer">➕ अपनी भर्ती जोड़ें</summary>
+<input id="an" type="text" placeholder="भर्ती का नाम (जैसे MPESB पटवारी)"><input id="at" type="text" placeholder="अंतिम तिथि (वैकल्पिक)"><input id="ak" type="text" placeholder="लिंक (वैकल्पिक)"><button class="btn" id="aadd" type="button">जोड़ें</button>
+<div class="m">आपकी जोड़ी भर्तियाँ इसी फ़ोन के ब्राउज़र में सेव रहती हैं।</div></details>
+<div id="my"></div>
+<div id="list"></div>
+<div class="m">स्रोत: freejobalert.com व sarkariresult.com की फ़ीड (पिछले 14 दिन)। केवल शीर्षक व लिंक; आवेदन से पहले आधिकारिक साइट व विज्ञापन अवश्य देखें। ★ = UPSC/SSC/रेलवे/KVS/बैंक/सेना/MP आदि।</div>
+<script>(function(){
+var G=document.getElementById.bind(document),SK='vj_nk_my',ALL=[],F='all',Q='',UP='';
+var CH=[['all','सभी'],['p','★ मुख्य'],['mp','MP'],['rail','रेलवे'],['bank','बैंक'],['edu','शिक्षक/शिक्षा'],['def','सेना/पुलिस'],['res','नतीजा/प्रवेश पत्र']];
+var RX={mp:/madhya pradesh|\bmp\b|mppsc|mpesb|vyapam|\bm\.p\./i,rail:/railway|\brrb\b|\brrc\b|\bntpc\b/i,bank:/bank|\bibps\b|\bsbi\b|\brbi\b|nabard/i,edu:/teacher|\bkvs\b|\bnvs\b|\bctet\b|professor|faculty|lecturer|school/i,def:/army|navy|air force|agniveer|police|\bbsf\b|\bcrpf\b|\bcisf\b|constable/i,res:/result|admit card|answer key|exam date|city/i};
+function ld(){try{return JSON.parse(localStorage.getItem(SK)||'[]');}catch(e){return [];}}
+function sv(x){try{localStorage.setItem(SK,JSON.stringify(x));}catch(e){}}
+function fmt(i){return i.t+(i.e?' — अंतिम तिथि: '+i.e:'');}
+function pass(i){if(F==='p'&&!i.p)return false;if(F!=='all'&&F!=='p'&&!RX[F].test(i.t))return false;if(Q&&i.t.toLowerCase().indexOf(Q)<0)return false;return true;}
+function chips(){var c=G('chips');c.textContent='';CH.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='chip'+(F===x[0]?' on':'');b.textContent=x[1];b.addEventListener('click',function(){F=x[0];chips();draw();});c.appendChild(b);});}
+function draw(){
+ var my=G('my');my.textContent='';
+ ld().forEach(function(i,n){if(Q&&(i.t+' '+(i.e||'')).toLowerCase().indexOf(Q)<0)return;var w=document.createElement('div');w.className='it';
+  var x=document.createElement('button');x.className='x';x.type='button';x.textContent='✖';x.addEventListener('click',function(){var L=ld();L.splice(n,1);sv(L);draw();});
+  var a=document.createElement(i.l?'a':'b');if(i.l){a.href=i.l;a.target='_blank';a.rel='noopener noreferrer';}a.textContent='⭐ '+fmt(i);
+  w.appendChild(x);w.appendChild(a);my.appendChild(w);});
+ var L=G('list');L.textContent='';var shown=ALL.filter(pass);
+ shown.forEach(function(i){var w=document.createElement('div');w.className='it';var a=document.createElement('a');a.href=i.l;a.target='_blank';a.rel='noopener noreferrer';a.textContent=(i.p?'★ ':'')+i.t;
+  var s=document.createElement('small');try{s.textContent=new Date(i.d).toLocaleDateString('hi-IN',{timeZone:'Asia/Kolkata'});}catch(e){}
+  w.appendChild(a);w.appendChild(s);L.appendChild(w);});
+ G('cnt').textContent=shown.length+' भर्तियाँ';
+ if(!shown.length)L.textContent='कोई भर्ती नहीं मिली।';
+}
+G('q').addEventListener('input',function(){Q=this.value.trim().toLowerCase();draw();});
+G('aadd').addEventListener('click',function(){var n=G('an').value.trim(),t=G('at').value.trim(),k=G('ak').value.trim();if(!n)return;if(k&&!/^https?:\/\//i.test(k))k='https://'+k;var L=ld();L.unshift({t:n,e:t,l:k});sv(L.slice(0,50));['an','at','ak'].forEach(function(id){G(id).value='';});draw();});
+G('dl').addEventListener('click',function(){var dt=new Date(),tx='सरकारी भर्ती सूची — '+dt.toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata'})+'\n\n',n=0;
+ ld().forEach(function(i){n++;tx+=n+'. ⭐ '+fmt(i)+'\n'+(i.l?i.l+'\n':'')+'\n';});
+ ALL.filter(pass).forEach(function(i){n++;tx+=n+'. '+(i.p?'★ ':'')+i.t+'\n'+i.l+'\n\n';});
+ tx+='आवेदन से पहले आधिकारिक साइट व विज्ञापन अवश्य देखें।\n';
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([tx],{type:'text/plain;charset=utf-8'}));a.download='sarkari_bharti_'+dt.toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();a.remove();});
+chips();draw();
+fetch('naukri.json?'+Date.now()).then(function(r){return r.json();}).then(function(d){
+ ALL=(d.items||[]).slice().sort(function(a,b){return (b.p-a.p)||(Date.parse(b.d)-Date.parse(a.d));});
+ try{G('up').textContent='अपडेट: '+new Date(d.updated).toLocaleString('hi-IN',{timeZone:'Asia/Kolkata'});}catch(e){G('up').textContent='';}
+ draw();}).catch(function(){G('up').textContent='सूची अभी उपलब्ध नहीं है।';});
+})();</script></body></html>

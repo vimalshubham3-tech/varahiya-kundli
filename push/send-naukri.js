@@ -21,10 +21,16 @@ const subj = process.env.VAPID_SUBJECT || 'https://varahiyahelpdesk.in';
   if (!items.length) { console.log('कोई नई भर्ती सूचना नहीं'); return; }
   const ranked = items.filter(i => PRI.test(i.t)).concat(items.filter(i => !PRI.test(i.t)));
   if (process.env.WRITE) {
+    const fs = require('fs'), file = __dirname + '/../naukri.json';
     const clean2 = t => t.replace(/&amp;/g, '&').replace(/\s+/g, ' ');
-    const out = { updated: new Date().toISOString(), items: ranked.slice(0, 20).map(i => ({ t: clean2(i.t), l: i.l, p: PRI.test(i.t) ? 1 : 0, d: new Date(i.d).toISOString() })) };
-    require('fs').writeFileSync(__dirname + '/../naukri.json', JSON.stringify(out));
-    console.log('naukri.json लिखी:', out.items.length);
+    const fresh = ranked.map(i => ({ t: clean2(i.t), l: i.l, p: PRI.test(i.t) ? 1 : 0, d: new Date(i.d).toISOString() }));
+    let old = [];
+    try { old = JSON.parse(fs.readFileSync(file, 'utf8')).items || []; } catch (e) {}
+    const byL = new Map();
+    old.concat(fresh).forEach(i => byL.set(i.l, i));   // नई प्रविष्टि पुरानी की जगह लेती है
+    const all = [...byL.values()].filter(i => now - Date.parse(i.d) < 14 * 86400e3).sort((a, b) => Date.parse(b.d) - Date.parse(a.d)).slice(0, 250);
+    fs.writeFileSync(file, JSON.stringify({ updated: new Date().toISOString(), items: all }));
+    console.log('naukri.json लिखी:', all.length);
     return;
   }
   const top = items.filter(i => PRI.test(i.t)).concat(items.filter(i => !PRI.test(i.t))).slice(0, 5);
