@@ -1,0 +1,27 @@
+name: en-jobs
+# रोज़ रोज़गार समाचार की आधिकारिक फ़ीड से ताज़ा भर्तियाँ en_jobs.json में (किसी को सूचना नहीं भेजता)
+on:
+  schedule:
+    - cron: '30 1 * * *'   # रोज़ लगभग 07:00 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: en-jobs
+  cancel-in-progress: false
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node push/fetch-en.js
+      - name: commit
+        run: |
+          git config user.name "en-jobs"
+          git config user.email "actions@users.noreply.github.com"
+          git add en_jobs.json
+          git diff --cached --quiet || git commit -m "en jobs $(date -u +%F)"
+          git pull --rebase origin main
+          for i in 1 2 3; do timeout 120 git push && break; echo retry $i; sleep 20; git pull --rebase --autostash origin main; done
