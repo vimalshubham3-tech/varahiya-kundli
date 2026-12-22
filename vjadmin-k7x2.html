@@ -98,14 +98,15 @@ $('p27wa').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(f
 
 <div class="c" id="mpbcard"><h3>🏛️ MP की आधिकारिक भर्तियाँ (केवल एडमिन)</h3><div><a class="d" target="_blank" rel="noopener noreferrer" href="https://esb.mp.gov.in/">MPESB (व्यापम)</a><a class="d" target="_blank" rel="noopener noreferrer" href="https://mppsc.mp.gov.in/">MPPSC — लोक सेवा आयोग</a><a class="d" target="_blank" rel="noopener noreferrer" href="https://www.mponline.gov.in/">MP Online</a><a class="d" target="_blank" rel="noopener noreferrer" href="https://mphc.gov.in/">MP उच्च न्यायालय — भर्ती</a><a class="d" target="_blank" rel="noopener noreferrer" href="https://mppolice.gov.in/">MP पुलिस</a><a class="d" target="_blank" rel="noopener noreferrer" href="https://www.nhmmp.gov.in/">राष्ट्रीय स्वास्थ्य मिशन MP</a><a class="d" target="_blank" rel="noopener noreferrer" href="https://www.ncs.gov.in/">राष्ट्रीय कैरियर सेवा (NCS)</a><a class="d" target="_blank" rel="noopener noreferrer" href="https://www.employmentnews.gov.in/">रोज़गार समाचार</a></div><canvas id="mpbc" width="1080" height="1350" style="max-width:100%;border-radius:10px;margin-top:10px;display:block"></canvas>
 <div><button class="g" id="mpbwa">WhatsApp पर भेजें</button><button id="mpbdl">डाउनलोड</button><button id="mpbcp">📋 शेयर-संदेश कॉपी करें</button><a class="d" href="vjadmin-mpbharti-k7x2.html" style="display:inline-block">📄 सूची में भर्ती जोड़ें/हटाएँ</a></div>
-<div class="m" id="mpbm">पोस्टर एक चित्र है, इसलिए उसके पते छूकर नहीं खुलते; ऊपर के बटन से साइट खोलें, और "शेयर-संदेश कॉपी करें" से जो संदेश बनता है उसमें पूरे लिंक होते हैं जो WhatsApp में छूकर खुलते हैं। पोस्टर आपकी MP भर्ती-सूची से बनता है (अंतिम तिथि के क्रम में, 4 तक) और नीचे सभी आधिकारिक साइटें। भर्ती जोड़ने के बाद यहाँ लौटकर पेज refresh करें। साइटें आधिकारिक हैं; तारीख व पद वहीं से मिलाएँ।</div></div>
+<div class="m" id="mpbm">पोस्टर एक चित्र है, इसलिए उसके पते छूकर नहीं खुलते; ऊपर के बटन से साइट खोलें, और "शेयर-संदेश कॉपी करें" से जो संदेश बनता है उसमें पूरे लिंक होते हैं जो WhatsApp में छूकर खुलते हैं। पोस्टर आपकी MP भर्ती-सूची से बनता है (अंतिम तिथि के क्रम में, 3 तक) और नीचे सभी 8 आधिकारिक साइटों के QR। भर्ती जोड़ने के बाद यहाँ लौटकर पेज refresh करें। साइटें आधिकारिक हैं; तारीख व पद वहीं से मिलाएँ।</div></div>
 <script>(function(){var $=function(i){return document.getElementById(i)},cv=$('mpbc'),ctx=cv.getContext('2d'),F='"Noto Sans Devanagari","Mukta",system-ui,sans-serif',tx='';
 function ld(){try{return JSON.parse(localStorage.getItem('vj_mpb_my')||'[]');}catch(e){return [];}}
 function dl(d){if(!d)return null;return Math.ceil((Date.parse(d+'T23:59:59+05:30')-Date.now())/86400000);}
 function fd(d){var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
 function wrap(t,w,max){var words=t.split(' '),ln=[],cur='';words.forEach(function(x){var tt=cur?cur+' '+x:x;if(ctx.measureText(tt).width>w&&cur){ln.push(cur);cur=x;}else cur=tt;});if(cur)ln.push(cur);if(ln.length>max){ln=ln.slice(0,max);ln[max-1]=ln[max-1].replace(/\s*\S*$/,'')+'…';}return ln;}
+var QI={};['esb','mppsc','mponline','mphc','mppolice','nhmmp','ncs','employmentnews'].forEach(function(k){var im=new Image();im.onload=function(){draw();};im.src='img/qr/mp_'+k+'.png';QI[k]=im;});
 function draw(){
- var L=ld().filter(function(i){var d=dl(i.d);return d===null||d>=0;}).sort(function(a,b){var x=dl(a.d),y=dl(b.d);return (x===null?9999:x)-(y===null?9999:y);}).slice(0,4);
+ var L=ld().filter(function(i){var d=dl(i.d);return d===null||d>=0;}).sort(function(a,b){var x=dl(a.d),y=dl(b.d);return (x===null?9999:x)-(y===null?9999:y);}).slice(0,3);
  var g=ctx.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#e8eefc');g.addColorStop(1,'#cfdcf7');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);
  ctx.strokeStyle='#1f3a93';ctx.lineWidth=8;ctx.strokeRect(24,24,1032,1302);
  ctx.textAlign='center';ctx.fillStyle='#1f3a93';ctx.font='500 30px '+F;ctx.fillText('नि:शुल्क जानकारी · वरहिया हेल्प डेस्क',540,84);
@@ -119,11 +120,13 @@ function draw(){
   var d=dl(i.d),meta=i.s+(i.p?' · '+i.p+' पद':'')+(i.d?' · अंतिम तिथि '+fd(i.d):'');ctx.fillStyle='#4a5a8a';ctx.font='500 30px '+F;ctx.fillText(meta,92,y+h-24);
   if(d!==null&&d<=7){ctx.fillStyle='#b3261e';ctx.font='700 28px '+F;ctx.textAlign='right';ctx.fillText(d===0?'आज अंतिम दिन':d+' दिन शेष',1000,y+h-24);ctx.textAlign='left';}
   tx+=(n+1)+'. '+i.t+' ['+i.s+']'+(i.p?' · '+i.p+' पद':'')+(i.d?' · अंतिम तिथि '+fd(i.d):'')+'\n'+(i.l?i.l+'\n':'')+'\n';y+=h+14;});
- var LK=[['MPESB (व्यापम)','esb.mp.gov.in'],['MPPSC','mppsc.mp.gov.in'],['MP Online','mponline.gov.in'],['MP उच्च न्यायालय','mphc.gov.in'],['MP पुलिस','mppolice.gov.in'],['NHM MP','nhmmp.gov.in'],['NCS कैरियर सेवा','ncs.gov.in'],['रोज़गार समाचार','employmentnews.gov.in']];
- ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect?ctx.roundRect(60,990,960,190,16):ctx.rect(60,990,960,190);ctx.fill();
- ctx.textAlign='center';ctx.fillStyle='#1f3a93';ctx.font='700 30px '+F;ctx.fillText('आधिकारिक साइटें',540,1028);ctx.textAlign='left';
- LK.forEach(function(x,k){var cx=k%2?560:90,cy=1066+Math.floor(k/2)*34;ctx.fillStyle='#3b1a1a';ctx.font='600 24px '+F;ctx.fillText(x[0]+':',cx,cy);var w=ctx.measureText(x[0]+': ').width;ctx.fillStyle='#1f3a93';ctx.font='500 24px '+F;ctx.fillText(x[1],cx+w,cy);});
- tx+='आधिकारिक साइटें:\n'+LK.map(function(x){return x[0]+'\nhttps://'+(x[1]==='nhmmp.gov.in'||x[1]==='ncs.gov.in'||x[1]==='employmentnews.gov.in'||x[1]==='mponline.gov.in'?'www.':'')+x[1]+'/';}).join('\n\n')+'\n\n';
+ var LK=[['MPESB','esb.mp.gov.in','esb'],['MPPSC','mppsc.mp.gov.in','mppsc'],['MP Online','mponline.gov.in','mponline'],['उच्च न्यायालय','mphc.gov.in','mphc'],['MP पुलिस','mppolice.gov.in','mppolice'],['NHM MP','nhmmp.gov.in','nhmmp'],['NCS','ncs.gov.in','ncs'],['रोज़गार समाचार','employmentnews.gov.in','employmentnews']];
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect?ctx.roundRect(60,800,960,380,16):ctx.rect(60,800,960,380);ctx.fill();
+ ctx.textAlign='center';ctx.fillStyle='#1f3a93';ctx.font='700 30px '+F;ctx.fillText('आधिकारिक साइटें — QR स्कैन करके खोलें',540,838);
+ LK.forEach(function(x,k){var cx=60+240*(k%4)+120,top=856+Math.floor(k/4)*158,im=QI[x[2]];
+  if(im&&im.complete&&im.naturalWidth)ctx.drawImage(im,cx-60,top,120,120);
+  ctx.fillStyle='#3b1a1a';ctx.font='700 22px '+F;ctx.fillText(x[0],cx,top+142);});
+ tx+='आधिकारिक साइटें:\n'+LK.map(function(x){return x[0]+'\nhttps://'+(/^(nhmmp|ncs|employmentnews|mponline)\./.test(x[1])?'www.':'')+x[1]+'/';}).join('\n\n')+'\n\n';
  ctx.textAlign='center';ctx.fillStyle='#8a1a1a';ctx.font='500 28px '+F;ctx.fillText('पद, पात्रता व तिथियाँ आधिकारिक सूचना पर ही मान्य हैं।',540,1268);ctx.fillText('किसी को आवेदन के लिए पैसे न दें।',540,1304);
  ctx.fillStyle='#1f3a93';ctx.font='500 28px '+F;ctx.fillText('varahiyahelpdesk.in',540,1226);
  tx+='आवेदन से पहले आधिकारिक सूचना अवश्य देखें। किसी को पैसे न दें।\nवरहिया हेल्प डेस्क · varahiyahelpdesk.in';}
