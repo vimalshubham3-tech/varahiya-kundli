@@ -87,12 +87,18 @@ $('p27wa').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(f
  if(navigator.canShare&&navigator.canShare(o))navigator.share(o);else if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('p27m').textContent='सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};})();
 </script>
 
-<div class="c" id="nkcard"><h3>💼 आज की सरकारी नौकरी सूचनाएँ (केवल एडमिन)</h3><div class="m" id="nk_u">लोड हो रहा है…</div><div id="nk_l"></div><div class="m">स्रोत: freejobalert.com व sarkariresult.com की फ़ीड। केवल शीर्षक व लिंक; आवेदन से पहले आधिकारिक साइट व विज्ञापन अवश्य देखें। ★ = UPSC/SSC/रेलवे/KVS/बैंक/सेना/MP आदि।</div></div>
+<div class="c" id="nkcard"><h3>💼 आज की सरकारी नौकरी सूचनाएँ (केवल एडमिन)</h3><div class="m" id="nk_u">लोड हो रहा है…</div><div><button type="button" class="d" id="nk_dl" style="display:none">⬇️ सूची डाउनलोड करें (.txt)</button></div><div id="nk_l"></div><div class="m">स्रोत: freejobalert.com व sarkariresult.com की फ़ीड। केवल शीर्षक व लिंक; आवेदन से पहले आधिकारिक साइट व विज्ञापन अवश्य देखें। ★ = UPSC/SSC/रेलवे/KVS/बैंक/सेना/MP आदि।</div></div>
 <script>(function(){var u=document.getElementById('nk_u'),l=document.getElementById('nk_l');
 fetch('naukri.json?'+Date.now()).then(function(r){return r.json();}).then(function(d){
  try{u.textContent='अपडेट: '+new Date(d.updated).toLocaleString('hi-IN',{timeZone:'Asia/Kolkata'});}catch(e){u.textContent='';}
  (d.items||[]).forEach(function(i){var a=document.createElement('a');a.className='d';a.target='_blank';a.rel='noopener noreferrer';a.href=i.l;a.textContent=(i.p?'★ ':'')+i.t;a.style.display='block';a.style.margin='6px 0';l.appendChild(a);});
  if(!(d.items||[]).length)u.textContent='अभी कोई सूचना नहीं।';
+ else{var b=document.getElementById('nk_dl');b.style.display='';b.addEventListener('click',function(){
+  var dt=new Date(d.updated),tx='आज की सरकारी नौकरी सूचनाएँ — '+dt.toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata'})+'\n\n';
+  d.items.forEach(function(i,n){tx+=(n+1)+'. '+(i.p?'★ ':'')+i.t+'\n'+i.l+'\n\n';});
+  tx+='आवेदन से पहले आधिकारिक साइट व विज्ञापन अवश्य देखें।\n';
+  var bl=new Blob([tx],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);
+  a.download='sarkari_naukri_'+dt.toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();a.remove();});}
 }).catch(function(){u.textContent='सूची अभी उपलब्ध नहीं है।';});})();</script>
 <div class="c" id="admphone"><h3>📱 इस फ़ोन को एडमिन बनाएँ</h3><div class="m">इसके बाद नई सूचनाएँ (जैसे सरकारी नौकरी) पहले केवल इसी फ़ोन पर भेजकर देखी जा सकेंगी। यही बटन उसी फ़ोन पर दबाएँ जिस पर आप सूचना देखना चाहते हैं।</div><div><button type="button" class="d" id="admphone_b">इस फ़ोन को एडमिन बनाएँ</button></div><div class="m" id="admphone_m"></div></div>
 <script>(function(){var VAPID="BLIipe_dZmfa9hHbyRH3nZffAmNZWLFpZ0iZ7B0RzjJJkU_Hk_YpeSjxXZ3PS6blhJGh-WcB90yZq5qeCDCL9lU",URL_='https://script.google.com/macros/s/AKfycbwRBH_bPXcOMLTnPd3aTdWggZhrDUnb0Mh6BlJG9oAU0GxX90ssmFi3yb2cl6eNB-sQ1w/exec',KEY='8i4WgUDgCvJkiTlgu8VBmHom';
