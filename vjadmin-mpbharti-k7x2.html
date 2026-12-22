@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="hi"><head>
-<script>if(/github\.io$/i.test(location.hostname)){location.replace('https://varahiyahelpdesk.in'+location.pathname.replace(/^\/varahiya-kundli/,'')+location.search+location.hash);}</script>
+<script>(function(){try{var K=['vj_mpb_my','vj_nk_my'];
+if(/github\.io$/i.test(location.hostname)){var o={};K.forEach(function(k){var v=localStorage.getItem(k);if(v)o[k]=v;});
+var h=Object.keys(o).length?'#vjmig='+encodeURIComponent(JSON.stringify(o)):'';
+location.replace('https://varahiyahelpdesk.in'+location.pathname.replace(/^\/varahiya-kundli/,'')+location.search+h);}
+else if(location.hash.indexOf('#vjmig=')===0){var d=JSON.parse(decodeURIComponent(location.hash.slice(7)));
+K.forEach(function(k){if(!d[k])return;var a=[],b=[];try{a=JSON.parse(localStorage.getItem(k)||'[]');}catch(e){}try{b=JSON.parse(d[k]);}catch(e){}
+var seen={};a.forEach(function(i){seen[(i.t||'')+(i.l||'')]=1;});b.forEach(function(i){if(!seen[(i.t||'')+(i.l||'')])a.push(i);});localStorage.setItem(k,JSON.stringify(a));});
+history.replaceState(null,'',location.pathname+location.search);}}catch(e){}})();</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>MP की आधिकारिक भर्तियाँ — एडमिन</title>
 <style>
