@@ -9217,8 +9217,8 @@ var MAIN=[
 ['🏛️','सरकारी भर्ती','Government Jobs','जाँची हुई सरकारी भर्ती-सूचना, GATE की तिथियाँ व आधिकारिक भर्ती-वेबसाइटें','Verified govt job notices, GATE dates & official recruitment sites','JOBS'],
 ['📋','MP की सरकारी भर्ती','MP Government Jobs','मध्य प्रदेश की आधिकारिक भर्ती-वेबसाइटें — MPESB, MPPSC, उच्च न्यायालय आदि','Official recruitment websites of Madhya Pradesh — MPESB, MPPSC, High Court etc.','MPJ'],
 ['📍','आपके पास की नौकरी','Jobs Near Me','राष्ट्रीय करियर सेवा (NCS) पर आपके शहर के पास की नौकरियाँ — लोकेशन की अनुमति देने पर','Jobs near you on the National Career Service (NCS) — allow location access','NEARJOB'],
-['🏪','स्थानीय दुकानदार / सेवाएँ','Local Shops & Services','अपने गाँव/शहर के दुकानदार व सेवा-प्रदाता, क्षेत्र के अनुसार — फ़ोन व WhatsApp से सीधे संपर्क','Local shopkeepers and service providers by sector — contact directly by phone or WhatsApp','SHOPS'],
-['🔧','तकनीशियन / कारीगर','Technicians & Workers','इलेक्ट्रीशियन, प्लंबर, AC-फ्रिज, कारपेंटर, मोबाइल रिपेयर — अपने क्षेत्र के कारीगर व बाहरी सूची-लिंक','Electricians, plumbers, AC, carpenters, mobile repair — local workers & external listing links','TECH'],
+['🏪','जैन समाज के व्यवसाय / दुकानदार','Jain Samaj Businesses & Shops','अपने गाँव/शहर के दुकानदार व सेवा-प्रदाता, क्षेत्र के अनुसार — फ़ोन व WhatsApp से सीधे संपर्क','Local shopkeepers and service providers by sector — contact directly by phone or WhatsApp','SHOPS'],
+['🔧','समाज के तकनीशियन / कारीगर','Samaj Technicians & Workers','इलेक्ट्रीशियन, प्लंबर, AC-फ्रिज, कारपेंटर, मोबाइल रिपेयर — अपने क्षेत्र के कारीगर व बाहरी सूची-लिंक','Electricians, plumbers, AC, carpenters, mobile repair — local workers & external listing links','TECH'],
 ['📌','स्थानीय नौकरी / स्टाफ चाहिए','Local Jobs / Staff Wanted','अपने गाँव/शहर के दुकानदारों व मालिकों की नौकरियाँ — सीधे कॉल या WhatsApp करें; मालिक अपनी वैकेंसी जुड़वा सकते हैं','Jobs posted by local shops and employers — call or WhatsApp directly; employers can list a vacancy','LJOBS'],
 ['💍','वैवाहिकी (रिश्ते)','Matrimonial','वरहिया समाज के योग्य वर-वधू के परिचय — स्वीकृति के बाद सबको दिखते हैं; परिवार अपना परिचय जुड़वा सकते हैं','Profiles of eligible brides and grooms of the community — shown after approval; families can submit a profile','MATRI'],
 ['📞','उपयोगी हेल्पलाइन','Useful Helplines','आपातकाल, महिला-बाल-वरिष्ठ, साइबर ठगी, कानूनी सहायता, मध्य प्रदेश शिकायत व अन्य हेल्पलाइन — एक दबाव में कॉल','Emergency, women/child/senior, cyber fraud, legal aid, MP grievance and other helplines — call in one tap','HELPL'],
@@ -9340,7 +9340,7 @@ function nearView(h,en){h.innerHTML='';
 function shopsView(h,en,tech){var CU0='https://script.google.com/macros/s/AKfycbwRBH_bPXcOMLTnPd3aTdWggZhrDUnb0Mh6BlJG9oAU0GxX90ssmFi3yb2cl6eNB-sQ1w/exec';h.innerHTML='';
  var bar=D.createElement('div');bar.className='hb';
  var back=D.createElement('button');back.type='button';back.textContent='←';back.addEventListener('click',function(){render('main');});
- var tt=D.createElement('b');tt.textContent=tech?(en?'Technicians & Workers':'तकनीशियन / कारीगर'):(en?'Local Shops & Services':'स्थानीय दुकानदार / सेवाएँ');
+ var tt=D.createElement('b');tt.textContent=tech?(en?'Samaj Technicians & Workers':'समाज के तकनीशियन / कारीगर'):(en?'Jain Samaj Businesses & Shops':'जैन समाज के व्यवसाय / दुकानदार');
  var x=D.createElement('button');x.type='button';x.textContent='✕';x.addEventListener('click',closeHome);
  bar.appendChild(back);bar.appendChild(tt);bar.appendChild(x);h.appendChild(bar);
  var SEC=['किराना / जनरल स्टोर','सब्ज़ी / फल','मेडिकल / दवा','कपड़े / सिलाई','इलेक्ट्रॉनिक्स / मोबाइल','हार्डवेयर / भवन-सामग्री','खेती / बीज-खाद','मिठाई / भोजनालय','पूजा-सामग्री / जैन उपकरण','आभूषण','वाहन / मैकेनिक','इलेक्ट्रीशियन / प्लंबर / मरम्मत','इलेक्ट्रीशियन','प्लंबर','AC / फ्रिज / कूलर तकनीशियन','कारपेंटर / पेंटर / मिस्त्री','मोबाइल / कंप्यूटर रिपेयर','सोलर / इन्वर्टर / CCTV','वकील / CA / सलाह','शिक्षा / कोचिंग','स्वास्थ्य / क्लिनिक','अन्य'];
@@ -9350,7 +9350,7 @@ function shopsView(h,en,tech){var CU0='https://script.google.com/macros/s/AKfycb
  var sty='width:100%;padding:10px;border:1px solid #b8860b;border-radius:10px;font-size:16px;margin:4px 0;background:#fff;box-sizing:border-box';
  w.innerHTML='<p class="kmeta">अपने गाँव/शहर के दुकानदार व सेवा-प्रदाता, क्षेत्र के अनुसार। सीधे फ़ोन या WhatsApp से संपर्क करें। हेल्प डेस्क किसी दुकान या सेवा की गुणवत्ता या सत्यता की गारंटी नहीं देता; लेन-देन से पहले स्वयं जाँच लें।</p>'+
   '<select id="shp" style="'+sty+'"></select><select id="shs" style="'+sty+'"><option value="">सभी क्षेत्र</option>'+SEC.map(function(q){return '<option>'+esc2(q)+'</option>';}).join('')+'</select><div id="shl"></div>'+
-  '<button type="button" id="shadd" style="display:block;width:100%;padding:12px;border-radius:12px;border:2px solid #b8860b;background:#fff7dd;font-size:16px;font-weight:700;color:#6b1c28;margin-top:12px">➕ अपनी दुकान / सेवा जुड़वाएँ</button><div id="shf" style="display:none;margin-top:8px"></div>';
+  '<button type="button" id="shadd" style="display:block;width:100%;padding:12px;border-radius:12px;border:2px solid #b8860b;background:#fff7dd;font-size:16px;font-weight:700;color:#6b1c28;margin-top:12px">➕ अपना व्यवसाय / सेवा निःशुल्क जुड़वाएँ</button><a id="shshare" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:8px;padding:10px;border-radius:12px;border:1px solid #b8860b;color:#6b1c28;font-weight:700;text-decoration:none">📤 किसी व्यवसायी को यह ऐप भेजें</a><div id="shf" style="display:none;margin-top:8px"></div>';
  var items=[],stat=[],live=[],auto=false,mine=[],sp=w.querySelector('#shp'),ss=w.querySelector('#shs'),sl=w.querySelector('#shl');
  try{mine=JSON.parse(localStorage.getItem('vj_my_shops')||'[]').filter(function(i){return Date.now()-i.ts<7*864e5;});}catch(e){}
  function saveMine(){try{localStorage.setItem('vj_my_shops',JSON.stringify(mine.slice(-10)));}catch(e){}}
@@ -9385,10 +9385,11 @@ function shopsView(h,en,tech){var CU0='https://script.google.com/macros/s/AKfycb
    if(auto){var rec={n:n,o:g('fo'),s:g('fs'),p:p,t:t,d:g('fd')};try{fetch(CU0,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'shopadd',vjk:'8i4WgUDgCvJkiTlgu8VBmHom',name:rec.n,owner:rec.o,sector:rec.s,place:rec.p,mobile:rec.t,desc:rec.d,consent:true,hp:''})});}catch(e){}
     rec.ts=Date.now();mine.push(rec);saveMine();ff.style.display='none';draw();try{sl.scrollIntoView({block:'start'});}catch(e){}setTimeout(liveLoad,4000);setTimeout(liveLoad,20000);}
    else window.open('https://wa.me/919977004518?text='+encodeURIComponent(m),'_blank','noopener');});});
+ try{var sh=w.querySelector('#shshare');if(sh)sh.href='https://wa.me/?text='+encodeURIComponent('जय जिनेन्द्र 🙏\nवरहिया हेल्प डेस्क के ऐप में जैन समाज के व्यवसायी अपना व्यवसाय निःशुल्क जुड़वा सकते हैं — ग्राहक सीधे फ़ोन/WhatsApp करते हैं।\nhttps://varahiyahelpdesk.in');}catch(e){}
  if(tech){var Q=[['इलेक्ट्रीशियन','electrician'],['प्लंबर','plumber'],['AC / फ्रिज तकनीशियन','AC repair technician'],['कारपेंटर','carpenter'],['पेंटर / मिस्त्री','painter mason'],['मोबाइल रिपेयर','mobile repair'],['वाहन मैकेनिक','vehicle mechanic']];
-  var ex='<b style="display:block;margin:16px 0 6px">🔎 बाहरी सूचियाँ (दूसरी वेबसाइटें)</b><p class="kmeta">मुरैना / सुमावली क्षेत्र के लिए Google, Justdial व OLX पर खोज। ये बाहरी वेबसाइटें हैं; हेल्प डेस्क इनकी जानकारी की ज़िम्मेदारी नहीं लेता। काम से पहले अग्रिम भुगतान न दें, पहले काम देखकर भुगतान करें।</p><div style="display:grid;gap:8px">';
+  var ex='<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">🔎 बाहरी सूचियाँ (दूसरी वेबसाइटें) — वैकल्पिक</summary><p class="kmeta">मुरैना / सुमावली क्षेत्र के लिए Google, Justdial व OLX पर खोज। ये बाहरी वेबसाइटें हैं; हेल्प डेस्क इनकी जानकारी की ज़िम्मेदारी नहीं लेता। काम से पहले अग्रिम भुगतान न दें, पहले काम देखकर भुगतान करें।</p><div style="display:grid;gap:8px">';
   Q.forEach(function(q){var base=encodeURIComponent(q[1]+' Sumaoli Morena');ex+='<div class="res-card"><b>'+q[0]+'</b><br><a href="https://www.google.com/search?q='+base+'" target="_blank" rel="noopener" style="margin-right:12px">Google</a><a href="https://www.google.com/search?q='+base+'+justdial" target="_blank" rel="noopener" style="margin-right:12px">Justdial</a><a href="https://www.google.com/search?q='+base+'+olx" target="_blank" rel="noopener">OLX</a></div>';});
-  w.insertAdjacentHTML('beforeend',ex+'</div>');}
+  w.insertAdjacentHTML('beforeend',ex+'</div></details>');}
  h.scrollTop=0;}
 function helpView(h,en){h.innerHTML='';
  var bar=D.createElement('div');bar.className='hb';
@@ -9567,7 +9568,7 @@ function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';i
    ['tab-a','🔢 अंक ज्योतिष',['numerologyTabHTML','numerologyHTML','NUMX','LOSHU','MISSN','PYR','NUMT']],['tab-m','🛡️ मुहूर्त',['muhurtaHTML','muhurtaXHTML','MUX','VIV_N','specialDaysHTML','BADYG','DISHA']],
    ['tab-p','🗓️ पंचांग व चौघड़िया',['panchangHTML','choghadiyaHTML','horaTable','chBanner','TITHI_N','YOGA_N','VARA_N','KAR_M','DURM','CHV','BHV','BALH']],['tab-t','🌟 राशिफल',['rashifalHTML','GF','GW','MOONH']],
    ['tab-j','🌌 जैन ज्योतिष, तिथि व पर्व',['jainDaysHTML','jainTithiHTML','jainGrahaHTML','jainDanFor','JAIN_FEST','JG','JAIN_T']],['tab-b','💍 कुंडली मिलान',['KV','KVM','KCONS','KMAT','KIND','KDIRGHA','KGRP','KYONI','KYM','KUTT','KANABH']]];
-  var VW=[['🏛️ सरकारी भर्ती',jobsView,'jobs'],['📋 MP की सरकारी भर्ती',mpjView,'mpj'],['📍 आपके पास की नौकरी (गिग-काम सहित)',nearView,'near'],['🏪 स्थानीय दुकानदार / सेवाएँ',shopsView,'shops'],['📌 स्थानीय नौकरी / स्टाफ चाहिए',ljobsView,'ljobs'],['📞 उपयोगी हेल्पलाइन',helpView,'help']];
+  var VW=[['🏛️ सरकारी भर्ती',jobsView,'jobs'],['📋 MP की सरकारी भर्ती',mpjView,'mpj'],['📍 आपके पास की नौकरी (गिग-काम सहित)',nearView,'near'],['🏪 जैन समाज के व्यवसाय / दुकानदार',shopsView,'shops'],['📌 स्थानीय नौकरी / स्टाफ चाहिए',ljobsView,'ljobs'],['📞 उपयोगी हेल्पलाइन',helpView,'help']];
   var CACHE=window.__vjSI&&Date.now()-window.__vjSI.t<300000?window.__vjSI.c:null;
   function build(){var C=[];
    [].forEach.call(D.querySelectorAll('[id^="pane-"]'),function(p){var id=p.id.replace('pane-','tab-'),gi=gOf(id),tb=D.getElementById(id);if(gi<0||!tb)return;
