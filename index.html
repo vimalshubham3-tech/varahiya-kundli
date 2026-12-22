@@ -6744,6 +6744,15 @@ var D=document, KEY="vj_kundli_v1", RKEY="vj_reg_v1", OKEY="vj_opens_v1";
 var HELP_WA="919977004518";
 /* वैकल्पिक: Google Form से भी पंजीकरण सीधे पहुँचे तो यहाँ भरें (अभी खाली = केवल WhatsApp) */
 /* क्लाउड: Google Apps Script वेब-ऐप का लिंक यहाँ भरें (खाली = क्लाउड बंद) */
+function vjFixCity(c,L){c=(c||'').trim();if(c.length<3)return c;
+function nl(x){x=x.toLowerCase().replace(/[^a-z]/g,'').replace(/ph/g,'f').replace(/h/g,'').replace(/w/g,'v').replace(/y/g,'i').replace(/z/g,'j').replace(/(.)\1+/g,'$1').replace(/[aeiou]+/g,'a');return x;}
+function nh(x){return x.replace(/[\u093c\u0901\u0902\u094d\s]/g,'').replace(/\u0940/g,'\u093f').replace(/\u0942/g,'\u0941').replace(/\u0948/g,'\u0947').replace(/\u094c/g,'\u094b').replace(/[\u0936\u0937]/g,'\u0938').replace(/\u0923/g,'\u0928').replace(/\u0921\u093c/g,'\u0921').replace(/\u0922\u093c/g,'\u0922').replace(/\u0935/g,'\u092c');}
+function nh2(x){return x.replace(/[\u093e-\u094c]/g,'');}
+function lev(a,b){var p=[],i,j,q;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){q=[i];for(j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q;}return p[b.length];}
+var lat=/^[A-Za-z .'-]+$/.test(c),k=lat?nl(c):nh(c),best=null,bd=9,tie=0;
+if(k.length<3)return c;
+L.forEach(function(e){var hi=e[0],en=e[1],key=lat?nl(en):nh(hi),d=lev(k,key);if(d===1&&!(lat?k.replace(/a/g,'')===key.replace(/a/g,''):nh2(k)===nh2(key)))d=9;if(d<bd){bd=d;best=lat?en:hi;tie=0;}else if(d===bd&&(lat?en:hi)!==best)tie++;});
+if(best!==null&&tie===0&&(bd===0||(bd===1&&k.length>=4)))return best;return c;}
 var CLOUD_URL="https://script.google.com/macros/s/AKfycbwRBH_bPXcOMLTnPd3aTdWggZhrDUnb0Mh6BlJG9oAU0GxX90ssmFi3yb2cl6eNB-sQ1w/exec";
 var CKEY="vj_cloud_v1";
 function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
@@ -6905,7 +6914,7 @@ function reg(force){
     '<button class="b" id="vj_s" type="button">'+(force?'📲 WhatsApp से भेजें और आगे बढ़ें':'📲 WhatsApp से भेजें')+'</button>'+(force?'':'<button class="b g" id="vj_l" type="button">बाद में</button>'),force);
   var lb=o.querySelector("#vj_l");if(lb)lb.onclick=function(){o.remove();};
   o.querySelector("#vj_s").onclick=function(){
-    var n=o.querySelector("#vj_n").value.trim(),m=o.querySelector("#vj_m").value.replace(/\D/g,""),c=o.querySelector("#vj_c").value.trim();
+    var n=o.querySelector("#vj_n").value.trim(),m=o.querySelector("#vj_m").value.replace(/\D/g,""),c=o.querySelector("#vj_c").value.trim();c=vjFixCity(c,CITIES);
     if(!n||m.length!==10||(force&&!c)){alert("नाम, 10 अंकों का मोबाइल नंबर"+(force?" और शहर/गाँव":"")+" भरें।");return;}
     if(!o.querySelector("#vj_ok").checked){alert("भेजने के लिए सहमति पर टिक करें।");return;}
     sv(RKEY,{name:n,mobile:m,city:c,done:1,wa:0,ts:Date.now()});
@@ -9636,7 +9645,7 @@ function openProf(){
 }
 function saveProf(){
   var g=function(i){return (document.getElementById(i)||{}).value||'';},m=document.getElementById('vjpf_msg');
-  var n=g('vjpf_n').trim(),mo=g('vjpf_m').replace(/\D/g,''),c=g('vjpf_c').trim();
+  var n=g('vjpf_n').trim(),mo=g('vjpf_m').replace(/\D/g,''),c=vjFixCity(g('vjpf_c').trim(),CITIES);
   if(n.length<2){m.textContent='⚠ कृपया नाम लिखें।';m.style.color='#ffb3b3';return;}
   if(mo.length!==10){m.textContent='⚠ मोबाइल नंबर 10 अंक का होना चाहिए।';m.style.color='#ffb3b3';return;}
   var r=getReg();r.name=n;r.mobile=mo;r.city=c;r.done=1;
