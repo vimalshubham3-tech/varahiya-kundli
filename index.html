@@ -9168,7 +9168,27 @@ function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';i
   else if(a[0]==='TDX'){openTdx();}
   else if(a[0]==='SEC'){goTab(a[1],a[2]);setTimeout(function(){window.vjSec&&window.vjSec(a[2],a[3]);},400);}
   else if(a[0].charAt(0)==='G')goTab(+a[0].slice(1),a[1]);else openBanner(a[0]);}));});
- h.appendChild(g);h.scrollTop=0;}
+ h.appendChild(g);
+ if(view==='main'){
+  var sb=D.createElement('div');sb.style.cssText='padding:6px 8px 2px';
+  sb.innerHTML='<input id="vjsq" type="search" autocomplete="off" placeholder="'+(en?'🔍 Search any topic (e.g. rahukaal, kundli, jobs)':'🔍 खोजें — जैसे राहुकाल, कुंडली, नौकरी, वास्तु, हेल्पलाइन')+'" style="width:100%;padding:11px 12px;border:2px solid #b8860b;border-radius:12px;font-size:16px;box-sizing:border-box;background:#fff">';
+  h.insertBefore(sb,g);
+  var sr=D.createElement('div');sr.className='hg';sr.setAttribute('data-sub','1');sr.style.display='none';sr.style.paddingTop='0';h.appendChild(sr);
+  var sst=D.createElement('style');sst.textContent='#vjhome .hg.vjsrch.vjsrch>.hc{display:none!important}#vjhome .hg.vjsrch.vjsrch>.hc[data-hit]{display:block!important}';h.appendChild(sst);
+  var qi=sb.querySelector('#vjsq');
+  function nm(t){return String(t||'').toLowerCase().replace(/\s+/g,' ').trim();}
+  function run(){var q=nm(qi.value);sr.innerHTML='';
+   if(!q){g.classList.remove('vjsrch');[].forEach.call(g.children,function(c){c.removeAttribute('data-hit');});sr.style.display='none';return;}
+   var ws=q.split(' '),n=0;
+   g.classList.add('vjsrch');
+   [].forEach.call(g.children,function(c){var ok=!c.classList.contains('vjgback')&&!c.classList.contains('vjgrp')&&ws.every(function(w){return nm(c.textContent).indexOf(w)>=0;});if(ok){c.setAttribute('data-hit','1');n++;}else c.removeAttribute('data-hit');});
+   var m=0;SUB.forEach(function(c){var t=nm([c[1],c[2],c[3],c[4]].join(' '));if(ws.every(function(w){return t.indexOf(w)>=0;})){if(!m){var hs=D.createElement('div');hs.className='hs';hs.style.gridColumn='1/-1';hs.textContent=en?'Inside Today\'s Panchang:':'आज के पंचांग के भीतर:';sr.appendChild(hs);}m++;n++;sr.appendChild(card(c,function(){openRows(c[5]);}));}});
+   [['🌌','ज्योतिर्लोक (दिगम्बर)','Jyotirloka (Digambar)','चन्द्र, सूर्य, ग्रह, नक्षत्र व तारे — तिलोयपण्णत्ती, त्रिलोकसार, लोकविभाग के अनुसार','Sun, moon, planets and stars as per Digambar texts',['G4','tab-jl']]].forEach(function(c){var t=nm([c[1],c[2],c[3],c[4]].join(' '));if(ws.every(function(w){return t.indexOf(w)>=0;})){m++;n++;sr.appendChild(card(c,function(){goTab(4,'tab-jl');}));}});
+   sr.style.display=m?'':'none';
+   if(!n){sr.style.display='';var e0=D.createElement('div');e0.className='hs';e0.style.gridColumn='1/-1';e0.textContent=en?'Nothing found. Try another word.':'कुछ नहीं मिला। कोई दूसरा शब्द लिखकर देखें।';sr.appendChild(e0);}}
+  qi.addEventListener('input',run);
+ }
+ h.scrollTop=0;}
 function init(){var m=$('vj_menu');if(!m||$('vjhome'))return;var h=D.createElement('div');h.id='vjhome';D.body.appendChild(h);
  m.addEventListener('click',function(e){e.stopImmediatePropagation();e.preventDefault();render('main');D.body.classList.add('vjhm');},true);
  try{if(/[?&]jb=1(&|$)/.test(location.search)){render('jobs');D.body.classList.add('vjhm');}}catch(e){}}
