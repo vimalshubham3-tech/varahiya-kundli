@@ -5,14 +5,24 @@
 .b{max-width:460px;margin:30px auto;background:#fff;border-radius:16px;padding:22px;border-top:8px solid #1f3a93}
 h1{font-size:20px;color:#1f3a93;margin:0 0 10px}p{margin:8px 0;font-size:16px}
 a.btn{display:inline-block;margin-top:12px;background:#1f3a93;color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:700}
-.u{word-break:break-all;color:#4a5a8a;font-size:14px}.w{color:#8a1a1a;font-size:14px}</style></head><body>
-<div class="b"><h1>वरहिया हेल्प डेस्क</h1><p id="m">आधिकारिक साइट खोली जा रही है…</p><p class="u" id="u"></p><a class="btn" id="go" href="#" style="display:none">साइट खोलें</a>
+.f{text-align:left;margin-top:10px}.f label{display:block;font-size:14px;font-weight:700;margin-top:8px}.f input[type=text],.f input[type=tel]{width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9b57a;border-radius:8px;font-size:16px;font-family:inherit}.f .ck{font-weight:500;display:flex;gap:6px;align-items:flex-start;font-size:13px;margin-top:10px}.f button{margin-top:12px;width:100%;background:#1f3a93;color:#fff;border:0;padding:12px;border-radius:10px;font-size:16px;font-weight:700;font-family:inherit}.u{word-break:break-all;color:#4a5a8a;font-size:14px}.w{color:#8a1a1a;font-size:14px}</style></head><body>
+<div class="b"><h1>वरहिया हेल्प डेस्क</h1><p id="m">आधिकारिक साइट खोली जा रही है…</p><p class="u" id="u"></p><div class="f" id="rf" style="display:none"><label for="rn">नाम</label><input id="rn" type="text" autocomplete="name"><label for="rm">मोबाइल नंबर</label><input id="rm" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel"><label for="rc">शहर / गाँव</label><input id="rc" type="text"><label class="ck"><input id="ro" type="checkbox"><span>मैं सहमत हूँ कि यह जानकारी वरहिया हेल्प डेस्क को भेजी जाए। मेरी कुंडली या जन्म-विवरण इसमें नहीं भेजा जाता।</span></label><button id="rb" type="button">पंजीकरण करें और आगे बढ़ें</button></div><a class="btn" id="go" href="#" style="display:none">साइट खोलें</a>
 <p class="w">पद, पात्रता व तिथियाँ आधिकारिक सूचना पर ही मान्य हैं। किसी को आवेदन के लिए पैसे न दें।</p><p><a href="./" style="color:#1f3a93">varahiyahelpdesk.in</a></p></div>
 <script>(function(){
 var S={esb:'https://esb.mp.gov.in/',mppsc:'https://mppsc.mp.gov.in/',mponline:'https://www.mponline.gov.in/',mphc:'https://mphc.gov.in/',mppolice:'https://mppolice.gov.in/',nhmmp:'https://www.nhmmp.gov.in/',ncs:'https://www.ncs.gov.in/',employmentnews:'https://www.employmentnews.gov.in/'};
 var q=new URLSearchParams(location.search),t=S[q.get('s')]||'',auto=!!t;
 if(!t){var u=q.get('u')||'';try{var x=new URL(u);if(x.protocol==='https:'||x.protocol==='http:'){t=x.href;auto=/(^|\.)(gov\.in|nic\.in)$/i.test(x.hostname);}}catch(e){}}
 var m=document.getElementById('m'),uu=document.getElementById('u'),b=document.getElementById('go');
+var RK='vj_reg_v1',CU='https://script.google.com/macros/s/AKfycbwRBH_bPXcOMLTnPd3aTdWggZhrDUnb0Mh6BlJG9oAU0GxX90ssmFi3yb2cl6eNB-sQ1w/exec',VK='8i4WgUDgCvJkiTlgu8VBmHom';
+function isReg(){try{var r=JSON.parse(localStorage.getItem(RK)||'{}');return !!(r&&r.done&&r.name&&r.mobile);}catch(e){return false;}}
+function show(){uu.textContent=t;b.href=t;b.style.display='inline-block';if(auto){m.textContent='आधिकारिक साइट खोली जा रही है…';setTimeout(function(){location.replace(t);},1200);}else m.textContent='यह लिंक सरकारी साइट का नहीं है; खोलने से पहले पता जाँच लें।';}
 if(!t){m.textContent='यह पता नहीं खुल सका।';}
-else{uu.textContent=t;b.href=t;b.style.display='inline-block';if(auto)setTimeout(function(){location.replace(t);},1200);else m.textContent='यह लिंक सरकारी साइट का नहीं है; खोलने से पहले पता जाँच लें।';}
+else if(isReg()){show();}
+else{m.textContent='ऐप निःशुल्क है। आधिकारिक साइट खोलने से पहले कृपया एक बार पंजीकरण करें।';var rf=document.getElementById('rf');rf.style.display='block';
+ document.getElementById('rb').onclick=function(){var n=document.getElementById('rn').value.trim(),mo=document.getElementById('rm').value.replace(/\D/g,''),c=document.getElementById('rc').value.trim();
+  if(!n||mo.length!==10||!c){alert('नाम, 10 अंकों का मोबाइल नंबर और शहर/गाँव भरें।');return;}
+  if(!document.getElementById('ro').checked){alert('आगे बढ़ने के लिए सहमति पर टिक करें।');return;}
+  try{localStorage.setItem(RK,JSON.stringify({name:n,mobile:mo,city:c,done:1,wa:0,ts:Date.now()}));}catch(e){}
+  try{fetch(CU,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'reg',vjk:VK,name:n,mobile:mo,city:c})}).catch(function(){});}catch(e){}
+  rf.style.display='none';show();};}
 })();</script></body></html>
