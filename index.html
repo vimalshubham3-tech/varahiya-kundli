@@ -7197,6 +7197,26 @@ D.addEventListener("change",function(e){
 },true);
 }catch(e){console.error("v78",e);}})();
 
+/* ===== v80: पहली बार फ़ोन की लोकेशन से शहर अपने-आप चुनना (एक ही बार अनुमति माँगता है) ===== */
+(function(){try{
+var D=document;
+function LSg(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+if(LSg("vj_city")!==null||LSg("vj_geo_done")!==null||!navigator.geolocation||typeof CITIES==="undefined")return;
+setTimeout(function(){
+  if(LSg("vj_city")!==null||LSg("vj_geo_done")!==null)return;
+  try{localStorage.setItem("vj_geo_done","1");}catch(e){}
+  navigator.geolocation.getCurrentPosition(function(p){
+    var la=p.coords.latitude,lo=p.coords.longitude,best=-1,bd=1e9;
+    CITIES.forEach(function(c,i){var R=6371,dl=(c[2]-la)*Math.PI/180,dn=(c[3]-lo)*Math.PI/180,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(la*Math.PI/180)*Math.cos(c[2]*Math.PI/180)*Math.sin(dn/2)*Math.sin(dn/2),d=2*R*Math.asin(Math.sqrt(x));if(d<bd){bd=d;best=i;}});
+    if(best<0||bd>150)return;
+    try{localStorage.setItem("vj_city",String(best));}catch(e){}
+    D.querySelectorAll("select").forEach(function(s){
+      if(s.options.length>50&&!s.querySelector('option[value=""]')&&s.querySelector('option[value="'+best+'"]')&&s.value!==String(best)){s.value=String(best);s.dispatchEvent(new Event("change",{bubbles:true}));}
+    });
+  },function(){},{timeout:15000,maximumAge:3600000});
+},5000);
+}catch(e){console.error("v80",e);}})();
+
 /* ===== v79: नए संस्करण की सूचना ===== */
 (function(){try{
 var D=document,VER=(function(){var m=document.querySelector('meta[name="vj-ver"]');return m?+m.content:0;})(),SITE="https://varahiyahelpdesk.in/";
