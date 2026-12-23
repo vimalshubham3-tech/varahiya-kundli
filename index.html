@@ -9296,12 +9296,21 @@ function nkView(h,en){h.innerHTML='';
   for(var i=0;i<M.length;i++)if(M[i][0].test(t))return M[i][1];
   return 'https://www.google.com/search?q='+encodeURIComponent(t.replace(/\s*[–-]\s*Apply Online.*$/i,'')+' official notification site:gov.in OR site:nic.in OR site:ac.in');}
  fetch('naukri.json?'+Math.floor(Date.now()/1800000)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-  var L=(d.items||[]).slice().sort(function(a,b){return (b.p-a.p)||(Date.parse(b.d)-Date.parse(a.d));}).slice(0,100),u='';
+  var ST=[['मध्य प्रदेश',/madhya pradesh|\bm\.?p\.?\b|mppsc|mpesb|vyapam|bhopal|indore|gwalior|jabalpur/i],['उत्तर प्रदेश',/uttar pradesh|\bu\.?p\.?\b|upsssc|uppsc|upessc|lucknow|allahabad|prayagraj/i],['राजस्थान',/rajasthan|\brpsc\b|\brsmssb\b|jaipur|jodhpur/i],['बिहार',/bihar|\bbpsc\b|\bbssc\b|patna/i],['झारखंड',/jharkhand|\bjssc\b|\bjpsc\b|ranchi/i],['छत्तीसगढ़',/chhattisgarh|\bcgpsc\b|\bcgvyapam\b|raipur/i],['उत्तराखंड',/uttarakhand|\buksssc\b|\bukpsc\b|dehradun/i],['हरियाणा',/haryana|\bhssc\b|\bhpsc\b/i],['हिमाचल प्रदेश',/himachal|\bhpsssb\b|\bhppsc\b|shimla/i],['पंजाब',/punjab|\bpspcl\b|\bppsc\b/i],['दिल्ली',/delhi|\bdsssb\b|\bdsssb\b/i],['गुजरात',/gujarat|\bgpsc\b|\bgsssb\b|gandhinagar/i],['महाराष्ट्र',/maharashtra|\bmpsc\b|mumbai|pune|nagpur/i],['कर्नाटक',/karnataka|\bkpsc\b|\bkea\b|bengaluru|bangalore/i],['तमिलनाडु',/tamil nadu|\btnpsc\b|\btrb\b|chennai/i],['केरल',/kerala|\bkerala psc\b|\bkpsc\b/i],['आंध्र प्रदेश / तेलंगाना',/andhra|telangana|\bappsc\b|\btspsc\b|\btgpsc\b|hyderabad/i],['ओडिशा',/odisha|\bopsc\b|\bossc\b|bhubaneswar/i],['पश्चिम बंगाल',/west bengal|\bwbpsc\b|\bwbssc\b|kolkata/i],['असम / पूर्वोत्तर',/assam|\bapsc\b|\badre\b|meghalaya|manipur|nagaland|tripura|mizoram|arunachal|sikkim/i],['जम्मू-कश्मीर',/jammu|kashmir|\bjkssb\b|\bjkpsc\b/i]];
+  function stOf(t){for(var k=0;k<ST.length;k++)if(ST[k][1].test(t))return ST[k][0];return 'केंद्र सरकार / अन्य';}
+  var L=(d.items||[]).slice().sort(function(a,b){return (b.p-a.p)||(Date.parse(b.d)-Date.parse(a.d));}).slice(0,250),u='';
+  L.forEach(function(i){i.s=stOf(i.t);});
+  var cnt={};L.forEach(function(i){cnt[i.s]=(cnt[i.s]||0)+1;});
   try{u=new Date(d.updated).toLocaleString('hi-IN',{timeZone:'Asia/Kolkata'});}catch(e){}
-  var o='<p class="kmeta">अपडेट: '+esc2(u)+' — ★ वाली सूचनाएँ ज़्यादा ज़रूरी हैं। ये सूचनाएँ सहायता हेतु हैं; तारीख़, योग्यता व आवेदन के लिए आधिकारिक साइट ही मान्य है। किसी को आवेदन के लिए पैसे न दें।</p>';
-  if(!L.length)o+='<p>अभी कोई सूचना नहीं।</p>';
-  L.forEach(function(i){o+='<div class="res-card"><b>'+(i.p?'★ ':'')+esc2(i.t)+'</b><p><a href="'+esc2(off(i.t))+'" target="_blank" rel="noopener noreferrer">🏛️ आधिकारिक साइट</a> &nbsp; <a href="'+esc2(i.l)+'" target="_blank" rel="noopener noreferrer">📄 विवरण</a></p></div>';});
-  w.innerHTML=o;}).catch(function(){w.innerHTML='<p>सूची अभी नहीं खुल पाई (इंटरनेट/ऑफ़लाइन)। कृपया इंटरनेट चालू कर दोबारा खोलें।</p>';});
+  var sel='<label class="kmeta" for="nk_s"><b>राज्य चुनें:</b></label> <select id="nk_s" style="width:100%;padding:8px;margin:4px 0 8px"><option value="">सभी ('+L.length+')</option>'+Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];}).map(function(k){return '<option value="'+esc2(k)+'">'+esc2(k)+' ('+cnt[k]+')</option>';}).join('')+'</select>';
+  var o='<p class="kmeta">अपडेट: '+esc2(u)+' — ★ वाली सूचनाएँ ज़्यादा ज़रूरी हैं। ये सूचनाएँ सहायता हेतु हैं; तारीख़, योग्यता व आवेदन के लिए आधिकारिक साइट ही मान्य है। किसी को आवेदन के लिए पैसे न दें।</p>'+sel+'<div id="nk_l"></div>';
+  w.innerHTML=o;
+  function draw(){var f=D.getElementById('nk_s').value,q='';
+   var R=L.filter(function(i){return !f||i.s===f;});
+   if(!R.length)q='<p>अभी कोई सूचना नहीं।</p>';
+   R.forEach(function(i){q+='<div class="res-card"><b>'+(i.p?'★ ':'')+esc2(i.t)+'</b><p><small>'+esc2(i.s)+'</small></p><p><a href="'+esc2(off(i.t))+'" target="_blank" rel="noopener noreferrer">🏛️ आधिकारिक साइट</a> &nbsp; <a href="'+esc2(i.l)+'" target="_blank" rel="noopener noreferrer">📄 विवरण</a></p></div>';});
+   D.getElementById('nk_l').innerHTML=q;}
+  D.getElementById('nk_s').addEventListener('change',draw);draw();}).catch(function(){w.innerHTML='<p>सूची अभी नहीं खुल पाई (इंटरनेट/ऑफ़लाइन)। कृपया इंटरनेट चालू कर दोबारा खोलें।</p>';});
  h.scrollTop=0;}
 function mpjView(h,en){h.innerHTML='';
  var bar=D.createElement('div');bar.className='hb';
