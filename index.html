@@ -7177,7 +7177,7 @@ if(br){
 /* पहली बार व कुछ-कुछ खुलने पर पंजीकरण का न्योता */
 var n=(ld(OKEY,0)|0)+1; sv(OKEY,n);
 var rr=ld(RKEY,{});
-if(!rr.done){ setTimeout(function(){reg(false);},1500); } /* पंजीकरण वैकल्पिक: पहली 2 बार नहीं माँगा जाता; फिर हर तीसरी बार "बाद में" के साथ */
+if(!rr.done){ setTimeout(function(){reg(true);},600); } /* पंजीकरण अनिवार्य (बिना "बाद में"); पुराना: वैकल्पिक: पहली 2 बार नहीं माँगा जाता; फिर हर तीसरी बार "बाद में" के साथ */
 else if(rr.wa===0) setTimeout(function(){waStep(regMsg(rr),true,true);var q=ld(RKEY,{});q.wa=2;sv(RKEY,q);},600);
 }catch(e){console.error("v74",e);}})();
 
