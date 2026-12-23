@@ -9296,7 +9296,7 @@ function nkView(h,en){h.innerHTML='';
   for(var i=0;i<M.length;i++)if(M[i][0].test(t))return M[i][1];
   return 'https://www.google.com/search?q='+encodeURIComponent(t.replace(/\s*[–-]\s*Apply Online.*$/i,'')+' official notification site:gov.in OR site:nic.in OR site:ac.in');}
  fetch('naukri.json?'+Math.floor(Date.now()/1800000)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-  var L=(d.items||[]).slice().sort(function(a,b){return (b.p-a.p)||(Date.parse(b.d)-Date.parse(a.d));}).slice(0,30),u='';
+  var L=(d.items||[]).slice().sort(function(a,b){return (b.p-a.p)||(Date.parse(b.d)-Date.parse(a.d));}).slice(0,100),u='';
   try{u=new Date(d.updated).toLocaleString('hi-IN',{timeZone:'Asia/Kolkata'});}catch(e){}
   var o='<p class="kmeta">अपडेट: '+esc2(u)+' — ★ वाली सूचनाएँ ज़्यादा ज़रूरी हैं। ये सूचनाएँ सहायता हेतु हैं; तारीख़, योग्यता व आवेदन के लिए आधिकारिक साइट ही मान्य है। किसी को आवेदन के लिए पैसे न दें।</p>';
   if(!L.length)o+='<p>अभी कोई सूचना नहीं।</p>';
