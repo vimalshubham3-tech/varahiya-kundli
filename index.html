@@ -9217,6 +9217,7 @@ var MAIN=[
 ['💼','करियर सुख','Career Sukh','प्रबल कार्यक्षेत्र, करियर बनाने वाले योग, रुकावट के कारण व उपाय','Strong career field, career yogas, obstacles & remedies',['G1','tab-cs']],
 ['🏛️','सरकारी भर्ती','Government Jobs','जाँची हुई सरकारी भर्ती-सूचना, GATE की तिथियाँ व आधिकारिक भर्ती-वेबसाइटें','Verified govt job notices, GATE dates & official recruitment sites','JOBS'],
 ['📋','MP की सरकारी भर्ती','MP Government Jobs','मध्य प्रदेश की आधिकारिक भर्ती-वेबसाइटें — MPESB, MPPSC, उच्च न्यायालय आदि','Official recruitment websites of Madhya Pradesh — MPESB, MPPSC, High Court etc.','MPJ'],
+['🆕','ताज़ा भर्ती सूचनाएँ','Latest Job Notices','देश भर की ताज़ा सरकारी भर्ती-सूचनाएँ — हर सूचना के साथ आधिकारिक साइट का बटन','Latest govt recruitment notices across India — with an official-site link for each','NK'],
 ['📍','आपके पास की नौकरी','Jobs Near Me','राष्ट्रीय करियर सेवा (NCS) पर आपके शहर के पास की नौकरियाँ — लोकेशन की अनुमति देने पर','Jobs near you on the National Career Service (NCS) — allow location access','NEARJOB'],
 ['🏪','जैन समाज के व्यवसाय / दुकानदार','Jain Samaj Businesses & Shops','अपने गाँव/शहर के दुकानदार व सेवा-प्रदाता, क्षेत्र के अनुसार — फ़ोन व WhatsApp से सीधे संपर्क','Local shopkeepers and service providers by sector — contact directly by phone or WhatsApp','SHOPS'],
 ['🎓','समाज के पेशेवर / प्रोफ़ेशनल','Samaj Professionals','वकील, CA, डॉक्टर, ट्यूटर, आर्किटेक्ट, फोटोग्राफर, कैटरर आदि — समाज के पेशेवर निःशुल्क जुड़ें','Lawyers, CAs, doctors, tutors, architects, photographers, caterers — free listing for community professionals','PROF'],
@@ -9283,6 +9284,24 @@ function jobsView(h,en){h.innerHTML='';
   o+='<p class="kmeta">यह जानकारी सहायता हेतु है; चयन की कोई गारंटी नहीं। केवल आधिकारिक विज्ञापन व वेबसाइट पर ही आवेदन करें।</p>';
   w.innerHTML=o;}
  fetch('jobs.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(fill).catch(function(){w.innerHTML='<p>सूची अभी नहीं खुल पाई (इंटरनेट/ऑफ़लाइन)। कृपया इंटरनेट चालू कर दोबारा खोलें।</p>';});
+ h.scrollTop=0;}
+function nkView(h,en){h.innerHTML='';
+ var bar=D.createElement('div');bar.className='hb';
+ var back=D.createElement('button');back.type='button';back.textContent='←';back.addEventListener('click',function(){render('main');});
+ var tt=D.createElement('b');tt.textContent=en?'Latest Job Notices':'ताज़ा भर्ती सूचनाएँ';
+ var x=D.createElement('button');x.type='button';x.textContent='✕';x.addEventListener('click',closeHome);
+ bar.appendChild(back);bar.appendChild(tt);bar.appendChild(x);h.appendChild(bar);
+ var w=D.createElement('div');w.style.cssText='padding:12px 14px;line-height:1.6';w.innerHTML='<p class="kmeta">लोड हो रहा है…</p>';h.appendChild(w);
+ function off(t){t=String(t||'');var M=[[/\bUPSC\b|Union Public Service/i,'https://upsc.gov.in/'],[/\bSSC\b|Staff Selection/i,'https://ssc.gov.in/'],[/\bIBPS\b/i,'https://www.ibps.in/'],[/\bSBI\b|State Bank of India/i,'https://sbi.co.in/web/careers'],[/\bMPESB\b|\bESB\b|Madhya Pradesh Employees Selection|\bVyapam\b/i,'https://esb.mp.gov.in/home_n.html'],[/\bMPPSC\b/i,'https://mppsc.mp.gov.in/'],[/\bNHM\b.*(MP|Madhya)|\bNHM MP\b/i,'https://www.nhmmp.gov.in/Vacancy.aspx'],[/Employment News/i,'https://employmentnews.gov.in/']];
+  for(var i=0;i<M.length;i++)if(M[i][0].test(t))return M[i][1];
+  return 'https://www.google.com/search?q='+encodeURIComponent(t.replace(/\s*[–-]\s*Apply Online.*$/i,'')+' official notification site:gov.in OR site:nic.in OR site:ac.in');}
+ fetch('naukri.json?'+Math.floor(Date.now()/1800000)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+  var L=(d.items||[]).slice().sort(function(a,b){return (b.p-a.p)||(Date.parse(b.d)-Date.parse(a.d));}).slice(0,30),u='';
+  try{u=new Date(d.updated).toLocaleString('hi-IN',{timeZone:'Asia/Kolkata'});}catch(e){}
+  var o='<p class="kmeta">अपडेट: '+esc2(u)+' — ★ वाली सूचनाएँ ज़्यादा ज़रूरी हैं। ये सूचनाएँ सहायता हेतु हैं; तारीख़, योग्यता व आवेदन के लिए आधिकारिक साइट ही मान्य है। किसी को आवेदन के लिए पैसे न दें।</p>';
+  if(!L.length)o+='<p>अभी कोई सूचना नहीं।</p>';
+  L.forEach(function(i){o+='<div class="res-card"><b>'+(i.p?'★ ':'')+esc2(i.t)+'</b><p><a href="'+esc2(off(i.t))+'" target="_blank" rel="noopener noreferrer">🏛️ आधिकारिक साइट</a> &nbsp; <a href="'+esc2(i.l)+'" target="_blank" rel="noopener noreferrer">📄 विवरण</a></p></div>';});
+  w.innerHTML=o;}).catch(function(){w.innerHTML='<p>सूची अभी नहीं खुल पाई (इंटरनेट/ऑफ़लाइन)। कृपया इंटरनेट चालू कर दोबारा खोलें।</p>';});
  h.scrollTop=0;}
 function mpjView(h,en){h.innerHTML='';
  var bar=D.createElement('div');bar.className='hb';
@@ -9537,7 +9556,7 @@ function matriView(h,en){var CU0='https://script.google.com/macros/s/AKfycbwRBH_
     rec.ts=Date.now();mine.push(rec);saveMine();ff.style.display='none';draw();try{sl.scrollIntoView({block:'start'});}catch(e){}}
    else window.open('https://wa.me/919977004518?text='+encodeURIComponent(msg),'_blank','noopener');});});
  h.scrollTop=0;}
-function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';if(view==='jobs'){jobsView(h,en);return;}if(view==='near'){nearView(h,en);return;}if(view==='shops'){shopsView(h,en);return;}if(view==='tech'){shopsView(h,en,1);return;}if(view==='prof'){shopsView(h,en,2);return;}if(view==='help'){helpView(h,en);return;}if(view==='ljobs'){ljobsView(h,en);return;}if(view==='matri'){matriView(h,en);return;}if(view==='mpj'){mpjView(h,en);return;}
+function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';if(view==='jobs'){jobsView(h,en);return;}if(view==='near'){nearView(h,en);return;}if(view==='shops'){shopsView(h,en);return;}if(view==='tech'){shopsView(h,en,1);return;}if(view==='prof'){shopsView(h,en,2);return;}if(view==='help'){helpView(h,en);return;}if(view==='ljobs'){ljobsView(h,en);return;}if(view==='matri'){matriView(h,en);return;}if(view==='mpj'){mpjView(h,en);return;}if(view==='nk'){nkView(h,en);return;}
  var bar=D.createElement('div');bar.className='hb';
  var back=D.createElement('button');back.type='button';back.textContent=view==='sub'?'←':'✕';back.addEventListener('click',function(){if(view==='sub')render('main');else closeHome();});
  var tt=D.createElement('b');tt.textContent=view==='sub'?(en?'Daily Muhurta':'दैनिक मुहूर्त'):(en?'Varahiya Jain Panchang — Menu':'वरहिया जैन पंचांग — मेनू');
@@ -9549,7 +9568,7 @@ function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';i
  if(view==='sub'){var hs=D.createElement('div');hs.className='hs';hs.textContent=en?'Tap a card — today\'s panchang opens with that section':'किसी कार्ड को दबाएँ — आज का पंचांग उसी खंड के साथ खुलेगा';g.appendChild(hs);
   SUB.forEach(function(c){g.appendChild(card(c,function(){openRows(c[5]);}));});}
  else MAIN.forEach(function(c){var a=c[5];g.appendChild(card(c,function(){
-  if(a==='SUB')render('sub');else if(a==='JOBS')render('jobs');else if(a==='MPJ')render('mpj');else if(a==='NEARJOB')render('near');else if(a==='SHOPS')render('shops');else if(a==='TECH')render('tech');else if(a==='PROF')render('prof');else if(a==='HELPL')render('help');else if(a==='LJOBS')render('ljobs');else if(a==='MATRI')render('matri');else if(a==='SHAREAPP'){var tx='🙏 जय जिनेन्द्र!\nवरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन — निःशुल्क ऐप:\n✅ आज का पंचांग, जैन तिथि, चौघड़िया\n✅ शुभ मुहूर्त, कुंडली व गुण-मिलान\n✅ सरकारी भर्ती, स्थानीय नौकरी, वैवाहिकी\n\n👉 https://varahiyahelpdesk.in\n(फ़ोन में रख लें, इंटरनेट बिना भी चलता है)';if(navigator.share){navigator.share({title:'वरहिया जैन पंचांग',text:tx}).catch(function(){});}else{window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank','noopener');}}else if(a==='MPROJGAR'){window.open('go.html?s=mprojgar','_blank','noopener');}else if(a==='SKILLIN'){window.open('go.html?s=skill','_blank','noopener');}else if(a==='RASHI')openRashi();else if(a==='FINDER')openFinder();else if(a==='LAGNA'){openRashi();setTimeout(function(){window.vjLagna&&window.vjLagna();},500);}else if(a==='DRAWER'){closeHome();D.body.classList.add('vjdr');}
+  if(a==='SUB')render('sub');else if(a==='JOBS')render('jobs');else if(a==='MPJ')render('mpj');else if(a==='NK')render('nk');else if(a==='NEARJOB')render('near');else if(a==='SHOPS')render('shops');else if(a==='TECH')render('tech');else if(a==='PROF')render('prof');else if(a==='HELPL')render('help');else if(a==='LJOBS')render('ljobs');else if(a==='MATRI')render('matri');else if(a==='SHAREAPP'){var tx='🙏 जय जिनेन्द्र!\nवरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन — निःशुल्क ऐप:\n✅ आज का पंचांग, जैन तिथि, चौघड़िया\n✅ शुभ मुहूर्त, कुंडली व गुण-मिलान\n✅ सरकारी भर्ती, स्थानीय नौकरी, वैवाहिकी\n\n👉 https://varahiyahelpdesk.in\n(फ़ोन में रख लें, इंटरनेट बिना भी चलता है)';if(navigator.share){navigator.share({title:'वरहिया जैन पंचांग',text:tx}).catch(function(){});}else{window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank','noopener');}}else if(a==='MPROJGAR'){window.open('go.html?s=mprojgar','_blank','noopener');}else if(a==='SKILLIN'){window.open('go.html?s=skill','_blank','noopener');}else if(a==='RASHI')openRashi();else if(a==='FINDER')openFinder();else if(a==='LAGNA'){openRashi();setTimeout(function(){window.vjLagna&&window.vjLagna();},500);}else if(a==='DRAWER'){closeHome();D.body.classList.add('vjdr');}
   
   else if(a[0]==='TDX'){openTdx();}
   else if(a[0]==='SEC'){goTab(a[1],a[2]);setTimeout(function(){window.vjSec&&window.vjSec(a[2],a[3]);},400);}
