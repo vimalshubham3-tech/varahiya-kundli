@@ -96,6 +96,17 @@ $('p27wa').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(f
  if(navigator.canShare&&navigator.canShare(o))navigator.share(o);else if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('p27m').textContent='सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};})();
 </script>
 
+<div class="c"><h3>👶 जन्म से जैन संस्कार-क्रियाएँ (पोस्टर)</h3><img id="jsimg" alt="" src="books/vj_janm_sanskar_poster.png" style="max-width:100%;border-radius:10px">
+<div><button class="g" id="jswa">पोस्टर WhatsApp पर भेजें</button><a class="d" href="books/vj_janm_sanskar_poster.png" download="vj_janm_sanskar_poster.png">पोस्टर डाउनलोड</a><button id="jscp">📋 शेयर-संदेश कॉपी करें</button></div>
+<div class="m" id="jsm">पोस्टर में QR है; स्कैन करने पर साइट खुलती है। तिथि-मुहूर्त अपने मंदिर/पंडित जी से मिला लें।</div></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},u='books/vj_janm_sanskar_poster.png',
+tx='🙏 जय जिनेन्द्र\n👶 *बालक के जन्म से जैन संस्कार-क्रियाएँ* — कब कौन-सी क्रिया करें।\n\nजैन पंचांग, तिथि, कुंडली और मुहूर्त — निःशुल्क ऐप 👇\nhttps://varahiyahelpdesk.in\n— *वरहिया हेल्प डेस्क*';
+$('jscp').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){$('jsm').textContent='संदेश कॉपी हो गया — WhatsApp में चिपका दें।'}).catch(function(){$('jsm').textContent=tx})};
+$('jswa').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'vj_janm_sanskar_poster.png',{type:'image/png'}),o={files:[f],text:tx};
+ if(navigator.canShare&&navigator.canShare(o))navigator.share(o);else if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('jsm').textContent='सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};})();
+</script>
+
 <div class="c" id="mpbcard"><h3>🏛️ MP की आधिकारिक भर्तियाँ (केवल एडमिन)</h3><div><a class="d" target="_blank" rel="noopener noreferrer" href="https://esb.mp.gov.in/home_n.html">MPESB (व्यापम)</a><a class="d" target="_blank" rel="noopener noreferrer" href="https://mppsc.mp.gov.in/">MPPSC — लोक सेवा आयोग</a><a class="d" target="_blank" rel="noopener noreferrer" href="https://portal.mphc.gov.in/recruitment">MP उच्च न्यायालय — भर्ती</a><a class="d" target="_blank" rel="noopener noreferrer" href="https://www.nhmmp.gov.in/Vacancy.aspx">राष्ट्रीय स्वास्थ्य मिशन MP</a><a class="d" target="_blank" rel="noopener noreferrer" href="https://ncs.gov.in/job-listing">राष्ट्रीय कैरियर सेवा (NCS)</a><a class="d" target="_blank" rel="noopener noreferrer" href="https://employmentnews.gov.in/">रोज़गार समाचार</a></div><canvas id="mpbc" width="1080" height="1350" style="max-width:100%;border-radius:10px;margin-top:10px;display:block"></canvas>
 <div><button class="g" id="mpbwa">WhatsApp पर भेजें</button><button id="mpbdl">डाउनलोड</button><button id="mpbcp">📋 शेयर-संदेश कॉपी करें</button><a class="d" href="vjadmin-mpbharti-k7x2.html" style="display:inline-block">📄 सूची में भर्ती जोड़ें/हटाएँ</a></div>
 <div class="m" id="mpbm">पोस्टर एक चित्र है, इसलिए उसके पते छूकर नहीं खुलते; ऊपर के बटन से साइट खोलें, और "शेयर-संदेश कॉपी करें" से जो संदेश बनता है उसमें पूरे लिंक होते हैं जो WhatsApp में छूकर खुलते हैं। पोस्टर आपकी MP भर्ती-सूची से बनता है (अंतिम तिथि के क्रम में, 3 तक) और नीचे सभी 6 आधिकारिक साइटों के QR। भर्ती जोड़ने के बाद यहाँ लौटकर पेज refresh करें। साइटें आधिकारिक हैं; तारीख व पद वहीं से मिलाएँ।</div></div>
