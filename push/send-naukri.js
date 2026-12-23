@@ -1,7 +1,9 @@
 // रोज़ सुबह सरकारी भर्ती की ताज़ा सूचनाएँ: सिर्फ़ शीर्षक व लिंक (फ़ीड: freejobalert.com), पूरी ख़बर की नक़ल नहीं।
 const webpush = require('web-push');
 const URL_ = process.env.CLOUD_URL, TOKEN = process.env.PUSH_TOKEN, DRY = !!process.env.DRY;
-const FEEDS = ['https://www.freejobalert.com/feed/', 'https://www.sarkariresult.com/feed/'];
+const FEEDS = ['https://www.freejobalert.com/feed/', 'https://www.sarkariresult.com/feed/', 'https://www.sarkariexam.com/feed', 'https://rojgarresult.com/feed/'];
+// नए फ़ीड में योजनाएँ आदि भी आती हैं: केवल भर्ती/परिणाम/प्रवेश-पत्र जैसे शीर्षक रखें
+const JOBW = /recruitment|vacanc|bharti|\bjobs?\b|online form|apply|notification|admit card|result|\bposts?\b|\bexam\b|walk.?in|answer key|syllabus/i;
 const PRI = /madhya pradesh|\bmp\b|mppsc|mpesb|vyapam|\bm\.p\.\b|upsc|\bssc\b|railway|\brrb\b|\bibps\b|\bsbi\b|\brbi\b|nabard|\bkvs\b|\bnvs\b|\bdrdo\b|\bisro\b|agniveer|\bnda\b|\bcds\b|army|navy|air force|\bbsf\b|\bcrpf\b|\bcisf\b|\bitbp\b|\bnta\b|\bctet\b/i;
 function tag(s, t) { const m = s.match(new RegExp('<' + t + '[^>]*>([\\s\\S]*?)</' + t + '>')); return m ? m[1].replace(/<!\[CDATA\[|\]\]>/g, '').trim() : ''; }
 // VAPID संपर्क: साइट का पता (https) चलता है; चाहें तो secret VAPID_SUBJECT से बदला जा सकता है
@@ -12,7 +14,9 @@ const subj = process.env.VAPID_SUBJECT || 'https://varahiyahelpdesk.in';
   for (const f of FEEDS) {
     try {
       const xml = await (await fetch(f, { headers: { 'User-Agent': 'Mozilla/5.0' } })).text();
-      items = items.concat(xml.split('<item>').slice(1).map(x => ({ t: tag(x, 'title'), l: tag(x, 'link'), d: Date.parse(tag(x, 'pubDate')) })));
+      let part = xml.split('<item>').slice(1).map(x => ({ t: tag(x, 'title'), l: tag(x, 'link'), d: Date.parse(tag(x, 'pubDate')) }));
+      if (/sarkariexam\.com|rojgarresult\.com/.test(f)) part = part.filter(i => JOBW.test(i.t) && !/yojana/i.test(i.t));
+      items = items.concat(part);
     } catch (e) { console.log('फ़ीड नहीं मिली', f); }
   }
   const seen = new Set();
