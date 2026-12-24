@@ -103,7 +103,11 @@ $('p27wa').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(f
 <select id="yvt" style="width:100%;font:inherit;padding:9px;margin:6px 0;border:1px solid #c9a15a;border-radius:8px"><option value="tirth">तीर्थ</option><option value="guide">मार्गदर्शन (आधिकारिक लिंक)</option><option value="sahyog">सहयोग प्रविष्टि</option><option value="quiz">क्विज़ प्रश्न</option></select>
 <div id="yvf"></div><button class="g" id="yvg">तैयार करें</button>
 <textarea id="yvo" rows="5" readonly placeholder="यहाँ तैयार पंक्ति आएगी — कॉपी करके मुझे भेज दें, मैं जोड़ दूँगा"></textarea><button id="yvc2">कॉपी करें</button>
-<div class="m">सहयोग में फ़ोन-नंबर तभी जोड़ें जब उस व्यक्ति की सहमति हो।</div></details></div>
+<button class="g" id="yvpub">🚀 सीधे साइट में जोड़ें</button><div class="m" id="yvst"></div>
+<div class="m">सहयोग में फ़ोन-नंबर तभी जोड़ें जब उस व्यक्ति की सहमति हो।</div>
+<details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700">🔑 एक बार की सेटिंग (सीधे जोड़ने की अनुमति)</summary>
+<div class="m">1) github.com → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token। 2) Repository access: केवल varahiya-kundli। 3) Permissions → Contents: Read and write। 4) समय-सीमा 90 दिन रखें। 5) बना हुआ टोकन नीचे चिपकाएँ। यह सिर्फ़ इसी फ़ोन/ब्राउज़र में रहता है, किसी को भेजा नहीं जाता। टोकन मुझे चैट में न भेजें।</div>
+<input id="yvtk" type="password" placeholder="GitHub टोकन (github_pat_...)" autocomplete="off"><button id="yvsv">टोकन सहेजें</button><button class="r" id="yvrm">टोकन हटाएँ</button></details></details></div>
 <script>(function(){var F={tirth:['नाम','स्थान (शहर, ज़िला, राज्य)','एक पंक्ति परिचय'],guide:['शीर्षक','विवरण','आधिकारिक लिंक (https://...)','श्रेणी'],sahyog:['प्रकार: chahiye या uplabdh','शीर्षक','स्थान','मोबाइल (सहमति सहित)','टिप्पणी'],quiz:['प्रश्न','सही उत्तर','ग़लत विकल्प 1','ग़लत विकल्प 2','ग़लत विकल्प 3','व्याख्या']};
 var K={tirth:['n','p','d'],guide:['t','d','u','c'],sahyog:['type','title','place','contact','note'],quiz:['q','a','w1','w2','w3','e']};
 function g(i){return document.getElementById(i);}
@@ -115,6 +119,28 @@ g('yvg').onclick=function(){var t=g('yvt').value,v=[].map.call(document.querySel
  g('yvo').value=t+': '+JSON.stringify(o);};
 function cp(id){var e=g(id);e.select&&e.select();try{navigator.clipboard.writeText(e.value);}catch(x){document.execCommand('copy');}}
 g('yvc2').onclick=function(){cp('yvo');};
+var REPO='vimalshubham3-tech/varahiya-kundli',PATHF='yuva_data.json',TK='vj_yuva_gh';
+function st(t,ok){var e=g('yvst');e.textContent=t;e.style.color=ok?'#2e7d32':'#c62828';}
+function b64d(b){var bin=atob(b.replace(/\n/g,'')),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u);}
+function b64e(t){var u=new TextEncoder().encode(t),bin='';for(var i=0;i<u.length;i++)bin+=String.fromCharCode(u[i]);return btoa(bin);}
+function tok(){try{return localStorage.getItem(TK)||'';}catch(e){return '';}}
+g('yvsv').onclick=function(){var v=g('yvtk').value.trim();if(!/^(github_pat_|ghp_)/.test(v)){st('टोकन सही नहीं लगता',0);return;}try{localStorage.setItem(TK,v);}catch(e){}g('yvtk').value='';st('टोकन सहेज लिया ✓',1);};
+g('yvrm').onclick=function(){try{localStorage.removeItem(TK);}catch(e){}st('टोकन हटा दिया',1);};
+function entry(){var t=g('yvt').value,v=[].map.call(document.querySelectorAll('.yvi'),function(x){return x.value.trim();}),o={};K[t].forEach(function(k,i){o[k]=v[i]||'';});
+ if(t==='tirth'){if(!o.n||!o.p)return null;}
+ if(t==='guide'){if(!o.t||!/^https:\/\//.test(o.u))return null;}
+ if(t==='sahyog'){if((o.type!=='chahiye'&&o.type!=='uplabdh')||!o.title||!/^[0-9+ -]{8,15}$/.test(o.contact))return null;}
+ if(t==='quiz'){if(!o.q||!o.a||!o.w1)return null;o={q:o.q,a:o.a,w:[o.w1,o.w2,o.w3].filter(Boolean),e:o.e};}
+ return [t,o];}
+g('yvpub').onclick=function(){var T=tok();if(!T){st('पहले नीचे "एक बार की सेटिंग" में टोकन सहेजें',0);return;}
+ var en=entry();if(!en){st('खाने ठीक से भरें (गाइड में लिंक https:// से, सहयोग में सही मोबाइल)',0);return;}
+ var api='https://api.github.com/repos/'+REPO+'/contents/'+PATHF,H={'Authorization':'Bearer '+T,'Accept':'application/vnd.github+json'};
+ st('जोड़ रहा हूँ…',1);g('yvpub').disabled=true;
+ fetch(api,{headers:H,cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('पढ़ने में दिक्कत ('+r.status+')');return r.json();}).then(function(j){
+  var d=JSON.parse(b64d(j.content)),t=en[0];if(!d[t])d[t]=[];d[t].push(en[1]);d.updated=new Date().toISOString().slice(0,10);
+  return fetch(api,{method:'PUT',headers:H,body:JSON.stringify({message:'युवा कोना: नई प्रविष्टि ('+t+')',content:b64e(JSON.stringify(d,null,1)),sha:j.sha,branch:'main'})});
+ }).then(function(r){if(!r.ok)throw new Error('लिखने में दिक्कत ('+r.status+') — टोकन की अनुमति देखें');st('जुड़ गया ✓ 2-3 मिनट में साइट पर दिखेगा',1);document.querySelectorAll('.yvi').forEach(function(x){x.value='';});})
+ .catch(function(e){st(String(e.message||e),0);}).then(function(){g('yvpub').disabled=false;});};
 g('yvcp').onclick=function(){try{navigator.clipboard.writeText('https://varahiyahelpdesk.in/yuva-k7x2.html');}catch(x){}this.textContent='कॉपी हो गया ✓';};})();</script>
 <div class="c"><h3>👶 जन्म से जैन संस्कार-क्रियाएँ (पोस्टर)</h3><img id="jsimg" alt="" src="books/vj_janm_sanskar_poster.png" style="max-width:100%;border-radius:10px">
 <div><button class="g" id="jswa">पोस्टर WhatsApp पर भेजें</button><a class="d" href="books/vj_janm_sanskar_poster.png" download="vj_janm_sanskar_poster.png">पोस्टर डाउनलोड</a><button id="jscp">📋 शेयर-संदेश कॉपी करें</button></div>
