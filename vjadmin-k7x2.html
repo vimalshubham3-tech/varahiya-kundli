@@ -96,6 +96,26 @@ $('p27wa').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(f
  if(navigator.canShare&&navigator.canShare(o))navigator.share(o);else if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('p27m').textContent='सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};})();
 </script>
 
+<div class="c" id="yvc" style="border:2px solid #2e7d32"><h3>🌟 युवा कोना (परीक्षण)</h3>
+<div class="m">रोज़ का नियम · जाप · क्विज़ · मार्गदर्शन · सहयोग · बधाई कार्ड · तीर्थ — अभी ऐप के मेनू में नहीं है, सिर्फ़ इस लिंक से खुलता है।</div>
+<a class="d" href="yuva-k7x2.html" target="_blank">पेज खोलें</a><button id="yvcp">लिंक कॉपी करें</button>
+<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">➕ नई सामग्री तैयार करें</summary>
+<select id="yvt" style="width:100%;font:inherit;padding:9px;margin:6px 0;border:1px solid #c9a15a;border-radius:8px"><option value="tirth">तीर्थ</option><option value="guide">मार्गदर्शन (आधिकारिक लिंक)</option><option value="sahyog">सहयोग प्रविष्टि</option><option value="quiz">क्विज़ प्रश्न</option></select>
+<div id="yvf"></div><button class="g" id="yvg">तैयार करें</button>
+<textarea id="yvo" rows="5" readonly placeholder="यहाँ तैयार पंक्ति आएगी — कॉपी करके मुझे भेज दें, मैं जोड़ दूँगा"></textarea><button id="yvc2">कॉपी करें</button>
+<div class="m">सहयोग में फ़ोन-नंबर तभी जोड़ें जब उस व्यक्ति की सहमति हो।</div></details></div>
+<script>(function(){var F={tirth:['नाम','स्थान (शहर, ज़िला, राज्य)','एक पंक्ति परिचय'],guide:['शीर्षक','विवरण','आधिकारिक लिंक (https://...)','श्रेणी'],sahyog:['प्रकार: chahiye या uplabdh','शीर्षक','स्थान','मोबाइल (सहमति सहित)','टिप्पणी'],quiz:['प्रश्न','सही उत्तर','ग़लत विकल्प 1','ग़लत विकल्प 2','ग़लत विकल्प 3','व्याख्या']};
+var K={tirth:['n','p','d'],guide:['t','d','u','c'],sahyog:['type','title','place','contact','note'],quiz:['q','a','w1','w2','w3','e']};
+function g(i){return document.getElementById(i);}
+function f(){var t=g('yvt').value;g('yvf').innerHTML=F[t].map(function(l,i){return '<input class="yvi" placeholder="'+l+'">';}).join('');}
+g('yvt').onchange=f;f();
+g('yvg').onclick=function(){var t=g('yvt').value,v=[].map.call(document.querySelectorAll('.yvi'),function(x){return x.value.trim();}),o={};
+ K[t].forEach(function(k,i){o[k]=v[i];});
+ if(t==='quiz'){o={q:o.q,a:o.a,w:[o.w1,o.w2,o.w3].filter(Boolean),e:o.e};}
+ g('yvo').value=t+': '+JSON.stringify(o);};
+function cp(id){var e=g(id);e.select&&e.select();try{navigator.clipboard.writeText(e.value);}catch(x){document.execCommand('copy');}}
+g('yvc2').onclick=function(){cp('yvo');};
+g('yvcp').onclick=function(){try{navigator.clipboard.writeText('https://varahiyahelpdesk.in/yuva-k7x2.html');}catch(x){}this.textContent='कॉपी हो गया ✓';};})();</script>
 <div class="c"><h3>👶 जन्म से जैन संस्कार-क्रियाएँ (पोस्टर)</h3><img id="jsimg" alt="" src="books/vj_janm_sanskar_poster.png" style="max-width:100%;border-radius:10px">
 <div><button class="g" id="jswa">पोस्टर WhatsApp पर भेजें</button><a class="d" href="books/vj_janm_sanskar_poster.png" download="vj_janm_sanskar_poster.png">पोस्टर डाउनलोड</a><button id="jscp">📋 शेयर-संदेश कॉपी करें</button></div>
 <div class="m" id="jsm">पोस्टर में QR है; स्कैन करने पर साइट खुलती है। तिथि-मुहूर्त अपने मंदिर/पंडित जी से मिला लें।</div></div>
