@@ -9418,8 +9418,8 @@ function shopsView(h,en,tech){var CU0='https://script.google.com/macros/s/AKfycb
  function mineHTML(){if(!mine.length)return '';return '<b style="display:block;margin:10px 0 6px">📨 आपकी भेजी प्रविष्टि</b><div style="display:grid;gap:8px">'+mine.map(function(i){return '<div class="res-card" style="border:2px dashed #b8860b"><b>'+esc2(i.n||'')+'</b> <small>('+esc2(i.s||'')+')</small><br>📍 '+esc2(i.p||'')+'<br><small>✅ भेज दी गई — कुछ मिनट में सबको सूची में दिखेगी। अभी यह सिर्फ़ आपको दिख रही है। 10 मिनट बाद भी न दिखे तो WhatsApp 9977004518 पर बताएँ।</small></div>';}).join('')+'</div>';}
  function ph(t){t=String(t||'').replace(/\D/g,'').slice(-10);return t.length===10?t:'';}
  function draw(){draw0();var mh=mineHTML();if(mh)sl.insertAdjacentHTML('afterbegin',mh);}
- function bt(t){return String(t||'').replace(/\s*\(.*\)$/,'').replace(/ नगर$/,'').trim();}
- function en(t){var m=String(t||'').match(/\(([^()]*)\)\s*$/);return m?m[1].replace(/ - .*$/,'').trim().toLowerCase():'';}
+ function bt(t){return String(t||'').replace(/ — शहर \/ मुख्यालय$/,'').replace(/\s*\(.*\)$/,'').replace(/ नगर$/,'').trim();}
+ function en(t){var m=String(t||'').replace(/ — शहर \/ मुख्यालय$/,'').match(/\(([^()]*)\)\s*$/);return m?m[1].replace(/ - .*$/,'').trim().toLowerCase():'';}
  function hit(pt,l){var b=bt(l),e=en(l);return !!((b&&pt.indexOf(b)>=0)||(e&&e.length>2&&pt.toLowerCase().indexOf(e)>=0));}
  function pm(pt){var d=sp.value,t=stn.value,v=svl.value;pt=String(pt||'').trim();if(v)return hit(pt,v);if(t)return hit(pt,t)||pt===d;if(!d)return true;if(pt===d||hit(pt,d))return true;return getT(sst.value,d).some(function(x){return pt===x||hit(pt,x);});}
  function draw0(){var q=ss.value,L=items.filter(function(i){return pm(i.p)&&(!q||i.s===q)&&(!tech||GRP.indexOf(i.s)>=0);});
@@ -9440,7 +9440,7 @@ function shopsView(h,en,tech){var CU0='https://script.google.com/macros/s/AKfycb
  function fillDist(){var st=sst.value,o='<option value="">'+(st?'सभी ज़िले':'पहले राज्य चुनें')+'</option>';dl(st).slice().sort(cmp).forEach(function(n){o+='<option>'+esc2(n)+'</option>';});sp.innerHTML=o;fillTeh();}
  function fillTeh(){var st=sst.value,d=sp.value,ts=getT(st,d).slice().sort(cmp);if(!d||!ts.length){stn.innerHTML='<option value="">'+(d?'तहसील/शहर की सूची उपलब्ध नहीं':'पहले ज़िला चुनें')+'</option>';stn.style.display=d&&!ts.length?'none':'';fillVil();return;}stn.style.display='';var o='<option value="">सभी तहसील / शहर</option>';ts.forEach(function(n){o+='<option>'+esc2(n)+'</option>';});stn.innerHTML=o;fillVil();}
  function fillVil(){var st=sst.value,d=sp.value,t=stn.value;svl.style.display='none';svl.innerHTML='';vnt.style.display='none';if(!LOC||!d||!t)return;var code=(LOC.v[st]||{})[d];if(!code)return;
-  var use=function(m){if(sp.value!==d||stn.value!==t)return;var L=((m&&m[t])||[]).slice().sort(cmp);if(!L.length)return;var o='<option value="">सभी गाँव / मोहल्ले ('+L.length+')</option>';L.forEach(function(n){o+='<option>'+esc2(n)+'</option>';});svl.innerHTML=o;svl.style.display='';vnt.style.display='';};
+  var use=function(m){if(sp.value!==d||stn.value!==t)return;var L=((m&&m[t])||[]).slice().sort(cmp);if(!L.length)return;var o='<option value="">सभी गाँव / मोहल्ले ('+L.length+')</option><option>'+esc2(t)+' — शहर / मुख्यालय</option>';L.forEach(function(n){o+='<option>'+esc2(n)+'</option>';});svl.innerHTML=o;svl.style.display='';vnt.style.display='';};
   if(VC[code]){use(VC[code]);return;}
   try{fetch('loc/v/'+code+'.json').then(function(r){return r.json();}).then(function(m){VC[code]=m;use(m);}).catch(function(){});}catch(e){}}
  function selBase(el,base){if(!base)return false;var b=bt(base);for(var i=0;i<el.options.length;i++){var v=el.options[i].value;if(v&&(v===base||bt(v)===b)){el.value=v;return true;}}return false;}
