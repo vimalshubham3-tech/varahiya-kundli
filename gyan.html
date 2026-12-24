@@ -24,7 +24,7 @@ fetch(POLL+'?q='+k+(seen?'':'&v='+i)).then(function(r){return r.json()}).then(fu
 var t=d.c[0]+d.c[1]+d.c[2];if(!t)return;box.textContent='📊 कुल वोट: '+t;
 ONE[k].slice(1).forEach(function(n,j){var p=document.createElement('div');p.textContent=n+' — '+Math.round(d.c[j]*100/t)+'%';box.appendChild(p)})}).catch(function(){})}
 var PL=null,SKIP=false;try{PL=JSON.parse(localStorage.getItem('gyan_player'))}catch(e){}
-function who(go){if(PL||SKIP){go();return}m.innerHTML='';el('h2','विजेता बनने के लिए अपना नाम लिखें');
+function who(go){if(PL||SKIP){go();return}m.innerHTML='';el('h2','विजेता बनने के लिए अपना नाम लिखें');el('p','🏆 सही जवाब देने वालों में से हर हफ़्ते एक विजेता — नाम और गाँव के साथ विजेता पोस्टर!');
 function inp(t){var x=document.createElement('input');x.placeholder=t;x.maxLength=40;x.style.cssText='box-sizing:border-box;width:100%;margin:6px 0;padding:13px;font-size:18px;border:2px solid #d98a2b;border-radius:12px';m.appendChild(x);return x}
 var a=inp('आपका नाम'),b=inp('गाँव / शहर'),w=el('div','');
 el('button','आगे बढ़ें ➜','p').onclick=function(){var n=a.value.trim(),p=b.value.trim();if(!n||!p){w.textContent='नाम और गाँव/शहर दोनों लिखें।';return}PL={n:n,p:p};try{localStorage.setItem('gyan_player',JSON.stringify(PL))}catch(e){}go()};
