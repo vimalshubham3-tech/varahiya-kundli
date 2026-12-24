@@ -2,7 +2,7 @@
 <style>body{margin:0;background:#fff3dc;color:#4a1f0f;font-family:sans-serif;text-align:center}header{background:#8e1b1b;color:#ffe9a8;padding:16px;font-size:22px;font-weight:800}main{max-width:520px;margin:auto;padding:14px}
 h2{font-size:21px;line-height:1.5}button,a.b{display:block;box-sizing:border-box;width:100%;margin:9px 0;padding:13px;border:2px solid #d98a2b;border-radius:12px;background:#fff;color:#4a1f0f;font:inherit;font-size:18px;text-decoration:none}
 button.ok{background:#2e7d32;color:#fff}button.no{background:#b3261e;color:#fff}.p{background:#b3401a!important;color:#fff!important;font-weight:700}</style></head><body>
-<header>🤔 अपना ज्ञान जाँचें</header><div style="font-size:13px;padding:6px">आपका वोट बिना नाम के गिना जाता है।</div><main id="m"></main>
+<header>🤔 अपना ज्ञान जाँचें</header><div style="font-size:13px;padding:6px">नाम लिखेंगे तो आपका नाम, गाँव/शहर और जवाब आयोजक (वरहिया हेल्प डेस्क) को दिखेगा।</div><main id="m"></main>
 <script>
 /* [प्रश्न, सही उत्तर, गलत, गलत] */
 var APP=[['वरहिया जैन पंचांग ऐप देखने का शुल्क कितना है?','निःशुल्क','99 रुपये','499 रुपये'],
@@ -19,9 +19,16 @@ var ONE={"mahaveer_tithi":["भगवान महावीर का जन्�
 var POLL='https://script.google.com/macros/s/AKfycbwqGjzmxDkYblKdi6iVYrcjjDj2JWiZwNvluzhS1ur5cqc95nK903Ga6dzh07AqLURh/exec';
 function poll(q,o,box){var k=null,x;for(x in ONE)if(ONE[x][0]===q[0]){k=x;break}
 if(!POLL||!k)return;var i=ONE[k].indexOf(o)-1,seen=false;try{seen=!!localStorage.getItem('poll_'+k)}catch(e){}
+if(!seen&&PL)fetch(POLL,{method:'POST',mode:'no-cors',body:JSON.stringify({q:k,v:i,a:o,name:PL.n,place:PL.p})}).catch(function(){});
 fetch(POLL+'?q='+k+(seen?'':'&v='+i)).then(function(r){return r.json()}).then(function(d){if(!d.c)return;try{localStorage.setItem('poll_'+k,'1')}catch(e){}
 var t=d.c[0]+d.c[1]+d.c[2];if(!t)return;box.textContent='📊 कुल वोट: '+t;
 ONE[k].slice(1).forEach(function(n,j){var p=document.createElement('div');p.textContent=n+' — '+Math.round(d.c[j]*100/t)+'%';box.appendChild(p)})}).catch(function(){})}
+var PL=null,SKIP=false;try{PL=JSON.parse(localStorage.getItem('gyan_player'))}catch(e){}
+function who(go){if(PL||SKIP){go();return}m.innerHTML='';el('h2','विजेता बनने के लिए अपना नाम लिखें');
+function inp(t){var x=document.createElement('input');x.placeholder=t;x.maxLength=40;x.style.cssText='box-sizing:border-box;width:100%;margin:6px 0;padding:13px;font-size:18px;border:2px solid #d98a2b;border-radius:12px';m.appendChild(x);return x}
+var a=inp('आपका नाम'),b=inp('गाँव / शहर'),w=el('div','');
+el('button','आगे बढ़ें ➜','p').onclick=function(){var n=a.value.trim(),p=b.value.trim();if(!n||!p){w.textContent='नाम और गाँव/शहर दोनों लिखें।';return}PL={n:n,p:p};try{localStorage.setItem('gyan_player',JSON.stringify(PL))}catch(e){}go()};
+el('button','बिना नाम के खेलें').onclick=function(){SKIP=true;go()}}
 function mix(a){a=a.slice();for(var i=a.length;i>1;){var j=Math.random()*i--|0,t=a[i];a[i]=a[j];a[j]=t}return a}
 var m=document.getElementById('m'),L,n,s,URL_='https://varahiyahelpdesk.in';
 function el(t,x,c){var e=document.createElement(t);e.textContent=x;if(c)e.className=c;m.appendChild(e);return e}
@@ -35,5 +42,5 @@ var t='🤔 "अपना ज्ञान जाँचें" में मे�
 var w=el('a','📤 WhatsApp पर चुनौती भेजें','b p');w.href='https://wa.me/?text='+encodeURIComponent(t);
 el('button','🔁 फिर से खेलें').onclick=start;var a=el('a','📱 वरहिया जैन पंचांग ऐप खोलें','b');a.href=URL_}
 var k=new URLSearchParams(location.search).get('q');
-if(k&&Object.prototype.hasOwnProperty.call(ONE,k)){L=[ONE[k]];n=s=0;ask()}else start();
+if(k&&Object.prototype.hasOwnProperty.call(ONE,k)){L=[ONE[k]];n=s=0;who(ask)}else who(start);
 </script></body></html>
