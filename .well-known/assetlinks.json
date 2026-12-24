@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "in.varahiyahelpdesk.panchang",
+    "sha256_cert_fingerprints": [
+      "15:84:DD:EF:05:E8:D3:A2:3A:BD:32:82:D3:53:AA:D1:61:CC:D8:1B:07:03:67:DB:19:D7:0F:38:9E:50:8E:18"
+    ]
+  }
+}]
