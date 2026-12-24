@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>अपना ज्ञान जाँचें — वरहिया जैन पंचांग</title>
+<style>body{margin:0;background:#fff3dc;color:#4a1f0f;font-family:sans-serif;text-align:center}header{background:#8e1b1b;color:#ffe9a8;padding:16px;font-size:22px;font-weight:800}main{max-width:520px;margin:auto;padding:14px}
+h2{font-size:21px;line-height:1.5}button,a.b{display:block;box-sizing:border-box;width:100%;margin:9px 0;padding:13px;border:2px solid #d98a2b;border-radius:12px;background:#fff;color:#4a1f0f;font:inherit;font-size:18px;text-decoration:none}
+button.ok{background:#2e7d32;color:#fff}button.no{background:#b3261e;color:#fff}.p{background:#b3401a!important;color:#fff!important;font-weight:700}</style></head><body>
+<header>🤔 अपना ज्ञान जाँचें</header><main id="m"></main>
+<script>
+/* [प्रश्न, सही उत्तर, गलत, गलत] */
+var APP=[['वरहिया जैन पंचांग ऐप देखने का शुल्क कितना है?','निःशुल्क','99 रुपये','499 रुपये'],
+['इंस्टॉल के बाद क्या पंचांग बिना इंटरनेट भी खुलता है?','हाँ','नहीं','केवल रात में'],
+['विवाह के लिए गुण मिलान ऐप में कहाँ करें?','कुंडली मिलान','राशिफल','वास्तु'],
+['ऐप में पंचांग के साथ और क्या मिलता है?','जन्म कुंडली और भर्ती सूचनाएँ दोनों','केवल जन्म कुंडली','केवल भर्ती सूचनाएँ'],
+['आज किस तीर्थंकर का कल्याणक है, यह कहाँ देखें?','वरहिया पंचांग ऐप में','बिजली बिल में','रेलवे टिकट में'],
+['ऐप का पता (वेबसाइट) क्या है?','varahiyahelpdesk.in','varahiyapanchang.com','jainpanchang.org']];
+var JAIN=[['प्रथम तीर्थंकर कौन हैं?','ऋषभदेव','महावीर स्वामी','पार्श्वनाथ'],['महावीर जन्म कल्याणक की तिथि क्या है?','चैत्र शुक्ल त्रयोदशी','कार्तिक कृष्ण अमावस्या','वैशाख शुक्ल तृतीया'],
+['महावीर स्वामी का चिन्ह?','सिंह','बैल','हाथी'],['पार्श्वनाथ का चिन्ह?','सर्प','शंख','कमल'],['ऋषभदेव का चिन्ह?','बैल','सिंह','हाथी'],['अजितनाथ का चिन्ह?','हाथी','घोड़ा','बैल'],['नेमिनाथ का चिन्ह?','शंख','सर्प','कलश'],['शांतिनाथ का चिन्ह?','हिरण','बकरा','सिंह'],
+['परमेष्ठी कितने होते हैं?','पाँच','तीन','सात'],['णमोकार मंत्र में सबसे पहले किसे नमस्कार है?','अरिहंत','सिद्ध','आचार्य'],['रत्नत्रय में क्या आता है?','सम्यक् दर्शन, ज्ञान, चारित्र','दान, शील, तप','सत्य, अहिंसा, दया'],['दशलक्षण का पहला धर्म?','उत्तम क्षमा','उत्तम त्याग','उत्तम तप'],
+['महावीर का निर्वाण कहाँ से हुआ?','पावापुरी','सम्मेद शिखर','गिरनार'],['नेमिनाथ का निर्वाण कहाँ से हुआ?','गिरनार','पावापुरी','चंपापुर'],['मुनि ऋषभदेव को प्रथम आहार किसने दिया?','राजा श्रेयांस','राजा श्रेणिक','राजा सिद्धार्थ'],['भक्तामर स्तोत्र के रचयिता?','आचार्य मानतुंग','आचार्य कुंदकुंद','आचार्य समंतभद्र']];
+function mix(a){a=a.slice();for(var i=a.length;i>1;){var j=Math.random()*i--|0,t=a[i];a[i]=a[j];a[j]=t}return a}
+var m=document.getElementById('m'),L,n,s,URL_='https://varahiyahelpdesk.in';
+function el(t,x,c){var e=document.createElement(t);e.textContent=x;if(c)e.className=c;m.appendChild(e);return e}
+function start(){L=mix(mix(APP).slice(0,5).concat(mix(JAIN).slice(0,5)));n=s=0;ask()}
+function ask(){m.innerHTML='';var q=L[n];el('p','प्रश्न '+(n+1)+' / '+L.length);el('h2',q[0]);var done=false;
+mix(q.slice(1)).forEach(function(o){var b=el('button',o);b.onclick=function(){if(done)return;done=true;if(o===q[1]){s++;b.className='ok'}else{b.className='no';[].forEach.call(m.querySelectorAll('button'),function(x){if(x.textContent===q[1])x.className='ok'})}
+el('button',n+1<L.length?'अगला प्रश्न ➜':'परिणाम देखें','p').onclick=function(){++n<L.length?ask():end()}}})}
+function end(){m.innerHTML='';el('h2','🎉 आपका स्कोर: '+s+' / '+L.length);
+var t='🤔 "अपना ज्ञान जाँचें" में मेरा स्कोर '+s+'/'+L.length+' रहा। आप भी आज़माएँ:\n'+URL_+'/gyan.html';
+var w=el('a','📤 WhatsApp पर चुनौती भेजें','b p');w.href='https://wa.me/?text='+encodeURIComponent(t);
+el('button','🔁 फिर से खेलें').onclick=start;var a=el('a','📱 वरहिया जैन पंचांग ऐप खोलें','b');a.href=URL_}
+start();
+</script></body></html>

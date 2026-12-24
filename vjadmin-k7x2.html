@@ -107,6 +107,7 @@ $('jswa').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(fu
  if(navigator.canShare&&navigator.canShare(o))navigator.share(o);else if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('jsm').textContent='सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};})();
 </script>
 
+<div class="c" id="gyancard"><h3>🧠 अपना ज्ञान जाँचें (क्विज़)</h3><div class="m">हर बार 10 सवाल, स्कोर और WhatsApp चुनौती।</div><div><a class="d" href="gyan.html" target="_blank">क्विज़ खोलें</a><a class="d" target="_blank" rel="noopener" href="https://wa.me/?text=%F0%9F%A4%94%20https%3A%2F%2Fvarahiyahelpdesk.in%2Fgyan.html">लिंक WhatsApp पर भेजें</a></div></div>
 <div class="c" id="apcard"><h3>📱 ऐप परिचय पोस्टर</h3><img alt="ऐप परिचय पोस्टर" src="books/vj_app_parichay_poster.png" style="max-width:100%;border-radius:10px">
 <div><button class="g" id="apwa">पोस्टर WhatsApp पर भेजें</button><a class="d" href="books/vj_app_parichay_poster.png" download="vj_app_parichay_poster.png">पोस्टर डाउनलोड</a></div><div class="m" id="apm"></div></div>
 <script>
