@@ -107,6 +107,11 @@ $('jswa').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(fu
  if(navigator.canShare&&navigator.canShare(o))navigator.share(o);else if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('jsm').textContent='सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};})();
 </script>
 
+<div class="c" id="apcard"><h3>📱 ऐप परिचय पोस्टर</h3><img alt="ऐप परिचय पोस्टर" src="books/vj_app_parichay_poster.png" style="max-width:100%;border-radius:10px">
+<div><button class="g" id="apwa">पोस्टर WhatsApp पर भेजें</button><a class="d" href="books/vj_app_parichay_poster.png" download="vj_app_parichay_poster.png">पोस्टर डाउनलोड</a></div><div class="m" id="apm"></div></div>
+<script>
+(function(){var u='books/vj_app_parichay_poster.png';document.getElementById('apwa').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'vj_app_parichay_poster.png',{type:'image/png'}),o={files:[f],text:'🙏 वरहिया जैन पंचांग — ज्योतिष व वास्तु दर्शन\nपंचांग, जैन तिथि, मुहूर्त, कुंडली — निःशुल्क।\nhttps://varahiyahelpdesk.in'};if(navigator.canShare&&navigator.canShare(o))navigator.share(o);else document.getElementById('apm').textContent='सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।';});};})();
+</script>
 <div class="c" id="pzcard"><h3>🤔 पहेली पोस्टर — 1 जनवरी 2027 को कौन सा वार?</h3><img alt="पहेली पोस्टर" src="books/vj_paheli_poster.png" style="max-width:100%;border-radius:10px">
 <div><button class="g" id="pzwa">पोस्टर WhatsApp पर भेजें</button><a class="d" href="books/vj_paheli_poster.png" download="vj_paheli_poster.png">पोस्टर डाउनलोड</a><button id="pzcp">📋 शेयर-संदेश कॉपी करें</button></div><div class="m" id="pzm">सही जवाब: शुक्रवार (4–5 घंटे बाद बताएँ)।</div></div>
 <script>
