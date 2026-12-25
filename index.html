@@ -9712,7 +9712,7 @@ function matriView(h,en){var CU0='https://script.google.com/macros/s/AKfycbwRBH_
     rec.ts=Date.now();mine.push(rec);saveMine();ff.style.display='none';draw();try{sl.scrollIntoView({block:'start'});}catch(e){}}
    else window.open('https://wa.me/919977004518?text='+encodeURIComponent(msg),'_blank','noopener');});});
  h.scrollTop=0;}
-function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';if(view==='jobs'){jobsView(h,en);return;}if(view==='near'){nearView(h,en);return;}if(view==='shops'){shopsView(h,en);return;}if(view==='tech'){shopsView(h,en,1);return;}if(view==='prof'){shopsView(h,en,2);return;}if(view==='help'){helpView(h,en);return;}if(view==='ljobs'){ljobsView(h,en);return;}if(view==='matri'){matriView(h,en);return;}if(view==='mpj'){mpjView(h,en);return;}if(view==='upj'){upjView(h,en);return;}if(view==='rjj'){rjjView(h,en);return;}if(view==='mnr'){mnrView(h,en);return;}if(view==='law'){lawView(h,en);return;}if(view==='yjn'){yjnView(h,en);return;}if(view==='dlj'){dljView(h,en);return;}if(view==='cgj'){cgjView(h,en);return;}if(view==='nk'){nkView(h,en);return;}if(view==='edu'){eduView(h,en);return;}
+function render(view){var h=$('vjhome');if(!h)return;window.vjCurView=view;var en=L();h.innerHTML='';if(view==='jobs'){jobsView(h,en);return;}if(view==='near'){nearView(h,en);return;}if(view==='shops'){shopsView(h,en);return;}if(view==='tech'){shopsView(h,en,1);return;}if(view==='prof'){shopsView(h,en,2);return;}if(view==='help'){helpView(h,en);return;}if(view==='ljobs'){ljobsView(h,en);return;}if(view==='matri'){matriView(h,en);return;}if(view==='mpj'){mpjView(h,en);return;}if(view==='upj'){upjView(h,en);return;}if(view==='rjj'){rjjView(h,en);return;}if(view==='mnr'){mnrView(h,en);return;}if(view==='law'){lawView(h,en);return;}if(view==='yjn'){yjnView(h,en);return;}if(view==='dlj'){dljView(h,en);return;}if(view==='cgj'){cgjView(h,en);return;}if(view==='nk'){nkView(h,en);return;}if(view==='edu'){eduView(h,en);return;}
  var bar=D.createElement('div');bar.className='hb';
  var back=D.createElement('button');back.type='button';back.textContent=view==='sub'?'←':'✕';back.addEventListener('click',function(){if(view==='sub')render('main');else closeHome();});
  var tt=D.createElement('b');tt.textContent=view==='sub'?(en?'Daily Muhurta':'दैनिक मुहूर्त'):(en?'Varahiya Jain Panchang — Menu':'वरहिया जैन पंचांग — मेनू');
@@ -9799,7 +9799,7 @@ function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';i
 function init(){var m=$('vj_menu');if(!m||$('vjhome'))return;var h=D.createElement('div');h.id='vjhome';D.body.appendChild(h);
  m.addEventListener('click',function(e){e.stopImmediatePropagation();e.preventDefault();render('main');D.body.classList.add('vjhm');},true);
  try{if(/[?&]jb=1(&|$)/.test(location.search)){render('jobs');D.body.classList.add('vjhm');}}catch(e){}
- try{var mq=location.search.match(/[?&]law=([A-Za-z0-9_-]+)/);if(mq){window.vjLaw=mq[1];render('law');D.body.classList.add('vjhm');}else{var g2=location.search.match(/[?&]go=(shops|ljobs|matri|near|tech|prof|yjn|law|help)(&|$)/);if(g2){render(g2[1]);D.body.classList.add('vjhm');}}}catch(e){}}
+ try{var mq=location.search.match(/[?&]law=([A-Za-z0-9_-]+)/);if(mq){window.vjLaw=mq[1];render('law');D.body.classList.add('vjhm');}else{var g2=location.search.match(/[?&]go=(shops|ljobs|matri|near|tech|prof|yjn|law|help|jobs|mpj|upj|rjj|mnr|dlj|cgj|nk|edu)(&|$)/);if(g2){render(g2[1]);D.body.classList.add('vjhm');}}}catch(e){}}
 init();D.addEventListener('DOMContentLoaded',init);new MutationObserver(init).observe(D.body,{childList:true});
 })();
 </script>
@@ -12907,6 +12907,37 @@ function add(){var g=D.querySelector('#vjhome .hg:not([data-sub])');if(!g)return
 function all(){try{add();}catch(e){}}
 try{new MutationObserver(all).observe(D.body,{childList:true,subtree:true});}catch(e){}
 all();setTimeout(all,500);setTimeout(all,1500);})();
+</script>
+<script id="vjshr_js">
+/* हर खंड के लिए WhatsApp-शेयर बटन: संदेश का लिंक सीधे उसी खंड में खुलता है */
+(function(){var D=document;
+var M={yjn:['🧭','मेरे लिए योजनाएँ','अपने बारे में दो बातें बताइए, आपके लिए बनी सरकारी योजनाएँ, आवेदन के क़दम और ज़रूरी काग़ज़ मिलेंगे। मध्य प्रदेश की योजनाएँ सबसे ऊपर।'],
+near:['📍','आपके पास की नौकरी','अपने शहर के पास की नौकरी और पार्ट-टाइम/गिग काम की खोज।'],
+shops:['🏪','जैन समाज के व्यवसाय / दुकानदार','अपने गाँव/शहर के दुकानदार व सेवा-प्रदाता — फ़ोन व WhatsApp से सीधे संपर्क।'],
+tech:['🔧','समाज के तकनीशियन / कारीगर','इलेक्ट्रीशियन, प्लंबर, AC-फ्रिज, कारपेंटर, मोबाइल रिपेयर — अपने क्षेत्र के कारीगर।'],
+prof:['🎓','समाज के पेशेवर','वकील, CA, डॉक्टर, ट्यूटर, आर्किटेक्ट, फोटोग्राफर, कैटरर आदि।'],
+ljobs:['📌','स्थानीय नौकरी / स्टाफ चाहिए','अपने गाँव/शहर के दुकानदारों व मालिकों की नौकरियाँ — सीधे कॉल या WhatsApp करें।'],
+matri:['💍','वैवाहिकी (रिश्ते)','वरहिया समाज के योग्य वर-वधू के परिचय।'],
+law:['⚖️','कानूनी मार्गदर्शन','FIR, ज़मानत, ज़मीन, परिवार, उपभोक्ता, RTI — मुफ़्त जानकारी और क़दम-दर-क़दम गाइड। (सामान्य जानकारी, कानूनी सलाह नहीं)'],
+help:['📞','उपयोगी हेल्पलाइन','आपातकाल, महिला-बाल-वरिष्ठ, साइबर ठगी, कानूनी सहायता — एक दबाव में कॉल।'],
+jobs:['🏛️','सरकारी भर्ती','जाँची हुई सरकारी भर्ती-सूचना, GATE की तिथियाँ व आधिकारिक भर्ती-वेबसाइटें।'],
+mpj:['📋','MP की सरकारी भर्ती','मध्य प्रदेश की आधिकारिक भर्ती-वेबसाइटें — MPESB, MPPSC, उच्च न्यायालय आदि।'],
+upj:['📋','UP की सरकारी भर्ती','उत्तर प्रदेश की खुली भर्ती — UP पुलिस आदि, व आधिकारिक भर्ती-वेबसाइटें।'],
+rjj:['📋','राजस्थान की सरकारी भर्ती','राजस्थान की भर्ती व परीक्षाएँ — RSSB, RPSC, राजस्थान पुलिस की आधिकारिक वेबसाइटें।'],
+dlj:['📋','दिल्ली व नोएडा (NCR) की भर्ती','दिल्ली, नोएडा की भर्ती और आधिकारिक भर्ती-वेबसाइटें।'],
+cgj:['📋','छत्तीसगढ़ की सरकारी भर्ती','छत्तीसगढ़ की खुली भर्ती व परीक्षाएँ, और आधिकारिक भर्ती-वेबसाइटें।'],
+nk:['🆕','ताज़ा भर्ती सूचनाएँ','देश भर की ताज़ा सरकारी भर्ती-सूचनाएँ — हर सूचना के साथ आधिकारिक साइट का बटन।'],
+mnr:['🤝','जैन अल्पसंख्यक योजनाएँ','छात्रवृत्ति व कम ब्याज के ऋण — जैन समाज के लिए, आधिकारिक आवेदन-लिंक सहित।'],
+edu:['📖','मुफ़्त पढ़ाई व ऑनलाइन सेवाएँ','SWAYAM, NPTEL (पढ़ना मुफ़्त) और MPOnline — आधिकारिक साइटें।']};
+function add(){var h=D.getElementById('vjhome');if(!h)return;var v=window.vjCurView,m=M[v];if(!m)return;var bar=h.querySelector('.hb');if(!bar)return;var b=bar.querySelector('.vjshr');
+ if(b&&b.getAttribute('data-v')===v)return;if(b)b.remove();
+ b=D.createElement('button');b.type='button';b.className='vjshr';b.setAttribute('data-v',v);b.textContent='📲';b.title='WhatsApp पर भेजें';b.setAttribute('aria-label','WhatsApp पर भेजें');
+ b.style.cssText='margin-left:6px;font-size:18px;cursor:pointer';
+ b.addEventListener('click',function(e){e.stopPropagation();var t='🙏 जय जिनेन्द्र!\n*'+m[0]+' '+m[1]+'*\n'+m[2]+'\n\n👉 https://varahiyahelpdesk.in/?go='+v+'\n\n_वरहिया हेल्प डेस्क_';window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');});
+ var last=bar.lastElementChild;if(last&&last.textContent.trim()==='✕')bar.insertBefore(b,last);else bar.appendChild(b);}
+function all(){try{add();}catch(e){}}
+try{new MutationObserver(all).observe(D.body,{childList:true,subtree:true});}catch(e){}
+all();})();
 </script>
 <script id="vjblsub_js">
 /* आज जन्मे बालक का भविष्यफल — उप-मेनू टैब */
