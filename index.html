@@ -12946,23 +12946,29 @@ function txt(el){var c=el.cloneNode(true);Array.prototype.forEach.call(c.querySe
  Array.prototype.forEach.call(c.querySelectorAll('li'),function(l){l.insertBefore(D.createTextNode('• '),l.firstChild);l.appendChild(D.createTextNode('\n'));});
  return (c.textContent||'').replace(/(🏛️\s*आधिकारिक साइट|📄\s*विवरण|आधिकारिक सूचना खोलें →|इस भर्ती की सूचना खोजें →|आधिकारिक भर्ती पन्ना खोलें →|आधिकारिक साइट खोलें →|खोलें →)/g,'').replace(/[ \t]{2,}/g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();}
 function link(el){var a=el.tagName==='A'?el:el.querySelector('a[href]');if(!a)return '';var h=a.getAttribute('href')||'';if(/^tel:|^#|^javascript:/i.test(h))return '';if(/^go\.html/.test(h))return SITE+h;if(/^https?:/.test(h))return h;return '';}
+function ttl(el){var te=el.tagName==='DETAILS'?el.querySelector('summary'):el.querySelector('b,strong,summary');var t=te?te.textContent:(el.textContent||'').split('\n')[0];return (t||'').replace(/\s+/g,' ').trim();}
+function key(el){var t=ttl(el),h=5381,i;for(i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return h.toString(36);}
 function msg(el,v){var te=el.tagName==='DETAILS'?el.querySelector('summary'):(el.querySelector('b,strong,summary')||null),ti='',bo='';
  if(te){ti=(te.textContent||'').replace(/\s+/g,' ').trim();var c=el.cloneNode(true),t2=c.tagName==='DETAILS'?c.querySelector('summary'):c.querySelector('b,strong,summary');if(t2)t2.remove();bo=txt(c);}
  else{var t=txt(el),i=t.indexOf('\n');ti=(i>0?t.slice(0,i):t).trim();bo=(i>0?t.slice(i+1):'').trim();}
  if(bo.length>600)bo=bo.slice(0,600).replace(/\s+\S*$/,'')+'…';var l=link(el);
- return '🙏 जय जिनेन्द्र!\n*'+ti+'*'+(bo?'\n'+bo:'')+(l?'\n\n🔗 आधिकारिक लिंक: '+l:'')+'\n\n👉 ऐप में देखें: '+SITE+'?go='+v+'\n\n_वरहिया हेल्प डेस्क_';}
+ return '🙏 जय जिनेन्द्र!\n*'+ti+'*'+(bo?'\n'+bo:'')+(l?'\n\n🔗 आधिकारिक लिंक: '+l:'')+'\n\n👉 ऐप में यही कार्ड देखें: '+SITE+'?go='+v+'&k='+key(el)+'\n\n_वरहिया हेल्प डेस्क_';}
 function add(){var h=D.getElementById('vjhome');if(!h)return;var v=window.vjCurView;if(!OK[v])return;
  Array.prototype.forEach.call(h.querySelectorAll('.res-card,details'),function(el){
   if(el.getAttribute('data-shc')||el.querySelector('.yv'))return;
   if(el.parentNode&&el.parentNode.closest&&el.parentNode.closest('details[data-shc]'))return;
-  el.setAttribute('data-shc','1');
+  el.setAttribute('data-shc','1');el.setAttribute('data-shk',key(el));
   var b=D.createElement('button');b.type='button';b.className='vjshc';b.textContent='📲 WhatsApp पर भेजें';
   b.style.cssText='display:block;margin:-2px 0 8px auto;padding:5px 11px;border-radius:14px;border:1px solid #25d366;background:#f0fff4;color:#0a6b2d;font-size:13px;cursor:pointer';
   b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();window.open('https://wa.me/?text='+encodeURIComponent(msg(el,v)),'_blank','noopener');});
   el.parentNode.insertBefore(b,el.nextSibling);});}
-function all(){try{add();}catch(e){}}
+var want=null,done=0,t0=Date.now();try{var q=/[?&]k=([a-z0-9]+)/.exec(location.search);if(q&&/[?&]go=[a-z]+/.test(location.search))want=q[1];}catch(e){}
+function seek(){if(!want||done)return;if(Date.now()-t0>30000){done=1;return;}var el=D.querySelector('#vjhome [data-shk="'+want+'"]');if(!el)return;done=1;
+ try{if(el.tagName==='DETAILS')el.open=true;var pd=el.parentNode&&el.parentNode.closest&&el.parentNode.closest('details');if(pd)pd.open=true;}catch(e){}
+ setTimeout(function(){try{el.scrollIntoView({block:'center'});el.style.transition='box-shadow .4s';el.style.boxShadow='0 0 0 3px #25d366';setTimeout(function(){el.style.boxShadow='';},4000);}catch(e){}},300);}
+function all(){try{add();seek();}catch(e){}}
 try{new MutationObserver(all).observe(D.body,{childList:true,subtree:true});}catch(e){}
-all();setTimeout(all,500);setTimeout(all,1500);})();
+all();setTimeout(all,500);setTimeout(all,1500);setTimeout(all,4000);})();
 </script>
 <script id="vjshr_js">
 /* हर खंड के लिए WhatsApp-शेयर बटन: संदेश का लिंक सीधे उसी खंड में खुलता है */
