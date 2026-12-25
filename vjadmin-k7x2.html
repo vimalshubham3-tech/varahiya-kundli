@@ -851,6 +851,47 @@ $('jp_sv').onclick=function(){ var out={enabled:$('jp_on').checked,title:$('jp_t
 
 <div class="c"><h3>📣 ऐप व पेज शेयर करें</h3><div class="m">लिंक कॉपी करें या सीधे WhatsApp पर भेजें</div><div id="shl"></div><div class="m" id="shm"></div></div>
 
+<div class="c" id="cscard"><h3>📲 योजना / भर्ती कार्ड WhatsApp पर भेजें</h3>
+<div class="m">खंड चुनिए। नीचे ऐप का वही खंड खुलेगा और हर कार्ड के नीचे हरा "📲 WhatsApp पर भेजें" बटन आएगा। संदेश के लिंक से ऐप सीधे वही कार्ड खोलेगा।</div>
+<select id="csel" style="width:100%;padding:9px;font:inherit;margin:6px 0"><option value="yjn">🧭 मेरे लिए योजनाएँ</option><option value="mnr">🤝 जैन अल्पसंख्यक योजनाएँ व गाइड</option><option value="jobs">🏛️ सरकारी भर्ती</option><option value="nk">🆕 ताज़ा भर्ती सूचनाएँ</option><option value="mpj">📋 MP की सरकारी भर्ती</option><option value="upj">📋 UP की सरकारी भर्ती</option><option value="rjj">📋 राजस्थान की सरकारी भर्ती</option><option value="cgj">📋 छत्तीसगढ़ की सरकारी भर्ती</option><option value="dlj">📋 दिल्ली व नोएडा (NCR) की भर्ती</option></select>
+<div class="m" id="csm">खंड लोड हो रहा है…</div>
+<iframe id="csf" title="ऐप" style="width:100%;height:70vh;border:1px solid #c9a15a;border-radius:10px;background:#fff"></iframe></div>
+<script>
+(function(){var SITE='https://varahiyahelpdesk.in/',OK={yjn:1,jobs:1,mpj:1,upj:1,rjj:1,dlj:1,cgj:1,nk:1,mnr:1};
+var f=document.getElementById('csf'),sel=document.getElementById('csel'),m=document.getElementById('csm'),loaded=false,timer=null;
+function ttl(el){var te=el.tagName==='DETAILS'?el.querySelector('summary'):el.querySelector('b,strong,summary');var t=te?te.textContent:(el.textContent||'').split('\n')[0];return (t||'').replace(/\s+/g,' ').trim();}
+function key(el){var t=ttl(el),h=5381,i;for(i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return h.toString(36);}
+function txt(D,el){var c=el.cloneNode(true);Array.prototype.forEach.call(c.querySelectorAll('.csb,button,script,style'),function(x){x.remove();});
+ Array.prototype.forEach.call(c.querySelectorAll('br'),function(b){b.replaceWith(D.createTextNode('\n'));});
+ Array.prototype.forEach.call(c.querySelectorAll('b,strong,span,a,div,p,small'),function(x){x.parentNode.insertBefore(D.createTextNode(' '),x.nextSibling);});
+ Array.prototype.forEach.call(c.querySelectorAll('ol,ul'),function(x){x.parentNode.insertBefore(D.createTextNode('\n'),x);});
+ Array.prototype.forEach.call(c.querySelectorAll('li'),function(l){l.insertBefore(D.createTextNode('• '),l.firstChild);l.appendChild(D.createTextNode('\n'));});
+ return (c.textContent||'').replace(/(🏛️\s*आधिकारिक साइट|📄\s*विवरण|आधिकारिक सूचना खोलें →|इस भर्ती की सूचना खोजें →|आधिकारिक भर्ती पन्ना खोलें →|आधिकारिक साइट खोलें →|खोलें →)/g,'').replace(/[ \t]{2,}/g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();}
+function link(el){var a=el.tagName==='A'?el:el.querySelector('a[href]');if(!a)return '';var h=a.getAttribute('href')||'';if(/^tel:|^#|^javascript:/i.test(h))return '';if(/^go\.html/.test(h))return SITE+h;if(/^https?:/.test(h))return h;return '';}
+function msg(D,el,v){var te=el.tagName==='DETAILS'?el.querySelector('summary'):(el.querySelector('b,strong,summary')||null),ti='',bo='';
+ if(te){ti=(te.textContent||'').replace(/\s+/g,' ').trim();var c=el.cloneNode(true),t2=c.tagName==='DETAILS'?c.querySelector('summary'):c.querySelector('b,strong,summary');if(t2)t2.remove();bo=txt(D,c);}
+ else{var t=txt(D,el),i=t.indexOf('\n');ti=(i>0?t.slice(0,i):t).trim();bo=(i>0?t.slice(i+1):'').trim();}
+ if(bo.length>600)bo=bo.slice(0,600).replace(/\s+\S*$/,'')+'…';var l=link(el);
+ return '🙏 जय जिनेन्द्र!\n*'+ti+'*'+(bo?'\n'+bo:'')+(l?'\n\n🔗 आधिकारिक लिंक: '+l:'')+'\n\n👉 ऐप में देखें: '+SITE+'?go='+v+'&k='+key(el)+'\n\n_वरहिया हेल्प डेस्क_';}
+function inject(){var D,w;try{w=f.contentWindow;D=w.document;}catch(e){m.textContent='ऐप का खंड यहाँ नहीं खुल सका।';return;}
+ var v=sel.value,h=D.getElementById('vjhome');if(!h)return;var n=0;
+ Array.prototype.forEach.call(h.querySelectorAll('.res-card,details'),function(el){
+  if(el.getAttribute('data-csb')||el.querySelector('.yv'))return;
+  if(el.parentNode&&el.parentNode.closest&&el.parentNode.closest('details[data-csb]'))return;
+  el.setAttribute('data-csb','1');n++;
+  var b=D.createElement('button');b.type='button';b.className='csb';b.textContent='📲 WhatsApp पर भेजें';
+  b.style.cssText='display:block;margin:-2px 0 8px auto;padding:5px 11px;border-radius:14px;border:1px solid #25d366;background:#f0fff4;color:#0a6b2d;font-size:13px;cursor:pointer';
+  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();window.open('https://wa.me/?text='+encodeURIComponent(msg(D,el,v)),'_blank','noopener');});
+  el.parentNode.insertBefore(b,el.nextSibling);});
+ if(!D.__csob){D.__csob=1;try{new w.MutationObserver(function(){inject()}).observe(D.body,{childList:true,subtree:true});}catch(e){}}
+ var c=h.querySelectorAll('.csb').length;m.textContent=c?('इस खंड में '+c+' कार्ड पर बटन आ गया है।'):'कार्ड अभी लोड हो रहे हैं…';}
+function start(){m.textContent='खंड लोड हो रहा है…';var v=sel.value;f.src='index.html?go='+v+'&adm='+Date.now();
+ if(timer)clearInterval(timer);var n=0;timer=setInterval(function(){n++;try{var w=f.contentWindow;if(w&&w.document&&w.document.getElementById('vjhome')&&(w.vjCurView===v))inject();}catch(e){}if(n>60)clearInterval(timer);},700);}
+sel.onchange=start;var cc=document.getElementById('cscard');
+var started=false;function lazy(){if(started)return;var r=cc.getBoundingClientRect();if(r.top<window.innerHeight*2){started=true;start();}}
+window.addEventListener('scroll',lazy,{passive:true});setTimeout(lazy,1500);
+})();
+</script>
 <div class="c"><h3>🎉 शुभकामना पोस्टर बनाएँ</h3><div class="m">63 अवसर · शीर्षक · संदेश · 5 रंग-थीम · फोटो/नाम/तारीख</div><div><a class="d" id="gpl" href="vyushti.html" target="_blank">🎉 पोस्टर मेकर खोलें</a><a class="d" href="landing_balak.html" target="_blank">👶 बालक भविष्यफल लैंडिंग पेज</a></div></div>
 <div class="c"><h3>➕ पोस्टर में नया अवसर जोड़ें</h3>
 <input id="oe" placeholder="इमोजी (जैसे 🎂)" maxlength="4"><input id="on" placeholder="अवसर का नाम">
