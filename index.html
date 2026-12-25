@@ -9376,7 +9376,7 @@ function yjnView(h,en){h.innerHTML='';
  var tt=D.createElement('b');tt.textContent=en?'Schemes For Me':'मेरे लिए योजनाएँ';
  var x=D.createElement('button');x.type='button';x.textContent='✕';x.addEventListener('click',closeHome);
  bar.appendChild(back);bar.appendChild(tt);bar.appendChild(x);h.appendChild(bar);
- var ST=[['mp','म.प्र.'],['up','उ.प्र.'],['ot','दूसरा राज्य']],AU=[['student','🎓 विद्यार्थी'],['youth','🧑 युवा / नौकरी'],['biz','🏪 व्यवसाय'],['women','👩 महिला'],['girl','👧 बेटी'],['senior','👴 बुज़ुर्ग (60+)']];
+ var ST=[['mp','म.प्र.'],['up','उ.प्र.'],['ot','दूसरा राज्य']],AU=[['student','🎓 विद्यार्थी'],['youth','🧑 युवा / नौकरी'],['biz','🏪 व्यवसाय'],['women','👩 महिला'],['girl','👧 बेटी'],['senior','👴 बुज़ुर्ग (60+)'],['farmer','🌾 किसान'],['worker','🛠️ मज़दूर / श्रमिक'],['disabled','♿ दिव्यांग']];
  var sel={st:'mp',au:{}};try{var sv=JSON.parse(localStorage.getItem('vj_yjn_v1')||'{}');if(sv.st)sel.st=sv.st;if(sv.au)sel.au=sv.au;}catch(e){}
  var w=D.createElement('div');w.style.cssText='padding:12px 14px;line-height:1.6';
  w.innerHTML='<p class="kmeta">अपने बारे में दो बातें बताइए। आपके लिए बनी योजनाएँ, उनके आवेदन के क़दम और ज़रूरी कागज़ यहीं मिलेंगे। मध्य प्रदेश की योजनाएँ सबसे ऊपर दिखती हैं।</p><b>आप किस राज्य के निवासी हैं?</b><div id="yst" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px"></div><b>आपके परिवार में कौन है? (एक या ज़्यादा चुनें)</b><div id="yau" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px"></div><div id="yres"></div>';
