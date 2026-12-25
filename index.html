@@ -12999,6 +12999,15 @@ function refresh(){try{card();}catch(e){}}
 try{new MutationObserver(function(){refresh();}).observe(D.body,{childList:true,subtree:true});}catch(e){}
 refresh();setTimeout(refresh,500);setTimeout(refresh,1500);setTimeout(function(){try{bar();}catch(e){}},25000);})();
 </script>
+<script id="vjnmc_js">
+/* मेनू में "णमोकार जाप" कार्ड: दबाने पर "णमोकार व जैन संस्कार" टैब खुलता है */
+(function(){var D=document;
+function go(){try{D.body.classList.remove('vjhm');}catch(e){}setTimeout(function(){var t=D.getElementById('tab-w');if(t){try{t.click();}catch(e){}}try{window.scrollTo(0,0);}catch(e){}},60);}
+function card(){var g=D.querySelector('#vjhome .hg:not([data-sub])');if(!g||g.querySelector('.vjnmc'))return;
+ var b=D.createElement('button');b.type='button';b.className='hc vjnmc';b.innerHTML='<div class="t"><i>📿</i><span>णमोकार जाप</span></div><div class="d">णमोकार महामंत्र, जप-विधि, बीज-मंत्र व माला का नियम — एक जगह।</div>';b.addEventListener('click',go);g.insertBefore(b,g.children[2]||null);}
+try{new MutationObserver(function(){try{card();}catch(e){}}).observe(D.body,{childList:true,subtree:true});}catch(e){}
+try{card();}catch(e){}setTimeout(card,500);setTimeout(card,1500);})();
+</script>
 <script id="vjupd_js">
 /* मेनू में "ऐप अपडेट करें" बटन: नया संस्करण हो तो सीधे अपडेट, वरना बताता है कि आप नवीनतम पर हैं */
 (function(){var D=document;
