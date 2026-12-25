@@ -12952,7 +12952,7 @@ function msg(el,v){var te=el.tagName==='DETAILS'?el.querySelector('summary'):(el
  if(te){ti=(te.textContent||'').replace(/\s+/g,' ').trim();var c=el.cloneNode(true),t2=c.tagName==='DETAILS'?c.querySelector('summary'):c.querySelector('b,strong,summary');if(t2)t2.remove();bo=txt(c);}
  else{var t=txt(el),i=t.indexOf('\n');ti=(i>0?t.slice(0,i):t).trim();bo=(i>0?t.slice(i+1):'').trim();}
  if(bo.length>600)bo=bo.slice(0,600).replace(/\s+\S*$/,'')+'…';var l=link(el);
- return '🙏 जय जिनेन्द्र!\n*'+ti+'*'+(bo?'\n'+bo:'')+(l?'\n\n🔗 आधिकारिक लिंक: '+l:'')+'\n\n👉 ऐप में यही कार्ड देखें: '+SITE+'?go='+v+'&k='+key(el)+'\n\n_वरहिया हेल्प डेस्क_';}
+ return '🙏 जय जिनेन्द्र!\n*'+ti+'*'+(bo?'\n'+bo:'')+(l?'\n\n🔗 आधिकारिक लिंक: '+l:'')+'\n\n👉 ऐप में देखें: '+SITE+'?go='+v+'&k='+key(el)+'\n\n_वरहिया हेल्प डेस्क_';}
 function add(){var h=D.getElementById('vjhome');if(!h)return;var v=window.vjCurView;if(!OK[v])return;
  Array.prototype.forEach.call(h.querySelectorAll('.res-card,details'),function(el){
   if(el.getAttribute('data-shc')||el.querySelector('.yv'))return;
