@@ -12908,6 +12908,35 @@ function all(){try{add();}catch(e){}}
 try{new MutationObserver(all).observe(D.body,{childList:true,subtree:true});}catch(e){}
 all();setTimeout(all,500);setTimeout(all,1500);})();
 </script>
+<script id="vjupd_js">
+/* मेनू में "ऐप अपडेट करें" बटन: नया संस्करण हो तो सीधे अपडेट, वरना बताता है कि आप नवीनतम पर हैं */
+(function(){var D=document;
+function cur(){var m=D.querySelector('meta[name="vj-ver"]');return m?+m.content:0;}
+function setD(b,t){var d=b.querySelector('.d');if(d)d.textContent=t;}
+function run(b){
+ if(b.getAttribute('data-busy')==='1')return;
+ if(!navigator.onLine){setD(b,'इंटरनेट चालू करके फिर दबाइए।');return;}
+ b.setAttribute('data-busy','1');setD(b,'जाँच हो रही है…');
+ var web=/^https?:$/.test(location.protocol),base=web?location.href.split('#')[0].split('?')[0]:'https://varahiyahelpdesk.in/';
+ var rx=/name="vj-ver"\s+content="(\d+)"/;
+ fetch(base+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+  var m=rx.exec(t);b.setAttribute('data-busy','0');
+  if(!m){setD(b,'जाँच नहीं हो सकी। थोड़ी देर बाद फिर दबाइए।');return;}
+  var v=+m[1];
+  if(v>cur()){setD(b,'नया संस्करण '+v+' मिला — अपडेट हो रहा है…');
+   try{localStorage.removeItem('vj_upd_skip');}catch(e){}
+   var go=function(){location.replace(base+'?v='+v);};
+   try{if(window.caches&&caches.keys){caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n);}));}).then(go,go);return;}}catch(e){}
+   go();
+  }else{setD(b,'✅ आपके पास नवीनतम संस्करण ('+cur()+') है।');}
+ }).catch(function(){b.setAttribute('data-busy','0');setD(b,'जाँच नहीं हो सकी। इंटरनेट देखकर फिर दबाइए।');});
+}
+function add(){var g=D.querySelector('#vjhome .hg:not([data-sub])');if(!g)return;var b=g.querySelector('.vjupdc');
+ if(!b){b=D.createElement('button');b.type='button';b.className='hc vjupdc';b.innerHTML='<div class="t"><i>🔄</i><span>ऐप अपडेट करें</span></div><div class="d">नया संस्करण हो तो यहीं दबाकर सीधे अपडेट करें।</div>';b.addEventListener('click',function(){run(b);});g.appendChild(b);}}
+function all(){try{add();}catch(e){}}
+try{new MutationObserver(all).observe(D.body,{childList:true,subtree:true});}catch(e){}
+all();setTimeout(all,500);setTimeout(all,1500);})();
+</script>
 <script id="vjshr_js">
 /* हर खंड के लिए WhatsApp-शेयर बटन: संदेश का लिंक सीधे उसी खंड में खुलता है */
 (function(){var D=document;
