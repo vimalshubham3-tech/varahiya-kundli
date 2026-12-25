@@ -1,9 +1,11 @@
 name: auto-version
 # index.html बदलने पर ऐप का संस्करण (vj-ver) अपने-आप +1 करता है, ताकि सबके फ़ोन में अपडेट पहुँचे।
+# 26/12/2026: उपयोगकर्ता के कहने पर स्वतः संस्करण-बदलाव बंद (सिर्फ़ हाथ से चलाने पर)। फिर चालू करने के लिए नीचे की 'on:' में push वाला हिस्सा वापस जोड़ें:
+#   push:
+#     branches: [main]
+#     paths: ['index.html']
 on:
-  push:
-    branches: [main]
-    paths: ['index.html']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
