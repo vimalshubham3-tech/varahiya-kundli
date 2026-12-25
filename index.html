@@ -7162,7 +7162,7 @@ function regMsg(r){return "जय जिनेन्द्र 🙏\nमैंन
 /* WhatsApp संदेश: भेजे बिना आगे नहीं — "भेज दिया" दबाने तक हर बार खुलने पर यही दिखेगा */
 function waStep(msg,force,soft){
   if(D.getElementById("vj_regw"))return;
-  var w=modal('<h3 id="vj_regw">📲 WhatsApp संदेश भेजें</h3><p>पंजीकरण पूरा करने के लिए WhatsApp में खुले संदेश पर <b>Send (➤)</b> दबाइए।<br>WhatsApp न खुला हो तो नीचे का हरा बटन दबाइए।</p>'+
+  var w=modal('<h3 id="vj_regw">📲 WhatsApp संदेश भेजें</h3><p>पंजीकरण पूरा करने के लिए ये तीन काम करें:<br>1) नीचे का हरा बटन <b>📲 WhatsApp खोलें</b> दबाइए।<br>2) WhatsApp में लिखा तैयार संदेश खुलेगा, उसके <b>Send (➤)</b> को दबाइए।<br>3) वापस ऐप में आकर <b>✔ मैंने संदेश भेज दिया</b> दबाइए।<br><small>Send दबाए बिना पंजीकरण पूरा नहीं माना जाएगा।</small></p>'+
     '<a class="b" id="vj_wl" href="'+waUrl(msg)+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#16a34a;color:#fff">📲 WhatsApp खोलें</a>'+
     '<button class="b" id="vj_wd" type="button">✔ मैंने संदेश भेज दिया</button>'+(soft?'<button class="b g" id="vj_wx" type="button">अभी नहीं</button>':''),!soft);
   var wx=w.querySelector("#vj_wx");if(wx)wx.onclick=function(){var r=ld(RKEY,{});r.wa=2;sv(RKEY,r);w.remove();};
