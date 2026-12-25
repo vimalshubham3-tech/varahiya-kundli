@@ -4105,7 +4105,7 @@ function adhanHTML(){
 function nmHTML(){
   var h='';
   h+='<div class="res-card"><h2 class="kh">णमोकार महामंत्र</h2><p style="font-size:1.1em;line-height:1.9"><b>णमो अरिहंताणं<br>णमो सिद्धाणं<br>णमो आयरियाणं<br>णमो उवज्झायाणं<br>णमो लोए सव्वसाहूणं</b></p><p><b>चूलिका:</b> एसो पंच णमोक्कारो, सव्वपावप्पणासणो। मंगलाणं च सव्वेसिं, पढमं हवइ मंगलं।।</p><p>अर्थ: अरिहंतों को नमस्कार, सिद्धों को नमस्कार, आचार्यों को नमस्कार, उपाध्यायों को नमस्कार, लोक के सभी साधुओं को नमस्कार। यह पंच नमस्कार सब पापों का नाश करने वाला और सब मंगलों में प्रथम मंगल है।</p></div>';
-  try{h+='<div class="par"><b>📿 आज की णमोकार माला (1 माला = 108 जाप)</b><p style="margin:6px 0 0">'+vjJapRow()+'</p></div>';}catch(e){}
+  h+='<div class="par" id="nm_jp"></div>';
   h+=skHTML();
   h+='<div class="par"><b>पाँच पद, उनके बीज व रंग (ध्यान-परंपरा)</b><div class="tw"><table><thead><tr><th>पद</th><th>किसे नमस्कार</th><th>बीज</th><th>ध्यान-वर्ण</th></tr></thead><tbody>'
    +'<tr><td>1</td><td>अरिहंत</td><td>ह्रां</td><td>श्वेत</td></tr><tr><td>2</td><td>सिद्ध</td><td>ह्रीं</td><td>लाल</td></tr><tr><td>3</td><td>आचार्य</td><td>ह्रूं</td><td>पीला</td></tr><tr><td>4</td><td>उपाध्याय</td><td>ह्रौं</td><td>हरा</td></tr><tr><td>5</td><td>साधु</td><td>ह्रः</td><td>नीला/काला</td></tr></tbody></table></div><p class="kmeta">मूल मंत्र में 5 पद व 35 अक्षर हैं; चूलिका के 4 पद जोड़ने पर 9 पद व 68 अक्षर माने जाते हैं। पहले पद के वर्ण-संयोजन से श्वेत वर्ण (शांति, समता, शुभ्रता) का प्रभाव बताया गया है — एक जैन लेखक की व्याख्या के अनुसार।</p></div>';
@@ -4115,7 +4115,18 @@ function nmHTML(){
   h+=nmExtraHTML();
     return h;
 }
-function initNmTab(){ $('nm_body').innerHTML=nmHTML(); }
+function nmJpInit(){try{var el=document.getElementById('nm_jp');if(!el)return;
+ var K=function(){return new Date(Date.now()+19800000).toISOString().slice(0,10);},g=function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},st=function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+ var S=g('vj_nm_jp',{d:'',c:0,t:0});if(S.d!==K()){S.d=K();S.c=0;}var tgt=+g('vj_nm_jt',108)||108;
+ function vib(p){try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}}
+ function draw(){var mala=Math.floor(S.c/tgt),cur=S.c%tgt;
+  el.innerHTML='<b>📿 णमोकार जाप — गिनें</b><div style="text-align:center;margin:8px 0"><button type="button" id="nmjb" style="width:150px;height:150px;border-radius:50%;border:0;background:linear-gradient(135deg,#a3202f,#5b1020);color:#fff;font-size:44px;font-weight:700">'+cur+'</button></div><div style="height:8px;background:#eadfc8;border-radius:6px;overflow:hidden"><i style="display:block;height:100%;width:'+Math.round(cur*100/tgt)+'%;background:#2e7d32"></i></div><p style="text-align:center;margin:8px 0"><b>'+mala+'</b> माला पूरी · आज कुल <b>'+S.c+'</b> जाप · कुल <b>'+S.t+'</b></p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><select id="nmjt" style="padding:8px;border-radius:8px"><option value="9">9 पर माला</option><option value="27">27 पर माला</option><option value="108">108 पर माला</option></select><button type="button" id="nmjr" style="padding:8px 12px;border:0;border-radius:8px;background:#e6dcc3;font:inherit">आज का शून्य करें</button></div><p class="kmeta">गिनती आपके फ़ोन में ही रहती है। हर माला पूरी होने पर कंपन होगा (फ़ोन में चालू हो तो)।</p>';
+  document.getElementById('nmjt').value=String(tgt);
+  document.getElementById('nmjt').onchange=function(){tgt=+this.value;st('vj_nm_jt',tgt);draw();};
+  document.getElementById('nmjr').onclick=function(){if(confirm('आज की गिनती शून्य करें?')){S.t=Math.max(0,S.t-S.c);S.c=0;st('vj_nm_jp',S);draw();}};
+  document.getElementById('nmjb').onclick=function(){S.c++;S.t++;st('vj_nm_jp',S);if(S.c%tgt===0){vib([120,80,120]);if(tgt===108){try{vjJapAdd(1);}catch(e){}}}else vib(18);draw();};}
+ draw();}catch(e){}}
+function initNmTab(){ $('nm_body').innerHTML=nmHTML(); nmJpInit(); }
 Object.assign(I18N.hi,{tabW:'णमोकार व जैन संस्कार'});Object.assign(I18N.en,{tabW:'Namokar & Sanskar'});
 
 Object.assign(I18N.hi,{tabY:'भक्तामर'});Object.assign(I18N.en,{tabY:'Bhaktamar'});Object.assign(I18N.hi,{tabBQ:'आपकी कुंडली'});Object.assign(I18N.en,{tabBQ:'Your kundli'});Object.assign(I18N.hi,{tabLK:'लाल किताब',tabSM:'सामुद्रिक व शकुन',tabHR:'हस्तरेखा'});Object.assign(I18N.en,{tabLK:'Lal Kitab',tabSM:'Samudrik & Shakun',tabHR:'Palmistry'});
