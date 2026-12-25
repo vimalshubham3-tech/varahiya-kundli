@@ -9705,7 +9705,9 @@ function render(view){var h=$('vjhome');if(!h)return;var en=L();h.innerHTML='';i
  bar.appendChild(back);bar.appendChild(tt);
  if(view==='sub'){var x=D.createElement('button');x.type='button';x.textContent='✕';x.addEventListener('click',closeHome);bar.appendChild(x);}
  h.appendChild(bar);
- if(view==='main'){var bn=D.createElement('img');bn.src='banner.jpg';bn.alt='वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन';bn.style.cssText='display:block;width:calc(100% - 16px);max-width:720px;height:auto;margin:8px auto 4px;border-radius:10px';bn.onerror=function(){bn.style.display='none';};h.appendChild(bn);}
+ if(view==='main'){var bn=D.createElement('img');bn.src='banner.jpg';bn.alt='वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन';bn.style.cssText='display:block;width:calc(100% - 16px);max-width:720px;height:auto;margin:8px auto 4px;border-radius:10px';bn.onerror=function(){bn.style.display='none';};h.appendChild(bn);
+  try{var nw=D.createElement('div');nw.id='vjnews';h.appendChild(nw);fetch('kanooni_topics.json?'+Math.floor(Date.now()/3600000)).then(function(r){return r.json();}).then(function(d){var c=d&&d.chip;if(!c||!c.id||!c.t||!nw.parentNode)return;if(c.until&&new Date().toISOString().slice(0,10)>c.until)return;var bt=D.createElement('button');bt.type='button';bt.textContent=c.t+' ›';bt.style.cssText='display:block;width:calc(100% - 16px);max-width:720px;margin:4px auto;padding:10px 12px;border:2px solid #b8860b;border-radius:12px;background:#fff7dd;color:#6b1c28;font-weight:700;font-size:15px;text-align:left;cursor:pointer';bt.addEventListener('click',function(){window.vjLaw=c.id;render('law');});nw.appendChild(bt);}).catch(function(){});}catch(e){}
+ }
  var g=D.createElement('div');g.className='hg';if(view==='sub')g.setAttribute('data-sub','1');
  if(view==='sub'){var hs=D.createElement('div');hs.className='hs';hs.textContent=en?'Tap a card — today\'s panchang opens with that section':'किसी कार्ड को दबाएँ — आज का पंचांग उसी खंड के साथ खुलेगा';g.appendChild(hs);
   SUB.forEach(function(c){g.appendChild(card(c,function(){openRows(c[5]);}));});}
