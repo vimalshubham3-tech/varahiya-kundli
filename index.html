@@ -12913,23 +12913,30 @@ all();setTimeout(all,500);setTimeout(all,1500);})();
 (function(){var D=document;
 function cur(){var m=D.querySelector('meta[name="vj-ver"]');return m?+m.content:0;}
 function setD(b,t){var d=b.querySelector('.d');if(d)d.textContent=t;}
+function toast(t,btn){var o=D.getElementById('vjupd_t');if(o)o.remove();o=D.createElement('div');o.id='vjupd_t';
+ o.style.cssText='position:fixed;left:10px;right:10px;bottom:70px;z-index:2147483000;background:#3b1d0a;color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;box-shadow:0 3px 14px rgba(0,0,0,.45)';
+ o.textContent=t;if(btn){var k=D.createElement('button');k.type='button';k.textContent=btn[0];k.style.cssText='display:block;margin-top:8px;padding:8px 12px;border:0;border-radius:8px;background:#fff;color:#3b1d0a;font:inherit;font-weight:700';k.addEventListener('click',btn[1]);o.appendChild(k);}
+ var x=D.createElement('span');x.textContent=' ✕';x.style.cssText='position:absolute;top:6px;right:10px;cursor:pointer';x.addEventListener('click',function(){o.remove();});o.appendChild(x);D.body.appendChild(o);
+ if(!btn)setTimeout(function(){if(o.parentNode)o.remove();},9000);}
+function hard(base,v){toast('अपडेट हो रहा है… कृपया रुकिए।');
+ var go=function(){location.replace(base+'?v='+v+'&t='+Date.now());};
+ var step=function(){try{if(window.caches&&caches.keys){return caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n);}));});}}catch(e){}return Promise.resolve();};
+ var un=function(){try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){return navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister();}));});}}catch(e){}return Promise.resolve();};
+ try{localStorage.removeItem('vj_upd_skip');}catch(e){}
+ Promise.race([Promise.all([step(),un()]),new Promise(function(r){setTimeout(r,2500);})]).then(go,go);}
 function run(b){
  if(b.getAttribute('data-busy')==='1')return;
- if(!navigator.onLine){setD(b,'इंटरनेट चालू करके फिर दबाइए।');return;}
- b.setAttribute('data-busy','1');setD(b,'जाँच हो रही है…');
+ if(!navigator.onLine){toast('इंटरनेट बंद है। इंटरनेट चालू करके फिर दबाइए।');return;}
+ b.setAttribute('data-busy','1');toast('जाँच हो रही है…');
  var web=/^https?:$/.test(location.protocol),base=web?location.href.split('#')[0].split('?')[0]:'https://varahiyahelpdesk.in/';
  var rx=/name="vj-ver"\s+content="(\d+)"/;
  fetch(base+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var m=rx.exec(t);b.setAttribute('data-busy','0');
-  if(!m){setD(b,'जाँच नहीं हो सकी। थोड़ी देर बाद फिर दबाइए।');return;}
-  var v=+m[1];
-  if(v>cur()){setD(b,'नया संस्करण '+v+' मिला — अपडेट हो रहा है…');
-   try{localStorage.removeItem('vj_upd_skip');}catch(e){}
-   var go=function(){location.replace(base+'?v='+v);};
-   try{if(window.caches&&caches.keys){caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n);}));}).then(go,go);return;}}catch(e){}
-   go();
-  }else{setD(b,'✅ आपके पास नवीनतम संस्करण ('+cur()+') है।');}
- }).catch(function(){b.setAttribute('data-busy','0');setD(b,'जाँच नहीं हो सकी। इंटरनेट देखकर फिर दबाइए।');});
+  if(!m){toast('जाँच नहीं हो सकी। थोड़ी देर बाद फिर दबाइए।');return;}
+  var v=+m[1],c=cur();
+  if(v>c){hard(base,v);}
+  else{toast('✅ आपके पास नवीनतम संस्करण ('+c+') है। (सर्वर पर: '+v+')',['फिर भी पूरा ताज़ा करें',function(){hard(base,v);}]);}
+ }).catch(function(e){b.setAttribute('data-busy','0');toast('जाँच नहीं हो सकी। इंटरनेट देखकर फिर दबाइए।');});
 }
 function add(){var g=D.querySelector('#vjhome .hg:not([data-sub])');if(!g)return;var b=g.querySelector('.vjupdc');
  if(!b){b=D.createElement('button');b.type='button';b.className='hc vjupdc';b.innerHTML='<div class="t"><i>🔄</i><span>ऐप अपडेट करें</span></div><div class="d">नया संस्करण हो तो यहीं दबाकर सीधे अपडेट करें।</div>';b.addEventListener('click',function(){run(b);});g.appendChild(b);}}
