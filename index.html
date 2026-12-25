@@ -9722,9 +9722,9 @@ function render(view){var h=$('vjhome');if(!h)return;window.vjCurView=view;var e
  if(view==='main'){var bn=D.createElement('img');bn.src='banner.jpg';bn.alt='वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन';bn.style.cssText='display:block;width:calc(100% - 16px);max-width:720px;height:auto;margin:8px auto 4px;border-radius:10px';bn.onerror=function(){bn.style.display='none';};h.appendChild(bn);
   try{var nw=D.createElement('div');nw.id='vjnews';h.appendChild(nw);fetch('kanooni_topics.json?'+Math.floor(Date.now()/3600000)).then(function(r){return r.json();}).then(function(d){if(!d||!nw.parentNode)return;
    var today=new Date().toISOString().slice(0,10),list=((d.chips&&d.chips.length)?d.chips:(d.chip?[d.chip]:[])).filter(function(c){return c&&c.id&&c.t&&!(c.until&&today>c.until);});if(!list.length)return;
-   if(!D.getElementById('vjtk_css')){var st=D.createElement('style');st.id='vjtk_css';st.textContent='@keyframes vjtk{from{transform:translateX(0)}to{transform:translateX(-50%)}}#vjtick .vjtk{display:flex;width:max-content;animation:vjtk 20s linear infinite}#vjtick.p .vjtk{animation-play-state:paused}#vjtick .vjg{display:flex;flex:0 0 auto;align-items:center;justify-content:space-around;gap:34px;padding:0 17px}#vjtick button{border:0;background:transparent;color:#6b1c28;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;padding:10px 0}@media (prefers-reduced-motion:reduce){#vjtick .vjtk{animation:none}}';D.head.appendChild(st);}
+   if(!D.getElementById('vjtk_css')){var st=D.createElement('style');st.id='vjtk_css';st.textContent='@keyframes vjtk{from{transform:translateX(0)}to{transform:translateX(-50%)}}.vjtickb .vjtk{display:flex;width:max-content;animation:vjtk 20s linear infinite}.vjtickb.p .vjtk{animation-play-state:paused}.vjtickb .vjtg{display:flex;flex:0 0 auto;align-items:center;justify-content:space-around;gap:34px;padding:0 17px}.vjtickb button{flex:0 0 auto;border:0;background:transparent;color:#6b1c28;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;padding:10px 0}@media (prefers-reduced-motion:reduce){.vjtickb .vjtk{animation:none}}';D.head.appendChild(st);}
    var EE=function(x){return String(x).replace(/[&<>"]/g,function(q){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[q];});},UL=function(l){return '<ul style="margin:6px 0 4px;padding-left:20px">'+(l||[]).map(function(t){return '<li style="margin:4px 0">'+EE(t)+'</li>';}).join('')+'</ul>';};
-   var bar=D.createElement('div');bar.id='vjtick';bar.style.cssText='overflow:hidden;width:calc(100% - 16px);max-width:720px;box-sizing:border-box;margin:4px auto;border:2px solid #b8860b;border-radius:12px;background:#fff7dd';
+   var bar=D.createElement('div');bar.id='vjtick';bar.className='vjtickb';bar.style.cssText='overflow:hidden;width:calc(100% - 16px);max-width:720px;box-sizing:border-box;margin:4px auto;border:2px solid #b8860b;border-radius:12px;background:#fff7dd';
    var tr=D.createElement('div');tr.className='vjtk';bar.appendChild(tr);
    var pn=D.createElement('div');pn.style.cssText='display:none;width:calc(100% - 16px);max-width:720px;box-sizing:border-box;margin:0 auto 6px;padding:10px 12px;border:1px solid #d9c9a8;border-radius:12px;background:#fffaf0;color:#3a1a1f;font-size:14px;line-height:1.6;text-align:left';
    var openId=null;
@@ -9732,9 +9732,21 @@ function render(view){var h=$('vjhome');if(!h)return;window.vjCurView=view;var e
     var it=(d.items||[]).filter(function(z){return z.id===c.id;})[0];if(!it)return;openId=c.id;
     pn.innerHTML='<p style="margin:0 0 6px"><b>'+EE(c.t)+'</b></p><p style="margin:0 0 6px"><i>'+EE(it.s)+'</i></p>'+UL(it.a)+((it.h&&it.h.length)?'<b>📍 कहाँ और कैसे जाएँ</b>'+UL(it.h):'')+((it.d&&it.d.length)?'<b>📎 कौन-से काग़ज़ चाहिए</b>'+UL(it.d):'')+(it.w?'<p style="background:#fff3cd;border-radius:8px;padding:8px 10px;margin:8px 0 0">⚠️ '+EE(it.w)+'</p>':'');
     pn.style.display='block';bar.classList.add('p');}
-   function grp(){var g=D.createElement('div');g.className='vjg';list.forEach(function(c){var b=D.createElement('button');b.type='button';b.textContent=c.t+' ›';b.addEventListener('click',function(){show(c);});g.appendChild(b);});return g;}
+   function grp(){var g=D.createElement('div');g.className='vjtg';list.forEach(function(c){var b=D.createElement('button');b.type='button';b.textContent=c.t+' ›';b.addEventListener('click',function(){show(c);});g.appendChild(b);});return g;}
    tr.appendChild(grp());tr.appendChild(grp());nw.appendChild(bar);nw.appendChild(pn);
    setTimeout(function(){try{var w=bar.clientWidth||320,gs=tr.children,k;for(k=0;k<gs.length;k++)gs[k].style.minWidth=w+'px';var gw=Math.max(gs[0].scrollWidth,w);tr.style.animationDuration=Math.max(10,Math.round(gw/45))+'s';}catch(e){}},50);
+  }).catch(function(){});}catch(e){}
+  try{var nt=D.createElement('div');nt.id='vjnktick';h.appendChild(nt);fetch('naukri.json?'+Math.floor(Date.now()/1800000)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){if(!nt.parentNode)return;
+   var L=((d&&d.items)||[]).slice().sort(function(a,b){return (b.p-a.p)||(Date.parse(b.d)-Date.parse(a.d));}).slice(0,8);if(!L.length)return;
+   var kh=function(t){var h2=5381,q;for(q=0;q<t.length;q++)h2=((h2<<5)+h2+t.charCodeAt(q))>>>0;return h2.toString(36);};
+   var bar=D.createElement('div');bar.className='vjtickb';bar.style.cssText='overflow:hidden;width:calc(100% - 16px);max-width:720px;box-sizing:border-box;margin:4px auto;border:2px solid #2e7d32;border-radius:12px;background:#f1fff2';
+   var tr=D.createElement('div');tr.className='vjtk';bar.appendChild(tr);
+   function go(k){render('nk');D.body.classList.add('vjhm');if(k&&window.vjSeekKey)window.vjSeekKey(k);}
+   function grp(){var g=D.createElement('div');g.className='vjtg';var b0=D.createElement('button');b0.type='button';b0.textContent='🆕 ताज़ा भर्ती सूचनाएँ ›';b0.style.color='#1b5e20';b0.addEventListener('click',function(){go('');});g.appendChild(b0);
+    L.forEach(function(i){var t=((i.p?'★ ':'')+String(i.t||'').replace(/\s+/g,' ').trim()),b=D.createElement('button');b.type='button';b.textContent=(t.length>60?t.slice(0,58)+'…':t)+' ›';b.style.color='#1b3a1c';b.addEventListener('click',function(){go(kh(t));});g.appendChild(b);});return g;}
+   tr.appendChild(grp());tr.appendChild(grp());nt.appendChild(bar);
+   bar.addEventListener('touchstart',function(){bar.classList.add('p');},{passive:true});bar.addEventListener('touchend',function(){setTimeout(function(){bar.classList.remove('p');},1500);},{passive:true});
+   setTimeout(function(){try{var w=bar.clientWidth||320,gs=tr.children,k;for(k=0;k<gs.length;k++)gs[k].style.minWidth=w+'px';var gw=Math.max(gs[0].scrollWidth,w);tr.style.animationDuration=Math.max(20,Math.round(gw/55))+'s';}catch(e){}},60);
   }).catch(function(){});}catch(e){}
  }
  var g=D.createElement('div');g.className='hg';if(view==='sub')g.setAttribute('data-sub','1');
@@ -13010,6 +13022,7 @@ var want=null,done=0,t0=Date.now();try{var q=/[?&]k=([a-z0-9]+)/.exec(location.s
 function seek(){if(!want||done)return;if(Date.now()-t0>30000){done=1;return;}var el=D.querySelector('#vjhome [data-shk="'+want+'"]');if(!el)return;done=1;
  try{if(el.tagName==='DETAILS')el.open=true;var pd=el.parentNode&&el.parentNode.closest&&el.parentNode.closest('details');if(pd)pd.open=true;}catch(e){}
  setTimeout(function(){try{el.scrollIntoView({block:'center'});el.style.transition='box-shadow .4s';el.style.boxShadow='0 0 0 3px #25d366';setTimeout(function(){el.style.boxShadow='';},4000);}catch(e){}},300);}
+window.vjSeekKey=function(k){want=k;done=0;t0=Date.now();setTimeout(seek,300);setTimeout(seek,1200);setTimeout(seek,3000);};
 function all(){try{add();seek();}catch(e){}}
 try{new MutationObserver(all).observe(D.body,{childList:true,subtree:true});}catch(e){}
 all();setTimeout(all,500);setTimeout(all,1500);setTimeout(all,4000);})();
