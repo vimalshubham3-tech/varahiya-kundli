@@ -7226,7 +7226,7 @@ D.head.appendChild(st);
 var vjT0=Date.now(),vjTouched=false;["touchstart","mousedown","keydown"].forEach(function(n){D.addEventListener(n,function(){vjTouched=true;},{capture:true,once:true,passive:true});});
 function show(v,web){
   if(D.getElementById("vj_upd"))return;
-  try{if(web&&!vjTouched&&Date.now()-vjT0<25000&&sessionStorage.getItem("vj_auto")!=String(v)){sessionStorage.setItem("vj_auto",String(v));location.replace(location.href.split("#")[0].split("?")[0]+"?v="+v);return;}}catch(e){}
+  /* स्वतः रीलोड हटाया: ऐप बार-बार ताज़ा होता था; अब सिर्फ़ बैनर और मेनू का "ऐप अपडेट करें" बटन */
   try{if(localStorage.getItem("vj_upd_skip")==String(v))return;}catch(e){}
   var b=D.createElement("div");b.id="vj_upd";
   b.innerHTML="<span>🆕 ऐप का नया संस्करण उपलब्ध है।</span>"+(web?'<button type="button" class="go">ताज़ा करें</button>':'<a href="'+SITE+'" target="_blank" rel="noopener">खोलें</a>')+'<button type="button" class="x" aria-label="बंद करें">✕</button>';
