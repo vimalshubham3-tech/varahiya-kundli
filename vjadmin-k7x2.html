@@ -874,11 +874,19 @@ $('jp_sv').onclick=function(){ var out={enabled:$('jp_on').checked,title:$('jp_t
 var REPO='vimalshubham3-tech/varahiya-kundli',$=function(i){return document.getElementById(i)},LS=localStorage;
 function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('vj|'+s)).then(function(b){return[].map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
 function boot(){var h=LS.getItem('vjadm_h');if(sessionStorage.getItem('vjadm_ok')==='1'&&h){open_();return}
- $('lock').style.display='block';$('lt').textContent=h?'🔐 पासवर्ड डालें':'🔐 नया पासवर्ड बनाएँ (पहली बार)';
- $('lg').onclick=function(){var v=$('pw').value;if(v.length<4){$('lm').textContent='कम से कम 4 अक्षर।';return}
-  sha(v).then(function(x){if(!h){LS.setItem('vjadm_h',x);sessionStorage.setItem('vjadm_ok','1');open_()}else if(x===h){sessionStorage.setItem('vjadm_ok','1');open_()}else $('lm').textContent='गलत पासवर्ड।'})}}
+ $('lock').style.display='block';$('lt').textContent=h?'🔐 पासवर्ड डालें':'🔐 पहली बार: नया पासवर्ड बनाएँ';
+ var tkIn=null;if(!h){tkIn=document.createElement('input');tkIn.type='password';tkIn.placeholder='GitHub टोकन (मालिक की पहचान के लिए)';tkIn.autocomplete='off';$('pw').parentNode.insertBefore(tkIn,$('pw'));$('lm').textContent='नया पासवर्ड वही बना सकता है जिसके पास ऐप के GitHub का टोकन हो। टोकन सिर्फ़ इसी फ़ोन में रहेगा।';}
+ var go=function(){var v=$('pw').value;if(v.length<4){$('lm').textContent='कम से कम 4 अक्षर।';return}
+  if(h){sha(v).then(function(x){if(x===h){sessionStorage.setItem('vjadm_ok','1');open_()}else $('lm').textContent='गलत पासवर्ड।'});return}
+  var t=(tkIn.value||'').trim();if(!t){$('lm').textContent='पहले GitHub टोकन डालिए।';return}
+  $('lm').textContent='जाँच हो रही है…';
+  fetch('https://api.github.com/repos/'+REPO,{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'}}).then(function(r){return r.json()}).then(function(j){
+   if(!(j&&j.permissions&&j.permissions.push)){$('lm').textContent='यह टोकन मान्य नहीं है या इसे इस ऐप में लिखने की अनुमति नहीं है।';return}
+   LS.setItem('vjadm_t',t);sha(v).then(function(x){LS.setItem('vjadm_h',x);sessionStorage.setItem('vjadm_ok','1');open_()});
+  }).catch(function(){$('lm').textContent='जाँच नहीं हो सकी। इंटरनेट देखकर फिर कोशिश करें।'})};
+ $('lg').onclick=go;$('pw').onkeydown=function(e){if(e.key==='Enter')go()};if(tkIn)tkIn.onkeydown=function(e){if(e.key==='Enter')go()};}
 $('np')&&0;
-function open_(){$('lock').style.display='none';$('app').style.display='block';LS.setItem('vj_admin','1');init()}
+function open_(){$('lock').style.display='none';$('app').style.display='block';LS.setItem('vj_admin','1');if(!$('lofl')){var f=document.createElement('button');f.id='lofl';f.type='button';f.textContent='🚪 बाहर निकलें';f.style.cssText='position:fixed;top:8px;right:8px;z-index:9999;padding:7px 12px;border:0;border-radius:18px;background:#6b1c28;color:#fff;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.35)';f.onclick=function(){sessionStorage.removeItem('vjadm_ok');location.reload()};document.body.appendChild(f);}init()}
 $('lo').onclick=function(){sessionStorage.removeItem('vjadm_ok');location.reload()};
 $('np').onclick=function(){LS.removeItem('vjadm_h');sessionStorage.removeItem('vjadm_ok');location.reload()};
 
