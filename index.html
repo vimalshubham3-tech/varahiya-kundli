@@ -6298,9 +6298,10 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
       if(jo)try{(window.vjJPExtra?window.vjJPExtra(y,mo,dd,r.pm,r.t,r.adhik,false):[]).forEach(function(x){if(L.indexOf(x)<0)L.push(x);});}catch(e){}
       if(L.length)out.push({d:dd,m:mo,i:i,n:L.slice(0,2).join(' / ')});}
     return out;}catch(e){return null;}};
-  window.vjVratTithi=function(){try{var c=CITIES[102],n=Date.now()+19800000,out=[],i;
-    for(i=0;i<=20&&out.length<3;i++){var q=new Date(n+i*86400000),y=q.getUTCFullYear(),mo=q.getUTCMonth()+1,dd=q.getUTCDate(),pd=panchangDay(y,mo,dd,c[2],c[3],5.5),sr=pd.sun.rise,jd=toJD(y,mo,dd,Math.floor(sr),Math.round((sr%1)*60),5.5),t=panchangAt(jd+2.4/24).t;
-      if([2,5,8,11,14,0].indexOf(t%15)>=0)out.push({d:dd,m:mo,i:i,n:tName(t)});}
+  window.vjVratTithi=function(){try{var c=CITIES[102],n=Date.now()+19800000,out=[],i,T=[];
+    for(i=0;i<=22;i++){var q=new Date(n+i*86400000),y=q.getUTCFullYear(),mo=q.getUTCMonth()+1,dd=q.getUTCDate(),pd=panchangDay(y,mo,dd,c[2],c[3],5.5),sr=pd.sun.rise,jd=toJD(y,mo,dd,Math.floor(sr),Math.round((sr%1)*60),5.5);T.push({d:dd,m:mo,t:panchangAt(jd+2.4/24).t});}
+    for(i=0;i<=20&&out.length<3;i++){var a=T[i].t,b=T[i+1].t,k=a,g=0,L=[a];while(k!==b&&g<3){k=k%30+1;if(k!==b)L.push(k);g++;}
+      L.forEach(function(t){if(out.length<3&&[2,5,8,11,14,0].indexOf(t%15)>=0)out.push({d:T[i].d,m:T[i].m,i:i,n:tName(t)});});}
     return out;}catch(e){return null;}};
   window.vjTodayJain=function(){try{var n=new Date(Date.now()+19800000),y=n.getUTCFullYear(),mo=n.getUTCMonth()+1,dd=n.getUTCDate(),ci=102;try{var v=localStorage.getItem('vj_city');if(v!==null&&CITIES[+v])ci=+v;}catch(e){}var c=CITIES[ci];
     var pd=panchangDay(y,mo,dd,c[2],c[3],5.5),pc=pd.pc,sr=pd.sun.rise,jd=toJD(y,mo,dd,Math.floor(sr),Math.round((sr%1)*60),5.5),pv=panchangAt(jd+2.4/24),lm=lunarMonthOf(jd);
