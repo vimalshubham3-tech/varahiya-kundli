@@ -9255,7 +9255,7 @@ var MAIN=[
 ['📤','ऐप दोस्तों को भेजें','Share this App','WhatsApp से अपने परिवार व मित्रों को यह निःशुल्क ऐप भेजें','Send this free app to family and friends on WhatsApp','SHAREAPP'],
 ['📝','MP रोज़गार पंजीयन','MP Rozgar Registration','मध्य प्रदेश के रोज़गार पोर्टल पर बेरोज़गार/नौकरी-खोजी पंजीयन व रोज़गार मेले','Madhya Pradesh employment portal — job seeker registration and job fairs','MPROJGAR'],
 ['🎓','स्किल इंडिया डिजिटल','Skill India Digital','स्किल इंडिया डिजिटल हब (SIDH): सरकारी कौशल-प्रशिक्षण व पाठ्यक्रम — नौकरी या स्वरोज़गार की तैयारी','Skill India Digital Hub (SIDH): government skill training and courses — for jobs or self-employment','SKILLIN'],
-['📖','मुफ़्त पढ़ाई व ऑनलाइन सेवाएँ','Free Learning & Online Services','SWAYAM, NPTEL (मुफ़्त कोर्स) और MPOnline (प्रदेश की परीक्षा/प्रमाण-पत्र सेवाएँ) — आधिकारिक साइटें','SWAYAM, NPTEL (free courses) and MPOnline (MP exams/certificate services) — official sites','FREEEDU'],
+['📖','मुफ़्त पढ़ाई व ऑनलाइन सेवाएँ','Free Learning & Online Services','SWAYAM, NPTEL (पढ़ना मुफ़्त) और MPOnline (प्रदेश की परीक्षा/प्रमाण-पत्र सेवाएँ) — आधिकारिक साइटें','SWAYAM, NPTEL (free to learn) and MPOnline (MP exams/certificate services) — official sites','FREEEDU'],
 ['📚','स्वाध्याय पुस्तकालय','Swadhyay Library','जैन ग्रंथ व स्वाध्याय-सामग्री','Jain texts & study material',['G4','tab-l']],
 
 ['❓','जैन क्विज़ (प्रश्नोत्तरी)','Jain Quiz','जैन धर्म के 10 प्रश्न — हर बार नए क्रम में, उत्तर के साथ संक्षिप्त व्याख्या','10 questions on Jainism, shuffled each time, with a short explanation',['G4','tab-qz']],
@@ -9579,9 +9579,9 @@ function eduView(h,en){h.innerHTML='';
  var tt=D.createElement('b');tt.textContent=en?'Free Learning & Online Services':'मुफ़्त पढ़ाई व ऑनलाइन सेवाएँ';
  var x=D.createElement('button');x.type='button';x.textContent='✕';x.addEventListener('click',closeHome);
  bar.appendChild(back);bar.appendChild(tt);bar.appendChild(x);h.appendChild(bar);
- var L=[['🎓','SWAYAM','भारत सरकार का मंच: कॉलेज स्तर के मुफ़्त ऑनलाइन कोर्स; परीक्षा देने पर प्रमाण-पत्र भी मिलता है।','Government of India platform: free college-level online courses; a certificate is available if you take the exam.','swayam'],
-  ['🏛️','NPTEL','IIT व IISc के प्रोफ़ेसरों के वीडियो-व्याख्यान (इंजीनियरिंग, विज्ञान आदि) और प्रमाणन-परीक्षा।','Video lectures by IIT/IISc professors (engineering, science and more) with certification exams.','nptel'],
-  ['📝','MPOnline','मध्य प्रदेश की कई परीक्षाओं, प्रमाण-पत्रों और सेवाओं के आवेदन का सरकारी पोर्टल।','Madhya Pradesh government portal for many exam, certificate and service applications.','mponline']];
+ var L=[['🎓','SWAYAM','शिक्षा मंत्रालय का मंच: कोर्स पढ़ना मुफ़्त है। प्रमाण-पत्र चाहिए तो निर्धारित केंद्र पर शुल्क देकर परीक्षा देनी होती है (शुल्क कोर्स पेज पर देखें)। कुछ 'SWAYAM Plus' कोर्स सशुल्क भी हैं।','Ministry of Education platform: learning is free. A certificate needs a fee-based proctored exam at a designated centre (see the course page). Some 'SWAYAM Plus' courses are paid.','swayam'],
+  ['🏛️','NPTEL','IIT व IISc की पहल: वीडियो-कक्षाएँ मुफ़्त हैं। वैकल्पिक प्रमाणन-परीक्षा का शुल्क है (साइट पर ₹1,000 लिखा है) और प्रमाण-पत्र IIT/IISc देते हैं।','An IIT/IISc initiative: video courses are free. The optional certification exam has a fee (listed as ₹1,000) and the certificate is issued by an IIT/IISc.','nptel'],
+  ['📝','MPOnline','मध्य प्रदेश शासन व TCS की संयुक्त कंपनी का पोर्टल: कई परीक्षाओं, प्रमाण-पत्रों और सेवाओं के आवेदन। सेवाओं पर पोर्टल शुल्क/सेवा-शुल्क लग सकता है।','Portal of the MP Government–TCS joint venture for many exam, certificate and service applications. A portal/service fee may apply.','mponline']];
  var g=D.createElement('div');g.className='hg';g.setAttribute('data-sub','1');
  L.forEach(function(r){var b=D.createElement('button');b.type='button';b.className='hc';b.innerHTML='<div class="t"><i>'+r[0]+'</i><span>'+r[1]+'</span></div><div class="d">'+(en?r[3]:r[2])+'</div>';b.addEventListener('click',function(){window.open('go.html?s='+r[4],'_blank','noopener');});g.appendChild(b);});
  h.appendChild(g);
