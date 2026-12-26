@@ -14839,5 +14839,50 @@ function bar(){var old=D.querySelector('#vjhome .vjthb');if(old)old.remove();var
 try{new MutationObserver(bar).observe(D.body,{childList:true,subtree:true})}catch(e){}
 bar();setTimeout(bar,500);setTimeout(bar,1500);apply(saved())})();
 </script>
+<style id="vjpj2t_css">
+#vjpj2 .vjpj2t{background:#fff4d6;border-bottom:1px solid #e6c687;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#vjpj2 .vjpj2t input{flex:1 1 100%;box-sizing:border-box;border:1.5px solid #e6c687;border-radius:10px;padding:8px 10px;font:inherit;font-size:14.5px;background:#fff;color:#4a1a22}
+#vjpj2 .vjpj2t button{flex:1 1 auto;border:1.5px solid #e6c687;background:#fff;color:#7a1424;border-radius:10px;padding:7px 8px;font:700 13px inherit;font-family:inherit}
+#vjpj2 .vjpj2t button.on{background:#7a1424;color:#fff;border-color:#7a1424}
+#vjpj2 .vjpj2m{flex:1 1 100%;font-size:12.5px;color:#6b4a00}
+#vjpj2 .vjpj2bl{flex:1 1 100%;display:none;background:#fff;border:1.5px solid #e6c687;border-radius:10px;padding:6px 10px}
+#vjpj2 .vjpj2bl.show{display:block}
+#vjpj2 .vjpj2bl a{display:block;padding:7px 2px;border-bottom:1px solid #f0e2bf;color:#4a1a22;font-size:14px}
+#vjpj2 .vjpj2bl a:last-child{border-bottom:0}
+#vjpj2 .pj2c{position:relative}
+#vjpj2 .pj2c .vjpj2k{position:absolute;top:6px;right:8px;border:0;background:transparent;font-size:19px;line-height:1;padding:2px 4px;opacity:.45}
+#vjpj2 .pj2c.bm .vjpj2k{opacity:1}
+#vjpj2 .pj2c.bm{border-color:#c9951c;box-shadow:0 0 0 2px #f6dfa0}
+#vjpj2 .pj2c b{padding-right:30px}
+</style>
+<script id="vjpj2t_js">
+(function(){var D=document,BK='vj_pj2_bm',WK='vj_pj2_wl',wl=null,pend=null;
+function ld(){try{return JSON.parse(localStorage.getItem(BK)||'[]')||[]}catch(e){return []}}
+function sv(a){try{localStorage.setItem(BK,JSON.stringify(a))}catch(e){}}
+function pg(){var o=D.getElementById('vjpj2'),b=o&&o.querySelector('.nb b');return b?b.textContent.replace(/^\s*\S+\s/,'').trim():''}
+function head(c){var b=c.querySelector('b');return b?b.textContent.trim():''}
+function isb(t,h){var a=ld();for(var i=0;i<a.length;i++)if(a[i].p===t&&a[i].h===h)return i;return -1}
+function wlOn(){return !!(function(){try{return localStorage.getItem(WK)==='1'}catch(e){return false}})()}
+function wlGet(){try{if(!navigator.wakeLock||!D.body.classList.contains('vjpj2o')||!wlOn()||wl)return;navigator.wakeLock.request('screen').then(function(l){wl=l;l.addEventListener('release',function(){wl=null})}).catch(function(){})}catch(e){}}
+function wlRel(){try{if(wl){wl.release();wl=null}}catch(e){}}
+function blist(o){var bl=o.querySelector('.vjpj2bl');if(!bl)return;var a=ld();bl.innerHTML='';if(!a.length){bl.textContent='अभी कोई बुकमार्क नहीं। किसी खंड के 🔖 पर दबाएँ।';return}a.forEach(function(x){var l=D.createElement('a');l.href='#';l.textContent='🔖 '+x.p+' › '+x.h;l.addEventListener('click',function(e){e.preventDefault();go(x.p,x.h)});bl.appendChild(l)})}
+function scrollTo(h){var o=D.getElementById('vjpj2'),c=o.querySelectorAll('.pj2c');for(var i=0;i<c.length;i++)if(head(c[i])===h){c[i].scrollIntoView({block:'center'});return}}
+function go(p,h){if(pg()===p){scrollTo(h);return}var t=D.querySelectorAll('#vjhome .hc');for(var i=0;i<t.length;i++){var sp=t[i].querySelector('.t span');if(sp&&sp.textContent.trim()===p&&/vjpj2/.test(t[i].className)){t[i].click();setTimeout(function(){scrollTo(h)},150);return}}}
+function build(){var o=D.getElementById('vjpj2');if(!o)return;var nb=o.querySelector('.nb');if(!nb||o.querySelector('.vjpj2t'))return;var t=pg(),bar=D.createElement('div');bar.className='vjpj2t';
+bar.innerHTML='<input type="search" placeholder="🔍 इस पन्ने में खोजें" aria-label="खोजें"><button type="button" class="vjpj2w"></button><button type="button" class="vjpj2l">🔖 मेरे बुकमार्क</button><div class="vjpj2m"></div><div class="vjpj2bl"></div>';
+nb.parentNode.insertBefore(bar,nb.nextSibling);
+var w=bar.querySelector('.vjpj2w');function wtxt(){w.textContent=wlOn()?'💡 स्क्रीन चालू: हाँ':'💡 स्क्रीन चालू रखें';w.classList.toggle('on',wlOn())}
+if(!navigator.wakeLock)w.style.display='none';wtxt();
+w.addEventListener('click',function(){try{localStorage.setItem(WK,wlOn()?'0':'1')}catch(e){}wtxt();if(wlOn())wlGet();else wlRel()});
+var inp=bar.querySelector('input'),m=bar.querySelector('.vjpj2m');
+inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase(),c=o.querySelectorAll('.pj2c'),n=0;for(var i=0;i<c.length;i++){var ok=!q||c[i].textContent.toLowerCase().indexOf(q)>=0;c[i].style.display=ok?'':'none';if(ok)n++}m.textContent=q?(n?n+' खंड मिले':'कुछ नहीं मिला'):''});
+bar.querySelector('.vjpj2l').addEventListener('click',function(){blist(o);bar.querySelector('.vjpj2bl').classList.toggle('show')});
+var cs=o.querySelectorAll('.pj2c');for(var i=0;i<cs.length;i++){(function(c){var h=head(c),k=D.createElement('button');k.type='button';k.className='vjpj2k';k.textContent='🔖';k.setAttribute('aria-label','बुकमार्क');if(isb(t,h)>=0)c.classList.add('bm');k.addEventListener('click',function(){var a=ld(),ix=isb(t,h);if(ix>=0){a.splice(ix,1);c.classList.remove('bm')}else{a.push({p:t,h:h});c.classList.add('bm')}sv(a);blist(o)});c.insertBefore(k,c.firstChild)})(cs[i])}
+wlGet()}
+function tick(){build();if(!D.body.classList.contains('vjpj2o'))wlRel()}
+try{new MutationObserver(tick).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})}catch(e){}
+D.addEventListener('visibilitychange',function(){if(!D.hidden)wlGet()});
+tick()})();
+</script>
 </body>
 </html>
