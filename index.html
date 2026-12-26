@@ -9336,8 +9336,12 @@ function jobsView(h,en){h.innerHTML='';
  function fill(d){var o='<p class="kmeta">अद्यतन: '+esc2(d.updated)+' — '+esc2(d.note)+'</p>';
   if(d.exams&&d.exams.length){o+='<h3>परीक्षा-सूचना</h3>';d.exams.forEach(function(e){o+='<div class="res-card"><b>'+esc2(e.name)+'</b><p>'+esc2(e.info)+'</p><p><a href="'+esc2(e.link)+'" target="_blank" rel="noopener">आधिकारिक वेबसाइट</a></p></div>';});}
   o+='<h3>खुली भर्ती</h3>';
-  if(d.items&&d.items.length){d.items.forEach(function(i){o+='<div class="res-card"><b>'+esc2(i.org)+'</b>'+(i.status?' <small>('+esc2(i.status)+')</small>':'')+'<p>पद: '+esc2(i.post)+'<br>योग्यता: '+esc2(i.qual)+'<br>अंतिम तिथि: '+esc2(i.last)+(i.how?'<br>चयन: '+esc2(i.how):'')+'</p><p><a href="'+esc2(i.link)+'" target="_blank" rel="noopener">आधिकारिक वेबसाइट</a></p></div>';});}
+  var vjEx=0,vjMn={'जनवरी':1,'फरवरी':2,'फ़रवरी':2,'मार्च':3,'अप्रैल':4,'मई':5,'जून':6,'जुलाई':7,'अगस्त':8,'सितंबर':9,'सितम्बर':9,'अक्टूबर':10,'अक्तूबर':10,'नवंबर':11,'नवम्बर':11,'दिसंबर':12,'दिसम्बर':12},vjNow=new Date(Date.now()+19800000),vjT=Date.UTC(vjNow.getUTCFullYear(),vjNow.getUTCMonth(),vjNow.getUTCDate());
+  function vjGone(t){var m=/(\d{1,2})\s+([^\s,0-9]+)\s+(\d{4})/.exec(String(t||''));if(!m||!vjMn[m[2]])return false;return Date.UTC(+m[3],vjMn[m[2]]-1,+m[1])<vjT;}
+  var vjIt=(d.items||[]).filter(function(i){if(vjGone(i.last)){vjEx++;return false;}return true;});
+  if(vjIt.length){vjIt.forEach(function(i){o+='<div class="res-card"><b>'+esc2(i.org)+'</b>'+(i.status?' <small>('+esc2(i.status)+')</small>':'')+'<p>पद: '+esc2(i.post)+'<br>योग्यता: '+esc2(i.qual)+'<br>अंतिम तिथि: '+esc2(i.last)+(i.how?'<br>चयन: '+esc2(i.how):'')+'</p><p><a href="'+esc2(i.link)+'" target="_blank" rel="noopener">आधिकारिक वेबसाइट</a></p></div>';});}
   else o+='<p>अभी कोई जाँची हुई खुली भर्ती सूचीबद्ध नहीं है।</p>';
+  if(vjEx)o+='<p class="kmeta">'+vjEx+' भर्ती की अंतिम तिथि निकल चुकी है, इसलिए सूची से हटा दी गई।</p>';
   o+='<h3>आधिकारिक भर्ती-वेबसाइटें</h3><ul>';(d.portals||[]).forEach(function(p){o+='<li><a href="'+esc2(p[1])+'" target="_blank" rel="noopener">'+esc2(p[0])+'</a></li>';});o+='</ul>';
   o+='<p class="kmeta">यह जानकारी सहायता हेतु है; चयन की कोई गारंटी नहीं। केवल आधिकारिक विज्ञापन व वेबसाइट पर ही आवेदन करें।</p>';
   w.innerHTML=o;}
