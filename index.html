@@ -14781,5 +14781,36 @@ i.src='https://varahiyahelpdesk.goatcounter.com/count?p='+encodeURIComponent('/a
 #vj_menu{border:1px solid #d4af37!important;border-radius:14px!important;background:linear-gradient(135deg,#6e1423,#9b2226)!important;color:#fff8ee!important;font-weight:700;box-shadow:0 4px 12px rgba(110,20,35,.18)!important}
 .vjmp-btn:focus-visible,.tab:focus-visible,#vj_menu:focus-visible{outline:3px solid #d4af37;outline-offset:3px}
 </style>
+<style id="vj_bnav_css">
+#vjbnav{position:fixed;left:10px;right:10px;bottom:10px;z-index:9997;max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 8px;background:linear-gradient(180deg,rgba(59,8,14,.97),rgba(90,15,24,.98));border:1.5px solid rgba(243,210,122,.45);border-radius:22px;box-shadow:0 10px 24px rgba(59,8,14,.34)}
+#vjbnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;border:0;border-radius:14px;background:transparent;color:rgba(255,248,236,.78);font:600 11px/1.2 inherit;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .18s ease,color .18s ease}
+#vjbnav button i{font-style:normal;font-size:19px;line-height:1}
+#vjbnav button.on{background:linear-gradient(135deg,#e66a00,#ff9933);color:#fffaf0;box-shadow:0 3px 10px rgba(230,106,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+body{padding-bottom:84px}
+</style>
+<nav id="vjbnav" aria-label="मुख्य नेविगेशन"><button type="button" data-t="p"><i>📅</i><span>पंचांग</span></button><button type="button" data-t="m"><i>▦</i><span>मेनू</span></button><button type="button" data-t="u"><i>🙏</i><span>पूजन</span></button><button type="button" data-t="s"><i>⚙️</i><span>सेटिंग्स</span></button></nav>
+<script>
+(function(){
+var D=document,nav=D.getElementById('vjbnav');if(!nav)return;
+function home(){return D.getElementById('vjhome')}
+function isOpen(){var h=home();return !!h&&getComputedStyle(h).display!=='none'}
+function openMenu(){if(isOpen())return;var b=D.getElementById('vj_menu');if(b)b.click()}
+function closeMenu(){if(!isOpen())return;var b=home().querySelector('.hb button');if(b)b.click()}
+function backToList(){var h=home();var g=h&&h.querySelector('.hg[data-grp]');if(g){var bk=h.querySelector('.vjgback');if(bk)bk.click()}}
+function findTile(rx){var h=home();if(!h)return null;var a=h.querySelectorAll('.hg .hc');for(var i=0;i<a.length;i++){if(rx.test(a[i].textContent))return a[i]}return null}
+function mark(){var o=isOpen();var bs=nav.querySelectorAll('button');for(var i=0;i<bs.length;i++){var t=bs[i].getAttribute('data-t');bs[i].classList.toggle('on',(t==='m'&&o)||(t==='p'&&!o))}}
+function go(t){
+ if(t==='p'){closeMenu();try{window.scrollTo(0,0)}catch(e){}setTimeout(mark,200);return}
+ openMenu();
+ setTimeout(function(){
+  if(t==='m'){backToList();setTimeout(function(){var h=home();if(h)h.scrollTo(0,0);mark()},150);return}
+  if(t==='u'){backToList();setTimeout(function(){var g=findTile(/पूजन व स्वाध्याय/);if(g)g.click();mark()},250);return}
+  if(t==='s'){var x=findTile(/^\s*\S*\s*सेटिंग/);if(x){x.click();mark();return}
+   backToList();setTimeout(function(){var g=findTile(/उपयोगी साधन/);if(g)g.click();setTimeout(function(){var y=findTile(/सेटिंग/);if(y)y.click();mark()},350)},250)}
+ },300)}
+nav.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.getAttribute('data-t'))});
+setInterval(mark,600);mark();
+})();
+</script>
 </body>
 </html>
