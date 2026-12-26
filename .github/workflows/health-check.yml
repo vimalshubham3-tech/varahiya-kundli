@@ -49,11 +49,15 @@ jobs:
         if: steps.c1.outcome == 'failure' && steps.c2.outcome == 'failure'
         run: |
           d=$(TZ=Asia/Kolkata date +%F)
-          gh issue create --repo "$GITHUB_REPOSITORY" --title "⚠️ वरहिया ऐप: स्वास्थ्य-जाँच में गड़बड़ी ($d)" --body "अपने-आप सुधार के बाद भी गड़बड़ी बनी है:
-
-$(head -c 800 /tmp/h.txt)
-
-जाँच का पूरा लॉग: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true
+          {
+            echo "अपने-आप सुधार के बाद भी गड़बड़ी बनी है:"
+            echo
+            head -c 800 /tmp/h.txt
+            echo
+            echo
+            echo "जाँच का पूरा लॉग: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > /tmp/body.txt
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "⚠️ वरहिया ऐप: स्वास्थ्य-जाँच में गड़बड़ी ($d)" --body-file /tmp/body.txt || true
       - name: नतीजा
         if: steps.c1.outcome == 'failure' && steps.c2.outcome == 'failure'
         run: exit 1
