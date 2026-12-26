@@ -14738,26 +14738,27 @@ i.src='https://varahiyahelpdesk.goatcounter.com/count?p='+encodeURIComponent('/a
 }catch(e){}})();
 </script>
 <style id="vj_menu_pretty">
-/* मेनू — टाइल की जगह सूची (केवल रूप, कार्य वही) */
-#vjhome{background:radial-gradient(circle at 20% 0,#fff3cf 0,transparent 45%),linear-gradient(180deg,#f9e3ad,#f1cd7f)}
+/* मेनू — नया रंगीन रूप: 3 कॉलम रंगीन कार्ड, समूह चौड़ी पट्टी (केवल रूप) */
+#vjhome{background:linear-gradient(180deg,#fff8e6,#fde7b0)}
 #vjhome .hb{background:linear-gradient(135deg,#7a1424,#a82a3a);box-shadow:0 3px 12px rgba(80,10,20,.4)}
-#vjhome .hg:not([data-sub]){grid-template-columns:1fr;gap:7px;padding:10px 10px 90px}
-@media (min-width:800px){#vjhome .hg:not([data-sub]){grid-template-columns:1fr 1fr;max-width:1000px;margin:0 auto}}
-#vjhome .hg:not([data-sub])>.hc:not([data-wide]):not([data-sm]):not(.vjgrp):not(.vjsupc){display:flex;flex-direction:row;align-items:center;text-align:left;min-height:0;padding:8px 12px;border-radius:14px;background:linear-gradient(180deg,#fffdf6,#fff0cc);border:1px solid #e6c777;box-shadow:0 2px 6px rgba(120,70,0,.18);transition:transform .12s ease}
-#vjhome .hg:not([data-sub])>.hc:not([data-wide]):not([data-sm]):not(.vjgrp):not(.vjsupc):active{transform:scale(.98)}
-#vjhome .hg:not([data-sub])>.hc:not(.vjsupc) .t{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;font-size:15.5px;font-weight:800;color:#7a1424;line-height:1.25;margin:0;text-align:left;width:100%}
-#vjhome .hg:not([data-sub])>.hc:not(.vjsupc) .t span{flex:1;min-width:0}
-#vjhome .hg:not([data-sub])>.hc:not(.vjsupc):not([data-wide]):not([data-sm]):not(.vjgrp)::after{content:'\203A';margin-left:8px;font-size:26px;line-height:1;color:#b8860b;font-weight:700}
-#vjhome .hg:not([data-sub])>.hc:not([data-wide]):not([data-sm]) .t i,#vjhome .hg:not([data-sub])>.vjgrp .t i{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:22px;background:radial-gradient(circle at 30% 25%,#fff,#ffe3a1);box-shadow:0 2px 5px rgba(150,90,0,.28)}
-#vjhome .hg:not([data-sub])>.hc:nth-child(5n+2) .t i{background:radial-gradient(circle at 30% 25%,#fff,#ffb8b8)}
-#vjhome .hg:not([data-sub])>.hc:nth-child(5n+3) .t i{background:radial-gradient(circle at 30% 25%,#fff,#a9e4c4)}
-#vjhome .hg:not([data-sub])>.hc:nth-child(5n+4) .t i{background:radial-gradient(circle at 30% 25%,#fff,#b4d0ff)}
-#vjhome .hg:not([data-sub])>.hc:nth-child(5n) .t i{background:radial-gradient(circle at 30% 25%,#fff,#d6bdf5)}
-#vjhome .hg:not([data-sub])>.vjgrp,#vjhome .hg:not([data-sub])>.hc[data-wide]{display:flex;flex-direction:row;align-items:center;text-align:left;min-height:0;padding:8px 12px;border-radius:14px}
-#vjhome .hg:not([data-sub])>.vjgrp::after,#vjhome .hg:not([data-sub])>.hc[data-wide]::after{content:'\203A';margin-left:8px;font-size:26px;line-height:1;color:#8e1c1c;font-weight:700}
-#vjhome .hg:not([data-sub])>.vjgrp .t,#vjhome .hg:not([data-sub])>.hc[data-wide] .t{font-size:16.5px}
+#vjhome .hg:not([data-sub]){display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 10px 90px}
+@media (min-width:800px){#vjhome .hg:not([data-sub]){grid-template-columns:repeat(6,1fr);max-width:1000px;margin:0 auto}}
+#vjhome .hg:not([data-sub])>.hc:not(.vjgrp):not([data-wide]):not(.vjsupc){display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:104px;padding:12px 6px;border:0;border-radius:20px;box-shadow:0 5px 12px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .12s ease}
+#vjhome .hg:not([data-sub])>.hc:not(.vjgrp):not([data-wide]):active{transform:scale(.94)}
+#vjhome .hg:not([data-sub])>.hc:not(.vjgrp):not([data-wide]) .t{display:flex;flex-direction:column;align-items:center;gap:7px;margin:0;color:#fff;font-size:13px;font-weight:800;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+#vjhome .hg:not([data-sub])>.hc:not(.vjgrp):not([data-wide]) .t i{width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:25px;background:rgba(255,255,255,.88);text-shadow:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#vjhome .hg:not([data-sub])>.hc:not(.vjgrp):not([data-wide]):nth-child(6n){background:linear-gradient(145deg,#e8590c,#f59f00)}
+#vjhome .hg:not([data-sub])>.hc:not(.vjgrp):not([data-wide]):nth-child(6n+1){background:linear-gradient(145deg,#c2255c,#f06595)}
+#vjhome .hg:not([data-sub])>.hc:not(.vjgrp):not([data-wide]):nth-child(6n+2){background:linear-gradient(145deg,#2b8a3e,#69db7c)}
+#vjhome .hg:not([data-sub])>.hc:not(.vjgrp):not([data-wide]):nth-child(6n+3){background:linear-gradient(145deg,#1971c2,#4dabf7)}
+#vjhome .hg:not([data-sub])>.hc:not(.vjgrp):not([data-wide]):nth-child(6n+4){background:linear-gradient(145deg,#7048e8,#b197fc)}
+#vjhome .hg:not([data-sub])>.hc:not(.vjgrp):not([data-wide]):nth-child(6n+5){background:linear-gradient(145deg,#0b7285,#3bc9db)}
+#vjhome .hg:not([data-sub])>.hc:not(.vjgrp):not([data-wide]) .d{display:none}
+#vjhome .hg:not([data-sub])>.vjgrp,#vjhome .hg:not([data-sub])>.hc[data-wide]{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;min-height:0;padding:10px 14px;border-radius:18px;background:linear-gradient(100deg,#7a1424,#b3382c);border:2px solid #f2c14e;box-shadow:0 4px 10px rgba(80,10,20,.35)}
+#vjhome .hg:not([data-sub])>.vjgrp .t,#vjhome .hg:not([data-sub])>.hc[data-wide] .t{display:flex;flex-direction:row;align-items:center;gap:12px;color:#ffe9a8;font-size:17px;font-weight:800;text-align:left;margin:0;width:100%}
+#vjhome .hg:not([data-sub])>.vjgrp .t i,#vjhome .hg:not([data-sub])>.hc[data-wide] .t i{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:23px;background:rgba(255,255,255,.9)}
+#vjhome .hg:not([data-sub])>.vjgrp::after,#vjhome .hg:not([data-sub])>.hc[data-wide]::after{content:'\203A';font-size:28px;line-height:1;color:#f2c14e;font-weight:700}
 #vjhome .hg[data-grp]>.hc::after{content:none!important}
-#vjhome .hg[data-grp]>.hc[data-gm]{padding:10px 12px}
 @media (prefers-reduced-motion:reduce){#vjhome .hc{transition:none!important}}
 </style>
 </body>
