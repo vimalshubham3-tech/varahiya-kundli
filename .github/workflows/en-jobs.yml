@@ -3,6 +3,7 @@ name: en-jobs
 on:
   schedule:
     - cron: '30 1 * * *'   # रोज़ लगभग 07:00 IST
+    - cron: '30 2,3,4 * * *'   # बैक-अप: आज का मुख्य दौर न हुआ हो तभी चलता है
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,7 +11,29 @@ concurrency:
   group: en-jobs
   cancel-in-progress: false
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      run: ${{ steps.c.outputs.run }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            since=$(TZ=Asia/Kolkata date -d "$(TZ=Asia/Kolkata date +%F) 00:00" -u +%Y-%m-%dT%H:%M:%SZ)
+            n=$(gh api -X GET "repos/${{ github.repository }}/actions/workflows/en-jobs.yml/runs" -f created=">=$since" -f per_page=50 --jq '[.workflow_runs[]|select(.id != ${{ github.run_id }})|select(.event=="schedule")|select(.conclusion=="success")]|length' || echo 0)
+            echo "आज के सफल स्वचालित दौर: $n"
+            if [ "${n:-0}" -gt 0 ]; then run=false; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
   list:
+    needs: check
+    if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
