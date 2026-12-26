@@ -552,7 +552,12 @@ fetch('court_news.json?t='+Date.now(),{cache:'no-store'}).then(function(r){retur
 <details><summary style="cursor:pointer;font-weight:700">🏢 कोर्ट की जानकारी जोड़ें / देखें</summary>
 <input id="rdcn" placeholder="कोर्ट का नाम (जैसे: JMFC कोर्ट नं. 1, मुरैना)"><input id="rdcj" placeholder="न्यायाधीश / पीठासीन अधिकारी का नाम"><input id="rdca" placeholder="पता / कमरा नं. / फ़ोन"><input id="rdcr" placeholder="टिप्पणी (रिमांड का समय, विशेष बात)">
 <button class="g" id="rdcadd">कोर्ट जोड़ें</button><div id="rdcl" class="m"></div></details>
-<h4 style="margin:10px 0 4px">📅 ड्यूटी जोड़ें</h4>
+<h4 style="margin:10px 0 4px">⚖ रिमाण्ड ड्यूटी — CJM मुरैना का आदेश (जन.–फ़र. 2027)</h4>
+<select id="rosel" style="width:100%;font:inherit;padding:9px;margin:4px 0;border:1px solid #c9a15a;border-radius:8px"><option value="">सभी न्यायालय</option><option>मुख्यालय मुरैना</option><option>तहसील अम्बाह</option><option>तहसील पोरसा</option><option>तहसील जौरा</option><option>तहसील सबलगढ़</option></select>
+<div id="rol" style="margin:6px 0"></div>
+<div><button class="g" id="rowa">📤 आगामी ड्यूटी WhatsApp पर भेजें</button><button id="rocp">📋 कॉपी</button></div>
+<div class="m" id="ron"></div>
+<h4 style="margin:10px 0 4px">📅 अपनी ड्यूटी जोड़ें (वकील/अन्य)</h4>
 <input id="rdd" type="date"><select id="rdsel" style="width:100%;font:inherit;padding:9px;margin:4px 0;border:1px solid #c9a15a;border-radius:8px"></select><input id="rdn" placeholder="ड्यूटी वकील का नाम"><input id="rdm" placeholder="मोबाइल (वैकल्पिक, सहमति से)" inputmode="tel">
 <button class="g" id="rdadd">ड्यूटी जोड़ें</button>
 <div id="rdl" style="margin-top:8px"></div>
@@ -576,6 +581,15 @@ $('rdcadd').onclick=function(){var n=$('rdcn').value.trim();if(!n){$('rdmsg').te
 $('rdadd').onclick=function(){var d=$('rdd').value,c=$('rdsel').value,n=$('rdn').value.trim();if(!d||c===''||!n){$('rdmsg').textContent='तारीख़, कोर्ट और वकील का नाम भरें।';return;}D.r.push({d:d,c:+c,n:n,m:$('rdm').value.trim()});$('rdn').value='';$('rdm').value='';sv();rr();$('rdmsg').textContent='ड्यूटी जुड़ गई।';};
 $('rdwa').onclick=function(){var m=msg();if(!m){$('rdmsg').textContent='भेजने के लिए आगामी ड्यूटी नहीं है।';return;}window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener');};
 $('rdcp').onclick=function(){var m=msg();if(!m){$('rdmsg').textContent='आगामी ड्यूटी नहीं है।';return;}(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(function(){$('rdmsg').textContent='कॉपी हो गया।';}).catch(function(){$('rdmsg').textContent=m;});};
+var RO=null;function rof(){var f=$('rosel').value,t=today();return (RO&&RO.rows||[]).filter(function(x){return x.d>=t&&(!f||x.l===f);}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:a.l<b.l?-1:1;});}
+function ro1(x){return '📅 '+fd(x.d)+(x.v?' · '+x.v:'')+'\n🏢 '+x.l+'\n⚖ रिमाण्ड: '+x.r+(x.c?'\n🛡 आकस्मिक: '+x.c:'');}
+function rom(n){var L=rof().slice(0,n);if(!L.length)return '';return '📋 रिमाण्ड ड्यूटी (न्यायिक मजिस्ट्रेट) — मुरैना\n\n'+L.map(ro1).join('\n\n')+'\n\n(स्रोत: CJM मुरैना का आदेश 17-12-2026; रिमाण्ड समय अपराह्न 3 से 5 बजे)\n— वरहिया हेल्प डेस्क';}
+function ror(){var b=$('rol');b.textContent='';if(!RO){b.textContent='आदेश की सूची नहीं खुल पाई।';return;}var L=rof();if(!L.length){b.textContent='आगामी रिमाण्ड ड्यूटी इस आदेश में नहीं है (आदेश 31 जन. व 28 फ़र. 2027 तक का है)।';return;}
+ L.slice(0,8).forEach(function(x){var r=document.createElement('div');r.style.cssText='padding:6px 0;border-top:1px solid #e6d3a3;white-space:pre-wrap';r.textContent=(x.d===today()?'🔔 आज · ':'')+ro1(x);b.appendChild(r);});if(L.length>8){var m=document.createElement('div');m.className='m';m.textContent='… और '+(L.length-8)+' प्रविष्टियाँ (WhatsApp संदेश में अगली 8 जाएँगी)';b.appendChild(m);}}
+$('rosel').onchange=ror;
+$('rowa').onclick=function(){var m=rom(8);if(!m){$('rdmsg').textContent='भेजने के लिए आगामी ड्यूटी नहीं है।';return;}window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener');};
+$('rocp').onclick=function(){var m=rom(8);if(!m){$('rdmsg').textContent='आगामी ड्यूटी नहीं है।';return;}(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(function(){$('rdmsg').textContent='कॉपी हो गया।';}).catch(function(){$('rdmsg').textContent=m;});};
+fetch('remand_duty.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){RO=d;$('ron').textContent='स्रोत: '+d.src+'। '+d.notes.join(' ');ror();}).catch(function(){ror();});
 $('rdd').value=today();rc();rr();})();
 </script>
 
