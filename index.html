@@ -6307,6 +6307,14 @@ var RJAIN_NOTE='जैन दृष्टि: ग्रह निमित्त
       var pd=panchangDay(y,mo,dd,c[2],c[3],5.5),sr=pd.sun.rise,jd=toJD(y,mo,dd,Math.floor(sr),Math.round((sr%1)*60),5.5),pv=panchangAt(jd+2.4/24),lm=lunarMonthOf(jd);
       var r={y:y,mo:mo,d:dd,wd:pd.wd,t:pv.t,pm:pv.t>15?(lm.m+1)%12:lm.m,adhik:lm.adhik,skip:0,nk:pv.nak,dup:false,dupNext:false},L=(parvaOn(r)||[]).filter(function(x){return !/रोहिणी व्रत|सोलहकारण|अष्टान्हिका पर्व —/.test(x);});
       try{(!jo&&window.vjHinduFest?window.vjHinduFest(y,mo,dd,c[2],c[3]):[]).forEach(function(f){var nm=typeof f==='string'?f:(f&&(f.n||f.name||f.t));if(nm)L.push(nm);});}catch(e){}
+      if(!jo)try{var ss=pd.sun.set,tAt=function(h,m){return panchangAt(toJD(y,mo,dd,h,m,5.5)).t;},has=function(re){return L.some(function(x){return re.test(x);});};
+        /* मासिक व्रत (तिथि के अनुसार): प्रदोष = सूर्यास्त के ~1.2 घंटे बाद (प्रदोष-काल के बीच) त्रयोदशी; संकष्टी = रात ~8:30 पर कृष्ण चतुर्थी; मासिक शिवरात्रि = मध्यरात्रि पर कृष्ण चतुर्दशी */
+        var sp=ss+1.2,ts=tAt(Math.floor(sp),Math.round((sp%1)*60)),tm=tAt(20,30),tn=tAt(23,59);
+        if((ts===13||ts===28)&&!has(/प्रदोष/)){L.push('प्रदोष व्रत');
+          /* त्रयोदशी दो दिन के प्रदोष-काल में रहे तो व्रत एक ही दिन (बाद वाले) माना जाता है */
+          var pe=out[out.length-1];if(pe&&pe.i===i-1&&/प्रदोष व्रत/.test(pe.n)){pe.n=pe.n.replace(/ \/ प्रदोष व्रत|प्रदोष व्रत \/ |^प्रदोष व्रत$/,'');if(!pe.n)out.pop();}}
+        if(tm===19&&!has(/संकष्टी/))L.push('संकष्टी चतुर्थी');
+        if(tn===29&&!has(/शिवरात्रि/))L.push('मासिक शिवरात्रि');}catch(e){}
       if(jo)try{(window.vjJPExtra?window.vjJPExtra(y,mo,dd,r.pm,r.t,r.adhik,false):[]).forEach(function(x){if(L.indexOf(x)<0)L.push(x);});}catch(e){}
       if(L.length)out.push({d:dd,m:mo,i:i,n:L.slice(0,2).join(' / ')});}
     return out;}catch(e){return null;}};
