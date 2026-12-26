@@ -494,14 +494,15 @@ $('sbcp').onclick=function(){if(!tx){$('sbm').textContent='संदेश अ�
 $('sbwa').onclick=function(){fetch(u,{cache:'no-store'}).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'sarkari_bharti.png',{type:'image/png'}),o={files:[f]};if(tx)o.text=tx;
  if(navigator.canShare&&navigator.canShare(o))navigator.share(o);else if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else $('sbm').textContent='इस फ़ोन में सीधा शेयर नहीं चला — डाउनलोड दबाकर WhatsApp में भेजें।'})};})();
 </script>
-<div class="c" id="bgcard"><h3>📢 सरकारी भर्ती सूचना — WhatsApp ग्रुप में भेजें</h3>
-<div class="m">हर भर्ती के आगे बटन दबाइए, WhatsApp खुलेगा और ग्रुप चुनकर भेज दीजिए। लिंक: varahiyahelpdesk.in/?jb=1</div>
+<div class="c" id="bgcard"><h3>📢 सरकारी सूचना (भर्ती · प्रवेश · परिणाम) — WhatsApp ग्रुप में भेजें</h3>
+<div class="m">हर सूचना के आगे बटन दबाइए, WhatsApp खुलेगा और ग्रुप चुनकर भेज दीजिए। लिंक: varahiyahelpdesk.in/?jb=1</div>
 <div><button class="g" id="bgall">📤 नई (अधिकतम 10) एक ही संदेश में भेजें</button><button id="bgallcp">📋 नई (अधिकतम 10) का संदेश कॉपी करें</button></div>
 <div id="bgl" class="m">सूची आ रही है…</div><div class="m" id="bgm"></div></div>
 <script>
 (function(){var $=function(i){return document.getElementById(i)},LK='varahiyahelpdesk.in/?jb=1',L=[],LNK={};function kh(t){var h2=5381,q;for(q=0;q<t.length;q++)h2=((h2<<5)+h2+t.charCodeAt(q))>>>0;return h2.toString(36);}
-function one(t){return '🆕 सरकारी भर्ती सूचना\n\n'+t+'\n\n👉 पूरी जानकारी व आवेदन-मार्गदर्शन: '+(LNK[t]||LK)+'\n— वरहिया हेल्प डेस्क (निःशुल्क समाज-सेवा)';}
-var picked=[];function many(){var sn=SK();picked=L.filter(function(t){return !sn[t];}).slice(0,10);if(!picked.length)picked=L.slice(0,10);var s='🆕 ताज़ा सरकारी भर्ती सूचनाएँ\n\n';picked.forEach(function(x,k){s+=(k+1)+'. '+x+'\n   👉 '+(LNK[x]||LK)+'\n';});return s+'\n👉 सभी सरकारी भर्ती: '+LK+'\n— वरहिया हेल्प डेस्क (निःशुल्क समाज-सेवा)';}
+function kind(t){var l=t.toLowerCase();if(/admission|प्रवेश|counselling|counseling/.test(l))return '🎓 प्रवेश सूचना';if(/admit card|hall ticket|प्रवेश पत्र/.test(l))return '🪪 प्रवेश पत्र (Admit Card) सूचना';if(/answer key|आंसर|उत्तर कुंजी/.test(l))return '📝 आंसर की सूचना';if(/result|merit list|cut off|cutoff|परिणाम/.test(l))return '📊 परिणाम सूचना';if(/syllabus|exam date|time table|date sheet|admit/.test(l))return '📚 परीक्षा सूचना';if(/scholarship|yojana|योजना|छात्रवृत्ति/.test(l))return '🎁 योजना सूचना';return '🆕 सरकारी भर्ती सूचना';}
+function one(t){return kind(t)+'\n\n'+t+'\n\n👉 पूरी जानकारी व मार्गदर्शन: '+(LNK[t]||LK)+'\n— वरहिया हेल्प डेस्क (निःशुल्क समाज-सेवा)';}
+var picked=[];function many(){var sn=SK();picked=L.filter(function(t){return !sn[t];}).slice(0,10);if(!picked.length)picked=L.slice(0,10);var s='🆕 ताज़ा सरकारी सूचनाएँ\n\n';picked.forEach(function(x,k){s+=(k+1)+'. '+x+'\n   👉 '+(LNK[x]||LK)+'\n';});return s+'\n👉 सभी सरकारी सूचनाएँ: '+LK+'\n— वरहिया हेल्प डेस्क (निःशुल्क समाज-सेवा)';}
 function SK(){try{return JSON.parse(localStorage.getItem('vj_bgsent')||'{}');}catch(e){return {};}}function mark(ts){var o=SK();ts.forEach(function(t){o[t]=1;});var ks=Object.keys(o);if(ks.length>400)ks.slice(0,ks.length-400).forEach(function(k){delete o[k];});try{localStorage.setItem('vj_bgsent',JSON.stringify(o));}catch(e){}}
 function wa(t){window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');}
 function cp(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('bgm').textContent='संदेश कॉपी हो गया — WhatsApp में चिपका दें।'}).catch(function(){$('bgm').textContent=t;});}
