@@ -14686,7 +14686,10 @@ addBtns();setTimeout(addBtns,800)
 (function(){try{
 var h=location.hostname;if(!/(^|\.)varahiyahelpdesk\.in$/.test(h))return;
 if(navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
-var k='vj_gc_t',n=Date.now(),l=0;try{l=+localStorage.getItem(k)||0;}catch(e){}
+var k='vj_gc_t',n=Date.now(),l=0,nw=0;try{l=+localStorage.getItem(k)||0;}catch(e){}
+/* नया फ़ोन/ब्राउज़र: पहली बार ही एक अलग गिनती (बिना कोई पहचान-संख्या भेजे) — इससे कुल अलग-अलग उपयोगकर्ता गिने जाते हैं */
+try{if(!localStorage.getItem('vj_gc_new')){localStorage.setItem('vj_gc_new','1');nw=1;}}catch(e){}
+if(nw){var j=new Image();j.src='https://varahiyahelpdesk.goatcounter.com/count?p='+encodeURIComponent('/naya-upyogkarta')+'&t='+encodeURIComponent('नया उपयोगकर्ता (पहली बार)')+'&e=true&rnd='+n;}
 if(n-l<30*60*1000)return;
 try{localStorage.setItem(k,String(n));}catch(e){}
 var i=new Image();
