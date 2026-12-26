@@ -241,7 +241,6 @@ select:focus,input:focus{border-color:#b98a1c!important;box-shadow:0 0 0 3px rgb
 .vjg button{padding:7px 10px!important;font-size:13px!important}
 .vjnav button{padding:6px 10px!important;font-size:13px!important}
 </style>
-<script>try{var _t=localStorage.getItem('vj_menu_theme');if(_t==='indigo'||_t==='emerald'||_t==='minimal'||_t==='dark')document.documentElement.setAttribute('data-mt',_t)}catch(e){}</script>
 </head>
 <body>
 <div id="vjsp" style="position:fixed;inset:0;z-index:2147483647;background:#7E1810;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .25s;color:#ffd978;font-family:sans-serif;text-align:center"><img src="icon-192.png" width="96" height="96" alt="" style="border-radius:20px"><div style="margin-top:14px;font-size:19px;font-weight:700">वरहिया जैन पंचांग</div></div>
@@ -14793,52 +14792,8 @@ i.src='https://varahiyahelpdesk.goatcounter.com/count?p='+encodeURIComponent('/a
 #vj_menu{border:1px solid #d4af37!important;border-radius:14px!important;background:linear-gradient(135deg,#6e1423,#9b2226)!important;color:#fff8ee!important;font-weight:700;box-shadow:0 4px 12px rgba(110,20,35,.18)!important}
 .vjmp-btn:focus-visible,.tab:focus-visible,#vj_menu:focus-visible{outline:3px solid #d4af37;outline-offset:3px}
 </style>
-<style id="vj_menu_themes">
-/* पूरे ऐप की थीम (शुभ्र · चंदन · मिनिमल · रात्रि); डिफ़ॉल्ट = केसरिया (कोई बदलाव नहीं) */
-html[data-mt="indigo"]{--maroon:#1e3a5f;--maroon-d:#142a47;--gold:#3b82f6;--gold-l:#dbeafe;--cream:#f4f7fc;--card:#fff;--ink:#1a2b40;--mute:#5a6b82;--line:#d6e0ef;--mid:#2563eb;--vjc:var(--cream)}
-html[data-mt="emerald"]{--maroon:#1b5e4a;--maroon-d:#124536;--gold:#b8923a;--gold-l:#efe6cc;--cream:#f4f8f5;--card:#fff;--ink:#1e3a2f;--mute:#4d6b5e;--line:#d3e3da;--mid:#2f7d66;--vjc:var(--cream)}
-html[data-mt="minimal"]{--maroon:#c85a32;--maroon-d:#a8461f;--gold:#e0895e;--gold-l:#fdefe9;--cream:#f6f6f8;--card:#fff;--ink:#1f1f24;--mute:#666670;--line:#e6e6ec;--mid:#c85a32;--vjc:var(--cream)}
-html[data-mt="dark"]{filter:invert(1) hue-rotate(180deg)}
-html[data-mt="dark"] img,html[data-mt="dark"] video,html[data-mt="dark"] canvas{filter:invert(1) hue-rotate(180deg)}
-html[data-mt="dark"] #vjhome .hb,html[data-mt="dark"] #vjpj2 .nb,html[data-mt="dark"] #vjux .nb,html[data-mt="dark"] #vjhome .vjgback{filter:invert(1) hue-rotate(180deg)}
-html[data-mt]:not([data-mt="dark"]) body{background:var(--cream)!important;color:var(--ink)}
-html[data-mt]:not([data-mt="dark"]) #vjhome,html[data-mt]:not([data-mt="dark"]) #vjpj2,html[data-mt]:not([data-mt="dark"]) #vjux{background:var(--cream)!important}
-html[data-mt]:not([data-mt="dark"]) #vjhome .hb,html[data-mt]:not([data-mt="dark"]) #vjpj2 .nb,html[data-mt]:not([data-mt="dark"]) #vjux .nb{background:var(--maroon)!important}
-html[data-mt]:not([data-mt="dark"]) #vjhome .vjgback{background:var(--maroon)!important}
-html[data-mt]:not([data-mt="dark"]) #vjhome .hg:not([data-sub])>.hc:not(.vjsupc),html[data-mt]:not([data-mt="dark"]) #vjhome .hg:not([data-sub])>.vjgrp{background:var(--card)!important;border:1.5px solid var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.06)!important}
-html[data-mt]:not([data-mt="dark"]) #vjhome .hg:not([data-sub])>.hc:not(.vjsupc) .t,html[data-mt]:not([data-mt="dark"]) #vjhome .hg:not([data-sub])>.hc:not(.vjsupc) .t span,html[data-mt]:not([data-mt="dark"]) #vjhome .hg:not([data-sub])>.vjgrp .t,html[data-mt]:not([data-mt="dark"]) #vjhome .hg:not([data-sub])>.vjgrp .t span{color:var(--ink)!important}
-html[data-mt]:not([data-mt="dark"]) #vjhome .hg:not([data-sub])>.hc:not(.vjsupc) .t i,html[data-mt]:not([data-mt="dark"]) #vjhome .hg:not([data-sub])>.vjgrp .t i{background:var(--gold-l)!important;border:1px solid var(--line)!important;box-shadow:none!important}
-html[data-mt]:not([data-mt="dark"]) #vjhome .hg:not([data-sub])>.hc:first-child:not(.vjgrp) .t i::before{color:var(--maroon)!important}
-html[data-mt]:not([data-mt="dark"]) #vjhome .hg:not([data-sub])>.hc:first-child:not(.vjgrp) .d{color:var(--mute)!important}
-html[data-mt]:not([data-mt="dark"]) #vjpj2 .pj2c{background:var(--card);border-color:var(--line);color:var(--ink)}
-html[data-mt]:not([data-mt="dark"]) #vjpj2 .pj2c b{color:var(--maroon)}
-html[data-mt]:not([data-mt="dark"]) .vjthb{background:var(--card);border-color:var(--line)}
-html[data-mt]:not([data-mt="dark"]) .brand{background:var(--card)!important;border-color:var(--maroon)!important}
-html[data-mt]:not([data-mt="dark"]) .panel{background:var(--card)!important;border-color:var(--line)!important}
-html[data-mt]:not([data-mt="dark"]) .vjmp-btn:not(#x),html[data-mt]:not([data-mt="dark"]) #vj_menu:not(#x),html[data-mt]:not([data-mt="dark"]) .vjposbtn:not(#x){background:var(--card)!important;border:1.5px solid var(--line)!important;color:var(--maroon)!important;box-shadow:0 2px 8px rgba(0,0,0,.06)!important}
-html[data-mt]:not([data-mt="dark"]) details>summary{background:var(--gold-l)!important;border-left-color:var(--gold)!important;color:var(--maroon)!important}
-html[data-mt]:not([data-mt="dark"]) details{background:var(--card)!important;border-color:var(--line)!important}
-html[data-mt]:not([data-mt="dark"]) h3{background:var(--gold-l)!important;border-color:var(--maroon)!important}
-html[data-mt]:not([data-mt="dark"]) .tabs{background:var(--card)!important;border-color:var(--line)!important}
-html[data-mt]:not([data-mt="dark"]) .tab{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--maroon)!important}
-html[data-mt]:not([data-mt="dark"]) .tab[aria-selected=true]{background:var(--maroon)!important;color:#fff!important}
-html[data-mt]:not([data-mt="dark"]) select,html[data-mt]:not([data-mt="dark"]) input:not([type=checkbox]):not([type=radio]){background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
 
-html[data-mt]:not([data-mt="dark"]) .vjthb button{color:var(--ink)}
-html[data-mt]:not([data-mt="dark"]) .vjthb button.on{background:var(--maroon);color:#fff}
-.vjg.vjtree>#vj_tools>.vjthb{grid-column:1/-1!important;width:100%!important;margin:6px 0 4px!important;display:flex!important}
-.vjthb{box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 4px;padding:6px;background:#fff;border:1.5px solid #e6c687;border-radius:14px}
-.vjthb button{flex:1 1 28%;border:0;background:transparent;color:#5a0f18;font:600 12.5px inherit;font-family:inherit;padding:7px 6px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.vjthb button.on{background:#e66a00;color:#fff}
-</style>
-<script id="vj_menu_themes_js">
-(function(){var D=document,KEY='vj_menu_theme',OK=['indigo','emerald','minimal','dark'];
-function apply(t){var r=D.documentElement;if(OK.indexOf(t)<0)t='';if(t)r.setAttribute('data-mt',t);else r.removeAttribute('data-mt');try{localStorage.setItem(KEY,t)}catch(e){}var b=D.querySelectorAll('.vjthb button');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',(b[i].getAttribute('data-th')||'')===t)}
-function saved(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
-function bar(){var old=D.querySelector('#vjhome .vjthb');if(old)old.remove();var t=D.getElementById('vj_tools');if(!t||t.querySelector('.vjthb'))return;var ex=D.createElement('div');ex.className='vjthb';ex.setAttribute('role','group');ex.setAttribute('aria-label','थीम चुनें');ex.innerHTML='<button type="button" data-th="">केसरिया</button><button type="button" data-th="indigo">शुभ्र</button><button type="button" data-th="emerald">चंदन</button><button type="button" data-th="minimal">मिनिमल</button><button type="button" data-th="dark">रात्रि</button>';ex.addEventListener('click',function(e){var b=e.target.closest('button');if(b)apply(b.getAttribute('data-th')||'')});t.appendChild(ex);apply(saved())}
-try{new MutationObserver(bar).observe(D.body,{childList:true,subtree:true})}catch(e){}
-bar();setTimeout(bar,500);setTimeout(bar,1500);apply(saved())})();
-</script>
+
 <style id="vjpj2t_css">
 #vjpj2 .vjpj2t{background:#fff4d6;border-bottom:1px solid #e6c687;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 #vjpj2 .vjpj2t input{flex:1 1 100%;box-sizing:border-box;border:1.5px solid #e6c687;border-radius:10px;padding:8px 10px;font:inherit;font-size:14.5px;background:#fff;color:#4a1a22}
@@ -14993,13 +14948,18 @@ body.vjnmjo #vjnmj{display:block}body.vjnmjo{overflow:hidden}
 #vjnmj .ch button{background:rgba(255,255,255,.14);color:#fff8e1;border:1px solid rgba(255,248,225,.35);border-radius:999px;padding:7px 12px;font:700 14px inherit;font-family:inherit}
 #vjnmj .ch button.on{background:#ffd66b;color:#5a1a1a;border-color:#ffd66b}
 #vjnmj .ft{text-align:center;font-size:12.5px;color:#cfe9dd;margin-top:8px}
-html[data-mt="dark"] #vjnmj{filter:invert(1) hue-rotate(180deg)}
+#vjnmj[data-th="sun"]{background:radial-gradient(120% 70% at 50% 0%,#f3b25c 0%,rgba(243,178,92,0) 60%),linear-gradient(180deg,#4a1420 0%,#8a3320 50%,#c4722c 100%)}
+#vjnmj[data-th="sun"] .hl{background:radial-gradient(90% 100% at 20% 100%,#3a0f18 0 55%,transparent 56%),radial-gradient(80% 90% at 85% 100%,#4d1519 0 55%,transparent 56%)}
+#vjnmj[data-th="blue"]{background:radial-gradient(120% 70% at 50% 0%,#5aa7d6 0%,rgba(90,167,214,0) 60%),linear-gradient(180deg,#0a2748 0%,#164a78 50%,#3a79a6 100%)}
+#vjnmj[data-th="blue"] .hl{background:radial-gradient(90% 100% at 20% 100%,#071d36 0 55%,transparent 56%),radial-gradient(80% 90% at 85% 100%,#0b2a4a 0 55%,transparent 56%)}
+#vjnmj[data-th="night"]{background:radial-gradient(120% 70% at 50% 0%,#2a3566 0%,rgba(42,53,102,0) 60%),linear-gradient(180deg,#05070f 0%,#0d1226 50%,#161d3a 100%)}
+#vjnmj[data-th="night"] .hl{background:radial-gradient(90% 100% at 20% 100%,#03040a 0 55%,transparent 56%),radial-gradient(80% 90% at 85% 100%,#070a16 0 55%,transparent 56%)}
 </style>
 <script id="vjnmj_js">
 /* णमोकार जाप: सीधा, शांत प्रकृति-थीम वाला जाप-पन्ना (माला-गिनती, मंत्र व लक्ष्य के विकल्प) */
 (function(){var D=document,K='vj_nmj_cfg',KT='vj_nmj_tot',KD='vj_nmj_day',wl=null;
 var MS=[{k:'all',n:'पूरा णमोकार',t:'णमो अरिहंताणं<br>णमो सिद्धाणं<br>णमो आयरियाणं<br>णमो उवज्झायाणं<br>णमो लोए सव्वसाहूणं'},{k:'a',n:'अरिहंत',t:'णमो अरिहंताणं'},{k:'s',n:'सिद्ध',t:'णमो सिद्धाणं'},{k:'ac',n:'आचार्य',t:'णमो आयरियाणं'},{k:'u',n:'उपाध्याय',t:'णमो उवज्झायाणं'},{k:'sa',n:'साधु',t:'णमो लोए सव्वसाहूणं'}],TG=[9,27,54,108];
-var cfg={m:'all',g:108,v:1,w:0,c:0,r:0};
+var cfg={m:'all',g:108,v:1,w:0,c:0,r:0,t:''},TH=[['','🌿 प्रकृति'],['sun','🌅 सूर्योदय'],['blue','🌊 शांत नीला'],['night','🌙 रात्रि']];
 try{var q=JSON.parse(localStorage.getItem(K)||'{}');for(var z in q)cfg[z]=q[z]}catch(e){}
 function sv(){try{localStorage.setItem(K,JSON.stringify(cfg))}catch(e){}}
 function tod(){var d=new Date(),s=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();var o={};try{o=JSON.parse(localStorage.getItem(KD)||'{}')}catch(e){}if(o.d!==s)o={d:s,c:0};return o}
@@ -15013,15 +14973,15 @@ o.querySelector('.n').textContent=cfg.c;o.querySelector('.m').textContent='म�
 o.querySelector('.st').innerHTML='<div><b>'+tt.c+'</b><i>आज के जाप</i></div><div><b>'+cfg.r+'</b><i>माला पूर्ण</i></div><div><b>'+t+'</b><i>कुल जाप</i></div>';
 var b=o.querySelectorAll('.ch [data-m]');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].getAttribute('data-m')===cfg.m);
 b=o.querySelectorAll('.ch [data-g]');for(var j=0;j<b.length;j++)b[j].classList.toggle('on',+b[j].getAttribute('data-g')===cfg.g);
-o.querySelector('.bv').classList.toggle('on',!!cfg.v);o.querySelector('.bw').classList.toggle('on',!!cfg.w)}
+o.setAttribute('data-th',cfg.t||'');b=o.querySelectorAll('.ch [data-t]');for(var k=0;k<b.length;k++)b[k].classList.toggle('on',(b[k].getAttribute('data-t')||'')===(cfg.t||''));o.querySelector('.bv').classList.toggle('on',!!cfg.v);o.querySelector('.bw').classList.toggle('on',!!cfg.w)}
 function tap(){cfg.c++;addTot();var done=false;if(cfg.c>=cfg.g){cfg.c=0;cfg.r++;done=true}sv();try{if(cfg.v&&navigator.vibrate)navigator.vibrate(done?[120,60,120]:14)}catch(e){}draw();if(done){var o=D.getElementById('vjnmj'),f=o.querySelector('.ft');f.textContent='🙏 माला पूर्ण हुई — '+cfg.g+' जाप। अगली माला शुरू करें।';}}
 function open(){var o=D.getElementById('vjnmj');if(!o){o=D.createElement('div');o.id='vjnmj';
-o.innerHTML='<div class="hl"></div><div class="in"><div class="tb"><button type="button" class="x" aria-label="वापस">←</button><b>📿 णमोकार जाप</b><button type="button" class="bo">⚙ विकल्प</button></div><div class="mn"></div><div class="ring"><button type="button" class="tap" aria-label="जाप गिनें"><span class="n">0</span><span class="m"></span><span class="h">छूकर जाप करें</span></button></div><div class="st"></div><div class="op"><h4>मंत्र चुनें</h4><div class="ch">'+MS.map(function(x){return '<button type="button" data-m="'+x.k+'">'+x.n+'</button>'}).join('')+'</div><h4>माला का लक्ष्य</h4><div class="ch">'+TG.map(function(x){return '<button type="button" data-g="'+x+'">'+x+'</button>'}).join('')+'</div></div><div class="ac"><button type="button" class="bv">📳 कंपन</button><button type="button" class="bw">💡 स्क्रीन चालू</button><button type="button" class="br">↺ माला शून्य</button><button type="button" class="bi">📖 जप-विधि</button></div><div class="ft">शांत बैठकर, मन एकाग्र कर जाप करें।</div></div>';
+o.innerHTML='<div class="hl"></div><div class="in"><div class="tb"><button type="button" class="x" aria-label="वापस">←</button><b>📿 णमोकार जाप</b><button type="button" class="bo">⚙ विकल्प</button></div><div class="mn"></div><div class="ring"><button type="button" class="tap" aria-label="जाप गिनें"><span class="n">0</span><span class="m"></span><span class="h">छूकर जाप करें</span></button></div><div class="st"></div><div class="op"><h4>मंत्र चुनें</h4><div class="ch">'+MS.map(function(x){return '<button type="button" data-m="'+x.k+'">'+x.n+'</button>'}).join('')+'</div><h4>माला का लक्ष्य</h4><div class="ch">'+TG.map(function(x){return '<button type="button" data-g="'+x+'">'+x+'</button>'}).join('')+'</div><h4>पृष्ठभूमि (केवल जाप-पन्ने की)</h4><div class="ch">'+TH.map(function(x){return '<button type="button" data-t="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div></div><div class="ac"><button type="button" class="bv">📳 कंपन</button><button type="button" class="bw">💡 स्क्रीन चालू</button><button type="button" class="br">↺ माला शून्य</button><button type="button" class="bi">📖 जप-विधि</button></div><div class="ft">शांत बैठकर, मन एकाग्र कर जाप करें।</div></div>';
 D.body.appendChild(o);
 o.querySelector('.x').addEventListener('click',function(){D.body.classList.remove('vjnmjo');wlSet()});
 o.querySelector('.bo').addEventListener('click',function(){o.querySelector('.op').classList.toggle('show')});
 o.querySelector('.tap').addEventListener('click',tap);
-o.querySelector('.op').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-m'))cfg.m=b.getAttribute('data-m');if(b.hasAttribute('data-g')){cfg.g=+b.getAttribute('data-g');if(cfg.c>=cfg.g)cfg.c=0}sv();draw()});
+o.querySelector('.op').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-m'))cfg.m=b.getAttribute('data-m');if(b.hasAttribute('data-g')){cfg.g=+b.getAttribute('data-g');if(cfg.c>=cfg.g)cfg.c=0}if(b.hasAttribute('data-t'))cfg.t=b.getAttribute('data-t');sv();draw()});
 o.querySelector('.bv').addEventListener('click',function(){cfg.v=cfg.v?0:1;sv();draw()});
 o.querySelector('.bw').addEventListener('click',function(){cfg.w=cfg.w?0:1;sv();draw();wlSet()});
 o.querySelector('.br').addEventListener('click',function(){cfg.c=0;sv();draw()});
