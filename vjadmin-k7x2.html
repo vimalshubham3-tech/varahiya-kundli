@@ -546,6 +546,38 @@ fetch('court_news.json?t='+Date.now(),{cache:'no-store'}).then(function(r){retur
  var u=document.createElement('div');u.className='m';u.textContent='अंतिम जाँच: '+(d.updated||'');box.appendChild(u);}).catch(function(){$('cwl').textContent='ख़बरें नहीं खुल पाईं।';});})();
 </script>
 
+<div class="c" id="rdcard"><h3>📋 रिमांड ड्यूटी रोस्टर — कोर्ट की न्यायिक जानकारी सहित</h3>
+<div class="m">पहले कोर्ट जोड़ें (न्यायाधीश/पता), फिर तारीख़-वार ड्यूटी वकील। यह सूची सिर्फ़ इसी फ़ोन/ब्राउज़र में रहती है। किसी का मोबाइल उसकी सहमति से ही जोड़ें।</div>
+<details><summary style="cursor:pointer;font-weight:700">🏢 कोर्ट की जानकारी जोड़ें / देखें</summary>
+<input id="rdcn" placeholder="कोर्ट का नाम (जैसे: JMFC कोर्ट नं. 1, मुरैना)"><input id="rdcj" placeholder="न्यायाधीश / पीठासीन अधिकारी का नाम"><input id="rdca" placeholder="पता / कमरा नं. / फ़ोन"><input id="rdcr" placeholder="टिप्पणी (रिमांड का समय, विशेष बात)">
+<button class="g" id="rdcadd">कोर्ट जोड़ें</button><div id="rdcl" class="m"></div></details>
+<h4 style="margin:10px 0 4px">📅 ड्यूटी जोड़ें</h4>
+<input id="rdd" type="date"><select id="rdsel" style="width:100%;font:inherit;padding:9px;margin:4px 0;border:1px solid #c9a15a;border-radius:8px"></select><input id="rdn" placeholder="ड्यूटी वकील का नाम"><input id="rdm" placeholder="मोबाइल (वैकल्पिक, सहमति से)" inputmode="tel">
+<button class="g" id="rdadd">ड्यूटी जोड़ें</button>
+<div id="rdl" style="margin-top:8px"></div>
+<div><button class="g" id="rdwa">📤 आगामी रोस्टर WhatsApp पर भेजें</button><button id="rdcp">📋 कॉपी</button></div>
+<div class="m" id="rdmsg"></div></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},K='vj_rd_v1',D=ld();
+function ld(){try{var o=JSON.parse(localStorage.getItem(K)||'{}');return {c:o.c||[],r:o.r||[]};}catch(e){return {c:[],r:[]};}}
+function sv(){try{localStorage.setItem(K,JSON.stringify(D));}catch(e){$('rdmsg').textContent='सहेज नहीं पाया।';}}
+var WD=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+function fd(s){var d=new Date(s+'T00:00:00');return s.split('-').reverse().join('-')+' ('+WD[d.getDay()]+')';}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function cinfo(c){return c?c.n+(c.j?' — '+c.j:'')+(c.a?' | '+c.a:'')+(c.t?' | '+c.t:''):'';}
+function up(){var t=today();return D.r.filter(function(x){return x.d>=t;}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0;});}
+function msg(){var L=up();if(!L.length)return '';var s='📋 रिमांड ड्यूटी रोस्टर\n';L.forEach(function(x){var c=D.c[x.c];s+='\n📅 '+fd(x.d)+'\n🏢 '+cinfo(c)+'\n👤 '+x.n+(x.m?' — 📞 '+x.m:'')+'\n';});return s+'\n— वरहिया हेल्प डेस्क';}
+function rc(){var b=$('rdcl');b.textContent='';var sel=$('rdsel');sel.innerHTML='';if(!D.c.length){b.textContent='अभी कोई कोर्ट नहीं जोड़ा।';var o=document.createElement('option');o.textContent='पहले कोर्ट जोड़ें';o.value='';sel.appendChild(o);}
+ D.c.forEach(function(c,i){var r=document.createElement('div');r.style.cssText='padding:6px 0;border-top:1px solid #e6d3a3';r.textContent=cinfo(c);var x=document.createElement('button');x.className='r';x.textContent='हटाएँ';x.onclick=function(){if(D.r.some(function(q){return q.c===i;})&&!confirm('इस कोर्ट की ड्यूटी भी हटेगी। जारी रखें?'))return;D.r=D.r.filter(function(q){return q.c!==i;}).map(function(q){if(q.c>i)q.c--;return q;});D.c.splice(i,1);sv();rc();rr();};r.appendChild(x);b.appendChild(r);var o=document.createElement('option');o.value=i;o.textContent=c.n;sel.appendChild(o);});}
+function rr(){var b=$('rdl');b.textContent='';var L=up(),t=today();if(!L.length){b.innerHTML='<div class="m">आगामी कोई ड्यूटी नहीं जोड़ी।</div>';return;}
+ L.forEach(function(x){var r=document.createElement('div');r.style.cssText='padding:8px 0;border-top:1px solid #e6d3a3';var c=D.c[x.c];r.textContent=(x.d===t?'🔔 आज · ':'')+fd(x.d)+'\n'+cinfo(c)+'\n👤 '+x.n+(x.m?' — '+x.m:'');r.style.whiteSpace='pre-wrap';var d=document.createElement('button');d.className='r';d.textContent='हटाएँ';d.onclick=function(){D.r=D.r.filter(function(q){return q!==x;});sv();rr();};r.appendChild(d);b.appendChild(r);});}
+$('rdcadd').onclick=function(){var n=$('rdcn').value.trim();if(!n){$('rdmsg').textContent='कोर्ट का नाम लिखें।';return;}D.c.push({n:n,j:$('rdcj').value.trim(),a:$('rdca').value.trim(),t:$('rdcr').value.trim()});['rdcn','rdcj','rdca','rdcr'].forEach(function(i){$(i).value='';});sv();rc();$('rdmsg').textContent='कोर्ट जुड़ गया।';};
+$('rdadd').onclick=function(){var d=$('rdd').value,c=$('rdsel').value,n=$('rdn').value.trim();if(!d||c===''||!n){$('rdmsg').textContent='तारीख़, कोर्ट और वकील का नाम भरें।';return;}D.r.push({d:d,c:+c,n:n,m:$('rdm').value.trim()});$('rdn').value='';$('rdm').value='';sv();rr();$('rdmsg').textContent='ड्यूटी जुड़ गई।';};
+$('rdwa').onclick=function(){var m=msg();if(!m){$('rdmsg').textContent='भेजने के लिए आगामी ड्यूटी नहीं है।';return;}window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener');};
+$('rdcp').onclick=function(){var m=msg();if(!m){$('rdmsg').textContent='आगामी ड्यूटी नहीं है।';return;}(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(function(){$('rdmsg').textContent='कॉपी हो गया।';}).catch(function(){$('rdmsg').textContent=m;});};
+$('rdd').value=today();rc();rr();})();
+</script>
+
 <div class="c"><h3>🏛️ आज की सरकारी योजना पोस्टर (रोज़ अपने-आप, हर दिन नई योजना)</h3><img id="syimg" alt="">
 <div><button class="g" id="sywa">WhatsApp पर भेजें</button><a class="d" id="sydl" href="daily/common/sarkari_yojana.png" download="sarkari_yojana.png">डाउनलोड</a><button id="sycp">📋 शेयर-संदेश कॉपी करें</button></div>
 <div class="m" id="sym">पोस्टर रोज़ सुबह yojana.json की सूची से अपने-आप बनता है, साथ में आधिकारिक पोर्टल का लिंक।</div></div>
