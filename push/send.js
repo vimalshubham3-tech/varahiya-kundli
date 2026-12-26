@@ -35,4 +35,5 @@ webpush.setVapidDetails('mailto:vimalshubham3@gmail.com', process.env.VAPID_PUBL
     }
   }
   console.log('sent', ok, 'removed', dead);
+  if (subs.length > 0 && ok === 0) { console.log('FAIL: एक को भी सूचना नहीं गई'); process.exitCode = 1; }
 })();
