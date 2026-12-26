@@ -2,6 +2,7 @@ name: jain-poster
 on:
   schedule:
     - cron: '55 22 * * *'   # रोज़ सुबह लगभग 4:25 (भारतीय समय)
+    - cron: '25 0,1,2,3 * * *'   # बैक-अप: मुख्य दौर छूटे तभी चलता है (आज का जैन पोस्टर न बना हो)
   workflow_dispatch:
 permissions:
   contents: write
@@ -9,7 +10,23 @@ concurrency:
   group: daily-posters
   cancel-in-progress: false
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.c.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          run=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            d=$(TZ=Asia/Kolkata date +%F)
+            if [ -f "daily/common/jain_panchang_$d.png" ]; then run=false; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
   poster:
+    needs: check
+    if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

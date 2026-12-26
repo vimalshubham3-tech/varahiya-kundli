@@ -2,6 +2,7 @@ name: daily-posters
 on:
   schedule:
     - cron: '45 22 * * *'   # रोज़ सुबह लगभग 4:15 (भारतीय समय)
+    - cron: '15 0,1,2,3 * * *'   # बैक-अप: मुख्य दौर छूटे तभी चलता है (आज का पोस्टर न बना हो)
   workflow_dispatch:
 permissions:
   contents: write
@@ -9,7 +10,23 @@ concurrency:
   group: daily-posters
   cancel-in-progress: false
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.c.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          run=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            d=$(TZ=Asia/Kolkata date +%F)
+            if python3 -c "import json,sys;sys.exit(0 if json.load(open('daily/today.json')).get('date')==sys.argv[1] else 1)" "$d"; then run=false; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
   posters:
+    needs: check
+    if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
