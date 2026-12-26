@@ -517,6 +517,35 @@ $('bgm').textContent=nw+' नई भर्ती (जो अभी इस फ़
 $('bgall').onclick=function(){if(L.length){var m=many();wa(m);mark(picked);$('bgm').textContent='ये भर्तियाँ "भेजी जा चुकी" चिह्नित हो गईं।';}};$('bgallcp').onclick=function(){if(L.length)cp(many());};})();
 </script>
 
+<div class="c" id="cwcard"><h3>⚖️ MP कोर्ट — कार्य-स्थिति व कानूनी संदेश (WhatsApp)</h3>
+<div class="m">कोर्ट की अवकाश/हड़ताल/नई व्यवस्था वाली ताज़ा ख़बरें रोज़ सुबह अपने-आप जुड़ती हैं। भेजने से पहले आधिकारिक साइट पर तारीख़ मिला लें।</div>
+<div><a class="d" href="https://district.mphc.gov.in/en/calendar" target="_blank" rel="noopener noreferrer">📅 अवकाश/कैलेंडर (आधिकारिक)</a><a class="d" href="https://mphc.gov.in" target="_blank" rel="noopener noreferrer">🏛️ हाईकोर्ट MP</a><a class="d" href="https://district.mphc.gov.in" target="_blank" rel="noopener noreferrer">🏢 ज़िला न्यायालय</a></div>
+<h4 style="margin:12px 0 4px">📰 कोर्ट की ताज़ा ख़बरें (MP)</h4>
+<div id="cwl" class="m">सूची आ रही है…</div>
+<h4 style="margin:12px 0 4px">📖 आज का कानूनी संदेश</h4>
+<div id="cwt" style="white-space:pre-wrap;padding:8px 0"></div>
+<div><button id="cwprev">◀ पिछला</button><button id="cwnext">अगला ▶</button><button class="g" id="cwtwa">WhatsApp ग्रुप में भेजें</button><button id="cwtcp">📋 कॉपी</button></div>
+<div class="m" id="cwm"></div></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},SIG='— वरहिया हेल्प डेस्क (निःशुल्क समाज-सेवा)',TP=[],ti=0;
+function SK(){try{return JSON.parse(localStorage.getItem('vj_cwsent')||'{}');}catch(e){return {};}}
+function mark(t){var o=SK();o[t]=1;var ks=Object.keys(o);if(ks.length>300)ks.slice(0,ks.length-300).forEach(function(k){delete o[k];});try{localStorage.setItem('vj_cwsent',JSON.stringify(o));}catch(e){}}
+function wa(t){window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');}
+function cp(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('cwm').textContent='संदेश कॉपी हो गया — WhatsApp में चिपका दें।'}).catch(function(){$('cwm').textContent=t;});}
+function nm(x){return '📌 न्यायालय सूचना (म.प्र.)\n\n'+x.t+'\n\n🔗 पूरी ख़बर'+(x.s?' ('+x.s+')':'')+': '+x.u+'\n\nℹ️ अवकाश/कार्य-स्थिति की पुष्टि आधिकारिक साइट mphc.gov.in पर कर लें।\n'+SIG;}
+function tm(){var x=TP[ti];return '📖 आज की कानूनी जानकारी\n\n*'+x.t+'*\n\n'+x.b+'\n\n(यह सामान्य जानकारी है; अपने मामले में अधिवक्ता से सलाह लें।)\n'+SIG+'\nhttps://varahiyahelpdesk.in';}
+function showT(){if(!TP.length)return;ti=(ti+TP.length)%TP.length;var t=tm();$('cwt').textContent=t;}
+fetch('legal_tips.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(a){TP=a||[];var d=new Date(),y=new Date(d.getFullYear(),0,0);ti=Math.floor((d-y)/864e5)%Math.max(TP.length,1);showT();}).catch(function(){$('cwt').textContent='संदेश-सूची नहीं खुल पाई।';});
+$('cwprev').onclick=function(){ti--;showT();};$('cwnext').onclick=function(){ti++;showT();};
+$('cwtwa').onclick=function(){if(TP.length)wa(tm());};$('cwtcp').onclick=function(){if(TP.length)cp(tm());};
+fetch('court_news.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+ var L=(d&&d.items)||[],box=$('cwl');box.textContent='';if(!L.length){box.textContent='अभी कोई ख़बर नहीं है।';return;}
+ var sent=SK();L.forEach(function(x){var isn=!sent[x.t],r=document.createElement('div');r.style.cssText='padding:8px 0;border-top:1px solid #e6d3a3';var s=document.createElement('div');s.textContent=(isn?'🆕 ':'✅ भेजी जा चुकी · ')+x.t+(x.s?'  ['+x.s+']':'');s.style.marginBottom='6px';if(!isn)r.style.opacity='.55';r.appendChild(s);
+  var b=document.createElement('button');b.className='g';b.textContent='WhatsApp ग्रुप में भेजें';b.onclick=function(){wa(nm(x));mark(x.t);s.textContent='✅ भेजी जा चुकी · '+x.t;r.style.opacity='.55';};r.appendChild(b);
+  var c=document.createElement('button');c.textContent='📋 कॉपी';c.onclick=function(){cp(nm(x));};r.appendChild(c);box.appendChild(r);});
+ var u=document.createElement('div');u.className='m';u.textContent='अंतिम जाँच: '+(d.updated||'');box.appendChild(u);}).catch(function(){$('cwl').textContent='ख़बरें नहीं खुल पाईं।';});})();
+</script>
+
 <div class="c"><h3>🏛️ आज की सरकारी योजना पोस्टर (रोज़ अपने-आप, हर दिन नई योजना)</h3><img id="syimg" alt="">
 <div><button class="g" id="sywa">WhatsApp पर भेजें</button><a class="d" id="sydl" href="daily/common/sarkari_yojana.png" download="sarkari_yojana.png">डाउनलोड</a><button id="sycp">📋 शेयर-संदेश कॉपी करें</button></div>
 <div class="m" id="sym">पोस्टर रोज़ सुबह yojana.json की सूची से अपने-आप बनता है, साथ में आधिकारिक पोर्टल का लिंक।</div></div>
