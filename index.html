@@ -14812,7 +14812,7 @@ html[data-mt]:not([data-mt="dark"]) #vjhome .hg:not([data-sub])>.hc:first-child:
 html[data-mt]:not([data-mt="dark"]) #vjhome .hg:not([data-sub])>.hc:first-child:not(.vjgrp) .d{color:var(--mute)!important}
 html[data-mt]:not([data-mt="dark"]) #vjpj2 .pj2c{background:var(--card);border-color:var(--line);color:var(--ink)}
 html[data-mt]:not([data-mt="dark"]) #vjpj2 .pj2c b{color:var(--maroon)}
-html[data-mt]:not([data-mt="dark"]) #vjhome .vjthb{background:var(--card);border-color:var(--line)}
+html[data-mt]:not([data-mt="dark"]) .vjthb{background:var(--card);border-color:var(--line)}
 html[data-mt]:not([data-mt="dark"]) .brand{background:var(--card)!important;border-color:var(--maroon)!important}
 html[data-mt]:not([data-mt="dark"]) .panel{background:var(--card)!important;border-color:var(--line)!important}
 html[data-mt]:not([data-mt="dark"]) .vjmp-btn:not(#x),html[data-mt]:not([data-mt="dark"]) #vj_menu:not(#x),html[data-mt]:not([data-mt="dark"]) .vjposbtn:not(#x){background:var(--card)!important;border:1.5px solid var(--line)!important;color:var(--maroon)!important;box-shadow:0 2px 8px rgba(0,0,0,.06)!important}
@@ -14824,18 +14824,18 @@ html[data-mt]:not([data-mt="dark"]) .tab{background:var(--card)!important;border
 html[data-mt]:not([data-mt="dark"]) .tab[aria-selected=true]{background:var(--maroon)!important;color:#fff!important}
 html[data-mt]:not([data-mt="dark"]) select,html[data-mt]:not([data-mt="dark"]) input:not([type=checkbox]):not([type=radio]){background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
 
-html[data-mt]:not([data-mt="dark"]) #vjhome .vjthb button{color:var(--ink)}
-html[data-mt]:not([data-mt="dark"]) #vjhome .vjthb button.on{background:var(--maroon);color:#fff}
-#vjhome .vjthb{display:flex;justify-content:center;gap:6px;margin:10px 12px 0;padding:6px;background:#fff;border:1.5px solid #e6c687;border-radius:999px}
-#vjhome .vjthb button{flex:1;border:0;background:transparent;color:#5a0f18;font:600 12.5px inherit;font-family:inherit;padding:7px 6px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#vjhome .vjthb button.on{background:#e66a00;color:#fff}
+html[data-mt]:not([data-mt="dark"]) .vjthb button{color:var(--ink)}
+html[data-mt]:not([data-mt="dark"]) .vjthb button.on{background:var(--maroon);color:#fff}
+.vjg.vjtree>#vj_tools>.vjthb{grid-column:1/-1!important;width:100%!important;margin:6px 0 4px!important;display:flex!important}
+.vjthb{box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 4px;padding:6px;background:#fff;border:1.5px solid #e6c687;border-radius:14px}
+.vjthb button{flex:1 1 28%;border:0;background:transparent;color:#5a0f18;font:600 12.5px inherit;font-family:inherit;padding:7px 6px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vjthb button.on{background:#e66a00;color:#fff}
 </style>
 <script id="vj_menu_themes_js">
 (function(){var D=document,KEY='vj_menu_theme',OK=['indigo','emerald','minimal','dark'];
-function home(){return D.getElementById('vjhome')}
-function apply(t){var h=home(),r=D.documentElement;if(OK.indexOf(t)<0)t='';if(t)r.setAttribute('data-mt',t);else r.removeAttribute('data-mt');try{localStorage.setItem(KEY,t)}catch(e){}if(!h)return;var b=h.querySelectorAll('.vjthb button');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',(b[i].getAttribute('data-th')||'')===t)}
+function apply(t){var r=D.documentElement;if(OK.indexOf(t)<0)t='';if(t)r.setAttribute('data-mt',t);else r.removeAttribute('data-mt');try{localStorage.setItem(KEY,t)}catch(e){}var b=D.querySelectorAll('.vjthb button');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',(b[i].getAttribute('data-th')||'')===t)}
 function saved(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
-function bar(){var h=home();if(!h)return;var g=h.querySelector('.hg:not([data-sub])');if(!g)return;var ex=h.querySelector('.vjthb');if(!ex){ex=D.createElement('div');ex.className='vjthb';ex.setAttribute('role','group');ex.setAttribute('aria-label','थीम चुनें');ex.innerHTML='<button type="button" data-th="">केसरिया</button><button type="button" data-th="indigo">शुभ्र</button><button type="button" data-th="emerald">चंदन</button><button type="button" data-th="minimal">मिनिमल</button><button type="button" data-th="dark">रात्रि</button>';ex.addEventListener('click',function(e){var b=e.target.closest('button');if(b)apply(b.getAttribute('data-th')||'')});g.parentNode.insertBefore(ex,g);apply(saved())}else if(ex.nextSibling!==g&&g.parentNode===ex.parentNode){g.parentNode.insertBefore(ex,g)}}
+function bar(){var old=D.querySelector('#vjhome .vjthb');if(old)old.remove();var t=D.getElementById('vj_tools');if(!t||t.querySelector('.vjthb'))return;var ex=D.createElement('div');ex.className='vjthb';ex.setAttribute('role','group');ex.setAttribute('aria-label','थीम चुनें');ex.innerHTML='<button type="button" data-th="">केसरिया</button><button type="button" data-th="indigo">शुभ्र</button><button type="button" data-th="emerald">चंदन</button><button type="button" data-th="minimal">मिनिमल</button><button type="button" data-th="dark">रात्रि</button>';ex.addEventListener('click',function(e){var b=e.target.closest('button');if(b)apply(b.getAttribute('data-th')||'')});t.appendChild(ex);apply(saved())}
 try{new MutationObserver(bar).observe(D.body,{childList:true,subtree:true})}catch(e){}
 bar();setTimeout(bar,500);setTimeout(bar,1500);apply(saved())})();
 </script>
