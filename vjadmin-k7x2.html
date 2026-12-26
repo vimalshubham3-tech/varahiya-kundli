@@ -496,23 +496,24 @@ $('sbwa').onclick=function(){fetch(u,{cache:'no-store'}).then(function(r){return
 </script>
 <div class="c" id="bgcard"><h3>📢 सरकारी भर्ती सूचना — WhatsApp ग्रुप में भेजें</h3>
 <div class="m">हर भर्ती के आगे बटन दबाइए, WhatsApp खुलेगा और ग्रुप चुनकर भेज दीजिए। लिंक: varahiyahelpdesk.in/?jb=1</div>
-<div><button class="g" id="bgall">📤 ताज़ा 10 एक ही संदेश में भेजें</button><button id="bgallcp">📋 ताज़ा 10 का संदेश कॉपी करें</button></div>
+<div><button class="g" id="bgall">📤 नई (अधिकतम 10) एक ही संदेश में भेजें</button><button id="bgallcp">📋 नई (अधिकतम 10) का संदेश कॉपी करें</button></div>
 <div id="bgl" class="m">सूची आ रही है…</div><div class="m" id="bgm"></div></div>
 <script>
 (function(){var $=function(i){return document.getElementById(i)},LK='varahiyahelpdesk.in/?jb=1',L=[];
 function one(t){return '🆕 सरकारी भर्ती सूचना\n\n'+t+'\n\n👉 पूरी जानकारी व आवेदन-मार्गदर्शन: '+LK+'\n— वरहिया हेल्प डेस्क (निःशुल्क समाज-सेवा)';}
-function many(){var s='🆕 ताज़ा सरकारी भर्ती सूचनाएँ\n\n';L.slice(0,10).forEach(function(x,k){s+=(k+1)+'. '+x+'\n';});return s+'\n👉 पूरी जानकारी व आवेदन-मार्गदर्शन: '+LK+'\n— वरहिया हेल्प डेस्क (निःशुल्क समाज-सेवा)';}
+var picked=[];function many(){var sn=SK();picked=L.filter(function(t){return !sn[t];}).slice(0,10);if(!picked.length)picked=L.slice(0,10);var s='🆕 ताज़ा सरकारी भर्ती सूचनाएँ\n\n';picked.forEach(function(x,k){s+=(k+1)+'. '+x+'\n';});return s+'\n👉 पूरी जानकारी व आवेदन-मार्गदर्शन: '+LK+'\n— वरहिया हेल्प डेस्क (निःशुल्क समाज-सेवा)';}
+function SK(){try{return JSON.parse(localStorage.getItem('vj_bgsent')||'{}');}catch(e){return {};}}function mark(ts){var o=SK();ts.forEach(function(t){o[t]=1;});var ks=Object.keys(o);if(ks.length>400)ks.slice(0,ks.length-400).forEach(function(k){delete o[k];});try{localStorage.setItem('vj_bgsent',JSON.stringify(o));}catch(e){}}
 function wa(t){window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');}
 function cp(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('bgm').textContent='संदेश कॉपी हो गया — WhatsApp में चिपका दें।'}).catch(function(){$('bgm').textContent=t;});}
 fetch('naukri.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
  var it=((d&&d.items)||[]).slice().sort(function(a,b){return (b.p-a.p)||(Date.parse(b.d)-Date.parse(a.d));}).slice(0,25);
  L=it.map(function(x){return String(x.t||'').replace(/\s+/g,' ').trim();}).filter(Boolean);
  var box=$('bgl');box.textContent='';if(!L.length){box.textContent='अभी कोई भर्ती सूची में नहीं है।';return;}
- L.forEach(function(t){var r=document.createElement('div');r.style.cssText='padding:8px 0;border-top:1px solid #e6d3a3';var s=document.createElement('div');s.textContent=t;s.style.marginBottom='6px';r.appendChild(s);
-  var b=document.createElement('button');b.className='g';b.textContent='WhatsApp ग्रुप में भेजें';b.onclick=function(){wa(one(t));};r.appendChild(b);
+ var sent=SK(),nw=0;L.forEach(function(t){var isn=!sent[t];if(isn)nw++;var r=document.createElement('div');r.style.cssText='padding:8px 0;border-top:1px solid #e6d3a3';var s=document.createElement('div');s.textContent=(isn?'🆕 ':'✅ भेजी जा चुकी · ')+t;s.style.marginBottom='6px';if(!isn)r.style.opacity='.55';r.appendChild(s);
+  var b=document.createElement('button');b.className='g';b.textContent='WhatsApp ग्रुप में भेजें';b.onclick=function(){wa(one(t));mark([t]);s.textContent='✅ भेजी जा चुकी · '+t;r.style.opacity='.55';};r.appendChild(b);
   var c=document.createElement('button');c.textContent='📋 कॉपी';c.onclick=function(){cp(one(t));};r.appendChild(c);box.appendChild(r);});
-}).catch(function(){$('bgl').textContent='सूची नहीं खुल पाई।';});
-$('bgall').onclick=function(){if(L.length)wa(many());};$('bgallcp').onclick=function(){if(L.length)cp(many());};})();
+$('bgm').textContent=nw+' नई भर्ती (जो अभी इस फ़ोन से ग्रुप में नहीं भेजी)।';}).catch(function(){$('bgl').textContent='सूची नहीं खुल पाई।';});
+$('bgall').onclick=function(){if(L.length){var m=many();wa(m);mark(picked);$('bgm').textContent='ये भर्तियाँ "भेजी जा चुकी" चिह्नित हो गईं।';}};$('bgallcp').onclick=function(){if(L.length)cp(many());};})();
 </script>
 
 <div class="c"><h3>🏛️ आज की सरकारी योजना पोस्टर (रोज़ अपने-आप, हर दिन नई योजना)</h3><img id="syimg" alt="">
