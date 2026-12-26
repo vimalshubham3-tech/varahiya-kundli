@@ -14790,5 +14790,36 @@ i.src='https://varahiyahelpdesk.goatcounter.com/count?p='+encodeURIComponent('/a
 #vj_menu{border:1px solid #d4af37!important;border-radius:14px!important;background:linear-gradient(135deg,#6e1423,#9b2226)!important;color:#fff8ee!important;font-weight:700;box-shadow:0 4px 12px rgba(110,20,35,.18)!important}
 .vjmp-btn:focus-visible,.tab:focus-visible,#vj_menu:focus-visible{outline:3px solid #d4af37;outline-offset:3px}
 </style>
+<style id="vj_menu_themes">
+/* मेनू थीम-स्विचर (शुभ्र · चंदन · मिनिमल · रात्रि); डिफ़ॉल्ट = केसरिया */
+#vjhome[data-mt="indigo"]{--bg:#f7f9fc;--surface:#fff;--grp-bg:linear-gradient(90deg,#1e3a5f,#2c5282);--grp-text:#fff;--icon-bg:#ebf2fc;--text:#1a2b40;--border:#e2e8f0;--accent:#3b82f6;--hdr:linear-gradient(135deg,#1e3a5f,#2c5282)}
+#vjhome[data-mt="emerald"]{--bg:#f4f8f5;--surface:#fff;--grp-bg:#ede4d3;--grp-text:#1b5e4a;--icon-bg:#e6f2ec;--text:#1e3a2f;--border:#dce6e0;--accent:#1b5e4a;--hdr:linear-gradient(135deg,#1b5e4a,#2f7d66)}
+#vjhome[data-mt="minimal"]{--bg:#f5f5f7;--surface:#fff;--grp-bg:#fdefe9;--grp-text:#c85a32;--icon-bg:#fdefe9;--text:#1f1f24;--border:rgba(0,0,0,.08);--accent:#c85a32;--hdr:linear-gradient(135deg,#c85a32,#e07a50)}
+#vjhome[data-mt="dark"]{--bg:#12161f;--surface:#1f2738;--grp-bg:#1b2230;--grp-text:#e5c98b;--icon-bg:rgba(229,201,139,.12);--text:#f2f4f8;--border:rgba(229,201,139,.25);--accent:#e5c98b;--hdr:linear-gradient(135deg,#0b0e14,#1b2230)}
+#vjhome[data-mt]{background:var(--bg)!important}
+#vjhome[data-mt] .hb{background:var(--hdr)!important}
+#vjhome[data-mt] .hg:not([data-sub])>.hc:not(.vjsupc),#vjhome[data-mt] .hg:not([data-sub])>.vjgrp{background:var(--surface)!important;border:1.5px solid var(--border)!important;box-shadow:0 2px 8px rgba(0,0,0,.06)!important}
+#vjhome[data-mt] .hg:not([data-sub])>.hc:not(.vjsupc) .t,#vjhome[data-mt] .hg:not([data-sub])>.hc:not(.vjsupc) .t span,#vjhome[data-mt] .hg:not([data-sub])>.vjgrp .t,#vjhome[data-mt] .hg:not([data-sub])>.vjgrp .t span{color:var(--text)!important}
+#vjhome[data-mt] .hg:not([data-sub])>.hc:not(.vjsupc) .t i,#vjhome[data-mt] .hg:not([data-sub])>.vjgrp .t i{background:var(--icon-bg)!important;border:1px solid var(--border)!important;box-shadow:none!important}
+#vjhome[data-mt] .hg:not([data-sub])>.hc:not(.vjsupc):active{border-color:var(--accent)!important}
+#vjhome[data-mt] .hg:not([data-sub])>.hc:first-child:not(.vjgrp){background:var(--grp-bg)!important;border:1.5px solid var(--border)!important}
+#vjhome[data-mt] .hg:not([data-sub])>.hc:first-child:not(.vjgrp) .t,#vjhome[data-mt] .hg:not([data-sub])>.hc:first-child:not(.vjgrp) .t span,#vjhome[data-mt] .hg:not([data-sub])>.hc:first-child:not(.vjgrp) .d{color:var(--grp-text)!important}
+#vjhome .vjthb{display:flex;justify-content:center;gap:6px;margin:10px 12px 0;padding:6px;background:#fff;border:1.5px solid #e6c687;border-radius:999px}
+#vjhome[data-mt] .vjthb{background:var(--surface);border-color:var(--border)}
+#vjhome .vjthb button{flex:1;border:0;background:transparent;color:#5a0f18;font:600 12.5px inherit;font-family:inherit;padding:7px 6px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#vjhome[data-mt] .vjthb button{color:var(--text)}
+#vjhome .vjthb button.on{background:#e66a00;color:#fff}
+#vjhome[data-mt] .vjthb button.on{background:var(--accent);color:#fff}
+#vjhome[data-mt="dark"] .vjthb button.on{color:#12161f}
+</style>
+<script id="vj_menu_themes_js">
+(function(){var D=document,KEY='vj_menu_theme',OK=['indigo','emerald','minimal','dark'];
+function home(){return D.getElementById('vjhome')}
+function apply(t){var h=home();if(!h)return;if(OK.indexOf(t)<0)t='';if(t)h.setAttribute('data-mt',t);else h.removeAttribute('data-mt');try{localStorage.setItem(KEY,t)}catch(e){}var b=h.querySelectorAll('.vjthb button');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',(b[i].getAttribute('data-th')||'')===t)}
+function saved(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
+function bar(){var h=home();if(!h)return;var g=h.querySelector('.hg:not([data-sub])');if(!g)return;var ex=h.querySelector('.vjthb');if(!ex){ex=D.createElement('div');ex.className='vjthb';ex.setAttribute('role','group');ex.setAttribute('aria-label','थीम चुनें');ex.innerHTML='<button type="button" data-th="">केसरिया</button><button type="button" data-th="indigo">शुभ्र</button><button type="button" data-th="emerald">चंदन</button><button type="button" data-th="minimal">मिनिमल</button><button type="button" data-th="dark">रात्रि</button>';ex.addEventListener('click',function(e){var b=e.target.closest('button');if(b)apply(b.getAttribute('data-th')||'')});g.parentNode.insertBefore(ex,g);apply(saved())}else if(ex.nextSibling!==g&&g.parentNode===ex.parentNode){g.parentNode.insertBefore(ex,g)}}
+try{new MutationObserver(bar).observe(D.body,{childList:true,subtree:true})}catch(e){}
+bar();setTimeout(bar,500);setTimeout(bar,1500);apply(saved())})();
+</script>
 </body>
 </html>
