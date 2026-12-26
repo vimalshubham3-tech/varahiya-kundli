@@ -2,7 +2,7 @@ name: naukri-admin
 # एडमिन पेज के लिए सरकारी भर्ती की सूची naukri.json में बनाता है (किसी को सूचना नहीं भेजता)
 on:
   schedule:
-    - cron: '0 2 * * *'   # रोज़ लगभग 07:30 IST
+    - cron: '37 1,7,12 * * *'   # दिन में 3 बार: लगभग 07:07, 13:07, 18:07 IST
   workflow_dispatch:
 permissions:
   contents: write
