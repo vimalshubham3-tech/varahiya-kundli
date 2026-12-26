@@ -831,7 +831,8 @@ $('jp_sv').onclick=function(){ var out={enabled:$('jp_on').checked,title:$('jp_t
 <div class="c"><h3>🖼️ कल का जैन पोस्टर</h3><img id="pt" alt=""><div class="m" id="ptm"></div>
 <div><button class="g" id="twa">WhatsApp पर भेजें</button><a class="d" id="tdl" download="jain_panchang_kal.png">डाउनलोड</a></div></div>
 
-<div class="c"><h3>📊 ऐप के उपयोगकर्ता (रोज़ / नए)</h3><div class="m">रोज़ कितने लोगों ने ऐप खोला और कितने नए जुड़े, यह GoatCounter में दिखता है: "Last day" दबाएँ → विज़िट = आज के उपयोगकर्ता (मोटा अंदाज़ा); "नया उपयोगकर्ता (पहली बार)" = नए फ़ोन। सिर्फ़ वे फ़ोन गिने जाते हैं जिन पर ऐप अपडेट हो चुका है।</div><a class="g" href="https://varahiyahelpdesk.goatcounter.com/" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;text-decoration:none">📊 गिनती खोलें (GoatCounter)</a></div>
+<div class="c"><h3>📊 ऐप के उपयोगकर्ता (रोज़ / नए)</h3><div class="m">रोज़ कितने लोगों ने ऐप खोला और कितने नए जुड़े, यह GoatCounter में दिखता है: "Last day" दबाएँ → विज़िट = आज के उपयोगकर्ता (मोटा अंदाज़ा); "नया उपयोगकर्ता (पहली बार)" = नए फ़ोन। सिर्फ़ वे फ़ोन गिने जाते हैं जिन पर ऐप अपडेट हो चुका है।</div><div id="gcn" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><div><div style="font-size:30px;font-weight:800;color:#7a1228" id="gc_t">—</div><div class="m">आज ऐप खोलने वाले</div></div><div><div style="font-size:30px;font-weight:800;color:#7a1228" id="gc_y">—</div><div class="m">कल</div></div><div><div style="font-size:30px;font-weight:800;color:#7a1228" id="gc_w">—</div><div class="m">पिछले 7 दिन (कुल खुलना)</div></div><div><div style="font-size:30px;font-weight:800;color:#7a1228" id="gc_n">—</div><div class="m">कुल नए उपयोगकर्ता (अब तक)</div></div></div><div class="m" id="gc_m">गिनती लोड हो रही है…</div>
+<a class="g" href="https://varahiyahelpdesk.goatcounter.com/" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;text-decoration:none">📊 पूरी गिनती खोलें (GoatCounter)</a></div>
 <div class="c"><h3>🔔 सूचना (नोटिफ़िकेशन) चालू उपयोगकर्ता</h3><div style="font-size:34px;font-weight:800;color:#7a1228" id="sbn">—</div><div class="m" id="sbt">गिनती रोज़ रात 9 बजे अपडेट होती है।</div><div style="margin-top:10px;border-top:1px solid #e3d3ad;padding-top:8px"><div class="m">अभी सबको सूचना भेजें (दबाने पर पूछेगा):</div>
 <button class="g" data-wf="daily-push.yml" data-n="जैन तिथि + राशिफल">📿 जैन तिथि + राशिफल</button><button class="g" data-wf="daily-personality-push.yml" data-n="आज की आदत (व्यक्तित्व-विकास)">🌟 आज की आदत</button><button class="g" data-wf="jain-poster.yml" data-n="नया पोस्टर बनाकर पोस्टर-सूचना">🖼️ पोस्टर + सूचना</button>
 <div class="m" id="wfm"></div></div></div>
@@ -1168,4 +1169,16 @@ $('mo_rs').onclick=function(){if(!tok()){st('पहले नीचे GitHub �
  sha().then(function(h){if(!h){st('सबके लिए पहले से डिफ़ॉल्ट क्रम है।');return}return api('DELETE',{message:'menu order reset (admin)',sha:h,branch:'main'}).then(function(r){if(!r.ok)throw new Error('GitHub '+r.status);st('✅ सबके लिए डिफ़ॉल्ट क्रम लौटा दिया।')})}).catch(function(e){st('विफल: '+e.message)})};
 load();
 })();
-</script></body></html>
+</script>
+<script>
+(function(){var B='https://varahiyahelpdesk.goatcounter.com/counter/';
+function ist(d){return new Date(d.getTime()+19800000).toISOString().slice(0,10);}
+function add(str,n){var d=new Date(str+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function q(path,a,b){return fetch(B+path+'.json'+(a?'?start='+a+(b?'&end='+b:''):''),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){return +j.count_unique||0;});}
+var t=ist(new Date()),y=add(t,-1),w=add(t,-6),tm=add(t,1);
+function set(id,p){p.then(function(v){document.getElementById(id).textContent=v;}).catch(function(){document.getElementById(id).textContent='—';});}
+set('gc_t',q('%2Fapp',t,tm));set('gc_y',q('%2Fapp',y,t));set('gc_w',q('%2Fapp',w,tm));set('gc_n',q('naya-upyogkarta'));
+document.getElementById('gc_m').textContent='मोटा अंदाज़ा: एक ही फ़ोन/नेटवर्क कभी एक गिना जाता है। सिर्फ़ अपडेट किए हुए फ़ोन गिने जाते हैं। ('+t+')';
+})();
+</script>
+</body></html>
