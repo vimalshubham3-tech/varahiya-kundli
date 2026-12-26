@@ -25,7 +25,7 @@ jobs:
         run: |
           run=true
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            since=$(TZ=Asia/Kolkata date -d "$(TZ=Asia/Kolkata date +%F) 00:00" -u +%Y-%m-%dT%H:%M:%SZ)
+            since=$(date -u -d "TZ=\"Asia/Kolkata\" $(TZ=Asia/Kolkata date +%F) 00:00" +%Y-%m-%dT%H:%M:%SZ)
             n=$(gh api -X GET "repos/${{ github.repository }}/actions/workflows/en-jobs.yml/runs" -f created=">=$since" -f per_page=50 --jq '[.workflow_runs[]|select(.id != ${{ github.run_id }})|select(.event=="schedule")|select(.conclusion=="success")]|length' || echo 0)
             echo "आज के सफल स्वचालित दौर: $n"
             if [ "${n:-0}" -gt 0 ]; then run=false; fi
