@@ -1,7 +1,7 @@
 name: health-check
 on:
   schedule:
-    - cron: '0 1 * * *'   # रोज़ सुबह लगभग 6:30 (भारतीय समय)
+    - cron: '45 2 * * *'   # रोज़ सुबह लगभग 8:15 (भारतीय समय), सुबह की सब सूचनाओं के बैक-अप के बाद
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,6 +33,18 @@ jobs:
         if: steps.c1.outcome == 'failure'
         continue-on-error: true
         run: python3 push/health_check.py | tee /tmp/h.txt
+      - name: सूचनाएँ आज समय पर गईं या नहीं
+        id: c3
+        continue-on-error: true
+        run: |
+          since=$(date -u -d "TZ=\"Asia/Kolkata\" $(TZ=Asia/Kolkata date +%F) 00:00" +%Y-%m-%dT%H:%M:%SZ)
+          miss=""
+          for w in daily-push.yml daily-personality-push.yml; do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$w/runs?per_page=30&created=%3E$since" --jq '[.workflow_runs[]|select(.conclusion=="success")]|length')
+            echo "$w: आज सफल रन = $n"
+            if [ "${n:-0}" -lt 1 ]; then miss="$miss $w"; fi
+          done
+          if [ -n "$miss" ]; then echo "आज ये सूचनाएँ नहीं गईं:$miss"; exit 1; fi
       - name: Telegram सूचना (सिर्फ़ तब जब सुधार के बाद भी गड़बड़ी हो)
         if: steps.c1.outcome == 'failure' && steps.c2.outcome == 'failure'
         env:
@@ -45,5 +57,5 @@ jobs:
             done
           fi
       - name: नतीजा
-        if: steps.c1.outcome == 'failure' && steps.c2.outcome == 'failure'
+        if: (steps.c1.outcome == 'failure' && steps.c2.outcome == 'failure') || steps.c3.outcome == 'failure'
         run: exit 1
