@@ -6,6 +6,7 @@ on:
 permissions:
   contents: read
   actions: write
+  issues: write
 concurrency:
   group: health-check
   cancel-in-progress: false
@@ -44,6 +45,15 @@ jobs:
               curl -s -d chat_id="$id" --data-urlencode text="⚠️ वरहिया ऐप: आज की जाँच में गड़बड़ी, अपने-आप सुधार के बाद भी: $(head -c 600 /tmp/h.txt)" "https://api.telegram.org/bot$TG_BOT_TOKEN/sendMessage" | head -c 100; echo
             done
           fi
+      - name: ईमेल सूचना (GitHub इश्यू बनता है; रिपॉज़िटरी-मालिक को ईमेल जाता है)
+        if: steps.c1.outcome == 'failure' && steps.c2.outcome == 'failure'
+        run: |
+          d=$(TZ=Asia/Kolkata date +%F)
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "⚠️ वरहिया ऐप: स्वास्थ्य-जाँच में गड़बड़ी ($d)" --body "अपने-आप सुधार के बाद भी गड़बड़ी बनी है:
+
+$(head -c 800 /tmp/h.txt)
+
+जाँच का पूरा लॉग: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true
       - name: नतीजा
         if: steps.c1.outcome == 'failure' && steps.c2.outcome == 'failure'
         run: exit 1
