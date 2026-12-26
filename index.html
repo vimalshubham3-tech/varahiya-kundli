@@ -14854,6 +14854,16 @@ bar();setTimeout(bar,500);setTimeout(bar,1500);apply(saved())})();
 #vjpj2 .pj2c.bm .vjpj2k{opacity:1}
 #vjpj2 .pj2c.bm{border-color:#c9951c;box-shadow:0 0 0 2px #f6dfa0}
 #vjpj2 .pj2c b{padding-right:30px}
+/* फ़ॉन्ट-साइज़ पट्टी (वही शैली, थीम-रंगों के साथ) */
+#vjpj2{--bar-bg:#fff4d6;--border:var(--line,#e6c687);--text:var(--ink,#4a1a22);--text-muted:var(--mute,#7a6a6e);--surface:var(--card,#fff);--accent:var(--maroon,#7a1424)}
+#vjpj2 .nb .vjpj2f{display:none!important}
+#vjpj2 .vj-font-bar{flex:1 1 100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 12px;background:var(--bar-bg);border:1px solid var(--border);border-radius:999px}
+#vjpj2 .vj-font-label{font-size:13px;font-weight:600;color:var(--text-muted);margin-right:2px}
+#vjpj2 .vjpj2t .vj-font-btn{flex:0 0 auto;min-width:36px;height:32px;padding:0 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:13.5px;font-weight:700;-webkit-tap-highlight-color:transparent}
+#vjpj2 .vjpj2t .vj-font-btn:active{background:var(--accent);color:#fff;border-color:var(--accent)}
+#vjpj2 .vjpj2t .vj-font-btn:disabled{opacity:.4}
+#vjpj2 .vj-font-size{min-width:38px;text-align:center;font-size:12.5px;font-weight:600;color:var(--text)}
+#vjpj2 .pj2c{line-height:1.85}
 </style>
 <script id="vjpj2t_js">
 (function(){var D=document,BK='vj_pj2_bm',WK='vj_pj2_wl',wl=null,pend=null;
@@ -14871,6 +14881,9 @@ function go(p,h){if(pg()===p){scrollTo(h);return}var t=D.querySelectorAll('#vjho
 function build(){var o=D.getElementById('vjpj2');if(!o)return;var nb=o.querySelector('.nb');if(!nb||o.querySelector('.vjpj2t'))return;var t=pg(),bar=D.createElement('div');bar.className='vjpj2t';
 bar.innerHTML='<input type="search" placeholder="🔍 इस पन्ने में खोजें" aria-label="खोजें"><button type="button" class="vjpj2w"></button><button type="button" class="vjpj2l">🔖 मेरे बुकमार्क</button><div class="vjpj2m"></div><div class="vjpj2bl"></div>';
 nb.parentNode.insertBefore(bar,nb.nextSibling);
+var fb=D.createElement('div');fb.className='vj-font-bar';fb.innerHTML='<span class="vj-font-label">अक्षर</span><button type="button" class="vj-font-btn" data-d="-1" aria-label="अक्षर छोटे करें">A−</button><span class="vj-font-size"></span><button type="button" class="vj-font-btn" data-d="1" aria-label="अक्षर बड़े करें">A+</button>';bar.insertBefore(fb,bar.firstChild);
+function fsz(){var v=15;try{v=+localStorage.getItem('vj_pj2_fs')||15}catch(e){}fb.querySelector('.vj-font-size').textContent=v+'px';var bt=fb.querySelectorAll('.vj-font-btn');bt[0].disabled=v<=12;bt[1].disabled=v>=30}
+fb.addEventListener('click',function(e){var b=e.target.closest('.vj-font-btn');if(!b||b.disabled)return;var h=o.querySelector('.nb .vjpj2f[data-d="'+b.getAttribute('data-d')+'"]');if(h)h.click();fsz()});fsz();
 var w=bar.querySelector('.vjpj2w');function wtxt(){w.textContent=wlOn()?'💡 स्क्रीन चालू: हाँ':'💡 स्क्रीन चालू रखें';w.classList.toggle('on',wlOn())}
 if(!navigator.wakeLock)w.style.display='none';wtxt();
 w.addEventListener('click',function(){try{localStorage.setItem(WK,wlOn()?'0':'1')}catch(e){}wtxt();if(wlOn())wlGet();else wlRel()});
