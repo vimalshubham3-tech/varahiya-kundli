@@ -1,0 +1,48 @@
+name: local-news
+# रोज़ ज़िला-वार स्थानीय सुर्ख़ियाँ (समाज/धर्म/शिक्षा/रोज़गार/कार्यक्रम) news.json में। किसी को सूचना नहीं भेजता।
+on:
+  schedule:
+    - cron: '45 0 * * *'   # रोज़ लगभग 06:15 IST
+    - cron: '45 1,2 * * *' # बैक-अप: आज का दौर न हुआ हो तभी चलता है
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: local-news
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      run: ${{ steps.c.outputs.run }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            since=$(date -u -d "TZ=\"Asia/Kolkata\" $(TZ=Asia/Kolkata date +%F) 00:00" +%Y-%m-%dT%H:%M:%SZ)
+            n=$(gh api -X GET "repos/${{ github.repository }}/actions/workflows/local-news.yml/runs" -f created=">=$since" -f per_page=50 --jq '[.workflow_runs[]|select(.id != ${{ github.run_id }})|select(.event=="schedule")|select(.conclusion=="success")]|length' || echo 0)
+            echo "आज के सफल स्वचालित दौर: $n"
+            if [ "${n:-0}" -gt 0 ]; then run=false; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+  news:
+    needs: check
+    if: needs.check.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 push/fetch-news.py
+      - name: commit
+        run: |
+          git config user.name "local-news"
+          git config user.email "actions@users.noreply.github.com"
+          git add news.json
+          git diff --cached --quiet || git commit -m "local news $(date -u +%F)"
+          git pull --rebase origin main
+          for i in 1 2 3; do timeout 120 git push && break; echo retry $i; sleep 20; git pull --rebase --autostash origin main; done
