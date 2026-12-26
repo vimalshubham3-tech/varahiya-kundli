@@ -50,7 +50,21 @@ check('today.json', c_today)
 check('compact पोस्टर', c_img('daily/common/compact_panchang_%s.png' % today))
 check('ग्वालियर पंचांग पोस्टर', c_img('daily/gwalior/panchang.png'))
 check('भरा-पूरा पोस्टर', c_img('daily/common/aaj_ka_panchang_rich.png'))
+def c_naukri():
+    d = json.loads(get('naukri.json').read().decode('utf-8'))
+    u = datetime.datetime.fromisoformat(d['updated'].replace('Z', '+00:00'))
+    age = datetime.datetime.now(datetime.timezone.utc) - u
+    if age > datetime.timedelta(hours=20):
+        raise Exception('भर्ती सूची %d घंटे पुरानी' % (age.total_seconds() // 3600))
+
+def c_jain():
+    r = get('daily/common/jain_panchang_%s.png' % today, head=True)
+    if r.status != 200:
+        raise Exception('status %s' % r.status)
+
 check('jobs.json', c_jobs)
+check('भर्ती सूची (naukri.json)', c_naukri)
+check('जैन पंचांग पोस्टर (आज)', c_jain)
 if bad:
     print('GADBAD:\n' + '\n'.join(bad))
     sys.exit(1)

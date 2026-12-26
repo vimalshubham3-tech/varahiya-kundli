@@ -24,6 +24,7 @@ jobs:
         if: steps.c1.outcome == 'failure'
         run: |
           gh workflow run daily-posters.yml --repo "$GITHUB_REPOSITORY" || true
+          gh workflow run naukri-admin.yml --repo "$GITHUB_REPOSITORY" || true
           sleep 240
           gh workflow run jain-poster.yml --repo "$GITHUB_REPOSITORY" || true
           sleep 540
