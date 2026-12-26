@@ -14897,5 +14897,25 @@ try{new MutationObserver(tick).observe(D.body,{childList:true,subtree:true,attri
 D.addEventListener('visibilitychange',function(){if(!D.hidden)wlGet()});
 tick()})();
 </script>
+<style id="vjpfs_css">
+.vjpfs{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 12px;margin:0 0 10px;background:var(--cream,#fff4d6);border:1px solid var(--line,#e6c687);border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.vjpfs .l{font-size:13px;font-weight:600;color:var(--mute,#7a6a6e)}
+.vjpfs button{min-width:36px;height:32px;padding:0 10px;border:1px solid var(--line,#e6c687);border-radius:999px;background:var(--card,#fff);color:var(--ink,#4a1a22);font:700 13.5px inherit;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.vjpfs button:active{background:var(--maroon,#7a1424);color:#fff}
+.vjpfs button:disabled{opacity:.4}
+.vjpfs .z{min-width:44px;text-align:center;font-size:12.5px;font-weight:600;color:var(--ink,#4a1a22)}
+@media print{.vjpfs{display:none!important}}
+</style>
+<script id="vjpfs_js">
+/* लंबे पाठ-पन्नों में अक्षर छोटे/बड़े करने की पट्टी (पन्ने का ज़ूम) */
+(function(){var D=document,K='vj_pane_fs',MIN=13,MAX=25;
+function cur(){var v=15;try{v=+localStorage.getItem(K)||15}catch(e){}return Math.max(MIN,Math.min(MAX,v))}
+function ap(){var v=cur(),z=v/15,ps=D.querySelectorAll('[id^="pane-"]');for(var i=0;i<ps.length;i++){if(ps[i].querySelector(':scope>.vjpfs'))ps[i].style.zoom=z===1?'':String(z)}
+var zs=D.querySelectorAll('.vjpfs .z'),bs=D.querySelectorAll('.vjpfs button');for(var j=0;j<zs.length;j++)zs[j].textContent=Math.round(z*100)+'%';for(var k=0;k<bs.length;k++){var d=+bs[k].getAttribute('data-d');bs[k].disabled=(d<0&&v<=MIN)||(d>0&&v>=MAX)}}
+function chg(d){var v=Math.max(MIN,Math.min(MAX,cur()+d*2));try{localStorage.setItem(K,v)}catch(e){}ap()}
+function add(){var ps=D.querySelectorAll('[id^="pane-"]');for(var i=0;i<ps.length;i++){var p=ps[i];if((p.textContent||'').length<3500||p.querySelector(':scope>.vjpfs'))continue;var b=D.createElement('div');b.className='vjpfs';b.innerHTML='<span class="l">अक्षर</span><button type="button" data-d="-1" aria-label="अक्षर छोटे करें">A−</button><span class="z"></span><button type="button" data-d="1" aria-label="अक्षर बड़े करें">A+</button>';b.addEventListener('click',function(e){var x=e.target.closest('button');if(x&&!x.disabled)chg(+x.getAttribute('data-d'))});p.insertBefore(b,p.firstChild);ap()}}
+try{new MutationObserver(function(){clearTimeout(add.t);add.t=setTimeout(add,200)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
+add();setTimeout(add,800);setTimeout(add,2000)})();
+</script>
 </body>
 </html>
