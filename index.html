@@ -13077,7 +13077,7 @@ function run(b){
   if(!m){toast('जाँच नहीं हो सकी। थोड़ी देर बाद फिर दबाइए।');return;}
   var v=+m[1],c=cur();
   if(v>c){hard(base,v);}
-  else{toast('✅ आपके पास नवीनतम संस्करण ('+c+') है। (सर्वर पर: '+v+')',['फिर भी पूरा ताज़ा करें',function(){hard(base,v);}]);}
+  else{hard(base,v);}
  }).catch(function(e){b.setAttribute('data-busy','0');toast('जाँच नहीं हो सकी। इंटरनेट देखकर फिर दबाइए।');});
 }
 function add(){var g=D.querySelector('#vjhome .hg:not([data-sub])');if(!g)return;var b=g.querySelector('.vjupdc');
@@ -14915,9 +14915,8 @@ function ap(){var v=cur(),z=v/15,ps=D.querySelectorAll('[id^="pane-"]');for(var 
 var zs=D.querySelectorAll('.vjpfs .z'),bs=D.querySelectorAll('.vjpfs button');for(var j=0;j<zs.length;j++)zs[j].textContent=Math.round(z*100)+'%';for(var k=0;k<bs.length;k++){var d=+bs[k].getAttribute('data-d');bs[k].disabled=(d<0&&v<=MIN)||(d>0&&v>=MAX)||(d===0&&v===15)}}
 function chg(d){var v=d===0?15:Math.max(MIN,Math.min(MAX,cur()+d*2));try{localStorage.setItem(K,v)}catch(e){}ap()}
 function tl(p){var c=p.cloneNode(true),x=c.querySelectorAll('.vjpfs,select,option,script,style,button,label');for(var i=0;i<x.length;i++)x[i].remove();return (c.textContent||'').trim().length}
-function add(){var ps=D.querySelectorAll('[id^="pane-"]');for(var i=0;i<ps.length;i++){var p=ps[i];if(p.id==='pane-p'||tl(p)<3500||p.querySelector(':scope>.vjpfs'))continue;var b=D.createElement('div');b.className='vjpfs';b.innerHTML='<span class="l">अक्षर</span><button type="button" data-d="-1" aria-label="अक्षर छोटे करें">A−</button><span class="z"></span><button type="button" data-d="1" aria-label="अक्षर बड़े करें">A+</button><button type="button" data-d="0" aria-label="अक्षर सामान्य करें">↺</button>';b.addEventListener('click',function(e){var x=e.target.closest('button');if(x&&!x.disabled)chg(+x.getAttribute('data-d'))});p.insertBefore(b,p.firstChild);ap()}}
-try{new MutationObserver(function(){clearTimeout(add.t);add.t=setTimeout(add,200)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
-add();setTimeout(add,800);setTimeout(add,2000)})();
+function add(){var ps=D.querySelectorAll('[id^="pane-"]');for(var i=0;i<ps.length;i++){var p=ps[i];if(p.id==='pane-p'||p.getAttribute('data-pfs')==='0'||(p.textContent||'').length<3500||(tl(p)<3500&&p.setAttribute('data-pfs','0')===undefined)||p.querySelector(':scope>.vjpfs'))continue;var b=D.createElement('div');b.className='vjpfs';b.innerHTML='<span class="l">अक्षर</span><button type="button" data-d="-1" aria-label="अक्षर छोटे करें">A−</button><span class="z"></span><button type="button" data-d="1" aria-label="अक्षर बड़े करें">A+</button><button type="button" data-d="0" aria-label="अक्षर सामान्य करें">↺</button>';b.addEventListener('click',function(e){var x=e.target.closest('button');if(x&&!x.disabled)chg(+x.getAttribute('data-d'))});p.insertBefore(b,p.firstChild);ap()}}
+add();setTimeout(add,800);setTimeout(add,2500);setTimeout(add,6000);D.addEventListener('click',function(){clearTimeout(add.t);add.t=setTimeout(add,400)},true)})();
 </script>
 <style id="vjcal27_css">
 #vjcal27{display:none;position:fixed;inset:0;z-index:9998;background:var(--cream,#fffaf0);overflow-y:auto;-webkit-overflow-scrolling:touch;color:var(--ink,#4a1a22)}
