@@ -47,6 +47,7 @@ fetch('news.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.js
 <b>अपडेट:</b> "🔄 ऐप अपडेट करें" बटन अब हर बार ताज़ा रीफ़्रेश करता है; सर्विस वर्कर हर बार नया पेज जाँचता है। फ़ॉन्ट-आकार पट्टी सिर्फ़ लंबे पन्नों पर।<br>
 <b>समाचार:</b> एडमिन पेज में सबसे ऊपर "📰 समाचार — सीधे खोलें" कार्ड (ज़िला चुनकर ख़बरें सीधे खुलती हैं, कोर्ट की ख़बरें नहीं) और "📱 ऐप में ख़बरें खोलें" बटन; ऐप का लिंक varahiyahelpdesk.in/?go=news सीधे ख़बरें खोलता है।<br>
 <b>एडमिन की सूचियाँ:</b> सरकारी सूचना व कोर्ट की ख़बरों में हर ख़बर का नाम दबाने या "🔗 खोलें" दबाने से मूल ख़बर/सूचना सीधे खुलती है।<br>
+<b>सीधे लिंक (एडमिन):</b> रिमांड रोस्टर — varahiyahelpdesk.in/vjadmin-k7x2.html#rdcard · समाचार — …#newscard · कोर्ट ख़बरें — …#cwcard (पासवर्ड खोलने के बाद अपने-आप उसी कार्ड तक पहुँचता है)।<br>
 <b>होस्टिंग:</b> varahiyahelpdesk.in Hostinger में जुड़ गया और वही ऐप वहाँ रखी है; असली साइट अभी GitHub पर ही चल रही है (DNS बदला नहीं)। बैकअप GitHub की शाखा <i>backup-2026-12-27</i> में सुरक्षित। संस्करण 786 ही है।</div>
 <h3 style="font-size:15px">25/12/2026 — सामाजिक सौहार्द व कानूनी सुरक्षा के लिए सुधार</h3>
 <div class="m"><b>ज्योतिष विषय-सूची से हटाए गए 8 विषय:</b> प्रश्न से कुलटा योग · वैधव्य योग · विष कन्या योग · शीघ्र मृत्यु योग · स्त्री जातक · नष्ट वस्तु प्रश्न भाव विचार · नष्ट वस्तु की दिशा तथा चोर जानने का चक्र · शुभ अशुभ शकुन ज्ञान। (अब सूची में 527 पंक्तियाँ।)<br>
@@ -1293,4 +1294,5 @@ set('gc_t',q('%2Fapp',t,tm));set('gc_y',q('%2Fapp',y,t));set('gc_w',q('%2Fapp',w
 document.getElementById('gc_m').textContent='मोटा अंदाज़ा: एक ही फ़ोन/नेटवर्क कभी एक गिना जाता है। सिर्फ़ अपडेट किए हुए फ़ोन गिने जाते हैं। ('+t+')';
 })();
 </script>
+<script id="vjhashgo">(function(){var h=(location.hash||'').slice(1);if(!/^[A-Za-z0-9_-]{2,30}$/.test(h))return;var ap=document.getElementById('app');if(!ap)return;var n=0,t=setInterval(function(){n++;var e=document.getElementById(h);if(ap.style.display!=='none'&&e&&e.offsetHeight){clearInterval(t);setTimeout(function(){try{e.scrollIntoView({block:'start'});}catch(x){}},400);}else if(n>600)clearInterval(t);},500);})();</script>
 </body></html>
