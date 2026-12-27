@@ -46,6 +46,7 @@ fetch('news.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.js
 <b>णमोकार जाप पेज:</b> 17 पृष्ठभूमि (हल्की-गहरी) व 5 हल्के प्रभाव। <b>जैन कैलेंडर 2027</b> अब मुख्य मेनू में।<br>
 <b>अपडेट:</b> "🔄 ऐप अपडेट करें" बटन अब हर बार ताज़ा रीफ़्रेश करता है; सर्विस वर्कर हर बार नया पेज जाँचता है। फ़ॉन्ट-आकार पट्टी सिर्फ़ लंबे पन्नों पर।<br>
 <b>समाचार:</b> एडमिन पेज में सबसे ऊपर "📰 समाचार — सीधे खोलें" कार्ड (ज़िला चुनकर ख़बरें सीधे खुलती हैं, कोर्ट की ख़बरें नहीं) और "📱 ऐप में ख़बरें खोलें" बटन; ऐप का लिंक varahiyahelpdesk.in/?go=news सीधे ख़बरें खोलता है।<br>
+<b>एडमिन की सूचियाँ:</b> सरकारी सूचना व कोर्ट की ख़बरों में हर ख़बर का नाम दबाने या "🔗 खोलें" दबाने से मूल ख़बर/सूचना सीधे खुलती है।<br>
 <b>होस्टिंग:</b> varahiyahelpdesk.in Hostinger में जुड़ गया और वही ऐप वहाँ रखी है; असली साइट अभी GitHub पर ही चल रही है (DNS बदला नहीं)। बैकअप GitHub की शाखा <i>backup-2026-12-27</i> में सुरक्षित। संस्करण 786 ही है।</div>
 <h3 style="font-size:15px">25/12/2026 — सामाजिक सौहार्द व कानूनी सुरक्षा के लिए सुधार</h3>
 <div class="m"><b>ज्योतिष विषय-सूची से हटाए गए 8 विषय:</b> प्रश्न से कुलटा योग · वैधव्य योग · विष कन्या योग · शीघ्र मृत्यु योग · स्त्री जातक · नष्ट वस्तु प्रश्न भाव विचार · नष्ट वस्तु की दिशा तथा चोर जानने का चक्र · शुभ अशुभ शकुन ज्ञान। (अब सूची में 527 पंक्तियाँ।)<br>
@@ -521,11 +522,11 @@ function wa(t){window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank'
 function cp(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('bgm').textContent='संदेश कॉपी हो गया — WhatsApp में चिपका दें।'}).catch(function(){$('bgm').textContent=t;});}
 fetch('naukri.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
  var it=((d&&d.items)||[]).slice().sort(function(a,b){return (b.p-a.p)||(Date.parse(b.d)-Date.parse(a.d));}).slice(0,25);
- L=it.map(function(x){var t=String(x.t||'').replace(/\s+/g,' ').trim();if(t)LNK[t]='https://varahiyahelpdesk.in/?go=nk&k='+kh((x.p?'★ ':'')+t);return t;}).filter(Boolean);
+ L=it.map(function(x){var t=String(x.t||'').replace(/\s+/g,' ').trim();if(t)LNK[t]='https://varahiyahelpdesk.in/?go=nk&k='+kh((x.p?'★ ':'')+t);if(t&&x.l)(window.BGSRC=window.BGSRC||{})[t]=x.l;return t;}).filter(Boolean);
  var box=$('bgl');box.textContent='';if(!L.length){box.textContent='अभी कोई भर्ती सूची में नहीं है।';return;}
  var sent=SK(),nw=0;L.forEach(function(t){var isn=!sent[t];if(isn)nw++;var r=document.createElement('div');r.style.cssText='padding:8px 0;border-top:1px solid #e6d3a3';var s=document.createElement('div');s.textContent=(isn?'🆕 ':'✅ भेजी जा चुकी · ')+t;s.style.marginBottom='6px';if(!isn)r.style.opacity='.55';r.appendChild(s);
   var b=document.createElement('button');b.className='g';b.textContent='WhatsApp ग्रुप में भेजें';b.onclick=function(){wa(one(t));mark([t]);s.textContent='✅ भेजी जा चुकी · '+t;r.style.opacity='.55';};r.appendChild(b);
-  var c=document.createElement('button');c.textContent='📋 कॉपी';c.onclick=function(){cp(one(t));};r.appendChild(c);box.appendChild(r);});
+  var c=document.createElement('button');c.textContent='📋 कॉपी';c.onclick=function(){cp(one(t));};r.appendChild(c);var su=(window.BGSRC||{})[t];if(su){var o=document.createElement('a');o.className='d';o.href=su;o.target='_blank';o.rel='noopener noreferrer';o.textContent='🔗 सूचना खोलें';r.appendChild(o);s.style.cursor='pointer';s.onclick=function(){window.open(su,'_blank','noopener');};}box.appendChild(r);});
 $('bgm').textContent=nw+' नई भर्ती (जो अभी इस फ़ोन से ग्रुप में नहीं भेजी)।';}).catch(function(){$('bgl').textContent='सूची नहीं खुल पाई।';});
 $('bgall').onclick=function(){if(L.length){var m=many();wa(m);mark(picked);$('bgm').textContent='ये भर्तियाँ "भेजी जा चुकी" चिह्नित हो गईं।';}};$('bgallcp').onclick=function(){if(L.length)cp(many());};})();
 </script>
@@ -555,7 +556,7 @@ fetch('court_news.json?t='+Date.now(),{cache:'no-store'}).then(function(r){retur
  var L=(d&&d.items)||[],box=$('cwl');box.textContent='';if(!L.length){box.textContent='अभी कोई ख़बर नहीं है।';return;}
  var sent=SK();L.forEach(function(x){var isn=!sent[x.t],r=document.createElement('div');r.style.cssText='padding:8px 0;border-top:1px solid #e6d3a3';var s=document.createElement('div');s.textContent=(isn?'🆕 ':'✅ भेजी जा चुकी · ')+x.t+(x.s?'  ['+x.s+']':'');s.style.marginBottom='6px';if(!isn)r.style.opacity='.55';r.appendChild(s);
   var b=document.createElement('button');b.className='g';b.textContent='WhatsApp ग्रुप में भेजें';b.onclick=function(){wa(nm(x));mark(x.t);s.textContent='✅ भेजी जा चुकी · '+x.t;r.style.opacity='.55';};r.appendChild(b);
-  var c=document.createElement('button');c.textContent='📋 कॉपी';c.onclick=function(){cp(nm(x));};r.appendChild(c);box.appendChild(r);});
+  var c=document.createElement('button');c.textContent='📋 कॉपी';c.onclick=function(){cp(nm(x));};r.appendChild(c);if(x.u){var o=document.createElement('a');o.className='d';o.href=x.u;o.target='_blank';o.rel='noopener noreferrer';o.textContent='🔗 ख़बर खोलें';r.appendChild(o);s.style.cursor='pointer';s.onclick=function(){window.open(x.u,'_blank','noopener');};}box.appendChild(r);});
  var u=document.createElement('div');u.className='m';u.textContent='अंतिम जाँच: '+(d.updated||'');box.appendChild(u);}).catch(function(){$('cwl').textContent='ख़बरें नहीं खुल पाईं।';});})();
 </script>
 
