@@ -15090,5 +15090,14 @@ D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest(
 D.addEventListener('visibilitychange',function(){if(!D.hidden)wlSet()});
 window.vjNamokarJaap=open})();
 </script>
+<style id="vjic_css">#vjhome .hg:not([data-sub]) .hc i.vjic{font-size:0!important;color:transparent!important;background-color:transparent!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;border:0!important;box-shadow:0 2px 5px rgba(160,70,0,.3)!important;width:44px!important;height:44px!important}</style>
+<script id="vjic_js">
+/* मेनू-टाइलों के नाम के हिसाब से अपने बनवाए icon (img/ic/N.webp) */
+(function(){var D=document,M=[['णमोकार जाप',1],['तिथि दर्पण',2],['मासिक पंचांग',3],['वार्षिक पंचांग',4],['जैन कैलेंडर 2027',5],['दैनिक मुहूर्त',6],['शुभ मुहूर्त खोजक',7],['पूजन व स्वाध्याय',8],['भोज्य पदार्थों की मर्यादा',9],['भक्तामर स्तोत्र',10],['ज्योतिष',11],['भविष्यफल',12]];
+function run(){var g=D.querySelector('#vjhome .hg:not([data-sub])');if(!g)return;var t=g.querySelectorAll('.hc');for(var i=0;i<t.length;i++){var ic=t[i].querySelector('.t i');if(!ic||ic.classList.contains('vjic'))continue;var sp=t[i].querySelector('.t span'),n=((sp||t[i]).textContent||'').trim().replace(/\s*\(\d+\)\s*$/,'');for(var k=0;k<M.length;k++){if(n===M[k][0]||(M[k][1]===10&&n.indexOf('भक्तामर स्तोत्र')===0)||(M[k][1]===2&&n.indexOf('तिथि दर्पण')>-1)){ic.classList.add('vjic');ic.style.backgroundImage='url(img/ic/'+M[k][1]+'.webp)';break}}}}
+var tm;function q(){clearTimeout(tm);tm=setTimeout(run,250)}
+function boot(){var h=D.getElementById('vjhome');if(h){try{new MutationObserver(q).observe(h,{childList:true,subtree:true})}catch(e){}}run()}
+setTimeout(boot,300);setTimeout(run,1500);setTimeout(run,3500)})();
+</script>
 </body>
 </html>
