@@ -27,6 +27,14 @@ img{width:100%;border-radius:8px}
 </style></head><body>
 <div id="lock" class="c" style="display:none"><h3 id="lt">🔐 पासवर्ड</h3><input id="pw" type="password" placeholder="पासवर्ड"><button class="g" id="lg">खोलें</button><div class="m" id="lm"></div></div>
 <div id="app" style="display:none">
+<div class="c" id="qlcard" style="border:2px solid #6b1c28"><h3>🔗 सीधे लिंक</h3>
+<div class="m">दबाने पर उसी कार्ड तक पहुँचेगा; "लिंक कॉपी" से पूरा लिंक कॉपी होगा (खोलने पर पासवर्ड लगेगा)।</div>
+<div id="qll" style="margin-top:6px"></div></div>
+<script>(function(){var D=document,box=D.getElementById('qll'),B='https://varahiyahelpdesk.in/vjadmin-k7x2.html#';
+[['📋 रिमांड ड्यूटी (कोर्ट)','rdcard'],['⚖️ कोर्ट की ख़बरें','cwcard'],['📰 समाचार','newscard'],['📢 सरकारी सूचना','bgcard']].forEach(function(x){var r=D.createElement('div');r.style.cssText='display:flex;gap:6px;align-items:center;margin:5px 0';
+var a=D.createElement('button');a.className='g';a.style.cssText='flex:1;text-align:left';a.textContent=x[0];a.onclick=function(){var e=D.getElementById(x[1]);if(e)e.scrollIntoView({block:'start',behavior:'smooth'});};
+var c=D.createElement('button');c.textContent='🔗 लिंक कॉपी';c.onclick=function(){var u=B+x[1];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){c.textContent='✅ कॉपी हुआ';setTimeout(function(){c.textContent='🔗 लिंक कॉपी';},1800);}).catch(function(){prompt('लिंक:',u);});};
+r.appendChild(a);r.appendChild(c);box.appendChild(r);});})();</script>
 <div class="c" id="newscard" style="border:2px solid #1b5e20"><h3>📰 समाचार — सीधे खोलें</h3><div class="m">ऐप के "आपके ज़िले की ख़बरें" वाली ही ख़बरें (कोर्ट की ख़बरें इसमें नहीं हैं; वे नीचे अलग कार्ड में हैं)।</div>
 <a class="d" id="nwopen" href="https://varahiyahelpdesk.in/?go=news" target="_blank" rel="noopener" style="display:block;margin:8px 0;padding:10px;background:#1b5e20;color:#fff;border-radius:8px;text-align:center;text-decoration:none;font-weight:700">📱 ऐप में ख़बरें खोलें</a>
 <select id="nwd" style="width:100%;font-size:15px;padding:8px;border-radius:8px;border:1px solid #c9a15a"></select><div id="nwl" style="margin-top:6px"></div><div class="m" id="nwm">ख़बरें आ रही हैं…</div></div>
