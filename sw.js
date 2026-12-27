@@ -1,4 +1,4 @@
-// service worker: ऐप-पृष्ठ फ़ोन में सहेजकर तुरंत खोलता है (पीछे से नया संस्करण लाता है) + सूचना (push)।
+// service worker: ऐप खुलते ही पहले सर्वर से ताज़ा संस्करण (धीमा नेट/ऑफ़लाइन हो तो सहेजा हुआ) + सूचना (push)।
 var C='vj-shell-1';
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return Promise.all(['icon-192.png','./'].map(function(u){return c.add(u).catch(function(){});}));}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==C;}).map(function(n){return caches.delete(n);}));}).then(function(){return self.clients.claim();}));});
@@ -9,12 +9,14 @@ self.addEventListener('fetch',function(e){
     e.respondWith(caches.open(C).then(function(c){return c.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){c.put(r,res.clone());}return res;});});}));return;}
   if(!isPage(r)){return;}
   var u=new URL(r.url),key=new Request(u.origin+u.pathname),fresh=u.searchParams.has('v');
-  var net=function(){return fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put(key,cp);});}return res;});};
+  /* हर बार सर्वर से ताज़ा जाँच (ETag से — बदला न हो तो भारी डाउनलोड नहीं); 3 सेकंड में जवाब न मिले तो सहेजा हुआ पन्ना */
+  var net=function(){return fetch(r.url,{cache:'no-cache'}).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put(key,cp);});}return res;});};
   if(fresh){e.respondWith(net().catch(function(){return caches.match(key);}));return;}
   e.respondWith(caches.open(C).then(function(c){return c.match(key).then(function(hit){
-    var p=net().catch(function(){return null;});
-    if(hit){e.waitUntil(p);return hit;}
-    return p.then(function(res){return res||Response.error();});
+    var p=net();
+    if(!hit){return p.catch(function(){return Response.error();});}
+    var quiet=p.catch(function(){return null;});e.waitUntil(quiet);
+    return Promise.race([p,new Promise(function(ok){setTimeout(function(){ok(null);},3000);})]).then(function(res){return res||hit;}).catch(function(){return hit;});
   });}));
 });
 self.addEventListener('push',function(e){
