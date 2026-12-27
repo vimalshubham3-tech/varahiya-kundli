@@ -27,6 +27,12 @@ img{width:100%;border-radius:8px}
 </style></head><body>
 <div id="lock" class="c" style="display:none"><h3 id="lt">🔐 पासवर्ड</h3><input id="pw" type="password" placeholder="पासवर्ड"><button class="g" id="lg">खोलें</button><div class="m" id="lm"></div></div>
 <div id="app" style="display:none">
+<div class="c" id="newscard" style="border:2px solid #1b5e20"><h3>📰 समाचार — सीधे खोलें</h3><div class="m">ऐप के "आपके ज़िले की ख़बरें" वाली ही ख़बरें (कोर्ट की ख़बरें इसमें नहीं हैं; वे नीचे अलग कार्ड में हैं)।</div>
+<a class="d" id="nwopen" href="https://varahiyahelpdesk.in/?go=news" target="_blank" rel="noopener" style="display:block;margin:8px 0;padding:10px;background:#1b5e20;color:#fff;border-radius:8px;text-align:center;text-decoration:none;font-weight:700">📱 ऐप में ख़बरें खोलें</a>
+<select id="nwd" style="width:100%;font-size:15px;padding:8px;border-radius:8px;border:1px solid #c9a15a"></select><div id="nwl" style="margin-top:6px"></div><div class="m" id="nwm">ख़बरें आ रही हैं…</div></div>
+<script>(function(){var D=document,sel=D.getElementById('nwd'),L=D.getElementById('nwl'),M=D.getElementById('nwm'),nd=null;
+function draw(){L.textContent='';var a=(nd.d&&nd.d[sel.value])||[];if(!a.length){M.textContent='इस ज़िले की कोई ख़बर अभी नहीं है।';return;}M.textContent='अपडेट: '+(nd.updated||'');a.forEach(function(x){var e=D.createElement('a');e.href=x.u;e.target='_blank';e.rel='noopener noreferrer';e.style.cssText='display:block;padding:7px 0;border-top:1px solid #e6d3a3;color:#6b1c28;text-decoration:none';e.textContent='• '+x.t+(x.s?' — '+x.s:'');L.appendChild(e);});}
+fetch('news.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){nd=d;Object.keys(d.d||{}).forEach(function(k){var o=D.createElement('option');o.value=k;o.textContent=k;if(k==='मुरैना')o.selected=true;sel.appendChild(o);});sel.onchange=draw;draw();}).catch(function(){M.textContent='ख़बरें नहीं आ सकीं।';});})();</script>
 <div class="c" id="clonecard"><h3>📦 ऐप की प्रतिलिपि (क्लोन / बैकअप)</h3>
 <div class="m" id="clonever">ऐप का मौजूदा संस्करण देख रहा हूँ…</div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><a class="d" id="clonedl" href="index.html" download="varahiya_app_clone.html">⬇️ ऐप की फ़ाइल डाउनलोड (index.html)</a><a class="d" href="https://github.com/vimalshubham3-tech/varahiya-kundli/archive/refs/heads/main.zip" target="_blank" rel="noopener">⬇️ पूरा ऐप (सभी फ़ाइलें, ZIP)</a></div>
@@ -39,6 +45,7 @@ img{width:100%;border-radius:8px}
 <b>खुलते समय:</b> लाल स्क्रीन अब पेज के स्थिर होने तक रहती है (लगभग 3.5–4 सेकंड), पेज हमेशा ऊपर से खुलता है और बैनर की जगह पहले से रखी है, ताकि सूची कूदे नहीं।<br>
 <b>णमोकार जाप पेज:</b> 17 पृष्ठभूमि (हल्की-गहरी) व 5 हल्के प्रभाव। <b>जैन कैलेंडर 2027</b> अब मुख्य मेनू में।<br>
 <b>अपडेट:</b> "🔄 ऐप अपडेट करें" बटन अब हर बार ताज़ा रीफ़्रेश करता है; सर्विस वर्कर हर बार नया पेज जाँचता है। फ़ॉन्ट-आकार पट्टी सिर्फ़ लंबे पन्नों पर।<br>
+<b>समाचार:</b> एडमिन पेज में सबसे ऊपर "📰 समाचार — सीधे खोलें" कार्ड (ज़िला चुनकर ख़बरें सीधे खुलती हैं, कोर्ट की ख़बरें नहीं) और "📱 ऐप में ख़बरें खोलें" बटन; ऐप का लिंक varahiyahelpdesk.in/?go=news सीधे ख़बरें खोलता है।<br>
 <b>होस्टिंग:</b> varahiyahelpdesk.in Hostinger में जुड़ गया और वही ऐप वहाँ रखी है; असली साइट अभी GitHub पर ही चल रही है (DNS बदला नहीं)। बैकअप GitHub की शाखा <i>backup-2026-12-27</i> में सुरक्षित। संस्करण 786 ही है।</div>
 <h3 style="font-size:15px">25/12/2026 — सामाजिक सौहार्द व कानूनी सुरक्षा के लिए सुधार</h3>
 <div class="m"><b>ज्योतिष विषय-सूची से हटाए गए 8 विषय:</b> प्रश्न से कुलटा योग · वैधव्य योग · विष कन्या योग · शीघ्र मृत्यु योग · स्त्री जातक · नष्ट वस्तु प्रश्न भाव विचार · नष्ट वस्तु की दिशा तथा चोर जानने का चक्र · शुभ अशुभ शकुन ज्ञान। (अब सूची में 527 पंक्तियाँ।)<br>

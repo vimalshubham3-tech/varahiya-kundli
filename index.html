@@ -15105,5 +15105,6 @@ var tm;function q(){clearTimeout(tm);tm=setTimeout(run,250)}
 function boot(){var h=D.getElementById('vjhome');if(h){try{new MutationObserver(q).observe(h,{childList:true,subtree:true})}catch(e){}}run()}
 setTimeout(boot,300);setTimeout(run,1500);setTimeout(run,3500)})();
 </script>
+<script id="vjgonews">(function(){try{if(!/[?&]go=news(&|$)/.test(location.search))return;var n=0,o=0,t=setInterval(function(){n++;if(typeof window.vjOpenNews==='function'){clearInterval(t);setTimeout(function(){try{window.vjOpenNews();}catch(e){}},500);return;}if(!o){var m=document.getElementById('vj_menu');if(m){o=1;try{m.click();}catch(e){}}}if(n>80)clearInterval(t);},300);}catch(e){}})();</script>
 </body>
 </html>
