@@ -32,7 +32,7 @@ img{width:100%;border-radius:8px}
 <div class="m">दबाने पर उसी कार्ड तक पहुँचेगा; "लिंक कॉपी" से पूरा लिंक कॉपी होगा (खोलने पर पासवर्ड लगेगा)।</div>
 <div id="qll" style="margin-top:6px"></div></div>
 <script>(function(){var D=document,box=D.getElementById('qll'),B='https://varahiyahelpdesk.in/vjadmin-k7x2.html#';
-[['📖 आज की लीगल टिप्स','ltcard'],['🎓 जमानत व कोर्ट-प्रक्रिया मार्गदर्शिका','cgcard'],['⚖️ लीगल रूलिंग','lrcard'],['🔄 फ़ैसलों के अपडेट','lrupcard'],['🧭 मामलों की प्रक्रिया','proccard'],['📋 रिमांड ड्यूटी (कोर्ट)','rdcard'],['⚖️ कोर्ट की ख़बरें','cwcard'],['📰 समाचार','newscard'],['📢 सरकारी सूचना','bgcard']].forEach(function(x){var r=D.createElement('div');r.style.cssText='display:flex;gap:6px;align-items:center;margin:5px 0';
+[['📖 आज की लीगल टिप्स','ltcard'],['🎓 जमानत व कोर्ट-प्रक्रिया मार्गदर्शिका','cgcard'],['⚖️ लीगल रूलिंग','lrcard'],['🔄 फ़ैसलों के अपडेट','lrupcard'],['🧭 मामलों की प्रक्रिया','proccard'],['🚗 MACT दावा-गणना','mvcalc'],['📋 रिमांड ड्यूटी (कोर्ट)','rdcard'],['⚖️ कोर्ट की ख़बरें','cwcard'],['📰 समाचार','newscard'],['📢 सरकारी सूचना','bgcard']].forEach(function(x){var r=D.createElement('div');r.style.cssText='display:flex;gap:6px;align-items:center;margin:5px 0';
 var a=D.createElement('button');a.className='g';a.style.cssText='flex:1;text-align:left';a.textContent=x[0];a.onclick=function(){if(window.vjOpen)window.vjOpen(x[1]);var e=D.getElementById(x[1]);if(e)setTimeout(function(){e.scrollIntoView({block:'start',behavior:'smooth'});},60);};
 var c=D.createElement('button');c.textContent='🔗 लिंक कॉपी';c.onclick=function(){var u=B+x[1];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){c.textContent='✅ कॉपी हुआ';setTimeout(function(){c.textContent='🔗 लिंक कॉपी';},1800);}).catch(function(){prompt('लिंक:',u);});};
 r.appendChild(a);r.appendChild(c);box.appendChild(r);});})();</script>
@@ -597,6 +597,22 @@ fetch('legal_ruling_log.json?t='+Date.now(),{cache:'no-store'}).then(function(r)
 fetch('legal_process_guide.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var T=D.getElementById('procl');(j.g||[]).forEach(function(g){var d=el('details','margin:6px 0;border:1px solid #c9a15a;border-radius:8px;padding:6px 8px');d.appendChild(el('summary','cursor:pointer;font-weight:700',g.icon+' '+g.t));
 function sec(h,a,ol){if(!a||!a.length)return;d.appendChild(el('div','font-weight:700;margin:8px 0 2px',h));var u=el(ol?'ol':'ul','margin:0;padding-left:20px');a.forEach(function(x){u.appendChild(el('li','margin:3px 0',x));});d.appendChild(u);}
 d.appendChild(el('div','margin:6px 0','मंच: '+g.forum));d.appendChild(el('div','margin:6px 0','समय-सीमा: '+g.limit));sec('चरण',g.steps,true);sec('ज़रूरी दस्तावेज़',g.docs);sec('ध्यान दें',g.alert);T.appendChild(d);});}).catch(function(){var T=D.getElementById('procl');if(T)T.textContent='सूची लोड नहीं हुई।';});})();</script>
+<div class="c" id="mvcalc"><h3>🚗 MACT मृत्यु-दावा गणना (सरला वर्मा + प्रणय सेठी)</h3><div class="m">केवल मृत्यु के दावे का अनुमान। आय कर-पश्चात की स्थापित आय हो। चोट के दावे, गृहिणी/बच्चे/छात्र के दावे और ब्याज इसमें नहीं हैं। अंतिम गणना मूल निर्णय व न्यायालय के चलन से मिलाएँ।</div>
+<input id="mvi" type="number" inputmode="numeric" placeholder="मृतक की मासिक आय (₹)"><input id="mva" type="number" inputmode="numeric" placeholder="मृतक की आयु (वर्ष)">
+<select id="mvt" style="width:100%;font:inherit;padding:9px;margin:4px 0;border:1px solid #c9a15a;border-radius:8px"><option value="p">स्थायी नौकरी</option><option value="s">स्वरोज़गार / तय वेतन</option></select>
+<select id="mvd" style="width:100%;font:inherit;padding:9px;margin:4px 0;border:1px solid #c9a15a;border-radius:8px"><option value="b">अविवाहित (या केवल माता-पिता आश्रित) — 50% कटौती</option><option value="1">विवाहित, 1 आश्रित — 50%</option><option value="3">विवाहित, 2–3 आश्रित — 1/3</option><option value="6">विवाहित, 4–6 आश्रित — 1/4</option><option value="7">विवाहित, 6 से अधिक आश्रित — 1/5</option></select>
+<input id="mvy" type="number" inputmode="numeric" placeholder="निर्णय का वर्ष (पारंपरिक मदों की वृद्धि हेतु)" value="2026">
+<button class="g" id="mvgo">गणना करें</button><div id="mvo" style="margin-top:8px;white-space:pre-line"></div></div>
+<script>(function(){var D=document,$=function(i){return D.getElementById(i)};
+function mult(a){return a<=25?18:a<=30?17:a<=35?16:a<=40?15:a<=45?14:a<=50?13:a<=55?11:a<=60?9:a<=65?7:5;}
+function fp(a,t){if(a>=60)return 0;if(t==='p')return a<40?50:a<50?30:15;return a<40?40:a<50?25:10;}
+function ex(k){var q=Math.floor((k-2017)/3);if(q<0)q=0;return Math.pow(1.1,q);}
+function fm(n){return '₹'+Math.round(n).toLocaleString('en-IN');}
+$('mvgo').onclick=function(){var m=parseFloat($('mvi').value),a=parseInt($('mva').value,10),y=parseInt($('mvy').value,10)||2026,t=$('mvt').value,d=$('mvd').value;
+if(!(m>0)||!(a>0)){$('mvo').textContent='आय और आयु भरें।';return;}
+var ann=m*12,f=fp(a,t),inc=ann*(1+f/100),dd=d==='b'||d==='1'?0.5:d==='3'?1/3:d==='6'?0.25:0.2,dl=d==='b'||d==='1'?'50%':d==='3'?'1/3':d==='6'?'1/4':'1/5';
+var net=inc*(1-dd),mu=mult(a),dep=net*mu,g=ex(y),c=(15000+40000+15000)*g,tot=dep+c;
+$('mvo').textContent='वार्षिक आय: '+fm(ann)+'\nभविष्य की संभावना: '+f+'% → '+fm(inc)+'\nव्यक्तिगत खर्च की कटौती: '+dl+' → शेष '+fm(net)+'\nगुणांक (आयु '+a+'): '+mu+'\nआश्रितता की हानि: '+fm(dep)+'\nपारंपरिक मदें (संपदा, अंतिम संस्कार, सहचर्य; 10%/3 वर्ष वृद्धि): '+fm(c)+'\nकुल (ब्याज छोड़कर): '+fm(tot)+(d==='b'?'\nध्यान: अविवाहित मृतक में माता-पिता को सहचर्य (parental consortium) अलग से मिल सकता है।':'')+(a>=60?'\nध्यान: 60 वर्ष या अधिक आयु पर भविष्य की संभावना नहीं जोड़ी जाती।':'');};})();</script>
 <div class="c" id="rdcard"><h3>📋 रिमांड ड्यूटी रोस्टर — कोर्ट की न्यायिक जानकारी सहित</h3>
 <div class="m">पहले कोर्ट जोड़ें (न्यायाधीश/पता), फिर तारीख़-वार ड्यूटी वकील। यह सूची सिर्फ़ इसी फ़ोन/ब्राउज़र में रहती है। किसी का मोबाइल उसकी सहमति से ही जोड़ें।</div>
 <div style="margin:6px 0"><a class="d" href="https://morena.dcourts.gov.in" target="_blank" rel="noopener noreferrer">🌐 मुरैना ज़िला कोर्ट (लाइव: वाद-सूची · केस स्थिति · आदेश)</a><a class="d" href="https://district.mphc.gov.in/en/staff" target="_blank" rel="noopener noreferrer">🏛 न्यायिक अधिकारी · तबादले · कार्य-वितरण</a></div>
