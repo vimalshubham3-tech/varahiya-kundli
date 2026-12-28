@@ -13,3 +13,6 @@ RewriteRule ^([^.]*)$ /fix.php?p=$1 [QSA,L]
 
 # internal GitHub workflow files are not for visitors
 RewriteRule ^\.github(/|$) - [F,L]
+
+# push/ scripts are used by GitHub workflows only; the site needs just daily.json
+RewriteRule ^push/(?!daily\.json$) - [F,L]
