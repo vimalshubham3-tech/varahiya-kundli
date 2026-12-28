@@ -7051,8 +7051,8 @@ function push(){
   var c=ld(CKEY,null); if(!CLOUD_URL||!c) return;
   try{fetch(CLOUD_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"sync",vjk:"8i4WgUDgCvJkiTlgu8VBmHom",key:c.key,mobile:c.mobile,profiles:list()})});}catch(e){}
 }
-function pull(key){
-  return fetch(CLOUD_URL+"?vjk=8i4WgUDgCvJkiTlgu8VBmHom&key="+encodeURIComponent(key)).then(function(r){return r.json();});
+function pull(key,mobile){
+  return fetch(CLOUD_URL+"?vjk=8i4WgUDgCvJkiTlgu8VBmHom&key="+encodeURIComponent(key)+"&mobile="+encodeURIComponent(mobile)).then(function(r){return r.json();});
 }
 function lbl(p){
   var s=p.name||"(बिना नाम)";
@@ -7175,7 +7175,7 @@ function cloud(){
   };
   o.querySelector("#vj_cd").onclick=function(){
     var c1=cred(); if(!c1) return; msg("खोज रहे हैं…");
-    mkKey(c1.m,c1.p).then(pull.bind(null)).then(function(r){
+    mkKey(c1.m,c1.p).then(function(k){return pull(k,c1.m);}).then(function(r){
       var inc=(r&&r.profiles)||[],cur=list(),n=0;
       inc.forEach(function(p){if(p&&p.name&&p.date&&!cur.some(function(x){return x.name===p.name&&x.date===p.date;})){p.id=p.id||("k"+Date.now().toString(36)+n);cur.push(p);n++;}});
       sv(KEY,cur);refreshAll();
