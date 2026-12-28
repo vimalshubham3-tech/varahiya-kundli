@@ -604,16 +604,16 @@ d.appendChild(el('div','margin:6px 0','मंच: '+g.forum));d.appendChild(el('
 <div id="mvdw"><select id="mvd" style="width:100%;font:inherit;padding:9px;margin:4px 0;border:1px solid #c9a15a;border-radius:8px"><option value="b">अविवाहित (या केवल माता-पिता आश्रित) — 50% कटौती</option><option value="1">विवाहित, 1 आश्रित — 50%</option><option value="3">विवाहित, 2–3 आश्रित — 1/3</option><option value="6">विवाहित, 4–6 आश्रित — 1/4</option><option value="7">विवाहित, 6 से अधिक आश्रित — 1/5</option></select>
 <input id="mvc" type="number" inputmode="numeric" placeholder="सहचर्य के अतिरिक्त दावेदार: माता-पिता/बच्चों की संख्या (प्रत्येक ₹40,000 आधार)"></div>
 <div id="mvjw" style="display:none"><input id="mvf" type="number" inputmode="numeric" placeholder="कमाई-क्षमता की हानि % (कार्यात्मक विकलांगता)"><input id="mvh" type="number" inputmode="numeric" placeholder="इलाज का ख़र्च (₹)"><input id="mvl" type="number" inputmode="numeric" placeholder="इलाज के दौरान आय-हानि: कितने माह"><input id="mvo2" type="number" inputmode="numeric" placeholder="परिचारक/आहार/आवागमन (₹)"><input id="mvp" type="number" inputmode="numeric" placeholder="पीड़ा व कष्ट (₹)"><input id="mvq" type="number" inputmode="numeric" placeholder="जीवन-सुविधा की हानि/विकृति (₹)"><input id="mvr" type="number" inputmode="numeric" placeholder="भविष्य का इलाज (₹)"></div>
-<input id="mvy" type="number" inputmode="numeric" placeholder="निर्णय का वर्ष" value="2026"><input id="mvn" type="number" inputmode="numeric" placeholder="ब्याज दर % (जैसे 9)" value="9"><input id="mvk" type="number" inputmode="numeric" placeholder="ब्याज के वर्ष (याचिका से अब तक)" value="0">
+<div class="m" style="margin-top:6px">निर्णय/अवार्ड की तारीख़ (पारंपरिक मदों की वृद्धि निर्णय की तारीख़ से तय होती है, दुर्घटना की तारीख़ से नहीं):</div><input id="mvy" type="date"><input id="mvn" type="number" inputmode="numeric" placeholder="ब्याज दर % (जैसे 9)" value="9"><input id="mvk" type="number" inputmode="numeric" placeholder="ब्याज के वर्ष (याचिका से अब तक)" value="0">
 <button class="g" id="mvgo">गणना करें</button><div id="mvo" style="margin-top:8px;white-space:pre-line"></div></div>
 <script>(function(){var D=document,$=function(i){return D.getElementById(i)};
 function mult(a){return a<=25?18:a<=30?17:a<=35?16:a<=40?15:a<=45?14:a<=50?13:a<=55?11:a<=60?9:a<=65?7:5;}
 function fp(a,t){if(a>=60)return 0;if(t==="p")return a<40?50:a<50?30:15;return a<40?40:a<50?25:10;}
-function ex(k){var q=Math.floor((k-2017)/3);if(q<0)q=0;return Math.pow(1.1,q);}
+function ex(dt){var y=dt.getFullYear()-2017;if(dt<new Date(dt.getFullYear(),9,31))y--;var q=Math.floor(y/3);if(q<0)q=0;return Math.pow(1.1,q);}
 function fm(n){return "₹"+Math.round(n).toLocaleString("en-IN");}
 function nv(i){var v=parseFloat($(i).value);return v>0?v:0;}
 $("mvm").onchange=function(){var i=$("mvm").value==="i";$("mvjw").style.display=i?"block":"none";$("mvdw").style.display=i?"none":"block";$("mvt").style.display=$("mvm").value==="h"?"none":"block";};
-$("mvgo").onclick=function(){var md=$("mvm").value,m=nv("mvi"),a=parseInt($("mva").value,10),y=parseInt($("mvy").value,10)||2026,t=md==="h"?"s":$("mvt").value,o=[];
+$("mvgo").onclick=function(){var md=$("mvm").value,m=nv("mvi"),a=parseInt($("mva").value,10),y=$("mvy").value?new Date($("mvy").value):new Date(),t=md==="h"?"s":$("mvt").value,o=[];
 if(!(m>0)||!(a>0)){$("mvo").textContent="आय और आयु भरें।";return;}
 var ann=m*12,f=fp(a,t),inc=ann*(1+f/100),mu=mult(a),tot=0;
 o.push("वार्षिक आय: "+fm(ann)+"\nभविष्य की संभावना: "+f+"% → "+fm(inc)+"\nगुणांक (आयु "+a+"): "+mu);
@@ -622,9 +622,9 @@ o.push("भविष्य की कमाई-क्षमता की हा�
 o.push("ध्यान: शारीरिक विकलांगता % और कमाई-क्षमता की हानि % अलग हैं (राज कुमार); कमाई-क्षमता की हानि प्रमाण पर तय हो।");}
 else{var d=$("mvd").value,dd=d==="b"||d==="1"?0.5:d==="3"?1/3:d==="6"?0.25:0.2,dl=d==="b"||d==="1"?"50%":d==="3"?"1/3":d==="6"?"1/4":"1/5";var net=inc*(1-dd),dep=net*mu,g=ex(y),c=(15000+40000+15000)*g,ex2=nv("mvc")*40000*g;tot=dep+c+ex2;
 o.push("व्यक्तिगत खर्च की कटौती: "+dl+" → शेष "+fm(net)+"\nआश्रितता की हानि: "+fm(dep)+"\nपारंपरिक मदें (संपदा, अंतिम संस्कार, सहचर्य; 10%/3 वर्ष वृद्धि): "+fm(c)+(ex2?"\nअतिरिक्त सहचर्य (माता-पिता/बच्चे): "+fm(ex2):""));
-if(md==="h")o.push("ध्यान: गृहिणी में काल्पनिक आय की राशि न्यायालय/तथ्य से तय होती है (कुशल श्रमिक की न्यूनतम मज़दूरी आदि); भविष्य की संभावना का प्रतिशत मेरी जानकारी से 40/25/10 रखा है।");
+if(md==="h")o.push("ध्यान: गृहिणी में काल्पनिक आय की राशि न्यायालय/तथ्य से तय होती है (कुशल श्रमिक की न्यूनतम मज़दूरी आदि); किर्ती (2021) में 40 वर्ष से कम आयु की नॉन-परमानेंट मृतका पर 40% दिया गया; 40 से ऊपर के 25/10% मेरी जानकारी से हैं।");
 if(d==="b"&&md!=="h")o.push("ध्यान: अविवाहित मृतक में माता-पिता को सहचर्य ऊपर के खाने में जोड़ें (प्रत्येक के लिए)।");
-o.push("ध्यान: सहचर्य को दावेदार-वार देना या कुल राशि बाँटना, इस पर निर्णय अलग हैं (नानू राम 2018 बनाम श्रीराम जनरल 2023); अपने मामले के लिए मूल देखें.");}
+o.push("ध्यान: सहचर्य पर निर्णय अलग हैं: श्रीराम जनरल (27-03-2023) में कुल ₹40,000 (पारंपरिक मद के रूप में), जबकि अगस्त 2026 के समीम बेगम निर्णय में हर दावेदार को अलग (बढ़ाकर ₹48,400) दिया गया। नवीनतम निर्णय मूल रूप से देखें।");}
 if(a>=60)o.push("ध्यान: 60 वर्ष या अधिक आयु पर भविष्य की संभावना नहीं जोड़ी जाती।");
 var r=nv("mvn"),yr=nv("mvk");var ir=tot*r/100*yr;
 o.push("कुल (ब्याज छोड़कर): "+fm(tot)+(ir?"\nब्याज ("+r+"% × "+yr+" वर्ष, साधारण): "+fm(ir)+"\nब्याज सहित: "+fm(tot+ir):""));
