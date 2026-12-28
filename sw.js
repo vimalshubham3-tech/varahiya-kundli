@@ -14,10 +14,10 @@ self.addEventListener('fetch',function(e){
     var k2=new Request(pu.origin+pu.pathname);
     e.respondWith(caches.open(C).then(function(c){
       var p2=fetch(r).then(function(res){if(res&&res.ok){c.put(k2,res.clone());}return res;});
-      return Promise.race([p2,new Promise(function(ok,no){setTimeout(function(){no(0);},4000);})]).catch(function(){return c.match(k2).then(function(h){return h||p2.catch(function(){return Response.error();});});});
+      return Promise.race([p2,new Promise(function(ok,no){setTimeout(function(){no(0);},4000);})]).catch(function(){return c.match(k2).then(function(h){return h||(r.mode==='navigate'?c.match(new Request(pu.origin+'/')):null)||p2.catch(function(){return Response.error();});});});
     }));return;}
   if(!isPage(r)){return;}
-  var u=new URL(r.url),key=new Request(u.origin+u.pathname),fresh=u.searchParams.has('v');
+  var u=new URL(r.url),key=new Request(u.origin+u.pathname.replace(/index\.html$/,'')),fresh=u.searchParams.has('v');
   /* हर बार सर्वर से ताज़ा जाँच (ETag से — बदला न हो तो भारी डाउनलोड नहीं); 3 सेकंड में जवाब न मिले तो सहेजा हुआ पन्ना */
   var net=function(){return fetch(r.url,{cache:'no-cache'}).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put(key,cp);});}return res;});};
   if(fresh){e.respondWith(net().catch(function(){return caches.match(key);}));return;}
