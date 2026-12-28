@@ -1,0 +1,8 @@
+RewriteEngine On
+# old github.io project path -> root
+RewriteRule ^varahiya-kundli/?(.*)$ /$1 [R=301,L]
+# extensionless short links (/ah, /bh, /k ...) -> .html like GitHub Pages
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
