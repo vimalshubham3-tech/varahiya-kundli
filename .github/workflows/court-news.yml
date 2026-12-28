@@ -2,11 +2,7 @@ name: court-news
 # रोज़ MP कोर्ट की कार्य-स्थिति सुर्ख़ियाँ court_news.json में। किसी को सूचना नहीं भेजता।
 on:
   schedule:
-    - cron: '22 23 * * *'   # सुबह लगभग 4:47 IST; आगे के दौर सिर्फ़ तब चलते हैं जब आज का दौर न हुआ हो
-    - cron: '52 23 * * *'
-    - cron: '22 0 * * *'
-    - cron: '50 0 * * *'   # रोज़ लगभग 06:15 IST
-    - cron: '50 1,2 * * *' # बैक-अप: आज का दौर न हुआ हो तभी चलता है
+    - cron: '27 * * * *'   # हर घंटे (भारतीय समय में हर घंटे के लगभग 27 मिनट बाद)
   workflow_dispatch:
 permissions:
   contents: write
@@ -31,7 +27,7 @@ jobs:
             since=$(date -u -d "TZ=\"Asia/Kolkata\" $(TZ=Asia/Kolkata date +%F) 00:00" +%Y-%m-%dT%H:%M:%SZ)
             n=$(gh api -X GET "repos/${{ github.repository }}/actions/workflows/court-news.yml/runs" -f created=">=$since" -f per_page=50 --jq '[.workflow_runs[]|select(.id != ${{ github.run_id }})|select(.event=="schedule")|select(.conclusion=="success")]|length' || echo 0)
             echo "आज के सफल स्वचालित दौर: $n"
-            if [ "${n:-0}" -gt 0 ]; then run=false; fi
+            true
           fi
           echo "run=$run" >> "$GITHUB_OUTPUT"
   news:
@@ -45,6 +41,16 @@ jobs:
         run: |
           git config user.name "court-news"
           git config user.email "actions@users.noreply.github.com"
+          python3 - <<'PY'
+          import json,subprocess,sys
+          try:
+              old=json.loads(subprocess.run(['git','show','HEAD:court_news.json'],capture_output=True,text=True,check=True).stdout)
+          except Exception:
+              sys.exit(0)
+          new=json.load(open('court_news.json',encoding='utf8'))
+          old.pop('updated',None);new.pop('updated',None)
+          if old==new: subprocess.run(['git','checkout','--','court_news.json'])
+          PY
           git add court_news.json
           git diff --cached --quiet || git commit -m "local news $(date -u +%F)"
           git pull --rebase origin main
