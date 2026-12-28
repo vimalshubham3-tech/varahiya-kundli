@@ -1,12 +1,21 @@
 // service worker: ऐप खुलते ही पहले सर्वर से ताज़ा संस्करण (धीमा नेट/ऑफ़लाइन हो तो सहेजा हुआ) + सूचना (push)।
-var C='vj-shell-1';
-self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return Promise.all(['icon-192.png','./'].map(function(u){return c.add(u).catch(function(){});}));}));});
+var C='vj-shell-2';
+var PRE=['jobs.json','mp_jobs.json','help_guides.json','kanooni_topics.json','labh_yojana.json','minority_schemes.json','naukri.json','news.json','gochar.json','yojana.json','menu_order.json','jainpanchang_config.json'];
+self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return Promise.all(['icon-192.png','./'].concat(PRE).map(function(u){return c.add(u).catch(function(){});}));}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==C;}).map(function(n){return caches.delete(n);}));}).then(function(){return self.clients.claim();}));});
 function isPage(r){var u=new URL(r.url);return r.method==='GET'&&u.origin===self.location.origin&&(r.mode==='navigate')&&/\/(index\.html)?$/.test(u.pathname);}
 self.addEventListener('fetch',function(e){
   var r=e.request;
   if(r.method==='GET'&&/\/img\/bhk\/\d+\.webp$/.test(new URL(r.url).pathname)){
     e.respondWith(caches.open(C).then(function(c){return c.match(r).then(function(h){return h||fetch(r).then(function(res){if(res&&res.ok){c.put(r,res.clone());}return res;});});}));return;}
+  /* बाक़ी JSON व उप-पन्ने: पहले नेट (4 सेकंड), न मिले/ऑफ़लाइन हो तो सहेजा हुआ — ?तारीख़ वाले पते भी एक ही नाम से सहेजे जाते हैं */
+  var pu=new URL(r.url);
+  if(r.method==='GET'&&pu.origin===self.location.origin&&!/vjadmin/.test(pu.pathname)&&!isPage(r)&&(/\.json$/.test(pu.pathname)||(r.mode==='navigate'&&/\.html$/.test(pu.pathname)))){
+    var k2=new Request(pu.origin+pu.pathname);
+    e.respondWith(caches.open(C).then(function(c){
+      var p2=fetch(r).then(function(res){if(res&&res.ok){c.put(k2,res.clone());}return res;});
+      return Promise.race([p2,new Promise(function(ok,no){setTimeout(function(){no(0);},4000);})]).catch(function(){return c.match(k2).then(function(h){return h||p2.catch(function(){return Response.error();});});});
+    }));return;}
   if(!isPage(r)){return;}
   var u=new URL(r.url),key=new Request(u.origin+u.pathname),fresh=u.searchParams.has('v');
   /* हर बार सर्वर से ताज़ा जाँच (ETag से — बदला न हो तो भारी डाउनलोड नहीं); 3 सेकंड में जवाब न मिले तो सहेजा हुआ पन्ना */
