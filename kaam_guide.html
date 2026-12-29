@@ -30,6 +30,7 @@ fetch('help_guides.json?t='+Date.now(),{cache:'no-store'}).then(function(r){retu
 var g=document.getElementById('g');g.textContent='';
 (d.guides||[]).forEach(function(x,i){var e=document.createElement('details');e.id='g'+i,s=document.createElement('summary');s.textContent=x.t;e.appendChild(s);
 var ol=document.createElement('ol');(x.steps||[]).forEach(function(t){var li=document.createElement('li');li.textContent=t;ol.appendChild(li);});e.appendChild(ol);
+(x.links||[]).forEach(function(k){var a=document.createElement('a');a.href='go.html?u='+encodeURIComponent(k.u);a.target='_blank';a.rel='noopener noreferrer';a.textContent='🔗 '+k.t+' खोलें →';a.style.cssText='display:block;margin:6px 0;font-weight:700;color:#7a1a2c';e.appendChild(a);});
 if(x.src){var p=document.createElement('div');p.className='s';p.textContent=x.src;e.appendChild(p);}g.appendChild(e);});
 var h=location.hash;if(/^#g\d+$/.test(h)){var t=document.getElementById(h.slice(1));if(t){t.open=true;t.scrollIntoView();}}
 }).catch(function(){document.getElementById('g').textContent='गाइड नहीं खुल पाईं।';});
