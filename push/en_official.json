@@ -18,5 +18,17 @@
  {
   "re": "andaman lakshadweep harbour",
   "url": "https://www.ipa.org.in/"
+ },
+ {
+  "re": "india post payments bank",
+  "url": "https://ippbonline.bank.in/web/ippb/career"
+ },
+ {
+  "re": "mazagon dock",
+  "url": "https://mazagondock.in/English/career/Career-Apprentice"
+ },
+ {
+  "re": "aiims.*rajkot",
+  "url": "https://aiimsrajkot.edu.in/recruitment-new"
  }
 ]
