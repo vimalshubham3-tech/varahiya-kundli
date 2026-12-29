@@ -5,11 +5,12 @@ p=sys.argv[1] if len(sys.argv)>1 else 'legal_tips.json'
 a=json.load(open(p,encoding='utf-8'))
 bad=[];seen=set()
 for i,x in enumerate(a):
-    if not isinstance(x,dict) or set(x)-{'t','b','m'} or not x.get('t') or not x.get('b'):bad.append((i,'structure'));continue
+    if not isinstance(x,dict) or set(x)-{'t','b','m','l'} or not x.get('t') or not x.get('b'):bad.append((i,'structure'));continue
     t=x['t'].strip()
     if t in seen:bad.append((i,'duplicate title:'+t))
     seen.add(t)
     full=x['b']+x.get('m','')
+    if x.get('l') and not re.fullmatch(r'https://([\w-]+\.)+(gov\.in|nic\.in|rbi\.org\.in)(/[\w./\-]*)?',x['l']):bad.append((i,'link not official:'+t))
     if len(x['b'])>420 or len(full)>1100:bad.append((i,'too long:'+t))
     if len(x['b'])<60:bad.append((i,'too short:'+t))
     if re.search(r"https?://(?!(www\.)?(cybercrime|cms\.rbi|rtionline|services\.ecourts|varahiyahelpdesk|e-daakhil|consumerhelpline|nalsa|indiacode)[\w.\-]*)",full):bad.append((i,'unknown link:'+t))
