@@ -4139,13 +4139,12 @@ function nmJpInit(){try{var el=document.getElementById('nm_jp');if(!el)return;
   document.getElementById('nmjr').onclick=function(){if(confirm('आज की गिनती शून्य करें?')){S.t=Math.max(0,S.t-S.c);S.c=0;st('vj_nm_jp',S);draw();}};
   document.getElementById('nmjb').onclick=function(){S.c++;S.t++;st('vj_nm_jp',S);if(S.c%tgt===0){vib([120,80,120]);if(tgt===108){try{vjJapAdd(1);}catch(e){}}}else vib(18);draw();};}
  draw();}catch(e){}}
-function nmKamalInit(){try{var el=document.getElementById('nm_kj');if(!el)return;
+function nmKamalInit(eid){try{var el=document.getElementById(eid||'nm_kj');if(!el)return;
  var K=function(){return new Date(Date.now()+19800000).toISOString().slice(0,10);},g=function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},st=function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
  var PA={0:'णमो अरिहंताणं',90:'णमो सिद्धाणं',180:'णमो आयरियाणं',270:'णमो उवज्झायाणं',360:'णमो लोए सव्वसाहूणं',135:'एसो पंच णमोक्कारो',225:'सव्वपावप्पणासणो',315:'मंगलाणं च सव्वेसिं',45:'पढमं हवइ मंगलं'};
  var DN={0:'उत्तर',45:'ईशान (उत्तर-पूर्व)',90:'पूर्व',135:'आग्नेय (दक्षिण-पूर्व)',180:'दक्षिण',225:'नैऋत्य (दक्षिण-पश्चिम)',270:'पश्चिम',315:'वायव्य (उत्तर-पश्चिम)'};
  var MED=[-1,90,180,270,0,135,225,315,45],JP=[90,135,180,225,270,315,0,45];
- var S=g('vj_nm_kj2',{d:'',i:0,r:0,n:0,h:0});if(S.d!==K()){S.d=K();S.i=0;S.r=0;S.n=0;S.h=0;}
- var mode=g('vj_nm_km2','l');
+ var S,mode;function load(){S=g('vj_nm_kj2',{d:'',i:0,r:0,n:0,h:0});if(S.d!==K()){S.d=K();S.i=0;S.r=0;S.n=0;S.h=0;}mode=g('vj_nm_km2','l');}load();
  function vib(q){try{navigator.vibrate&&navigator.vibrate(q);}catch(e){}}
  function lotus(act,ctr,numFn){var o='<svg viewBox="0 0 240 240" style="width:240px;max-width:100%;display:block;margin:0 auto">';
   for(var k=0;k<8;k++){var a=k*45,on=(act===a);o+='<g transform="rotate('+a+' 120 120)"><ellipse cx="120" cy="52" rx="24" ry="40" fill="'+(on?'#f2b01e':'#fbe3e7')+'" stroke="#a3202f" stroke-width="2"/></g>';
@@ -4155,7 +4154,7 @@ function nmKamalInit(){try{var el=document.getElementById('nm_kj');if(!el)return
   for(var k=0;k<12;k++){var a=k*30,x=120+90*Math.sin(a*Math.PI/180),y=120-90*Math.cos(a*Math.PI/180),on=(S.h%12===k);o+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(on?17:13)+'" fill="'+(on?'#f2b01e':'#fbe3e7')+'" stroke="#a3202f" stroke-width="2"/><text x="'+x.toFixed(1)+'" y="'+(y+5).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#5b1020">'+(k+1)+'</text>';}
   o+='<text x="120" y="118" text-anchor="middle" font-size="22" font-weight="700" fill="#5b1020">'+(S.h%12)+'/12</text><text x="120" y="142" text-anchor="middle" font-size="13" fill="#5b1020">चक्कर '+(Math.floor(S.h/12)%9)+'/9</text></svg>';return o;}
  var BTN='padding:12px 28px;border:0;border-radius:10px;background:linear-gradient(135deg,#a3202f,#5b1020);color:#fff;font:inherit;font-size:1.1em;font-weight:700',ZB='padding:12px 14px;border:1px solid #bbb;border-radius:10px;background:#fff;font:inherit';
- function draw(){var tab=function(m,t){return '<button type="button" data-m="'+m+'" style="padding:6px 10px;border-radius:8px;border:1px solid #a3202f;font:inherit;font-weight:700;background:'+(mode===m?'#a3202f':'#fff')+';color:'+(mode===m?'#fff':'#a3202f')+'">'+t+'</button>';};
+ function draw(){load();var tab=function(m,t){return '<button type="button" data-m="'+m+'" style="padding:6px 10px;border-radius:8px;border:1px solid #a3202f;font:inherit;font-weight:700;background:'+(mode===m?'#a3202f':'#fff')+';color:'+(mode===m?'#fff':'#a3202f')+'">'+t+'</button>';};
   var h='<b>🪷 कमल जाप</b><div style="display:flex;gap:6px;margin:8px 0;flex-wrap:wrap">'+tab('l','कमल जाप (108 बिंदु)')+tab('p','नवपद कमल-ध्यान')+tab('h','अँगुली-पोर जाप')+'</div>';
   if(mode==='l'){var pe=Math.floor(S.n/12),inC=pe>=8,pet=inC?-1:JP[pe],dot=(S.n%12)+1,pn=function(a){var q=JP.indexOf(a);return q+1;};
    h+=lotus(pet,inC,pn)+'<p style="text-align:center;margin:6px 0">'+(inC?'<b>बीच का घेरा</b> (12 लाल बिंदु)':'पंखुड़ी <b>'+(pe+1)+'/8 — '+DN[pet]+'</b>')+' · बिंदु <b>'+dot+'/12</b><br>आज: <b>'+S.r+'</b> माला · इस माला में <b>'+S.n+'/108</b></p><div style="text-align:center"><button type="button" id="nmkn" style="'+BTN+'">जाप ✓ अगला बिंदु</button> <button type="button" id="nmkz" style="'+ZB+'">शून्य</button></div><p class="kmeta"><b>विधि:</b> आठ पंखुड़ियों की हर पंखुड़ी पर 12 बिंदु हैं और बीच के घेरे में 12 लाल बिंदु। पूर्व की पंखुड़ी के पहले बिंदु से आरंभ करें; हर बिंदु पर पूरा णमोकार मंत्र एक बार बोलें और अगले बिंदु पर जाएँ। आठों पंखुड़ियाँ (8×12 = 96) पूरी होने पर बीच के 12 लाल बिंदुओं पर एक-एक बार — कुल 108 जाप = एक माला। अभ्यास हो जाने पर आँखें बंद कर कल्पना-पटल पर कमल देखकर यही करें।</p><p class="kmeta">स्रोत में पंखुड़ियों का घूमने का क्रम (घड़ी की दिशा या उलटा) नहीं लिखा; यहाँ पूर्व से घड़ी की दिशा में दिखाया है।</p>';}
@@ -4172,6 +4171,7 @@ function nmKamalInit(){try{var el=document.getElementById('nm_kj');if(!el)return
    st('vj_nm_kj2',S);draw();};
   document.getElementById('nmkz').onclick=function(){if(confirm('इस गिनती को शून्य करें?')){if(mode==='l'){S.n=0;}else if(mode==='p'){S.i=0;}else{S.h=0;}st('vj_nm_kj2',S);draw();}};}
  draw();}catch(e){}}
+window.nmKamalInit=nmKamalInit;
 function initNmTab(){ $('nm_body').innerHTML=nmHTML(); nmJpInit(); nmKamalInit(); }
 Object.assign(I18N.hi,{tabW:'णमोकार व जैन संस्कार'});Object.assign(I18N.en,{tabW:'Namokar & Sanskar'});
 
@@ -15119,6 +15119,7 @@ function tap(){cfg.c++;addTot();var done=false;if(cfg.c>=cfg.g){cfg.c=0;cfg.r++;
 function open(){var o=D.getElementById('vjnmj');if(!o){o=D.createElement('div');o.id='vjnmj';
 o.innerHTML='<div class="hl"></div><div class="fx"></div><div class="in"><div class="tb"><button type="button" class="x" aria-label="वापस">←</button><b>📿 णमोकार जाप</b><button type="button" class="bo">⚙ विकल्प</button></div><div class="mn"></div><div class="ring"><button type="button" class="tap" aria-label="जाप गिनें"><span class="n">0</span><span class="m"></span><span class="h">छूकर जाप करें</span></button></div><div class="st"></div><div class="op"><h4>मंत्र चुनें</h4><div class="ch">'+MS.map(function(x){return '<button type="button" data-m="'+x.k+'">'+x.n+'</button>'}).join('')+'</div><h4>माला का लक्ष्य</h4><div class="ch">'+TG.map(function(x){return '<button type="button" data-g="'+x+'">'+x+'</button>'}).join('')+'</div><h4>पृष्ठभूमि — गहरी (केवल जाप-पन्ने की)</h4><div class="ch">'+TH.filter(function(x){return !x[2]}).map(function(x){return '<button type="button" data-t="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><h4>पृष्ठभूमि — हल्की (दिन का प्रकाश)</h4><div class="ch">'+TH.filter(function(x){return x[2]}).map(function(x){return '<button type="button" data-t="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><h4>प्रकाश-प्रभाव</h4><div class="ch">'+FX.map(function(x){return '<button type="button" data-f="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div></div><div class="ac"><button type="button" class="bv">📳 कंपन</button><button type="button" class="ba">🔊 ध्वनि</button><button type="button" class="bw">💡 स्क्रीन चालू</button><button type="button" class="br">↺ माला शून्य</button><button type="button" class="bi">📖 जप-विधि</button></div><div class="ft">शांत बैठकर, मन एकाग्र कर जाप करें।</div></div>';
 var fx=o.querySelector('.fx'),fh='';for(var n=0;n<16;n++){fh+='<i style="--x:'+Math.round(Math.random()*96)+'%;--y:'+Math.round(8+Math.random()*80)+'%;--s:'+(3+Math.round(Math.random()*4))+'px;--d:'+(4+Math.random()*5).toFixed(1)+'s;--l:-'+(Math.random()*8).toFixed(1)+'s"></i>'}fx.innerHTML=fh;
+var kj=D.createElement('div');kj.id='nm_kj_o';kj.style.cssText='background:#fffaf0;color:#3b2a20;border-radius:14px;padding:12px;margin:12px 8px;text-align:left';var opn=o.querySelector('.op');opn.parentNode.insertBefore(kj,opn);
 D.body.appendChild(o);
 o.querySelector('.x').addEventListener('click',function(){D.body.classList.remove('vjnmjo');wlSet()});
 o.querySelector('.bo').addEventListener('click',function(){o.querySelector('.op').classList.toggle('show')});
@@ -15129,7 +15130,7 @@ o.querySelector('.bw').addEventListener('click',function(){cfg.w=cfg.w?0:1;sv();
 o.querySelector('.br').addEventListener('click',function(){cfg.c=0;sv();draw()});
 if(!navigator.wakeLock)o.querySelector('.bw').style.display='none';
 o.querySelector('.bi').addEventListener('click',function(){D.body.classList.remove('vjnmjo','vjhm');wlSet();setTimeout(function(){var t=D.getElementById('tab-w');if(t){try{t.click()}catch(e){}}try{window.scrollTo(0,0)}catch(e){}},60)})}
-o.querySelector('.ft').textContent='शांत बैठकर, मन एकाग्र कर जाप करें।';draw();o.scrollTop=0;D.body.classList.add('vjnmjo');wlSet()}
+o.querySelector('.ft').textContent='शांत बैठकर, मन एकाग्र कर जाप करें।';draw();try{window.nmKamalInit&&window.nmKamalInit('nm_kj_o')}catch(e){}o.scrollTop=0;D.body.classList.add('vjnmjo');wlSet()}
 D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vjnmc');if(!b)return;e.stopImmediatePropagation();e.preventDefault();open()},true);
 D.addEventListener('visibilitychange',function(){if(!D.hidden)wlSet()});
 window.vjNamokarJaap=open})();
