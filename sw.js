@@ -1,6 +1,6 @@
 // service worker: ऐप खुलते ही पहले सर्वर से ताज़ा संस्करण (धीमा नेट/ऑफ़लाइन हो तो सहेजा हुआ) + सूचना (push)।
 var C='vj-shell-3';var ROOT=new URL('./',self.location.href).href;
-var PRE=['jobs.json','mp_jobs.json','help_guides.json','kanooni_topics.json','labh_yojana.json','minority_schemes.json','naukri.json','news.json','gochar.json','yojana.json','menu_order.json','jainpanchang_config.json','court_guide.json','legal_rulings.json','legal_tips.json','matri.json','shops.json'];
+var PRE=['jobs.json','mp_jobs.json','help_guides.json','kanooni_topics.json','labh_yojana.json','minority_schemes.json','naukri.json','news.json','gochar.json','yojana.json','menu_order.json','jainpanchang_config.json','court_guide.json','acts_guide.json','legal_rulings.json','legal_tips.json','matri.json','shops.json'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return Promise.all(['icon-192.png','./',ROOT].concat(PRE).map(function(u){return c.add(u).catch(function(){});}));}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==C;}).map(function(n){return caches.delete(n);}));}).then(function(){return self.clients.claim();}));});
 function isPage(r){var u=new URL(r.url);return r.method==='GET'&&u.origin===self.location.origin&&(r.mode==='navigate')&&/\/(index\.html)?$/.test(u.pathname);}
