@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="icon-192.png"><title>ऐप सहायक सूची</title><meta name="theme-color" content="#6b1c28">
+<style>
+body{margin:0;background:#fbf0d4;font-family:"Noto Sans Devanagari","Nirmala UI",sans-serif;color:#3a1a1f}
+header{background:#6b1c28;color:#ffd978;padding:12px 14px;font-weight:700;font-size:18px;display:flex;gap:8px;align-items:center}
+header a{color:#ffd978;font-size:14px;margin-left:auto}
+main{max-width:600px;margin:auto;padding:8px 10px 60px}
+.c{background:#fff;border:1px solid #d9c38a;border-radius:12px;padding:10px;margin:10px 0}
+h3{margin:0 0 8px;color:#6b1c28;font-size:16px}
+button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:8px;padding:9px 12px;margin:3px 3px 3px 0;background:#ffd978;color:#5d0d1c;cursor:pointer}
+button.g{background:#2e7d32;color:#fff}button.r{background:#c62828;color:#fff}button.s{padding:5px 9px;font-size:12px}
+input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:9px;border:1px solid #c9a15a;border-radius:8px;margin:4px 0;background:#fffdf7}
+.m{font-size:13px;color:#6b4a1d;margin-top:6px;line-height:1.5}
+.v{background:#fff3d0;border-radius:8px;padding:5px 9px;margin:10px 0 4px;font-weight:700;color:#6b1c28}
+.p{border-left:5px solid #c9972b;padding:6px 10px;margin:5px 0;background:#fffaf0;border-radius:8px;display:flex;gap:6px;align-items:center}
+.p>div{flex:1;min-width:0}.p a{color:#1b5e20;font-weight:700;text-decoration:none}
+</style></head><body>
+<script>if(!/(^|\.)varahiyahelpdesk\.in$/i.test(location.hostname)&&location.hostname!=='localhost'){document.documentElement.innerHTML='';}</script>
+<header>🤝 ऐप सहायक सूची <a href="vjadmin-k7x2.html">← मास्टर एडमिन</a></header>
+<main>
+<div class="c"><h3>➕ नया सहायक</h3>
+<input id="n" placeholder="नाम"><input id="v" placeholder="गाँव / शहर"><input id="t" type="tel" inputmode="numeric" maxlength="10" placeholder="मोबाइल (10 अंक)">
+<button class="g" onclick="add()">जोड़ें</button><div class="m" id="msg"></div></div>
+<div class="c"><h3>📋 सूची (<span id="cnt">0</span>)</h3><div id="ls"></div>
+<button onclick="cp()">📋 सूची कॉपी</button><button class="g" onclick="wa()">WhatsApp पर भेजें</button><button onclick="csv()">⬇️ CSV</button>
+<div class="m">यह सूची सिर्फ़ इसी फ़ोन के ब्राउज़र में रखी जाती है, ऐप के उपयोगकर्ताओं को नहीं दिखती। फ़ोन/ब्राउज़र का डेटा मिटाने से सूची चली जाएगी, इसलिए बीच-बीच में "CSV" या "सूची कॉपी" से बैकअप ले लें।</div></div>
+</main>
+<script>
+var K='vh_sahayak_v1',D=[];
+try{D=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){D=[]}
+function sv(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function add(){var n=n_.value.trim(),v=v_.value.trim(),t=t_.value.replace(/\D/g,'').slice(-10);
+if(!n||!v||t.length!=10){msg.textContent='नाम, गाँव और 10 अंक का मोबाइल ज़रूरी है';return}
+if(D.some(function(x){return x.t==t})){msg.textContent='यह मोबाइल पहले से सूची में है';return}
+D.push({n:n,v:v,t:t});sv();n_.value=v_.value=t_.value='';msg.textContent='जोड़ दिया ✔';draw()}
+function del(i){if(confirm('हटाएँ?')){D.splice(i,1);sv();draw()}}
+function grp(){var g={};D.forEach(function(x,i){(g[x.v]=g[x.v]||[]).push([x,i])});return g}
+function draw(){cnt.textContent=D.length;var g=grp(),h='';Object.keys(g).sort().forEach(function(v){h+='<div class="v">'+esc(v)+' ('+g[v].length+')</div>';
+g[v].forEach(function(p){h+='<div class="p"><div>'+esc(p[0].n)+'<br><a href="tel:'+p[0].t+'">📞 '+p[0].t+'</a></div><button class="r s" onclick="del('+p[1]+')">हटाएँ</button></div>'})});
+ls.innerHTML=h||'<div class="m">अभी कोई सहायक नहीं जुड़ा।</div>'}
+function txt(){var g=grp(),s='🤝 ऐप सहायक सूची — वरहिया हेल्प डेस्क\n';Object.keys(g).sort().forEach(function(v){s+='\n📍 '+v+'\n';g[v].forEach(function(p){s+='• '+p[0].n+' — '+p[0].t+'\n'})});return s}
+function cp(){var s=txt();if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){alert('कॉपी हो गया')});else prompt('कॉपी करें',s)}
+function wa(){window.open('https://wa.me/?text='+encodeURIComponent(txt()))}
+function csv(){var s='\ufeffनाम,गाँव/शहर,मोबाइल\n'+D.map(function(x){return [x.n,x.v,x.t].map(function(c){return '"'+c.replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='app-sahayak.csv';a.click()}
+var n_=document.getElementById('n'),v_=document.getElementById('v'),t_=document.getElementById('t'),msg=document.getElementById('msg'),cnt=document.getElementById('cnt'),ls=document.getElementById('ls');
+draw();
+</script></body></html>
