@@ -4118,7 +4118,7 @@ function adhanHTML(){
 function nmHTML(){
   var h='';
   h+='<div class="res-card"><h2 class="kh">णमोकार महामंत्र</h2><p style="font-size:1.1em;line-height:1.9"><b>णमो अरिहंताणं<br>णमो सिद्धाणं<br>णमो आयरियाणं<br>णमो उवज्झायाणं<br>णमो लोए सव्वसाहूणं</b></p><p><b>चूलिका:</b> एसो पंच णमोक्कारो, सव्वपावप्पणासणो। मंगलाणं च सव्वेसिं, पढमं हवइ मंगलं।।</p><p>अर्थ: अरिहंतों को नमस्कार, सिद्धों को नमस्कार, आचार्यों को नमस्कार, उपाध्यायों को नमस्कार, लोक के सभी साधुओं को नमस्कार। यह पंच नमस्कार सब पापों का नाश करने वाला और सब मंगलों में प्रथम मंगल है।</p></div>';
-  h+='<div class="par" id="nm_jp"></div>';
+  h+='<div class="par" id="nm_jp"></div>';h+='<div class="par" id="nm_kj"></div>';
   h+=skHTML();
   h+='<div class="par"><b>पाँच पद, उनके बीज व रंग (ध्यान-परंपरा)</b><div class="tw"><table><thead><tr><th>पद</th><th>किसे नमस्कार</th><th>बीज</th><th>ध्यान-वर्ण</th></tr></thead><tbody>'
    +'<tr><td>1</td><td>अरिहंत</td><td>ह्रां</td><td>श्वेत</td></tr><tr><td>2</td><td>सिद्ध</td><td>ह्रीं</td><td>लाल</td></tr><tr><td>3</td><td>आचार्य</td><td>ह्रूं</td><td>पीला</td></tr><tr><td>4</td><td>उपाध्याय</td><td>ह्रौं</td><td>हरा</td></tr><tr><td>5</td><td>साधु</td><td>ह्रः</td><td>नीला/काला</td></tr></tbody></table></div><p class="kmeta">मूल मंत्र में 5 पद व 35 अक्षर हैं; चूलिका के 4 पद जोड़ने पर 9 पद व 68 अक्षर माने जाते हैं। पहले पद के वर्ण-संयोजन से श्वेत वर्ण (शांति, समता, शुभ्रता) का प्रभाव बताया गया है — एक जैन लेखक की व्याख्या के अनुसार।</p></div>';
@@ -4139,7 +4139,33 @@ function nmJpInit(){try{var el=document.getElementById('nm_jp');if(!el)return;
   document.getElementById('nmjr').onclick=function(){if(confirm('आज की गिनती शून्य करें?')){S.t=Math.max(0,S.t-S.c);S.c=0;st('vj_nm_jp',S);draw();}};
   document.getElementById('nmjb').onclick=function(){S.c++;S.t++;st('vj_nm_jp',S);if(S.c%tgt===0){vib([120,80,120]);if(tgt===108){try{vjJapAdd(1);}catch(e){}}}else vib(18);draw();};}
  draw();}catch(e){}}
-function initNmTab(){ $('nm_body').innerHTML=nmHTML(); nmJpInit(); }
+function nmKamalInit(){try{var el=document.getElementById('nm_kj');if(!el)return;
+ var K=function(){return new Date(Date.now()+19800000).toISOString().slice(0,10);},g=function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},st=function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+ var P=['णमो अरिहंताणं','णमो सिद्धाणं','णमो आयरियाणं','णमो उवज्झायाणं','णमो लोए सव्वसाहूणं','एसो पंच णमोक्कारो','सव्वपावप्पणासणो','मंगलाणं च सव्वेसिं','पढमं हवइ मंगलं'];
+ var S=g('vj_nm_kj',{d:'',i:0,r:0,h:0,hr:0,ht:0});if(S.d!==K()){S.d=K();S.i=0;S.r=0;S.h=0;S.hr=0;}
+ var mode=g('vj_nm_km','p');
+ function vib(q){try{navigator.vibrate&&navigator.vibrate(q);}catch(e){}}
+ function lotus(){var o='<svg viewBox="0 0 240 240" style="width:240px;max-width:100%;display:block;margin:0 auto">';
+  for(var k=0;k<8;k++){var a=k*45,on=(S.i===k+1);o+='<g transform="rotate('+a+' 120 120)"><ellipse cx="120" cy="52" rx="24" ry="40" fill="'+(on?'#f2b01e':'#fbe3e7')+'" stroke="#a3202f" stroke-width="2"/></g>';
+   var x=120+78*Math.sin(a*Math.PI/180),y=120-78*Math.cos(a*Math.PI/180);o+='<text x="'+x.toFixed(1)+'" y="'+(y+5).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#5b1020">'+(k+1)+'</text>';}
+  o+='<circle cx="120" cy="120" r="34" fill="'+(S.i===0?'#f2b01e':'#fff7e0')+'" stroke="#a3202f" stroke-width="2"/><text x="120" y="126" text-anchor="middle" font-size="18" font-weight="700" fill="#5b1020">9 पद</text></svg>';return o;}
+ function hand(){var o='<svg viewBox="0 0 240 240" style="width:240px;max-width:100%;display:block;margin:0 auto">';
+  for(var k=0;k<12;k++){var a=k*30,x=120+90*Math.sin(a*Math.PI/180),y=120-90*Math.cos(a*Math.PI/180),on=(S.h%12===k);o+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(on?17:13)+'" fill="'+(on?'#f2b01e':'#fbe3e7')+'" stroke="#a3202f" stroke-width="2"/><text x="'+x.toFixed(1)+'" y="'+(y+5).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#5b1020">'+(k+1)+'</text>';}
+  o+='<text x="120" y="118" text-anchor="middle" font-size="22" font-weight="700" fill="#5b1020">'+(S.h%12)+'/12</text><text x="120" y="142" text-anchor="middle" font-size="13" fill="#5b1020">चक्कर '+(Math.floor(S.h/12)%9)+'/9</text></svg>';return o;}
+ function draw(){var tab=function(m,t){return '<button type="button" data-m="'+m+'" style="padding:6px 10px;border-radius:8px;border:1px solid #a3202f;font:inherit;font-weight:700;background:'+(mode===m?'#a3202f':'#fff')+';color:'+(mode===m?'#fff':'#a3202f')+'">'+t+'</button>';};
+  var h='<b>🪷 कमल जाप</b><div style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap">'+tab('p','अष्टदल कमल (नवपद)')+tab('h','हाथ का कमल (करमाला)')+'</div>';
+  if(mode==='p'){h+=lotus()+'<p style="text-align:center;font-size:1.15em;margin:6px 0"><b>'+P[S.i]+'</b><br><span class="kmeta">पद '+(S.i+1)+'/9 · पूरे कमल-आवर्त आज: <b>'+S.r+'</b></span></p><div style="text-align:center"><button type="button" id="nmkn" style="padding:12px 28px;border:0;border-radius:10px;background:linear-gradient(135deg,#a3202f,#5b1020);color:#fff;font:inherit;font-size:1.1em;font-weight:700">अगला पद ▶</button> <button type="button" id="nmkz" style="padding:12px 14px;border:1px solid #bbb;border-radius:10px;background:#fff;font:inherit">शून्य</button></div><p class="kmeta">बीच की कर्णिका में पहला पद (णमो अरिहंताणं) और आठ पंखुड़ियों में शेष 8 पद क्रम से — हर पद पर मन में पाठ/जाप करें, फिर \'अगला पद\' दबाएँ। 9 पद पूरे होने पर एक कमल-आवर्त।</p>';}
+  else{h+=hand()+'<p style="text-align:center;margin:6px 0">आज करमाला से: <b>'+Math.floor(S.h/108)+'</b> माला · कुल जाप <b>'+S.h+'</b></p><div style="text-align:center"><button type="button" id="nmkn" style="padding:12px 28px;border:0;border-radius:10px;background:linear-gradient(135deg,#a3202f,#5b1020);color:#fff;font:inherit;font-size:1.1em;font-weight:700">+1 जाप</button> <button type="button" id="nmkz" style="padding:12px 14px;border:1px solid #bbb;border-radius:10px;background:#fff;font:inherit">शून्य</button></div><p class="kmeta">करमाला: अँगूठे से हाथ की उँगलियों के 12 पोर गिने जाते हैं (अनामिका के मध्य पोर से घड़ी की दिशा में), 12 पोर × 9 चक्कर = 108 जाप = 1 माला। यहाँ चित्र में 12 बिंदु इन्हीं 12 पोरों के प्रतीक हैं।</p>';}
+  h+='<p class="kmeta">कमल-जाप की विधि जैन परंपरा/गुरु-आम्नाय के अनुसार भिन्न हो सकती है; पद-क्रम व पोर-गणना सामान्य परंपरा के रूप में दी है — अपने गुरु की विधि ही मान्य।</p>';
+  el.innerHTML=h;
+  var bs=el.querySelectorAll('button[data-m]');for(var j=0;j<bs.length;j++)bs[j].onclick=function(){mode=this.getAttribute('data-m');st('vj_nm_km',mode);draw();};
+  document.getElementById('nmkn').onclick=function(){
+   if(mode==='p'){S.i++;if(S.i>=9){S.i=0;S.r++;vib([120,80,120]);}else vib(18);}
+   else{S.h++;S.ht++;if(S.h%108===0){vib([120,80,120]);try{vjJapAdd(1);}catch(e){}}else vib(18);}
+   st('vj_nm_kj',S);draw();};
+  document.getElementById('nmkz').onclick=function(){if(confirm('आज की कमल-गिनती शून्य करें?')){if(mode==='p'){S.i=0;S.r=0;}else{S.h=0;}st('vj_nm_kj',S);draw();}};}
+ draw();}catch(e){}}
+function initNmTab(){ $('nm_body').innerHTML=nmHTML(); nmJpInit(); nmKamalInit(); }
 Object.assign(I18N.hi,{tabW:'णमोकार व जैन संस्कार'});Object.assign(I18N.en,{tabW:'Namokar & Sanskar'});
 
 Object.assign(I18N.hi,{tabY:'भक्तामर'});Object.assign(I18N.en,{tabY:'Bhaktamar'});Object.assign(I18N.hi,{tabBQ:'आपकी कुंडली'});Object.assign(I18N.en,{tabBQ:'Your kundli'});Object.assign(I18N.hi,{tabLK:'लाल किताब',tabSM:'सामुद्रिक व शकुन',tabHR:'हस्तरेखा'});Object.assign(I18N.en,{tabLK:'Lal Kitab',tabSM:'Samudrik & Shakun',tabHR:'Palmistry'});
