@@ -11183,6 +11183,7 @@ var LG=[
 [2,'द्वादश भाव — खर्च, थकान व एकांत। नई प्रतिबद्धताओं से बचें, विश्राम व दान-पुण्य करें।']];
 var HT=['स्वास्थ्य व आत्मबल','धन व परिवार','साहस व प्रयास','घर व मन-सुख','विद्या व संतान','प्रतिस्पर्धा व सेवा','साझेदारी व संबंध','अनिश्चितता व सावधानी','भाग्य व धर्म','कर्म व पद','लाभ व मित्र','खर्च व विश्राम'];
 var ST=function(n){return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);};
+var LLD=[2,5,3,1,0,3,5,2,4,6,6,4];
 var off=0;
 function istToday(){var t=new Date(Date.now()+19800000);return Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate());}
 function ord(n){return n+'वें';}
@@ -11196,8 +11197,8 @@ function render(){
   var h='<div style="display:flex;gap:6px;align-items:center;margin:6px 0"><button type="button" data-lgd="-1" class="vjlgb">◀</button><span style="flex:1;text-align:center;font-weight:800;color:#6b1c28">'+d+'/'+m+'/'+y+(off===0?' (आज)':'')+'</span><button type="button" data-lgd="1" class="vjlgb">▶</button><button type="button" data-lgd="0" class="vjlgb">आज</button></div>';
   h+='<p class="kmeta">चंद्र-राशि: '+RASHI_H[mr]+' · सूर्य: '+RASHI_H[sr]+' · गुरु: '+RASHI_H[jr]+' · शनि: '+RASHI_H[shr]+'। लग्न = जन्म के समय पूर्व में उदित राशि (जन्म-कुंडली टैब में देखें)। अपने लग्न को ऊपर रखने के लिए ☆ दबाएँ।</p>';
   h+=lst.map(function(L){
-    var hm=(mr-L+12)%12,hs=(sr-L+12)%12,hj=(jr-L+12)%12,hh=(shr-L+12)%12,t=LG[hm];
-    return '<div style="border:1px solid #e7d9b8;border-radius:10px;padding:8px 10px;margin:6px 0"><b>'+RASHI_H[L]+' लग्न</b> <span style="color:#b45309">'+ST(t[0])+'</span> <button type="button" data-lgp="'+L+'" style="float:right;border:0;background:none;font-size:20px">'+(L===pin?'★':'☆')+'</button><div>'+t[1]+'</div><div style="font-size:12.5px;color:#6b4a1a;margin-top:4px">☀️ सूर्य '+ord(hs+1)+' भाव ('+HT[hs]+') · 🟡 गुरु '+ord(hj+1)+' ('+HT[hj]+') · 🪐 शनि '+ord(hh+1)+' ('+HT[hh]+')</div></div>';
+    var hl=(Math.floor(pl[LLD[L]].lon/30)-L+12)%12,hm=(mr-L+12)%12,hs=(sr-L+12)%12,hj=(jr-L+12)%12,hh=(shr-L+12)%12,t=LG[hm];
+    return '<div style="border:1px solid #e7d9b8;border-radius:10px;padding:8px 10px;margin:6px 0"><b>'+RASHI_H[L]+' लग्न</b> <span style="color:#b45309">'+ST(t[0])+'</span> <button type="button" data-lgp="'+L+'" style="float:right;border:0;background:none;font-size:20px">'+(L===pin?'★':'☆')+'</button><div>'+t[1]+'</div><div style="font-size:12.5px;color:#6b4a1a;margin-top:4px">☀️ सूर्य '+ord(hs+1)+' भाव ('+HT[hs]+') · 🟡 गुरु '+ord(hj+1)+' ('+HT[hj]+') · 🪐 शनि '+ord(hh+1)+' ('+HT[hh]+')</div><div style="font-size:12.5px;color:#6b1c28;margin-top:3px">👑 लग्न-स्वामी '+PL_H[LLD[L]]+' आज '+ord(hl+1)+' भाव में ('+HT[hl]+')</div></div>';
   }).join('')+'<p class="kmeta">आज का फल मुख्यतः चंद्र-गोचर के भाव पर आधारित सामान्य संकेत है; सूर्य, गुरु व शनि की पंक्ति माह/वर्ष के प्रमुख विषय बताती है। व्यक्तिगत फल हेतु जन्म-कुंडली व दशा देखें। केवल मार्गदर्शन के लिए।</p>';
   box.innerHTML=h;
   [].forEach.call(box.querySelectorAll('[data-lgd]'),function(b){b.onclick=function(){var v=+b.getAttribute('data-lgd');off=v===0?0:off+v;render();};});
