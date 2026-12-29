@@ -2,7 +2,7 @@
 <html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>आज का जैन पंचांग – वरहिया</title><meta name="theme-color" content="#7E1810">
 <style>body{margin:0;background:#fbf0d4;font-family:sans-serif;text-align:center}img{width:100%;max-width:560px;display:block;margin:0 auto}.b{position:sticky;bottom:0;background:#7E1810;padding:6px}button,a.d{font-size:13px;font-weight:700;border:0;border-radius:8px;padding:7px 11px;margin:2px;background:#ffd978;color:#5d0d1c;text-decoration:none;display:inline-block}#i{display:none}.h{display:none;background:#fff8e0;color:#5d0d1c;font-size:15px;padding:8px 12px}</style></head>
-<body><img id="p" alt="आज का जैन पंचांग"><div class="h" id="h"></div><div class="b"><button id="i" style="background:#2e7d32;color:#fff">📲 ऐप इंस्टॉल करें</button><button id="s">WhatsApp पर भेजें</button><a class="d" id="d" download="jain_panchang.png">डाउनलोड</a><a class="d" href="https://varahiyahelpdesk.in/" style="background:#fff;color:#7E1810">🔴 लाइव पंचांग खोलें</a></div>
+<body><img id="p" alt="आज का जैन पंचांग"><div class="h" id="h"></div><div class="b"><button id="i" style="background:#2e7d32;color:#fff">📲 ऐप इंस्टॉल करें</button><button id="s">WhatsApp पर भेजें</button><button id="pf">📄 PDF (साफ़)</button><a class="d" id="d" download="jain_panchang.png">डाउनलोड</a><a class="d" href="https://varahiyahelpdesk.in/" style="background:#fff;color:#7E1810">🔴 लाइव पंचांग खोलें</a></div>
 <script>
 var n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),z=function(x){return('0'+x).slice(-2)};
 var base='daily/common/',u=base+'compact_panchang_'+n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate())+'.png',p=document.getElementById('p');
@@ -10,6 +10,7 @@ p.onerror=function(){p.onerror=null;u=base+'jain_panchang.png';p.src=u;document.
 document.getElementById('s').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'jain_panchang.png',{type:'image/png'});
 if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else location.href='https://wa.me/?text='+encodeURIComponent(location.href)})};
 
+document.getElementById('pf').onclick=function(){var q=base+'compact_panchang_'+n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate())+'.pdf';fetch(q,{cache:'no-store'}).then(function(r){if(!r.ok)return fetch(base+'compact_panchang.pdf',{cache:'no-store'});return r}).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'jain_panchang.pdf',{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='jain_panchang.pdf';document.body.appendChild(a);a.click();a.remove()}})};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 var ev=null,ib=document.getElementById('i'),hh=document.getElementById('h'),st=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(!st){ib.style.display='inline-block';}
