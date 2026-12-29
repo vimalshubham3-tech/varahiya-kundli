@@ -7012,7 +7012,7 @@ D.addEventListener('click',function(e){
   Array.prototype.forEach.call(c.querySelectorAll('.copy,.pmbtn'),function(x){x.remove();});
   var sh=D.createElement('div'); sh.id='pm_sheet';
   var now=new Date(),ds=now.getDate()+'/'+(now.getMonth()+1)+'/'+now.getFullYear();
-  sh.innerHTML='<div class="pmhd"><h2 style="display:flex;align-items:center;justify-content:center;gap:10px">'+(function(){var l=document.querySelector('.brand img.hd');return l?'<img src="'+l.src+'" alt="" style="height:44px;width:auto">':''})()+'<span>वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन — गुण-मिलान रिपोर्ट</span></h2><div>दिनांक: '+ds+'</div></div>'+c.innerHTML+'<p style="margin-top:12px;font-size:12px;border-top:1px solid #000;padding-top:6px;display:flex;align-items:center;gap:8px">'+(function(){var l=document.querySelector('.brand img.hd');return l?'<img src="'+l.src+'" alt="" style="height:34px;width:auto">':''})()+'<span>वरहिया हेल्प डेस्क — हर पल आपके साथ</span></p>';
+  sh.innerHTML='<div class="pmhd"><h2 style="display:flex;align-items:center;justify-content:center;gap:10px">'+(function(){var l=document.querySelector('.brand img.hd');return l?'<img src="'+l.src+'" alt="" style="height:44px;width:auto">':''})()+'<span>वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन — गुण-मिलान रिपोर्ट</span></h2><div>दिनांक: '+ds+'</div></div>'+c.innerHTML;
   D.body.appendChild(sh); D.body.classList.add('pm');
   var done=function(){D.body.classList.remove('pm');var x=D.getElementById('pm_sheet');if(x)x.remove();window.removeEventListener('afterprint',done);};
   window.addEventListener('afterprint',done);
