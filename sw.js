@@ -20,14 +20,14 @@ self.addEventListener('fetch',function(e){
     if(r.mode==='navigate'&&pu.origin===self.location.origin&&!/vjadmin/.test(pu.pathname)){e.respondWith(fetch(r).catch(function(){return caches.match(ROOT).then(function(h){return h||Response.error();});}));}
     return;}
   var u=new URL(r.url),key=new Request(u.origin+u.pathname.replace(/index\.html$/,'')),fresh=u.searchParams.has('v');
-  /* हर बार सर्वर से ताज़ा जाँच (ETag से — बदला न हो तो भारी डाउनलोड नहीं); 8 सेकंड में जवाब न मिले तो सहेजा हुआ पन्ना */
+  /* हर बार सर्वर से ताज़ा जाँच (ETag से — बदला न हो तो भारी डाउनलोड नहीं); 3 सेकंड में जवाब न मिले तो सहेजा हुआ पन्ना */
   var net=function(){return fetch(r.url,{cache:'no-cache'}).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put(key,cp);});}return res;});};
   if(fresh){e.respondWith(net().catch(function(){return caches.match(key).then(function(h3){return h3||caches.match(ROOT);});}));return;}
   e.respondWith(caches.open(C).then(function(c){return c.match(key).then(function(hit){
     var p=net();
     if(!hit){return p.catch(function(){return c.match(ROOT).then(function(h2){return h2||Response.error();});});}
     var quiet=p.catch(function(){return null;});e.waitUntil(quiet);
-    return Promise.race([p,new Promise(function(ok){setTimeout(function(){ok(null);},8000);})]).then(function(res){return res||hit;}).catch(function(){return hit;});
+    return Promise.race([p,new Promise(function(ok){setTimeout(function(){ok(null);},3000);})]).then(function(res){return res||hit;}).catch(function(){return hit;});
   });}));
 });
 self.addEventListener('push',function(e){
