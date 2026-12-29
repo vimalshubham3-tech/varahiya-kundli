@@ -36,6 +36,8 @@ img{width:100%;border-radius:8px}
 var a=D.createElement('button');a.className='g';a.style.cssText='flex:1;text-align:left';a.textContent=x[0];a.onclick=function(){if(window.vjOpen)window.vjOpen(x[1]);var e=D.getElementById(x[1]);if(e)setTimeout(function(){e.scrollIntoView({block:'start',behavior:'smooth'});},60);};
 var c=D.createElement('button');c.textContent='🔗 लिंक कॉपी';c.onclick=function(){var u=B+x[1];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){c.textContent='✅ कॉपी हुआ';setTimeout(function(){c.textContent='🔗 लिंक कॉपी';},1800);}).catch(function(){prompt('लिंक:',u);});};
 r.appendChild(a);r.appendChild(c);box.appendChild(r);});})();</script>
+<div class="c" id="legalhub" style="border:2px solid #2e7d32"><h3>⚖️ कानूनी विभाग — सब कुछ एक जगह</h3><div class="m">नीचे की हरी सूची से जो चाहिए वही दबाइए — अधिनियम, कोर्ट-गाइड, फ़ैसले, प्रक्रिया, MACT, रिमांड — सब यहीं मिलेगा।</div>
+<div id="hubidx" style="background:#e8f5e9;border:1px solid #2e7d32;border-radius:10px;padding:8px;margin:8px 0"></div><div id="hubbody"></div></div>
 <div class="c" id="newscard" style="border:2px solid #1b5e20"><h3>📰 समाचार — सीधे खोलें</h3><div class="m">ऐप के "आपके ज़िले की ख़बरें" वाली ही ख़बरें (कोर्ट की ख़बरें इसमें नहीं हैं; वे नीचे अलग कार्ड में हैं)।</div>
 <a class="d" id="nwopen" href="https://varahiyahelpdesk.in/?go=news" target="_blank" rel="noopener" style="display:block;margin:8px 0;padding:10px;background:#1b5e20;color:#fff;border-radius:8px;text-align:center;text-decoration:none;font-weight:700">📱 ऐप में ख़बरें खोलें</a>
 <select id="nwd" style="width:100%;font-size:15px;padding:8px;border-radius:8px;border:1px solid #c9a15a"></select><div id="nwl" style="margin-top:6px"></div><div class="m" id="nwm">ख़बरें आ रही हैं…</div></div>
@@ -611,16 +613,13 @@ A("https://www.google.com/search?q="+encodeURIComponent(q+" livelaw OR verdictum
 if(!du){var n=document.createElement("span");n.style.cssText="font-size:12px;color:#777";n.textContent="(खोज-लिंक; सीधा लिंक सत्यापित नहीं)";w.appendChild(n);}
 return w;}
 </script>
-<div class="c" id="actscard" style="border:2px solid #2e7d32"><h3>📚 अधिनियम व नियम — धारा-वार (अलग टैब)</h3><div class="m" id="acd">सूची आ रही है…</div>
-<div id="acidx" style="background:#e8f5e9;border:1px solid #2e7d32;border-radius:10px;padding:8px;margin:8px 0"></div><div id="acl"></div></div>
+<div class="c" id="actscard" style="border:2px solid #2e7d32"><h3>📚 अधिनियम व नियम — धारा-वार</h3><div class="m" id="acd">सूची आ रही है…</div><div id="acl"></div></div>
 <script>(function(){var D=document;function el(t,s,x){var e=D.createElement(t);if(s)e.style.cssText=s;if(x!==undefined)e.textContent=x;return e;}
-fetch('acts_guide.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){D.getElementById('acd').textContent=j.d||'';var X=D.getElementById('acidx'),L=D.getElementById('acl'),n=0;
-X.appendChild(el('div','font-weight:bold;color:#1b5e20;margin-bottom:4px','📗 सूची — अधिनियम दबाइए, वही खुल जाएगा'));
-(j.g||[]).forEach(function(g){X.appendChild(el('div','font-weight:bold;margin:8px 0 3px;color:#1b5e20',g.g));var H=el('div','font-weight:bold;margin:14px 0 4px;color:#1b5e20;font-size:16px',g.g);L.appendChild(H);
-(g.a||[]).forEach(function(a){var id='act_'+(n++);var o=D.createElement('details');o.id=id;o.style.cssText='margin:6px 0;border:1px solid #2e7d32;border-radius:10px;padding:6px 8px;background:#fff';o.appendChild(el('summary','font-weight:bold;cursor:pointer;color:#1b5e20',a.n+(a.i.length>1?'  ('+a.i.length+' भाग)':'')));
-(a.i||[]).forEach(function(x){var d=D.createElement('details');d.style.cssText='margin:6px 0 6px 6px';d.appendChild(el('summary','cursor:pointer;color:#6b1c28;font-weight:600',x.t));d.appendChild(el('div','white-space:pre-wrap;padding:6px 2px;line-height:1.55',x.b));o.appendChild(d);});
-L.appendChild(o);
-var b=el('button','display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px',a.n);b.className='g';b.onclick=function(){o.open=true;if(a.i.length==1)o.querySelector('details').open=true;setTimeout(function(){o.scrollIntoView({block:'start',behavior:'smooth'});},60);};X.appendChild(b);});});
+fetch('acts_guide.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){D.getElementById('acd').textContent=j.d||'';var L=D.getElementById('acl');
+(j.g||[]).forEach(function(g){L.appendChild(el('div','font-weight:bold;margin:12px 0 4px;color:#1b5e20;font-size:16px',g.g));
+(g.a||[]).forEach(function(a){var o=D.createElement('details');o.style.cssText='margin:5px 0;border:1px solid #2e7d32;border-radius:10px;background:#fff';o.appendChild(el('summary','cursor:pointer;font-weight:bold;color:#fff;background:#2e7d32;border-radius:9px;padding:9px 10px',a.n+(a.i.length>1?'  ('+a.i.length+' भाग)':'')));
+(a.i||[]).forEach(function(x){var d=D.createElement('details');d.style.cssText='margin:6px 8px';d.appendChild(el('summary','cursor:pointer;color:#6b1c28;font-weight:600',x.t));d.appendChild(el('div','white-space:pre-wrap;padding:6px 2px;line-height:1.55',x.b));o.appendChild(d);});
+if(a.i.length==1)o.querySelector('details').open=true;L.appendChild(o);});});
 }).catch(function(){D.getElementById('acd').textContent='अधिनियम-सूची लोड नहीं हुई।';});})();</script>
 <div class="c" id="lrcard"><h3>⚖️ लीगल रूलिंग (फ़ैसले)</h3><input id="lrq" type="search" placeholder="🔍 खोजें: फ़ैसले, अपडेट व प्रक्रिया में (जैसे: कटौती, POCSO, 138)" style="width:100%;box-sizing:border-box;padding:9px;margin:6px 0;border:2px solid #c9972b;border-radius:8px;font-size:15px"><div class="m" id="lrqn"></div><div class="m" id="lrd">सूची आ रही है…</div><div id="lrt"></div><div id="lrl"></div></div>
 <script>(function(){var D=document;function el(t,s,x){var e=D.createElement(t);if(s)e.style.cssText=s;if(x!==undefined)e.textContent=x;return e;}
@@ -1421,11 +1420,17 @@ document.getElementById('gc_m').textContent='मोटा अंदाज़ा:
 })();
 </script>
 <script id="vjhashgo">(function(){var h=(location.hash||'').slice(1);if(!/^[A-Za-z0-9_-]{2,30}$/.test(h))return;var ap=document.getElementById('app');if(!ap)return;var n=0,t=setInterval(function(){n++;var e=document.getElementById(h);if(ap.style.display!=='none'&&e&&e.offsetHeight){clearInterval(t);setTimeout(function(){try{e.scrollIntoView({block:'start'});}catch(x){}},400);}else if(n>600)clearInterval(t);},500);})();</script>
+<script>(function(){var D=document,X=D.getElementById('hubidx'),B=D.getElementById('hubbody');if(!X||!B)return;
+function sec(id,label,node){var d=D.createElement('details');d.id='hs_'+id;d.style.cssText='margin:6px 0;border:1px solid #2e7d32;border-radius:10px;background:#fff';var sm=D.createElement('summary');sm.textContent=label;sm.style.cssText='cursor:pointer;font-weight:bold;color:#fff;background:#2e7d32;border-radius:9px;padding:9px 10px';d.appendChild(sm);var w=D.createElement('div');w.style.cssText='padding:4px 6px';w.appendChild(node);d.appendChild(w);B.appendChild(d);
+var b=D.createElement('button');b.className='g';b.style.cssText='display:block;width:100%;text-align:left;margin:4px 0;padding:9px 10px';b.textContent=label;b.onclick=function(){window.vjOpen('hs_'+id);setTimeout(function(){d.scrollIntoView({block:'start',behavior:'smooth'});},80);};X.appendChild(b);}
+[['actscard','📚 अधिनियम व नियम (धारा-वार)'],['cgcard','🎓 जमानत व कोर्ट-प्रक्रिया मार्गदर्शिका'],['lrcard','⚖️ लीगल रूलिंग (फ़ैसले)'],['lrupcard','🔄 पुराने फ़ैसलों पर नए अपडेट'],['proccard','🧭 मामलों की प्रक्रिया (चरण-दर-चरण)'],['mvcalc','🚗 MACT दावा-गणना'],['rdcard','📋 रिमांड ड्यूटी रोस्टर'],['cwcard','⚖️ MP कोर्ट — कार्य-स्थिति व संदेश']].forEach(function(p){var c=D.getElementById(p[0]);if(!c)return;var h=c.querySelector(':scope > h3');if(h)h.style.display='none';c.style.cssText+=';border:0;margin:0;padding:0';sec(p[0],p[1],c);});
+[['वकील के लिए कानूनी नोट्स','vknotes','⚖️ वकील के लिए कानूनी नोट्स (कर्मचारी मुआवज़ा व मोटर दुर्घटना)'],['वकील-गाइड','vkguide','⚖️ वकील-गाइड (शमन, चालान, RTO, राजस्व, MACT)']].forEach(function(p){var c=null;D.querySelectorAll('#app > .c, .c').forEach(function(e){var sm=e.querySelector(':scope > details > summary');if(!c&&sm&&sm.textContent.indexOf(p[0])>-1)c=e;});if(!c)return;c.style.cssText+=';border:0;margin:0;padding:0';sec(p[1],p[2],c);});
+})();</script>
 <script>(function(){var D=document;
 function tog(h,on){var b=h.nextElementSibling;if(!b||!b.classList.contains('cb'))return;var o=on===undefined?!b.classList.contains('o'):on;b.classList.toggle('o',o);h.classList.toggle('o',o);}
 D.querySelectorAll('#app .c').forEach(function(c){if(c.id==='qlcard'||c.parentElement.closest('.c'))return;var h=null;for(var i=0;i<c.children.length;i++){if(c.children[i].tagName==='H3'){h=c.children[i];break;}}if(!h)return;
 var b=D.createElement('div');b.className='cb';while(h.nextSibling)b.appendChild(h.nextSibling);c.appendChild(b);h.className=(h.className?h.className+' ':'')+'ch';h.addEventListener('click',function(){tog(h);});});
-window.vjOpen=function(id){var e=D.getElementById(id);if(!e)return;var c=e.closest('.c');while(c){var h=null;for(var i=0;i<c.children.length;i++){if(c.children[i].classList.contains('ch')){h=c.children[i];break;}}if(h)tog(h,true);c=c.parentElement?c.parentElement.closest('.c'):null;}};
+window.vjOpen=function(id){var e=D.getElementById(id);if(!e)return;var p=e;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}var c=e.closest('.c');while(c){var h=null;for(var i=0;i<c.children.length;i++){if(c.children[i].classList.contains('ch')){h=c.children[i];break;}}if(h)tog(h,true);c=c.parentElement?c.parentElement.closest('.c'):null;}};
 function fromHash(){var id=(location.hash||'').slice(1);if(id){window.vjOpen(id);var e=D.getElementById(id);if(e)setTimeout(function(){e.scrollIntoView({block:'start'});},80);}}
 window.addEventListener('hashchange',fromHash);fromHash();})();</script>
 </body></html>
