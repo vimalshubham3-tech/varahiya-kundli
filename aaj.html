@@ -7,9 +7,8 @@
 var n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),z=function(x){return('0'+x).slice(-2)};
 var base='daily/common/',u=base+'compact_panchang_'+n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate())+'.png',p=document.getElementById('p');
 p.onerror=function(){p.onerror=null;u=base+'jain_panchang.png';p.src=u;document.getElementById('d').href=u};p.src=u;document.getElementById('d').href=u;
-function sp(b){var one=function(){return [new File([b],'jain_panchang.png',{type:'image/png'})]};try{return createImageBitmap(b).then(function(im){var H=im.height,W=im.width;if(H<=1600)return one();var k=Math.ceil(H/1500),h=Math.ceil(H/k),o=[],i=0;function nx(){if(i>=k)return Promise.resolve(o);var y=i*h,hh=Math.min(h,H-y),c=document.createElement('canvas');c.width=W;c.height=hh;c.getContext('2d').drawImage(im,0,y,W,hh,0,0,W,hh);return new Promise(function(r){c.toBlob(function(x){o.push(new File([x],'jain_panchang_'+(i+1)+'.png',{type:'image/png'}));i++;r(nx())},'image/png')})}return nx()}).catch(one)}catch(e){return Promise.resolve(one())}}
-document.getElementById('s').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(sp).then(function(fs){
-if(navigator.canShare&&navigator.canShare({files:fs}))navigator.share({files:fs});else location.href='https://wa.me/?text='+encodeURIComponent(location.href)})};
+document.getElementById('s').onclick=function(){fetch(u).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'jain_panchang.png',{type:'image/png'});
+if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else location.href='https://wa.me/?text='+encodeURIComponent(location.href)})};
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 var ev=null,ib=document.getElementById('i'),hh=document.getElementById('h'),st=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
