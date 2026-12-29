@@ -453,6 +453,7 @@ setTimeout(off,6500);
 const NAK_H=['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्व फाल्गुनी','उत्तर फाल्गुनी','हस्त','चित्रा','स्वाती','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढ़ा','उत्तराषाढ़ा','श्रवण','धनिष्ठा','शतभिषा','पूर्व भाद्रपद','उत्तर भाद्रपद','रेवती'];
 const NAK_E=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
 const RASHI_H=['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुंभ','मीन'];
+const RASHI_NA=['चु चे चो ला ली लू ले लो अ','इ उ ए ओ वा वी वू वे वो','का की कू घ ङ छ के को हा','ही हू हे हो डा डी डू डे डो','मा मी मू मे मो टा टी टू टे','टो पा पी पू ष ण ठ पे पो','रा री रू रे रो ता ती तू ते','तो ना नी नू ने नो या यी यू','ये यो भा भी भू धा फा ढा भे','भो जा जी खी खू खे खो गा गी','गू गे गो सा सी सू से सो दा','दी दू थ झ ञ दे दो चा ची'];
 const RASHI_E=['Aries (Mesha)','Taurus (Vrishabha)','Gemini (Mithuna)','Cancer (Karka)','Leo (Simha)','Virgo (Kanya)','Libra (Tula)','Scorpio (Vrishchika)','Sagittarius (Dhanu)','Capricorn (Makara)','Aquarius (Kumbha)','Pisces (Meena)'];
 
 /* अवकहड़ा चक्र: हर नक्षत्र के 4 चरणों के अक्षर */
@@ -2124,7 +2125,7 @@ const rateD=s=>s>=4?'बहुत शुभ':s>=2.5?'शुभ':s>=1?'मध्�
 function rashifalHTML(rashi,y,mo,dd){
   const base=Date.UTC(y,mo-1,dd,6,30)/86400000+2440587.5; // 12:00 IST
   const r=rashiScore(rashi,base), wd=['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'];
-  let h='<div class="res-card"><h2 class="kh">'+RASHI_H[rashi]+' राशि — '+dd+'/'+mo+'/'+y+'</h2><div class="mg"><p>आज का संकेत: <b>'+rateD(r.sc)+'</b></p>'+(function(){var m=window.vjRfMoon&&window.vjRfMoon(rashi,y,mo,dd);if(m&&m.b)return '<p>चंद्र आपसे सुबह से '+m.ts+' तक '+m.a+'वें भाव में: '+MOONH[m.a]+'।</p><p>'+m.ts+' के बाद '+m.b+'वें भाव में: '+MOONH[m.b]+'।</p>';return '<p>चंद्र आपसे '+r.mh+'वें भाव में: '+MOONH[r.mh]+'।</p>';})()+'</div>';
+  let h='<div class="res-card"><h2 class="kh">'+RASHI_H[rashi]+' राशि ('+RASHI_NA[rashi]+') — '+dd+'/'+mo+'/'+y+'</h2><div class="mg"><p>आज का संकेत: <b>'+rateD(r.sc)+'</b></p>'+(function(){var m=window.vjRfMoon&&window.vjRfMoon(rashi,y,mo,dd);if(m&&m.b)return '<p>चंद्र आपसे सुबह से '+m.ts+' तक '+m.a+'वें भाव में: '+MOONH[m.a]+'।</p><p>'+m.ts+' के बाद '+m.b+'वें भाव में: '+MOONH[m.b]+'।</p>';return '<p>चंद्र आपसे '+r.mh+'वें भाव में: '+MOONH[r.mh]+'।</p>';})()+'</div>';
   h+='<p>अनुकूल गोचर: '+(r.ok.join(', ')||'—')+'<br>प्रतिकूल गोचर: '+(r.bad.join(', ')||'—')+'</p>';
   const adv=r.sc>=2.5?'आज नए कार्य, बातचीत व निर्णय के लिए अनुकूल दिन है।':r.sc>=1?'सामान्य दिन; योजना बनाकर चलें।':'महत्त्वपूर्ण निर्णय व जोखिम टालें; शांत रहें।';
   h+='<p>'+adv+'</p>'+(window.vjRfBlock?window.vjRfBlock(rashi,y,mo,dd):'');
@@ -2242,7 +2243,7 @@ function muhurtaHTML(purpose,sy,sm,sd,days,lat,lon,cname){
 }
 function initPanchangTab2(){
   const n=istNow(), p2=x=>String(x).padStart(2,'0');
-  $('rf_rashi').innerHTML=RASHI_H.map((r,i)=>'<option value="'+i+'">'+r+'</option>').join('');
+  $('rf_rashi').innerHTML=RASHI_H.map((r,i)=>'<option value="'+i+'">'+r+' ('+RASHI_NA[i]+')</option>').join('');
   $('mu_purpose').innerHTML=Object.keys(MU).map(k=>'<option>'+k+'</option>').join('');
   $('mu_start').value=n.y+'-'+p2(n.mo)+'-'+p2(n.dd);
   $('rf_go').addEventListener('click',()=>{const v=$('pn_date').value.split('-').map(Number); $('rf_res').innerHTML=rashifalHTML(+$('rf_rashi').value,v[0],v[1],v[2]);});
@@ -7579,7 +7580,7 @@ if(fb&&!document.getElementById("vj_pl")){var d=document.createElement("div");d.
     var sm0=[],sm1=[],sm2=[];try{for(var rr=0;rr<12;rr++){var q0=BQ((mr-rr+12)%12);(q0===2?sm0:q0===0?sm1:sm2).push(RASHI_H[rr]);}}catch(e){}
     var smH='<div style="border:1px solid #d9a441;background:#fff7e0;border-radius:10px;padding:8px 10px;margin:6px 0">⏰ <b>आज सुबह (सूर्योदय'+(chg?' से '+ap(chg.t)+' तक':'')+') कौन सी राशि के लिए शुभ-अशुभ:</b><br>✅ शुभ: '+(sm0.join(', ')||'—')+'<br>⚠ अशुभ: '+(sm1.join(', ')||'—')+'<br>मध्यम: '+(sm2.join(', ')||'—')+'</div>';
     D.getElementById('rf_r').innerHTML=smH+'<div style="border:1px solid #d9a441;background:#fff7e0;border-radius:10px;padding:8px 10px;margin:6px 0">💼 <b>आज की करियर टिप:</b> '+tipOf(v[0],v[1],v[2])+'<br>💻 <b>आधुनिक स्किल टिप:</b> '+sklOf(v[0],v[1],v[2])+'</div>'+ord.map(function(r){var hs=(mr-r+12)%12,t=RF[hs];
-      return '<div style="border:1px solid #e7d9b8;border-radius:10px;padding:8px 10px;margin:6px 0"><b>'+RASHI_H[r]+'</b> <span style="color:#b45309">'+star(t[0])+'</span> <button type="button" data-p="'+r+'" style="float:right;border:0;background:none;font-size:20px">'+(r===pin?'★':'☆')+'</button><div>'+t[1]+'</div>'+rfX(r,hs,wk,P.yg,chg)+'</div>';}).join('')+'<p class="kmeta">केवल मार्गदर्शन के लिए। रंग, अंक व उपाय पारंपरिक मान्यता पर आधारित हैं; महत्त्वपूर्ण निर्णयों के लिए योग्य ज्योतिषी से परामर्श करें।</p>';
+      return '<div style="border:1px solid #e7d9b8;border-radius:10px;padding:8px 10px;margin:6px 0"><b>'+RASHI_H[r]+'</b> <span style="color:#6b1d2a;font-size:13px">('+RASHI_NA[r]+')</span> <span style="color:#b45309">'+star(t[0])+'</span> <button type="button" data-p="'+r+'" style="float:right;border:0;background:none;font-size:20px">'+(r===pin?'★':'☆')+'</button><div>'+t[1]+'</div>'+rfX(r,hs,wk,P.yg,chg)+'</div>';}).join('')+'<p class="kmeta">केवल मार्गदर्शन के लिए। रंग, अंक व उपाय पारंपरिक मान्यता पर आधारित हैं; महत्त्वपूर्ण निर्णयों के लिए योग्य ज्योतिषी से परामर्श करें।</p>';
     Array.prototype.forEach.call(D.querySelectorAll('#rf_r button[data-p]'),function(bt){bt.onclick=function(){var p=+bt.getAttribute('data-p');try{localStorage.setItem('vj_rf_pin',String(p===pin?-1:p));}catch(e){}rf();};});
   }
   D.getElementById('rf_d').value=n.y+'-'+String(n.mo).padStart(2,'0')+'-'+String(n.dd).padStart(2,'0');
@@ -7588,7 +7589,7 @@ if(fb&&!document.getElementById("vj_pl")){var d=document.createElement("div");d.
   function rfMsg(){
     var v=D.getElementById('rf_d').value.split('-').map(Number),mr=panchangAt(toJD(v[0],v[1],v[2],6,0,5.5)).moonR;
     var s='🔆 *आज का राशिफल* — '+String(v[2]).padStart(2,'0')+'/'+String(v[1]).padStart(2,'0')+'/'+v[0]+'\nचंद्र-राशि: '+RASHI_H[mr]+'\n';
-    for(var r=0;r<12;r++){var t=RF[(mr-r+12)%12];s+='\n*'+RASHI_H[r]+'* '+star(t[0])+'\n'+t[1]+'\n';}
+    for(var r=0;r<12;r++){var t=RF[(mr-r+12)%12];s+='\n*'+RASHI_H[r]+'* ('+RASHI_NA[r]+') '+star(t[0])+'\n'+t[1]+'\n';}
     s+='\n💼 *आज की करियर टिप:* '+tipOf(v[0],v[1],v[2])+'\n💻 *आधुनिक स्किल टिप:* '+sklOf(v[0],v[1],v[2])+'\n';
     return s+'\n_केवल मार्गदर्शन के लिए।_\n🙏 वरहिया जैन पंचांग एवं ज्योतिष वास्तु दर्शन\nhttps://varahiyahelpdesk.in';
   }
