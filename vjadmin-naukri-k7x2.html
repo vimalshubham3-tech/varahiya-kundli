@@ -34,11 +34,11 @@ input{width:100%;box-sizing:border-box;margin:3px 0}
 <div class="m">आपकी जोड़ी भर्तियाँ इसी फ़ोन के ब्राउज़र में सेव रहती हैं।</div></details>
 <div id="my"></div>
 <div id="list"></div>
-<div class="m">स्रोत: freejobalert.com व sarkariresult.com की फ़ीड (पिछले 14 दिन)। केवल शीर्षक व लिंक; आवेदन से पहले आधिकारिक साइट व विज्ञापन अवश्य देखें। ★ = UPSC/SSC/रेलवे/KVS/बैंक/सेना/MP आदि।</div>
+<div class="m">स्रोत: freejobalert.com, sarkariresult.com, sarkariexam.com व rojgarresult.com की फ़ीड (पिछले 14 दिन)। केवल शीर्षक व लिंक; आवेदन से पहले आधिकारिक साइट व विज्ञापन अवश्य देखें। ★ = UPSC/SSC/रेलवे/KVS/बैंक/सेना/MP आदि।</div>
 <script>(function(){
 var G=document.getElementById.bind(document),SK='vj_nk_my',ALL=[],F='all',Q='',UP='';
-var CH=[['all','सभी'],['p','★ मुख्य'],['mp','MP'],['rail','रेलवे'],['bank','बैंक'],['edu','शिक्षक/शिक्षा'],['def','सेना/पुलिस'],['res','नतीजा/प्रवेश पत्र']];
-var RX={mp:/madhya pradesh|\bmp\b|mppsc|mpesb|vyapam|\bm\.p\./i,rail:/railway|\brrb\b|\brrc\b|\bntpc\b/i,bank:/bank|\bibps\b|\bsbi\b|\brbi\b|nabard/i,edu:/teacher|\bkvs\b|\bnvs\b|\bctet\b|professor|faculty|lecturer|school/i,def:/army|navy|air force|agniveer|police|\bbsf\b|\bcrpf\b|\bcisf\b|constable/i,res:/result|admit card|answer key|exam date|city/i};
+var CH=[['all','सभी'],['p','★ मुख्य'],['mp','MP'],['rail','रेलवे'],['bank','बैंक'],['edu','शिक्षक/शिक्षा'],['def','सेना/पुलिस'],['form','📝 भर्ती/ऑनलाइन फ़ॉर्म'],['adm','🎫 प्रवेश पत्र'],['rs','📊 नतीजा'],['key','🔑 आंसर की'],['syl','📚 सिलेबस'],['city','📅 परीक्षा तिथि/सिटी'],['up','🔜 आगामी'],['oth','📌 अन्य']];
+var RX={mp:/madhya pradesh|\bmp\b|mppsc|mpesb|vyapam|\bm\.p\./i,rail:/railway|\brrb\b|\brrc\b|\bntpc\b/i,bank:/bank|\bibps\b|\bsbi\b|\brbi\b|nabard/i,edu:/teacher|\bkvs\b|\bnvs\b|\bctet\b|professor|faculty|lecturer|school/i,def:/army|navy|air force|agniveer|police|\bbsf\b|\bcrpf\b|\bcisf\b|constable/i,form:/online form|recruitment|vacanc|apply|walk.?in|notification|\bposts?\b/i,adm:/admit card|hall ticket/i,rs:/result|merit list|cut.?off|score ?card/i,key:/answer key/i,syl:/syllabus|exam pattern/i,city:/exam date|exam city|city details|city intimation|schedule/i,up:/upcoming/i};RX.oth={test:function(t){return !['form','adm','rs','key','syl','city','up'].some(function(k){return RX[k].test(t);});}};
 function ld(){try{return JSON.parse(localStorage.getItem(SK)||'[]');}catch(e){return [];}}
 function sv(x){try{localStorage.setItem(SK,JSON.stringify(x));}catch(e){}}
 function fmt(i){return i.t+(i.e?' — अंतिम तिथि: '+i.e:'');}
