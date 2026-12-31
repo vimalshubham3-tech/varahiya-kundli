@@ -30,5 +30,13 @@
  {
   "re": "aiims.*rajkot",
   "url": "https://aiimsrajkot.edu.in/recruitment-new"
+ },
+ {
+  "re": "employees.? state insurance|esic",
+  "url": "https://esic.gov.in/recruitments"
+ },
+ {
+  "re": "income tax",
+  "url": "https://www.incometaxindia.gov.in/recruitment-notices"
  }
 ]
