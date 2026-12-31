@@ -75,4 +75,4 @@ fetch('naukri.json?'+Date.now()).then(function(r){return r.json();}).then(functi
  ALL=(d.items||[]).slice().sort(function(a,b){return (b.p-a.p)||(Date.parse(b.d)-Date.parse(a.d));});
  try{G('up').textContent='अपडेट: '+new Date(d.updated).toLocaleString('hi-IN',{timeZone:'Asia/Kolkata'});}catch(e){G('up').textContent='';}
  draw();}).catch(function(){G('up').textContent='सूची अभी उपलब्ध नहीं है।';});
-})();</script></body></html>
+})();</script><a id="vjsh" href="#" style="position:fixed;right:12px;bottom:14px;z-index:99;background:#25d366;color:#fff;font:700 14px system-ui,sans-serif;padding:10px 14px;border-radius:24px;text-decoration:none;box-shadow:0 2px 8px #0004">📲 लिंक WhatsApp पर शेयर करें</a><script>(function(){var a=document.getElementById('vjsh');a.onclick=function(e){e.preventDefault();var p=location.pathname.replace(/^\//,''),u='https://varahiyahelpdesk.in/'+p+location.hash,t=(document.title||'').replace(/\s*[—-]\s*वरहिया हेल्प डेस्क\s*$/,'');window.open('https://wa.me/?text='+encodeURIComponent(t+'\n'+u+'\n\nवरहिया हेल्प डेस्क'),'_blank','noopener');};})();</script></body></html>
