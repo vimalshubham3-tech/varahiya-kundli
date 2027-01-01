@@ -15083,10 +15083,13 @@ function boot(){var h=D.getElementById('vjhome');if(h){try{new MutationObserver(
 setTimeout(boot,300);setTimeout(run,1500);setTimeout(run,3500)})();
 </script>
 <script id="vjgonews">(function(){try{if(!/[?&]go=news(&|$)/.test(location.search))return;var n=0,o=0,t=setInterval(function(){n++;if(typeof window.vjOpenNews==='function'){clearInterval(t);setTimeout(function(){try{window.vjOpenNews();}catch(e){}},500);return;}if(!o){var m=document.getElementById('vj_menu');if(m){o=1;try{m.click();}catch(e){}}}if(n>80)clearInterval(t);},300);}catch(e){}})();</script>
-<script id="vjnoshare">(function(){try{if(/[?&]adm=/.test(location.search))return;var st=document.createElement('style');st.textContent='.lws,#jt_wa,#rf_wa,#rfb_w,#pd_wa,#ni_wa,#pm_w,#posshare,#shshare{display:none!important}';document.head.appendChild(st);
-var RE=/^[\s📤📲💬🖼️]*(WhatsApp\s*(पर\s*)?(भेजें|शेयर)|Send on WhatsApp|शेयर(\s*\/\s*वॉट्सऐप)?(\s*करें)?|Share(\s*today)?|WhatsApp\s*\/\s*शेयर)\s*$/i,KEEP=/हेल्प डेस्क|आगे बढ़ें|संपर्क/,EX=/Share this App|पंचांग का चित्र|panchang image|WhatsApp पर शेयर करें|ऐप को शेयर|Share \(⬆️\)/i;
-function sweep(){var L=document.querySelectorAll('button,a,[role=button]');for(var i=0;i<L.length;i++){var e=L[i];if(e.getAttribute('data-vjns'))continue;var t=(e.textContent||'').replace(/\s+/g,' ').trim();if(!t||KEEP.test(t))continue;if(t.length<=80&&EX.test(t)||e.id==='shshare'){e.setAttribute('data-vjns','1');e.style.setProperty('display','none','important');continue;}if(t.length>40)continue;var hr=e.getAttribute('href')||'';var isWA=/^https:\/\/wa\.me\/\?text=/.test(hr);if(RE.test(t)||(isWA&&/WhatsApp|शेयर|भेजें/i.test(t)&&e.id!=='shshare')){e.setAttribute('data-vjns','1');e.style.setProperty('display','none','important');}}}
-var tm=null;function q(){if(tm)return;tm=setTimeout(function(){tm=null;try{sweep();}catch(e){}},900);}
+<script id="vjnoshare">(function(){try{if(/[?&]adm=/.test(location.search))return;
+var st=document.createElement('style');st.textContent='.lws,#jt_wa,#rf_wa,#rfb_w,#pd_wa,#ni_wa,#pm_w,#posshare,#shshare{display:none!important}';document.head.appendChild(st);
+try{var ow=window.open;window.open=function(u){if(typeof u==='string'&&u.indexOf('https://wa.me/?text=')===0)return null;return ow.apply(window,arguments);};}catch(e){}
+try{Object.defineProperty(navigator,'share',{value:undefined,configurable:true});Object.defineProperty(navigator,'canShare',{value:undefined,configurable:true});}catch(e){}
+var KEEP=/हेल्प डेस्क|आगे बढ़ें|संपर्क|सुझाव|शिकायत|पंजीकरण|जुड़वा/,HIT=/WhatsApp|व्हाट्सऐप|वॉट्सऐप|शेयर|Share/i;
+function sweep(){var L=document.querySelectorAll('button,a,[role=button],.vjposbtn');for(var i=0;i<L.length;i++){var e=L[i];if(e.getAttribute('data-vjns'))continue;var t=(e.textContent||'').replace(/\s+/g,' ').trim();if(!t||t.length>80||KEEP.test(t))continue;var hr=e.getAttribute('href')||'';if(/wa\.me\/91/.test(hr))continue;if(HIT.test(t)||/^https:\/\/wa\.me\/\?text=/.test(hr)){e.setAttribute('data-vjns','1');e.style.setProperty('display','none','important');}}}
+var tm=null;function q(){if(tm)return;tm=setTimeout(function(){tm=null;try{sweep();}catch(e){}},700);}
 try{new MutationObserver(q).observe(document.body,{childList:true,subtree:true});}catch(e){}
 setTimeout(sweep,1200);setTimeout(sweep,4000);}catch(e){}})();</script>
 </body>
