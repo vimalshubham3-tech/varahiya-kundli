@@ -46,10 +46,18 @@ for q in Q:
         except Exception: ts = 0
         out.append({"t": t[:150], "s": src[:40], "u": link, "p": ts})
 out.sort(key=lambda x: -x["p"])
-out = out[:15]
-print(len(out), "items")
+print(len(out), "नई/ताज़ा ख़बरें")
 for x in out: print(" -", x["t"], "|", x["s"])
 if not out:
     print("कुछ नहीं मिला; फ़ाइल नहीं बदली"); sys.exit(0)
+# पुरानी ख़बरें हटाई नहीं जातीं: नई ख़बरें पुरानी सूची में जोड़ी जाती हैं (नई ऊपर), अधिकतम 500
+try:
+    old_items = json.load(open("court_news.json", encoding="utf8")).get("items", [])
+except Exception:
+    old_items = []
+keys = {re.sub(r"\W+", "", x["t"])[:40] for x in old_items}
+added = [x for x in out if re.sub(r"\W+", "", x["t"])[:40] not in keys]
+out = sorted(added + old_items, key=lambda x: -x.get("p", 0))[:500]
+print("जोड़ी गई:", len(added), "| कुल:", len(out))
 ist = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
 json.dump({"updated": ist.strftime("%Y-%m-%d %H:%M"), "items": out}, open("court_news.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
